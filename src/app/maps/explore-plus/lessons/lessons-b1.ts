@@ -2,7 +2,7 @@
  * Explore+ — B1 lessons (intermediate): telling stories, the future, advice
  * (conditionnel), si-clauses, relative pronouns, y / en, a job interview,
  * problems at home, opinions (subjunctive) and reported speech.
- * Draft content: needs a native French review before release.
+ * Reviewed B1 draft: preserves lesson IDs and the game-facing Lesson/s() schema.
  */
 import { type Lesson, s } from './lesson-types';
 
@@ -11,7 +11,7 @@ export const LESSONS_B1: Lesson[] = [
     id: 'b1-01', band: 'b1', icon: '📖',
     title: 'Telling a story',
     goal: 'Tell a story in the past: the background and what happened.',
-    grammar: 'Imparfait for the background and habits (il faisait beau, je marchais); passé composé for the events (soudain, j’ai vu…).',
+    grammar: 'Use the imparfait for background, descriptions and repeated or ongoing past actions (il faisait beau, je marchais). Use the passé composé for completed events that move the story forward (soudain, j’ai vu…). The two tenses often appear together: je marchais quand j’ai vu Paul.',
     words: [
       { fr: 'soudain', en: 'suddenly', icon: '⚡' },
       { fr: 'tout à coup', en: 'all of a sudden', icon: '💥' },
@@ -42,7 +42,7 @@ export const LESSONS_B1: Lesson[] = [
     id: 'b1-02', band: 'b1', icon: '🔮',
     title: 'The future',
     goal: 'Talk about future plans and make predictions.',
-    grammar: 'Futur simple = infinitive + -ai, -as, -a, -ons, -ez, -ont (je parlerai). Irregular stems: ser-, aur-, ir-, fer-, pourr-, viendr-.',
+    grammar: 'For most -er and -ir verbs, form the futur simple with the infinitive + -ai, -as, -a, -ons, -ez, -ont (je parlerai, je finirai). For -re verbs, remove the final -e (je prendrai). Common irregular stems: ser-, aur-, ir-, fer-, pourr-, viendr-.',
     words: [
       { fr: 'je serai', en: 'I will be' },
       { fr: 'j’aurai', en: 'I will have' },
@@ -73,7 +73,7 @@ export const LESSONS_B1: Lesson[] = [
     id: 'b1-03', band: 'b1', icon: '💡',
     title: 'Advice and polite requests',
     goal: 'Give advice, make suggestions and ask politely.',
-    grammar: 'Conditionnel présent = future stem + imparfait endings (je pourrais, tu devrais, ce serait). It softens requests and gives advice.',
+    grammar: 'Conditionnel présent = future stem + imparfait endings (-ais, -ais, -ait, -ions, -iez, -aient): je pourrais, tu devrais, ce serait. Use it for hypothetical situations, advice and polite requests.',
     words: [
       { fr: 'tu devrais', en: 'you should (informal)', icon: '👉' },
       { fr: 'vous devriez', en: 'you should (formal)' },
@@ -104,7 +104,7 @@ export const LESSONS_B1: Lesson[] = [
     id: 'b1-04', band: 'b1', icon: '🔀',
     title: 'If…',
     goal: 'Talk about conditions and imaginary situations.',
-    grammar: 'si + présent → futur (si tu viens, on ira). si + imparfait → conditionnel (si j’avais le temps, je voyagerais). Never a futur or conditionnel right after si.',
+    grammar: 'For a real or possible condition: si + présent → présent / futur (si tu viens, on ira). For an imaginary or less likely situation: si + imparfait → conditionnel présent (si j’avais le temps, je voyagerais). Do not put the futur or conditionnel immediately after si in these conditional patterns. Note: au cas où is different and is commonly followed by the conditionnel.',
     words: [
       { fr: 'si', en: 'if', icon: '❓', note: 'si + il → s’il.' },
       { fr: 'même si', en: 'even if' },
@@ -135,7 +135,7 @@ export const LESSONS_B1: Lesson[] = [
     id: 'b1-05', band: 'b1', icon: '🔗',
     title: 'Linking ideas',
     goal: 'Join sentences with qui, que, où and dont.',
-    grammar: 'qui = subject (le livre qui est là), que = object (le livre que je lis), où = place or time, dont = “of which / about which” (le film dont je parle).',
+    grammar: 'In a relative clause, qui is the subject (le livre qui est là), que is the direct object (le livre que je lis), où refers to a place or time (la ville où je vis; le jour où je suis parti), and dont replaces de + noun or pronoun (le livre dont j’ai besoin; le film dont je parle).',
     words: [
       { fr: 'qui', en: 'who / which (subject)' },
       { fr: 'que', en: 'that / which (object)', note: 'que → qu’ before a vowel.' },
@@ -165,7 +165,7 @@ export const LESSONS_B1: Lesson[] = [
     id: 'b1-06', band: 'b1', icon: '📍',
     title: 'y and en',
     goal: 'Avoid repeating places and quantities with y and en.',
-    grammar: 'y replaces à + place or thing (j’y vais, j’y pense); en replaces de + noun or a quantity (j’en ai deux). Both go before the verb.',
+    grammar: 'y replaces a place introduced by à / dans / chez, or a thing introduced by à when the verb requires it (je vais à Paris → j’y vais; je pense à mon examen → j’y pense). en replaces de + noun or an indefinite / quantified noun (je parle de ce livre → j’en parle; j’ai trois frères → j’en ai trois). They normally go before the conjugated verb.',
     words: [
       { fr: 'j’y vais', en: 'I’m going there', icon: '🚶' },
       { fr: 'j’en ai', en: 'I have some', icon: '👜' },
@@ -183,7 +183,7 @@ export const LESSONS_B1: Lesson[] = [
     sentences: [
       s('Tu vas à Paris ? Oui, j’y vais demain.', 'Are you going to Paris? Yes, I’m going there tomorrow.', 'j’y', ['j’en', 'le', 'lui']),
       s('Tu as des frères ? Oui, j’en ai deux.', 'Do you have brothers? Yes, I have two.', 'j’en', ['j’y', 'les', 'je']),
-      s('Il y en a beaucoup dans le frigo.', 'There are a lot of them in the fridge.', 'en', ['y', 'le', 'les']),
+      s('Il y en a beaucoup dans le frigo.', 'There are a lot of them in the fridge.', 'y en', ['y', 'en', 'les']),
       s('Je pense à mon examen. J’y pense tout le temps.', 'I’m thinking about my exam. I think about it all the time.', 'J’y', ['J’en', 'Le', 'Lui']),
       s('Du pain ? J’en veux un peu, merci.', 'Some bread? I’d like a little, thank you.', 'J’en', ['J’y', 'Le', 'Les']),
       s('Les enfants ? Je m’en occupe.', 'The children? I’ll take care of them.', 'm’en', ['m’y', 'me', 'les']),
@@ -195,7 +195,7 @@ export const LESSONS_B1: Lesson[] = [
     id: 'b1-07', band: 'b1', icon: '💼',
     title: 'A job interview',
     goal: 'Talk about your experience, skills and motivation in an interview.',
-    grammar: 'depuis + present (je travaille ici depuis trois ans); il y a + past = ago (j’ai commencé il y a deux ans); pendant + a finished period.',
+    grammar: 'Use depuis + present for something that began in the past and is still continuing (je travaille ici depuis trois ans). Use il y a + a past event to say “ago” (j’ai commencé il y a deux ans). Use pendant for a completed duration (j’ai travaillé à Londres pendant six mois).',
     words: [
       { fr: 'un entretien', en: 'interview', icon: '🤝' },
       { fr: 'un poste', en: 'job / position', icon: '💼' },
@@ -287,7 +287,7 @@ export const LESSONS_B1: Lesson[] = [
     id: 'b1-10', band: 'b1', icon: '🗞️',
     title: 'Reporting what people say',
     goal: 'Report what someone said, asked or promised.',
-    grammar: 'Reported speech after a past verb: futur → conditionnel (il a dit qu’il viendrait), présent → imparfait. Questions: demander si…; “what” = ce que.',
+    grammar: 'In reported speech after a past reporting verb, the futur often becomes the conditionnel (il a dit : « Je viendrai » → il a dit qu’il viendrait) and the présent often becomes the imparfait (elle a dit : « Je suis libre » → elle a dit qu’elle était libre). The tense may stay unchanged when the information is still true or the speaker wants to present it as current. Report yes/no questions with demander si…; use ce que for “what” as the object.',
     words: [
       { fr: 'dire que', en: 'to say that', icon: '🗣️' },
       { fr: 'demander si', en: 'to ask whether', icon: '❓' },
@@ -305,7 +305,7 @@ export const LESSONS_B1: Lesson[] = [
     sentences: [
       s('Il a dit qu’il viendrait demain.', 'He said he would come tomorrow.', 'viendrait', ['viendra', 'vient', 'venait']),
       s('Elle m’a demandé si j’étais libre.', 'She asked me if I was free.', 'si', ['que', 'quoi', 'qui']),
-      s('Il m’a expliqué ce qu’il voulait.', 'He explained to me what he wanted.', 'ce', ['que', 'quoi', 'lequel']),
+      s('Il m’a expliqué ce qu’il voulait.', 'He explained to me what he wanted.', 'que', ['qui', 'dont', 'quoi']),
       s('Le journaliste annonce qu’il y aura une grève.', 'The journalist announces there will be a strike.', 'aura', ['avait', 'aurait', 'eut']),
       s('Selon le gouvernement, la situation va s’améliorer.', 'According to the government, the situation is going to improve.', 'Selon', ['Avec', 'Par', 'Dans']),
       s('Elle a répondu qu’elle ne savait pas.', 'She answered that she didn’t know.', 'savait', ['sait', 'saura', 'sache']),

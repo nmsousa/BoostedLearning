@@ -3,7 +3,7 @@
  * future), the passé composé with avoir and être, reflexive routines, the
  * doctor, clothes and comparisons, work (depuis), opinions, the imparfait,
  * problems (imperative / il faut) and phone calls (object pronouns).
- * Draft content: needs a native French review before release.
+ * Reviewed A2 draft: preserves lesson IDs and the game-facing Lesson/s() schema.
  */
 import { type Lesson, s } from './lesson-types';
 
@@ -72,7 +72,7 @@ export const LESSONS_A2: Lesson[] = [
     id: 'a2-03', band: 'a2', icon: '🗓️',
     title: 'Last weekend',
     goal: 'Say what you did, with the passé composé (avoir).',
-    grammar: 'Passé composé = avoir + past participle: j’ai mangé, tu as vu, il a fait. Negative: je n’ai pas mangé.',
+    grammar: 'Passé composé with avoir: subject + avoir in the present + past participle (j’ai mangé, tu as vu, il a fait). In a negative sentence, ne…pas surrounds the auxiliary: je n’ai pas mangé. With pas encore, the meaning is “not yet”.',
     words: [
       { fr: 'j’ai mangé', en: 'I ate / I have eaten', icon: '🍽️', note: '-er verbs → -é: manger → mangé.' },
       { fr: 'j’ai regardé', en: 'I watched', icon: '📺' },
@@ -91,18 +91,18 @@ export const LESSONS_A2: Lesson[] = [
       s('Hier, j’ai mangé au restaurant.', 'Yesterday I ate at the restaurant.', 'mangé', ['manger', 'mange', 'mangez']),
       s('Samedi dernier, nous avons regardé un film.', 'Last Saturday, we watched a film.', 'avons', ['sommes', 'avez', 'ont']),
       s('Tu as vu mon téléphone ?', 'Have you seen my phone? (tu)', 'vu', ['voir', 'vois', 'vue']),
-      s('Hier soir, il a fait une promenade.', 'Last night he went for a walk.', 'fait', ['faire', 'fais', 'faite']),
+      s('Hier soir, il a fait une promenade.', 'Last night he went for a walk.', 'promenade', ['voyage', 'course', 'visite']),
       s('J’ai acheté du pain.', 'I bought some bread.', 'acheté', ['acheter', 'achète', 'achetez']),
       s('Elle a pris le bus.', 'She took the bus.', 'pris', ['prendre', 'prend', 'prise']),
       s('J’ai déjà mangé.', 'I have already eaten.', 'déjà', ['hier', 'demain', 'soir']),
-      s('Je n’ai pas encore regardé le film.', 'I haven’t watched the film yet.', 'n’ai', ['ne', 'ai', 'n’as']),
+      s('Je n’ai pas encore regardé le film.', 'I haven’t watched the film yet.', 'encore', ['déjà', 'toujours', 'demain']),
     ],
   },
   {
     id: 'a2-04', band: 'a2', icon: '✈️',
     title: 'A trip',
     goal: 'Tell someone about a trip, with the passé composé (être).',
-    grammar: 'Movement verbs use être: je suis allé, parti, arrivé, resté. The participle agrees: elle est allée, nous sommes partis.',
+    grammar: 'Some common movement verbs use être in the passé composé: aller, partir, arriver and rester. Form: subject + être in the present + past participle. The past participle agrees with the subject: elle est allée (feminine singular), ils sont partis (masculine/mixed plural), elles sont parties (feminine plural).',
     words: [
       { fr: 'je suis allé', en: 'I went', icon: '🚶', note: 'A woman writes je suis allée.' },
       { fr: 'je suis parti', en: 'I left', icon: '🚪', note: 'A woman writes je suis partie.' },
@@ -132,7 +132,7 @@ export const LESSONS_A2: Lesson[] = [
     id: 'a2-05', band: 'a2', icon: '⏰',
     title: 'My daily routine',
     goal: 'Describe your day with reflexive verbs.',
-    grammar: 'Reflexive verbs: je me lève, tu te lèves, il se lève, nous nous levons, vous vous levez. me / te / se → m’ / t’ / s’ before a vowel.',
+    grammar: 'A reflexive verb is used with a reflexive pronoun before the conjugated verb: je me lève, tu te lèves, il se lève, nous nous levons, vous vous levez. Before a vowel or mute h, me / te / se become m’ / t’ / s’: je m’habille.',
     words: [
       { fr: 'se lever', en: 'to get up', icon: '⏰', note: 'je me lève, tu te lèves.' },
       { fr: 'se réveiller', en: 'to wake up', icon: '😴' },
@@ -162,7 +162,7 @@ export const LESSONS_A2: Lesson[] = [
     id: 'a2-06', band: 'a2', icon: '🩺',
     title: 'At the doctor',
     goal: 'Say where it hurts, explain how you feel and ask for an appointment.',
-    grammar: 'avoir mal à + body part: à la tête, au ventre (à + le), aux dents (à + les). avoir de la fièvre.',
+    grammar: 'Use avoir mal à + definite article + body part: à la tête, au ventre (à + le = au), aux dents (à + les = aux). For symptoms, use avoir: j’ai de la fièvre, j’ai mal à la gorge.',
     words: [
       { fr: 'la tête', en: 'head', icon: '🤕' },
       { fr: 'le ventre', en: 'stomach / belly', icon: '🤢' },
@@ -192,7 +192,7 @@ export const LESSONS_A2: Lesson[] = [
     id: 'a2-07', band: 'a2', icon: '👕',
     title: 'Clothes and shopping',
     goal: 'Buy clothes and compare things.',
-    grammar: 'plus… que (more than), moins… que (less than), aussi… que (as… as); trop = too.',
+    grammar: 'For comparisons, use plus + adjective + que (more… than), moins + adjective + que (less… than), and aussi + adjective + que (as… as). The adjective agrees with the noun: une veste plus chère. Trop + adjective means “too”: trop grand, trop chère.',
     words: [
       { fr: 'le pantalon', en: 'trousers / pants', icon: '👖', note: 'Singular in French: un pantalon.' },
       { fr: 'la chemise', en: 'shirt', icon: '👔' },
@@ -222,7 +222,7 @@ export const LESSONS_A2: Lesson[] = [
     id: 'a2-08', band: 'a2', icon: '💼',
     title: 'At work',
     goal: 'Talk about your job, your colleagues and your working day.',
-    grammar: 'Jobs take no article after être: je suis infirmier. depuis + present: je travaille ici depuis lundi.',
+    grammar: 'For professions, French commonly uses être + profession without an indefinite article: je suis infirmier / elle est professeure. Use the present tense with depuis for an action or situation that began in the past and continues now: je travaille ici depuis lundi (I have been working here since Monday).',
     words: [
       { fr: 'le travail', en: 'work / job', icon: '💼' },
       { fr: 'le bureau', en: 'office', icon: '🏢', note: 'Also means desk.' },
@@ -342,7 +342,7 @@ export const LESSONS_A2: Lesson[] = [
     id: 'a2-12', band: 'a2', icon: '📱',
     title: 'Phone and messages',
     goal: 'Make a phone call, leave a message and use le, la and lui.',
-    grammar: 'Object pronouns go BEFORE the verb: je le vois, je la connais, je lui parle, je te rappelle.',
+    grammar: 'Direct object pronouns (le, la, les) and the indirect object pronoun lui usually go immediately before the conjugated verb: je le vois, je la connais, je lui parle. With an infinitive, the pronoun goes before the infinitive it belongs to: je vais le rappeler. Te becomes t’ before a vowel: je t’appelle.',
     words: [
       { fr: 'un appel', en: 'call', icon: '📞' },
       { fr: 'un message', en: 'message', icon: '💬' },

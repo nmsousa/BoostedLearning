@@ -481,17 +481,17 @@ First-time setup:
 
 ```bash
 ionic build
-ionic cap add android
-ionic cap sync
-ionic cap open android
+npx cap add android
+npx cap sync android
+npx cap open android
 ```
 
 Subsequent builds:
 
 ```bash
 ionic build
-ionic cap sync
-ionic cap open android   # Build > Build Bundle(s)/APK(s) > Build APK(s)
+npx cap sync android
+npx cap open android # Build > Build Bundle(s)/APK(s) > Build APK(s)
 ```
 
 The debug APK lands in `android/app/build/outputs/apk/debug/`. To run on a

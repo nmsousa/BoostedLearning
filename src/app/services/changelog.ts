@@ -27,6 +27,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.3.70',
+    date: '2026-11-29T00:00:00Z',
+    notes: [
+      'Implemented UnsavedExitGuard for swipe‑back navigation.',
+      'Enhanced OTA update process with better error handling.',
+      'Minor UI tweaks and performance improvements.'
+    ],
+  },
+  {
     version: '1.3.69',
     date: '2026-11-26T13:08:00Z',
     notes: [

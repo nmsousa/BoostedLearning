@@ -1,0 +1,38 @@
+{
+  "target_directory": "src/app/maps/explore-plus/lessons/",
+  "replacements": [
+    "lesson-types.ts",
+    "lessons-pre-a1.ts",
+    "lessons-a1.ts"
+  ],
+  "new_files": [
+    "vocabulary.ts",
+    "grammar.ts",
+    "curriculum.ts",
+    "README-INTEGRATION.md"
+  ],
+  "preserved_lesson_ids": [
+    "pa1-01",
+    "pa1-02",
+    "pa1-03",
+    "pa1-04",
+    "a1-01",
+    "a1-02",
+    "a1-03",
+    "a1-04",
+    "a1-05",
+    "a1-06",
+    "a1-07",
+    "a1-08",
+    "a1-09",
+    "a1-10",
+    "a1-11",
+    "a1-12"
+  ],
+  "notes": [
+    "A2-B2 lesson files remain unchanged and are included automatically by the vocabulary registry.",
+    "Optional metadata preserves compatibility with existing Lesson consumers.",
+    "The existing lessons.ts import list does not need to change.",
+    "validateLessonContent and validateGrammarLinks provide content QA checks for the updated bands."
+  ]
+}

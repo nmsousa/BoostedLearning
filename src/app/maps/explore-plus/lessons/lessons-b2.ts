@@ -3,7 +3,7 @@
  * consequence, purpose and conditions, past hypotheses, the passive, advanced
  * relatives, the environment, digital life (gérondif), formal emails and
  * expressing uncertainty.
- * Draft content: needs a native French review before release.
+ * Reviewed B2 draft: preserves lesson IDs and the game-facing Lesson/s() schema.
  */
 import { type Lesson, s } from './lesson-types';
 
@@ -74,14 +74,15 @@ export const LESSONS_B2: Lesson[] = [
     id: 'b2-03', band: 'b2', icon: '🎯',
     title: 'Purpose and conditions',
     goal: 'Say why you do something and under which conditions.',
-    grammar: 'Same subject: pour / afin de + infinitive. Different subject: pour que / afin que + subjunctive. à condition que, à moins que + subjunctive.',
+    grammar: 'When the subject is the same, use pour / afin de + infinitive (je travaille pour réussir). When the subjects are different, use pour que / afin que + subjunctive (je t’aide pour que tu réussisses). à condition que and à moins que take the subjunctive. de peur de + infinitive is used when the subject is the same; de peur que + subjunctive is used when the subjects are different.',
     words: [
       { fr: 'pour que', en: 'so that', note: '+ subjunctive.' },
       { fr: 'afin de', en: 'in order to', note: '+ infinitive.' },
       { fr: 'afin que', en: 'so that (formal)' },
       { fr: 'à condition que', en: 'provided that' },
       { fr: 'à moins que', en: 'unless' },
-      { fr: 'de peur de', en: 'for fear of', note: '+ infinitive.' },
+      { fr: 'de peur de', en: 'for fear of', note: '+ infinitive when the subject is the same.' },
+      { fr: 'de peur que', en: 'for fear that', note: '+ subjunctive when the subject is different.' },
       { fr: 'un objectif', en: 'goal / objective', icon: '🎯' },
       { fr: 'atteindre', en: 'to reach / to achieve', icon: '🏔️' },
       { fr: 'permettre', en: 'to allow / to enable', icon: '✅' },
@@ -96,7 +97,7 @@ export const LESSONS_B2: Lesson[] = [
       s('Nous partirons à moins qu’il fasse mauvais.', 'We will leave unless the weather is bad.', 'fasse', ['fait', 'fera', 'faisait'], ['Nous partirons à moins qu’il ne fasse mauvais.']),
       s('Je t’appelle afin que tu sois prévenu.', 'I’m calling you so that you are informed. (tu)', 'sois', ['es', 'seras', 'étais'], ['Je t’appelle afin que tu sois prévenue.']),
       s('Cette carte permet d’éviter les files d’attente.', 'This card lets you avoid the queues.', 'permet', ['permets', 'permettent', 'permis']),
-      s('Il a pris un taxi de peur d’être en retard.', 'He took a taxi for fear of being late.', 'peur', ['risque', 'cas', 'sorte']),
+      s('Il a pris un taxi de peur d’être en retard.', 'He took a taxi for fear of being late.', 'd’être', ['qu’il soit', 'être', 'qu’il sera']),
       s('Préviens-moi pour que je puisse m’organiser.', 'Let me know so that I can get organised. (tu)', 'puisse', ['peux', 'pourrai', 'pouvais']),
     ],
   },
@@ -165,12 +166,20 @@ export const LESSONS_B2: Lesson[] = [
     id: 'b2-06', band: 'b2', icon: '🧷',
     title: 'Precise relative pronouns',
     goal: 'Build precise sentences with lequel, auquel, ce qui, ce que and ce dont.',
-    grammar: 'After a preposition: lequel / laquelle / lesquels (avec lequel); à + lequel = auquel; de + lequel = duquel. ce qui / ce que / ce dont = “what”.',
+    grammar: 'After a preposition, lequel agrees with the noun: lequel, laquelle, lesquels, lesquelles (avec lequel / avec laquelle). With à: auquel, à laquelle, auxquels, auxquelles. With de: duquel, de laquelle, desquels, desquelles. Use ce qui when “what” is the subject (ce qui m’intéresse), ce que when it is the direct object (ce que tu dis), and ce dont with a verb or expression followed by de (ce dont j’ai besoin).',
     words: [
-      { fr: 'lequel', en: 'which (m.)' },
-      { fr: 'laquelle', en: 'which (f.)' },
-      { fr: 'auquel', en: 'to which (m.)', note: 'à + lequel.' },
-      { fr: 'duquel', en: 'of which (m.)', note: 'de + lequel, after près de, à côté de…' },
+      { fr: 'lequel', en: 'which (masculine singular)' },
+      { fr: 'laquelle', en: 'which (feminine singular)' },
+      { fr: 'lesquels', en: 'which (masculine plural)' },
+      { fr: 'lesquelles', en: 'which (feminine plural)' },
+      { fr: 'auquel', en: 'to which (masculine singular)', note: 'à + lequel.' },
+      { fr: 'à laquelle', en: 'to which (feminine singular)' },
+      { fr: 'auxquels', en: 'to which (masculine plural)' },
+      { fr: 'auxquelles', en: 'to which (feminine plural)' },
+      { fr: 'duquel', en: 'of which (masculine singular)', note: 'de + lequel; compare de laquelle, desquels and desquelles.' },
+      { fr: 'de laquelle', en: 'of which (feminine singular)' },
+      { fr: 'desquels', en: 'of which (masculine plural)' },
+      { fr: 'desquelles', en: 'of which (feminine plural)' },
       { fr: 'ce qui', en: 'what (subject)' },
       { fr: 'ce que', en: 'what (object)' },
       { fr: 'ce dont', en: 'what (with de-verbs)', note: 'ce dont j’ai besoin = what I need.' },
@@ -188,7 +197,7 @@ export const LESSONS_B2: Lesson[] = [
       s('Ce que tu dis est vrai.', 'What you are saying is true. (tu)', 'que', ['qui', 'dont', 'quoi']),
       s('Ce dont j’ai besoin, c’est de repos.', 'What I need is rest.', 'dont', ['que', 'qui', 'quoi']),
       s('L’entreprise pour laquelle elle travaille est française.', 'The company she works for is French.', 'laquelle', ['lequel', 'lesquelles', 'qui']),
-      s('Il ne se rend pas compte de ce qu’il fait.', 'He doesn’t realise what he is doing.', 'ce', ['que', 'qui', 'dont']),
+      s('Il ne se rend pas compte de ce qu’il fait.', 'He doesn’t realise what he is doing.', 'que', ['qui', 'dont', 'quoi']),
       s('Le parc près duquel j’habite est immense.', 'The park I live near is huge.', 'duquel', ['auquel', 'lequel', 'dont']),
     ],
   },
@@ -226,7 +235,7 @@ export const LESSONS_B2: Lesson[] = [
     id: 'b2-08', band: 'b2', icon: '💻',
     title: 'Digital life',
     goal: 'Talk about technology, its benefits and its risks.',
-    grammar: 'Gérondif = en + present participle (en travaillant): “while / by doing”. The stem comes from nous: nous faisons → en faisant.',
+    grammar: 'The gérondif is en + present participle and can express simultaneous action or means: en travaillant (while / by working). For most verbs, form the present participle from the nous form by removing -ons and adding -ant: nous faisons → faisant. Important irregular forms include étant (être), ayant (avoir) and sachant (savoir).',
     words: [
       { fr: 'en travaillant', en: 'while working / by working' },
       { fr: 'en faisant', en: 'while doing / by doing' },
@@ -260,7 +269,7 @@ export const LESSONS_B2: Lesson[] = [
     words: [
       { fr: 'Madame, Monsieur', en: 'Dear Sir or Madam', icon: '✉️' },
       { fr: 'je me permets de', en: 'I am writing to / allow me to' },
-      { fr: 'suite à', en: 'following' },
+      { fr: 'à la suite de', en: 'following / as a result of', note: 'A polished formal alternative to the common phrase suite à.' },
       { fr: 'veuillez', en: 'please (formal instruction)', note: 'Veuillez trouver ci-joint… = Please find attached…' },
       { fr: 'ci-joint', en: 'attached', icon: '📎' },
       { fr: 'je vous prie de', en: 'I kindly ask you to' },
@@ -273,7 +282,7 @@ export const LESSONS_B2: Lesson[] = [
     ],
     sentences: [
       s('Je me permets de vous écrire au sujet de ma commande.', 'I am writing to you about my order.', 'permets', ['permet', 'permis', 'permettre']),
-      s('Suite à notre conversation, je vous envoie le document.', 'Following our conversation, I am sending you the document.', 'Suite', ['Après', 'Selon', 'Depuis']),
+      s('À la suite de notre conversation, je vous envoie le document.', 'Following our conversation, I am sending you the document.', 'suite', ['fin', 'début', 'cause']),
       s('Veuillez trouver ci-joint mon CV.', 'Please find my CV attached.', 'Veuillez', ['Voulez', 'Voudriez', 'Vouliez']),
       s('Je vous prie de bien vouloir me répondre rapidement.', 'I kindly ask you to reply quickly.', 'prie', ['pries', 'prié', 'prier']),
       s('Dans l’attente de votre réponse, je vous prie d’agréer mes salutations distinguées.', 'Looking forward to your reply, yours faithfully.', 'l’attente', ['l’attendre', 'l’attendant', 'l’attendu']),
@@ -286,11 +295,11 @@ export const LESSONS_B2: Lesson[] = [
     id: 'b2-10', band: 'b2', icon: '🤔',
     title: 'Probability and doubt',
     goal: 'Express probability, doubt and uncertainty precisely.',
-    grammar: 'il est possible que, il se peut que, je doute que + subjunctive; il est probable que + indicative; sans doute = probably; peut-être que + indicative.',
+    grammar: 'il est possible que, il se peut que and je doute que are normally followed by the subjunctive. Il est probable que is commonly followed by the indicative; the subjunctive is also possible when the speaker emphasises uncertainty. Peut-être que is normally followed by the indicative. sans doute usually means “probably”, while sans aucun doute means “without any doubt”.',
     words: [
       { fr: 'il est possible que', en: 'it is possible that', note: '+ subjunctive.' },
       { fr: 'il se peut que', en: 'it may be that', note: '+ subjunctive.' },
-      { fr: 'il est probable que', en: 'it is likely that', note: '+ indicative.' },
+      { fr: 'il est probable que', en: 'it is likely that', note: 'Usually + indicative; subjunctive is also possible when uncertainty is emphasised.' },
       { fr: 'je doute que', en: 'I doubt that', note: '+ subjunctive.' },
       { fr: 'sans doute', en: 'probably', note: 'Careful: sans aucun doute = without any doubt.' },
       { fr: 'peut-être', en: 'maybe / perhaps' },

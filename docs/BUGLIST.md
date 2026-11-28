@@ -32,3 +32,8 @@ Known bugs to fix later.
   there's in-session progress, and only leave once confirmed. Likely related to
   `BackInterceptorService` not being wired for all exercises (see docs/TODO.md
   "Consistent 'lose progress?' confirm on back for all exercises").
+
+## Explore+
+
+- [ ] **Auto focus to the last unlocked lesson after completing 1 exercise on a previous lesson**
+  If I "Review" a previous completed lesson, and do like Learn and maybe the next mode, I'm then redirected to the next lesson automatically instead of staying in the current lesson.
