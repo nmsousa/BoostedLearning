@@ -10,6 +10,11 @@ export class UnsavedExitGuard implements CanDeactivate<StudyPage> {
       return true;
     }
 
+    // If navigation is already in progress, allow it.
+    if (component['leaving']) {
+      return true;
+    }
+
     // Prevent multiple confirmations by checking an open flag.
     if (component['endStudyAlertOpen']) {
       return false;

@@ -27,6 +27,13 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.3.72',
+    date: '2026-11-29T15:00:00Z',
+    notes: [
+      'Added unsaved exit guard to all game mode pages and updated routing modules.'
+    ],
+  },
+  {
     version: '1.3.71',
     date: '2026-11-29T14:00:00Z',
     notes: [
