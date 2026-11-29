@@ -26,7 +26,7 @@ import {
 } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ActionSheetController, NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
+import { ActionSheetController, NavController } from '@ionic/angular';
 import { firstValueFrom } from 'rxjs';
 import { I18nAngularService } from '../../services/i18n.service';
 import { AudioService } from '../../services/audio.service';
@@ -67,10 +67,10 @@ type Stage =
   standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BuilderPlusPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
+export class BuilderPlusPage implements OnInit, OnDestroy {
   private http = inject(HttpClient);
+  // navigation via Angular Router
   private router = inject(Router);
-  private navCtrl = inject(NavController);
   private route = inject(ActivatedRoute);
   private i18n = inject(I18nAngularService);
   private audio = inject(AudioService);
@@ -87,6 +87,7 @@ export class BuilderPlusPage implements OnInit, OnDestroy, ViewWillEnter, ViewWi
   private addWordService = inject(AddWordService);
   private flashcards = inject(FlashcardService);
   private actionSheet = inject(ActionSheetController);
+  private navCtrl = inject(NavController);
   private cdr = inject(ChangeDetectorRef);
   private backInterceptor = inject(BackInterceptorService);
   private exitConfirm = inject(ExitConfirmService);
@@ -106,7 +107,7 @@ export class BuilderPlusPage implements OnInit, OnDestroy, ViewWillEnter, ViewWi
   }
 
   private leave(): void {
-    if (this.journeyMode) { this.navCtrl.navigateBack(this.journeyBack); return; }
+    if (this.journeyMode) { this.router.navigateByUrl(this.journeyBack); return; }
     this.router.navigate(['/home']);
   }
 

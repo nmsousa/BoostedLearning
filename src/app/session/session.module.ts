@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { SharedModule } from '../shared/shared.module';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -14,6 +15,7 @@ import { SessionPage } from './session.page';
     SessionPageRoutingModule,
     SharedModule
   ],
-  declarations: [SessionPage]
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+declarations: [SessionPage]
 })
 export class SessionPageModule {}

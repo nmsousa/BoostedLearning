@@ -27,6 +27,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.3.73',
+    date: '2026-11-29T19:56:34Z',
+    notes: [
+      'Upgraded to Angular 22.3 for a faster, more stable base.',
+      'Tap-to-translate now explains more words, including "cinéma", "parc", "week-end" and common verb forms like "étudient" and "détestons".',
+      'Fixed several build errors in the Mix game, Builder+ back navigation and the shared components.',
+    ],
+  },
+  {
     version: '1.3.72',
     date: '2026-11-29T15:00:00Z',
     notes: [

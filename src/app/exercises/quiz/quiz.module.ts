@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -17,6 +18,7 @@ import { QuizPage } from './quiz.page';
     QuizPageRoutingModule,
     SharedModule,
   ],
-  declarations: [QuizPage],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+declarations: [QuizPage],
 })
 export class QuizPageModule {}

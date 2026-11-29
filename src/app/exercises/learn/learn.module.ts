@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
@@ -14,6 +15,7 @@ import { LearnPage } from './learn.page';
     SharedModule,
     RouterModule.forChild([{ path: '', component: LearnPage }]),
   ],
-  declarations: [LearnPage],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+declarations: [LearnPage],
 })
 export class LearnPageModule {}

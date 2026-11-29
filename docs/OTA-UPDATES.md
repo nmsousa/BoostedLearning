@@ -77,3 +77,66 @@ After a fresh install, open a new terminal so `gh` is on the PATH.
 2. Make a small visible change (e.g. edit a label).
 3. Run the publish script with a bumped version and create the release.
 4. Relaunch the app — the change appears without reinstalling.
+
+
+#  How to publish a new github release
+
+Here’s a practical, one‑step workflow you can run directly from the command line.
+It will:
+
+Commit the changes you just made.
+Tag the commit as v1.3.72.
+Push the commit and the tag to origin.
+Create a GitHub Release that uses the notes from the changelog you just added.
+1. Commit the staged changes
+# Make sure you’re in the project root
+```git add .
+git commit -m "Add unsaved exit guard to all game mode pages and update routing modules"
+```
+
+2. Create the new tag
+```
+git tag v1.3.72
+```
+3. Push commit + tag
+```
+git push
+git push --tags
+```
+4. Add a changelog entry (optional but recommended)
+Open src/app/services/changelog.ts and prepend a new entry at the top:
+```ts
+export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '1.3.72',
+    date: new Date().toISOString(),
+    notes: [
+      'Added unsaved exit guard to all game mode pages and updated routing modules'
+    ]
+  },
+  // ... existing entries
+];
+```
+Commit that change too:
+```
+git add src/app/services/changelog.ts
+git commit -m "Add changelog entry for v1.3.72"
+git push
+```
+5. Create the GitHub Release
+You can use the existing PowerShell script or the GitHub CLI.
+Using the script:
+```
+.\scripts\publish-ota.ps1 -Version 1.3.72 `
+  -Notes "Added unsaved exit guard to all game mode pages and updated routing modules"
+```
+Using the CLI:
+```
+gh release create v1.3.72 `
+  --notes "Added unsaved exit guard to all game mode pages and updated routing modules"
+```
+Both commands will:
+
+Pack the web bundle into scripts/ota-out/bundle-1.3.72.zip.
+Generate updates.json.
+Publish a GitHub Release v1.3.72 with those two assets and the notes above.

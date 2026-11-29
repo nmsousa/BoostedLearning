@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
@@ -14,6 +15,7 @@ import { TreePage } from './tree.page';
     SharedModule,
     RouterModule.forChild([{ path: '', component: TreePage }]),
   ],
-  declarations: [TreePage],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+declarations: [TreePage],
 })
 export class TreePageModule {}

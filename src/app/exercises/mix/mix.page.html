@@ -59,10 +59,10 @@
         <app-tap-text *ngIf="item.before" class="part" [text]="item.before"></app-tap-text>
         <span *ngIf="!chosenLabel" class="blank"></span>
         <span *ngIf="chosenLabel" class="blank filled"
-          [class.correct]="chosenLabel === item.answer" [class.wrong]="chosenLabel !== item.answer">{{ chosenLabel }}</span>
-        <app-tap-text *ngIf="item.after" class="part" [text]="item.after"></app-tap-text>
+          [class.correct]="item.kind === 'blank' && chosenLabel === $any(item).answer" [class.wrong]="item.kind === 'blank' && chosenLabel !== $any(item).answer">{{ chosenLabel }}</span>
+        <app-tap-text *ngIf="$any(item).after" class="part" [text]="$any(item).after"></app-tap-text>
       </div>
-      <p class="mix-gloss">{{ item.gloss }}</p>
+      <p class="mix-gloss">{{ $any(item).gloss }}</p>
       <div class="mix-options">
         <button *ngFor="let o of choices" type="button" class="mix-option"
           [class.correct]="answered && o.correct"

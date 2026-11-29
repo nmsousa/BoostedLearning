@@ -4,14 +4,19 @@
  * @module app/shared
  */
 import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { IonicModule } from '@ionic/angular/lazy';
 import { TranslatePipe } from '../pipes/translate.pipe';
 import { WaveformComponent } from './waveform.component';
 import { AudioPlayIconComponent } from './audio-play-icon.component';
 import { GenderBadgeComponent } from './gender-badge.component';
 import { TapTextComponent } from './tap-text.component';
+
 @NgModule({
+  // The four components below are standalone: they must be imported (not
+  // declared) here, then re-exported so feature modules get them via SharedModule.
+  imports: [CommonModule, IonicModule, WaveformComponent, AudioPlayIconComponent, GenderBadgeComponent, TapTextComponent],
   declarations: [TranslatePipe],
-  imports: [WaveformComponent, AudioPlayIconComponent, GenderBadgeComponent, TapTextComponent], // standalone components
-  exports: [TranslatePipe, WaveformComponent, AudioPlayIconComponent, GenderBadgeComponent, TapTextComponent],
+  exports: [CommonModule, IonicModule, TranslatePipe, WaveformComponent, AudioPlayIconComponent, GenderBadgeComponent, TapTextComponent],
 })
 export class SharedModule {}

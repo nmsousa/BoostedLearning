@@ -183,7 +183,7 @@ export const LESSONS_B1: Lesson[] = [
     sentences: [
       s('Tu vas à Paris ? Oui, j’y vais demain.', 'Are you going to Paris? Yes, I’m going there tomorrow.', 'j’y', ['j’en', 'le', 'lui']),
       s('Tu as des frères ? Oui, j’en ai deux.', 'Do you have brothers? Yes, I have two.', 'j’en', ['j’y', 'les', 'je']),
-      s('Il y en a beaucoup dans le frigo.', 'There are a lot of them in the fridge.', 'y en', ['y', 'en', 'les']),
+      s('Il y en a beaucoup dans le frigo.', 'There are a lot of them in the fridge.', 'en', ['y', 'les', 'le']),
       s('Je pense à mon examen. J’y pense tout le temps.', 'I’m thinking about my exam. I think about it all the time.', 'J’y', ['J’en', 'Le', 'Lui']),
       s('Du pain ? J’en veux un peu, merci.', 'Some bread? I’d like a little, thank you.', 'J’en', ['J’y', 'Le', 'Les']),
       s('Les enfants ? Je m’en occupe.', 'The children? I’ll take care of them.', 'm’en', ['m’y', 'me', 'les']),
@@ -305,7 +305,7 @@ export const LESSONS_B1: Lesson[] = [
     sentences: [
       s('Il a dit qu’il viendrait demain.', 'He said he would come tomorrow.', 'viendrait', ['viendra', 'vient', 'venait']),
       s('Elle m’a demandé si j’étais libre.', 'She asked me if I was free.', 'si', ['que', 'quoi', 'qui']),
-      s('Il m’a expliqué ce qu’il voulait.', 'He explained to me what he wanted.', 'que', ['qui', 'dont', 'quoi']),
+      s('Il m’a expliqué ce qu’il voulait.', 'He explained to me what he wanted.', 'qu’il', ['qui', 'dont', 'quoi']),
       s('Le journaliste annonce qu’il y aura une grève.', 'The journalist announces there will be a strike.', 'aura', ['avait', 'aurait', 'eut']),
       s('Selon le gouvernement, la situation va s’améliorer.', 'According to the government, the situation is going to improve.', 'Selon', ['Avec', 'Par', 'Dans']),
       s('Elle a répondu qu’elle ne savait pas.', 'She answered that she didn’t know.', 'savait', ['sait', 'saura', 'sache']),

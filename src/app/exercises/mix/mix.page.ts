@@ -28,6 +28,7 @@ import { accuracyRulesText, tooManyMistakes } from '../../shared/star-rules';
 import {
   MixSessionService, type MixItem, type MixChoice,
   type MixMatchItem, type MixBuilderItem,
+  type MixBlankItem, type MixWriteItem,
 } from './mix-session.service';
 
 @Component({

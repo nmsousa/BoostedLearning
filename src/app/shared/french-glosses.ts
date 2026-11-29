@@ -128,6 +128,10 @@ const RAW: ReadonlyArray<readonly [string, string]> = [
   ['envoie', 'send / sends'], ['document', 'document'], ['répondre', 'to answer'], ['rapidement', 'quickly'], ['prie', 'ask / pray (je vous prie)'], ['salutations', 'greetings'],
   ['distinguées', 'distinguished'], ['confirmer', 'to confirm'], ['livraison', 'delivery'], ['disposition', 'disposal'], ['information', 'piece of information'],
   ['complémentaire', 'further / additional'], ['possible', 'possible'], ['probable', 'likely'], ['doute', 'doubt'],
+  // ── Tapped words the lesson lists don't cover ──
+  ['as-tu', 'are you / have you'], ['fait-il', 'does he / does it'], ['étudient', 'study (they)'],
+  ['détestons', 'hate (we)'], ['jouez', 'play (you)'], ['cinéma', 'cinema / movie theater'],
+  ['parc', 'park'], ['week-end', 'weekend'], ['tu parles', 'you speak'],
   // ── Names (people and places) ──
   ['léa', '(a name)'], ['paul', '(a name)'], ['marie', '(a name)'], ['tom', '(a name)'], ['alex', '(a name)'], ['emma', '(a name)'], ['martin', '(a name)'], ['dupont', '(a surname)'],
   ['paris', 'Paris'], ['londres', 'London'], ['bruxelles', 'Brussels'], ['lyon', 'Lyon'], ['canada', 'Canada'], ['france', 'France'],

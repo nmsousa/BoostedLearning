@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -17,6 +18,7 @@ import { BlanksPage } from './blanks.page';
     BlanksPageRoutingModule,
     SharedModule,
   ],
-  declarations: [BlanksPage],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+declarations: [BlanksPage],
 })
 export class BlanksPageModule {}

@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { SharedModule } from '../shared/shared.module';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -19,6 +20,7 @@ import { FlashcardsPage } from './flashcards.page';
     FlashcardsPageRoutingModule,
     SharedModule
   ],
-  declarations: [FlashcardsPage]
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+declarations: [FlashcardsPage]
 })
 export class FlashcardsPageModule {}
