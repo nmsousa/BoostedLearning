@@ -26,15 +26,14 @@ import {
 } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ActionSheetController, NavController } from '@ionic/angular';
+import { ActionSheetController, NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
 import { firstValueFrom } from 'rxjs';
 import { I18nAngularService } from '../../services/i18n.service';
 import { AudioService } from '../../services/audio.service';
 import { SettingsService } from '../../services/settings.service';
 import { AddWordService } from '../../services/add-word.service';
 import { FlashcardService } from '../../services/flashcard.service';
-import { BackInterceptorService } from '../../services/back-interceptor.service';
-import { ExitConfirmService } from '../../services/exit-confirm.service';
+import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { GameRulesService } from '../../services/game-rules.service';
 import { builderRulesText } from '../../shared/star-rules';
@@ -67,7 +66,7 @@ type Stage =
   standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BuilderPlusPage implements OnInit, OnDestroy {
+export class BuilderPlusPage extends ExerciseSessionBase implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
   private http = inject(HttpClient);
   // navigation via Angular Router
   private router = inject(Router);
@@ -89,32 +88,29 @@ export class BuilderPlusPage implements OnInit, OnDestroy {
   private actionSheet = inject(ActionSheetController);
   private navCtrl = inject(NavController);
   private cdr = inject(ChangeDetectorRef);
-  private backInterceptor = inject(BackInterceptorService);
-  private exitConfirm = inject(ExitConfirmService);
 
-  private readonly onHardwareBack: () => Promise<boolean> =
-    () => this.exitConfirm.request(this.hasProgress, () => this.leave());
+  ngOnDestroy(): void { this.exitSession(); }
+  ionViewWillLeave(): void { this.exitSession(); }
 
-  ngOnDestroy(): void { this.backInterceptor.clear(this.onHardwareBack); this.exitConfirm.reset(); }
-  ionViewWillLeave(): void { this.backInterceptor.clear(this.onHardwareBack); this.exitConfirm.reset(); }
-
-  /** True only when there's actual work to lose (a group flip, or a phrase with
-   *  at least one word placed but not finished). */
-  private get hasProgress(): boolean {
+  /** True only when there's actual work to lose. A group flip is progress, as
+   *  is a phrase with at least one word placed. Once the user has opened any
+   *  group or phrase, `sessionTouched` also keeps the confirm armed when they
+   *  return to the map — otherwise Back there left the session silently. The
+   *  end-of-node recap is already saved, so it never prompts. */
+  protected get hasProgress(): boolean {
+    if (this.stage.kind === 'recap') return false;
+    if (this.stage.kind === 'phrase' && this.stage.done) return false;
+    if (this.sessionTouched) return true;
     if (this.stage.kind === 'group') return true;
-    if (this.stage.kind === 'phrase') return this.stage.chosen.length > 0 && !this.stage.done;
+    if (this.stage.kind === 'phrase') return this.stage.chosen.length > 0;
     return false;
   }
 
-  private leave(): void {
+  protected leave(): void {
     this.leaving = true;
     if (this.journeyMode) { this.router.navigateByUrl(this.journeyBack); return; }
     this.router.navigate(['/home']);
   }
-
-  /** Guard contract: mid-activity progress → show the shared "lose progress?"
-   *  confirm on the page (parity with Write). */
-  confirmExit(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
 
 
   // ── Journey node (generated phrases) ───────────────────────────────────────
@@ -188,12 +184,12 @@ export class BuilderPlusPage implements OnInit, OnDestroy {
 
   data: BuilderData | null = null;
   isLoading = true;
-  /** Set once we've committed to leaving the page, so the guard lets the
-   *  navigation through (the journey auto-pass, the recap, the confirm's End). */
-  leaving = false;
   stage: Stage = { kind: 'map' };
 
   private completed = new Set<string>();
+  /** True once this session has opened a group or phrase. Keeps the exit
+   *  confirm armed after the user returns to the map. Reset by setup(). */
+  private sessionTouched = false;
 
   /** The word bank to pick from (correct tokens + distractors, shuffled). A
    *  placed word is flagged used (greyed) rather than removed. */
@@ -221,8 +217,7 @@ export class BuilderPlusPage implements OnInit, OnDestroy {
   async ngOnInit(): Promise<void> { await this.setup(); }
 
   async ionViewWillEnter(): Promise<void> {
-    this.leaving = false;
-    this.backInterceptor.register(this.onHardwareBack);
+    this.enterSession();
     if (this.didSetup) await this.setup();
   }
 
@@ -232,6 +227,7 @@ export class BuilderPlusPage implements OnInit, OnDestroy {
     this.didSetup = true;
     this.isLoading = true;
     this.journeyMode = false;
+    this.sessionTouched = false;
     this.stage = { kind: 'map' };
     this.cdr.detectChanges();
 
@@ -320,6 +316,7 @@ export class BuilderPlusPage implements OnInit, OnDestroy {
    *  the bank takes so the answer area gets the same number of lines. All
    *  synchronous (before the browser paints) so there's no visible re-layout. */
   private showPhrase(phrase: BuilderPhrase, words: string[]): void {
+    this.sessionTouched = true;
     this.clearReject();
     this.bank = words.map((word, id) => ({ id, word, used: false }));
     this.stage = { kind: 'phrase', phrase, chosen: [], done: false };
@@ -403,6 +400,7 @@ export class BuilderPlusPage implements OnInit, OnDestroy {
 
   // ── Group learning ──────────────────────────────────────────────────────────
   openGroup(group: BuilderGroup): void {
+    this.sessionTouched = true;
     this.stage = { kind: 'group', group, index: 0 };
     this.cdr.detectChanges();
   }
@@ -481,7 +479,7 @@ export class BuilderPlusPage implements OnInit, OnDestroy {
     this.cdr.detectChanges();
   }
 
-  close(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
+  close(): void { this.confirmExit(); }
 
   private shuffle<T>(a: T[]): T[] {
     for (let i = a.length - 1; i > 0; i--) {

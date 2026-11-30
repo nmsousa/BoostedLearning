@@ -22,8 +22,7 @@ import { AudioService } from '../../services/audio.service';
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { AddWordService } from '../../services/add-word.service';
-import { BackInterceptorService } from '../../services/back-interceptor.service';
-import { ExitConfirmService } from '../../services/exit-confirm.service';
+import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { GameRulesService } from '../../services/game-rules.service';
 import { accuracyRulesText, tooManyMistakes } from '../../shared/star-rules';
@@ -64,7 +63,7 @@ interface BlankQuestion {
   standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BlanksPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
+export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private navCtrl = inject(NavController);
@@ -74,8 +73,6 @@ export class BlanksPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLea
   private cdr = inject(ChangeDetectorRef);
   private i18n = inject(I18nAngularService);
   private addWordService = inject(AddWordService);
-  private backInterceptor = inject(BackInterceptorService);
-  private exitConfirm = inject(ExitConfirmService);
   private rules = inject(GameRulesService);
 
   /** Admin mode: shows the star-rules button. */
@@ -83,13 +80,7 @@ export class BlanksPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLea
   /** ADMIN: how stars are earned in this round. */
   showRules(): void { void this.rules.showRules(accuracyRulesText('Blanks', this.questions.length)); }
 
-  /** Hardware/gesture back: shows the shared "lose progress?" confirm if there's
-   *  unsaved progress (claims the press), otherwise leaves. Registered on enter,
-   *  cleared on leave. Stable ref. Mirrors the other exercise modes. */
-  private readonly onHardwareBack: () => Promise<boolean> =
-    () => this.exitConfirm.request(this.hasProgress, () => this.leave());
-
-  ngOnDestroy(): void { this.backInterceptor.clear(this.onHardwareBack); this.exitConfirm.reset(); }
+  ngOnDestroy(): void { this.exitSession(); }
   /** How many times this view has been entered. A cold load (F5 on an exercise URL)
    *  bails out to the level page and leaves this instance cached underneath it,
    *  still on its loading spinner. Ionic REUSES that instance on the next visit
@@ -97,28 +88,20 @@ export class BlanksPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLea
   private enterCount = 0;
 
   ionViewWillEnter(): void {
-    this.leaving = false;
-    this.backInterceptor.register(this.onHardwareBack);
+    this.enterSession();
     // Re-entered while still loading = a stale instance left by an earlier bail-out:
     // run the setup again for the NEW route.
     if (++this.enterCount > 1 && this.isLoading) void this.ngOnInit();
   }
-  ionViewWillLeave(): void { this.backInterceptor.clear(this.onHardwareBack); this.exitConfirm.reset(); }
-
-  /** Set once we've committed to leaving the page, so the guard lets the
-   *  navigation through (the confirm's End, the finish path, the admin path). */
-  leaving = false;
+  ionViewWillLeave(): void { this.exitSession(); }
 
   /** True when there is unsaved progress worth confirming before leaving. */
-  private get hasProgress(): boolean {
+  protected get hasProgress(): boolean {
     return this.phase === 'play' && this.currentIndex > 0;
   }
 
-  /** Guard contract: show the shared "lose progress?" confirm on the page. */
-  confirmExit(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
-
   /** Navigate away (shared by the X button, the confirm's End, finish). */
-  private leave(): void { this.leaving = true; this.navCtrl.navigateBack(this.backUrl); }
+  protected leave(): void { this.leaving = true; this.navCtrl.navigateBack(this.backUrl); }
 
   t(key: string, params?: Record<string, string | number>): string {
     return this.i18n.t(key, params);
@@ -468,5 +451,5 @@ export class BlanksPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLea
   }
 
   finish(): Promise<boolean> { this.leaving = true; return this.navCtrl.navigateBack(this.backUrl); }
-  close(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
+  close(): void { this.confirmExit(); }
 }

@@ -17,8 +17,7 @@ import { FlashcardService, FlashcardDeck, Flashcard } from '../../services/flash
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { AudioService } from '../../services/audio.service';
-import { BackInterceptorService } from '../../services/back-interceptor.service';
-import { ExitConfirmService } from '../../services/exit-confirm.service';
+import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { gradeAnswer } from '../../../core/answer-validator/typo-grader';
 import type { SourceCard } from '../../../core/phrase-builder/phrase-builder';
@@ -38,7 +37,7 @@ import {
   standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MixPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
+export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private navCtrl = inject(NavController);
@@ -51,21 +50,15 @@ export class MixPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave 
   showRules(): void { void this.rules.showRules(accuracyRulesText('Mix', this.total)); }
   private i18n = inject(I18nAngularService);
   private audio = inject(AudioService);
-  private backInterceptor = inject(BackInterceptorService);
-  private exitConfirm = inject(ExitConfirmService);
   private mix = inject(MixSessionService);
   private cdr = inject(ChangeDetectorRef);
 
   private deck: FlashcardDeck | null = null;
   private level = 0;
   private backUrl = '/practice?mode=mix';
-  /** Set once we've committed to leaving the page, so the guard lets the
-   *  navigation through (the confirm's End, the finish path, the admin
-   *  complete path). */
-  leaving = false;
 
   /** True when there's session work worth confirming before leaving. */
-  private get hasProgress(): boolean {
+  protected get hasProgress(): boolean {
     return this.index > 0 && this.phase === 'play';
   }
 
@@ -102,12 +95,9 @@ export class MixPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave 
   writeValue = '';
   writeResult: 'none' | 'correct' | 'wrong' = 'none';
 
-  private readonly onHardwareBack: () => Promise<boolean> =
-    () => this.exitConfirm.request(this.hasProgress, () => this.leave());
-
   t(key: string, p?: Record<string, string | number>): string { return this.i18n.t(key, p); }
 
-  ngOnDestroy(): void { this.backInterceptor.clear(this.onHardwareBack); this.exitConfirm.reset(); }
+  ngOnDestroy(): void { this.exitSession(); }
   /** How many times this view has been entered. A cold load (F5 on an exercise URL)
    *  bails out to the level page and leaves this instance cached underneath it,
    *  still on its loading spinner. Ionic REUSES that instance on the next visit
@@ -115,13 +105,12 @@ export class MixPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave 
   private enterCount = 0;
 
   ionViewWillEnter(): void {
-    this.leaving = false;
-    this.backInterceptor.register(this.onHardwareBack);
+    this.enterSession();
     // Re-entered while still loading = a stale instance left by an earlier bail-out:
     // run the setup again for the NEW route.
     if (++this.enterCount > 1 && this.isLoading) void this.ngOnInit();
   }
-  ionViewWillLeave(): void { this.backInterceptor.clear(this.onHardwareBack); this.exitConfirm.reset(); }
+  ionViewWillLeave(): void { this.exitSession(); }
 
   async ngOnInit(): Promise<void> {
     await this.flashcards.initialize();
@@ -359,11 +348,7 @@ export class MixPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave 
   }
 
   finish(): void { this.leave(); }
-  close(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
+  close(): void { this.confirmExit(); }
 
-  /** Guard contract: mid-session progress → show the shared "lose progress?"
-   *  confirm on the page (parity with Write). */
-  confirmExit(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
-
-  private leave(): void { this.leaving = true; this.mix.clear(); this.navCtrl.navigateBack(this.backUrl); }
+  protected leave(): void { this.leaving = true; this.mix.clear(); this.navCtrl.navigateBack(this.backUrl); }
 }

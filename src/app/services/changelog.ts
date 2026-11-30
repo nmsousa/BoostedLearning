@@ -27,6 +27,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.3.77',
+    date: '2026-11-30T22:37:31Z',
+    notes: [
+      'Builder and Builder+ now behave like every other mode: once you have opened a group or phrase, Back - even on the activity map - shows the end-session prompt and waits for End.',
+      'Moved the back/exit handling into one shared session base that every game mode now uses, so new modes get the same behaviour automatically.',
+      'End closes the prompt then leaves; Cancel or Back again stays on the exercise; with nothing started yet, Back leaves immediately.',
+    ],
+  },
+  {
     version: '1.3.76',
     date: '2026-11-30T21:57:33Z',
     notes: [

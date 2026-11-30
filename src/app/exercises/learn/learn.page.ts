@@ -27,8 +27,7 @@ import { FlashcardService, Flashcard, FlashcardDeck } from '../../services/flash
 import { I18nAngularService } from '../../services/i18n.service';
 import { SettingsService } from '../../services/settings.service';
 import { AudioService } from '../../services/audio.service';
-import { BackInterceptorService } from '../../services/back-interceptor.service';
-import { ExitConfirmService } from '../../services/exit-confirm.service';
+import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { lookupCoreWord } from '../../maps/tree/tree-curriculum';
 import { lookupLessonWord } from '../../maps/explore-plus/lessons/lessons';
@@ -53,7 +52,7 @@ interface LearnCard {
   standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LearnPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
+export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private navCtrl = inject(NavController);
@@ -62,26 +61,12 @@ export class LearnPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeav
   private settings = inject(SettingsService);
   private audio = inject(AudioService);
   private toast = inject(ToastController);
-  private backInterceptor = inject(BackInterceptorService);
-  private exitConfirm = inject(ExitConfirmService);
   private cdr = inject(ChangeDetectorRef);
 
-  /** Hardware/gesture back: confirm if the user has advanced through the deck,
-   *  otherwise leave. Claims the press either way so the app never also pops. */
-  private readonly onHardwareBack: () => Promise<boolean> =
-    () => this.exitConfirm.request(this.hasProgress, () => this.leave());
-
-  /** Set once we've committed to leaving, so the route guard lets the
-   *  navigation through instead of showing the confirm again. */
-  leaving = false;
-
   /** True when there is deck progress worth confirming before leaving. */
-  private get hasProgress(): boolean {
+  protected get hasProgress(): boolean {
     return this.phase === 'learning' && this.index > 0;
   }
-
-  /** Guard contract: mid-deck → show the shared "lose progress?" confirm. */
-  confirmExit(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
 
   deck: FlashcardDeck | null = null;
   private levelNumber = 0;
@@ -122,21 +107,14 @@ export class LearnPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeav
 
 
   ionViewWillEnter(): void {
-    this.leaving = false;
-    this.backInterceptor.register(this.onHardwareBack);
+    this.enterSession();
     // Re-entered while still loading = a stale instance left by an earlier bail-out:
     // run the setup again for the NEW route.
     if (++this.enterCount > 1 && this.isLoading) void this.ngOnInit();
 
   }
-  ionViewWillLeave(): void {
-    this.backInterceptor.clear(this.onHardwareBack);
-    this.exitConfirm.reset();
-  }
-  ngOnDestroy(): void {
-    this.backInterceptor.clear(this.onHardwareBack);
-    this.exitConfirm.reset();
-  }
+  ionViewWillLeave(): void { this.exitSession(); }
+  ngOnDestroy(): void { this.exitSession(); }
 
   async ngOnInit(): Promise<void> {
     await this.flashcards.initialize();
@@ -245,11 +223,11 @@ export class LearnPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeav
     this.leave();
   }
 
-  private leave(): void {
+  protected leave(): void {
     this.leaving = true;
     this.navCtrl.navigateBack(this.backUrl);
   }
 
   /** Header X: confirm if the user already advanced through the deck. */
-  close(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
+  close(): void { this.confirmExit(); }
 }

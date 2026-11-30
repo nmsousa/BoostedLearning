@@ -19,8 +19,7 @@ import { AudioService } from '../../services/audio.service';
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { AddWordService } from '../../services/add-word.service';
-import { BackInterceptorService } from '../../services/back-interceptor.service';
-import { ExitConfirmService } from '../../services/exit-confirm.service';
+import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { GameRulesService } from '../../services/game-rules.service';
 import { accuracyRulesText, tooManyMistakes } from '../../shared/star-rules';
@@ -43,7 +42,7 @@ interface QuizOption {
   standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class QuizPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
+export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private navCtrl = inject(NavController);
@@ -59,8 +58,6 @@ export class QuizPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave
   private cdr = inject(ChangeDetectorRef);
   private i18n = inject(I18nAngularService);
   private addWordService = inject(AddWordService);
-  private backInterceptor = inject(BackInterceptorService);
-  private exitConfirm = inject(ExitConfirmService);
 
   /** Live "is a clip playing" signal + the real slow rate, for the audio icons. */
   readonly playing = this.audio.playing;
@@ -71,15 +68,9 @@ export class QuizPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave
   readonly playSeq = this.audio.playSeq;
 
 
-  /** Hardware/gesture back: if there's progress to lose, show the confirm (and
-   *  claim the press so the page isn't popped behind it); otherwise leave. */
-  private readonly onHardwareBack: () => Promise<boolean> =
-    () => this.exitConfirm.request(this.hasProgress, () => this.leave());
-
-  ngOnDestroy(): void { this.backInterceptor.clear(this.onHardwareBack); this.exitConfirm.reset(); }
+  ngOnDestroy(): void { this.exitSession(); }
   async ionViewWillEnter(): Promise<void> {
-    this.leaving = false;
-    this.backInterceptor.register(this.onHardwareBack);
+    this.enterSession();
     // Ionic caches + REUSES page instances in the nav stack, so ngOnInit runs
     // only once. Re-run setup on every entry for a reused instance (e.g. the
     // Quiz was opened once via a direct F5 — before its Tree deck existed — and
@@ -87,10 +78,10 @@ export class QuizPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave
     // the earlier aborted load.
     if (this.didSetup) await this.setup();
   }
-  ionViewWillLeave(): void { this.backInterceptor.clear(this.onHardwareBack); this.exitConfirm.reset(); }
+  ionViewWillLeave(): void { this.exitSession(); }
 
   /** True when there is quiz progress worth confirming before leaving. */
-  private get hasProgress(): boolean {
+  protected get hasProgress(): boolean {
     return this.phase !== 'complete'
       && (this.currentIndex > 0 || this.correctCount > 0 || this.mistakes > 0);
   }
@@ -98,11 +89,7 @@ export class QuizPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave
   /** Navigate away (shared by the X button, the confirm's End, and the admin
    *  paths). Marks the page as committed to leaving so the guard lets the
    *  navigation through. */
-  private leave(): void { this.leaving = true; this.navCtrl.navigateBack(this.backUrl); }
-
-  /** Guard contract: mid-session progress → show the shared "lose progress?"
-   *  confirm on the page (parity with Write). */
-  confirmExit(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
+  protected leave(): void { this.leaving = true; this.navCtrl.navigateBack(this.backUrl); }
 
   t(key: string, params?: Record<string, string | number>): string {
     return this.i18n.t(key, params);
@@ -176,9 +163,6 @@ export class QuizPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave
   /** True while the session is being prepared (DB load). Prevents showing an
    *  empty play screen before the first question is ready. */
   isLoading = true;
-  /** Set once we've committed to leaving the page, so the guard lets the
-   *  navigation through (the confirm's End, the admin complete path, finish). */
-  leaving = false;
   mistakes = 0;
   correctCount = 0;
   earnedStars = 0;
@@ -513,7 +497,5 @@ export class QuizPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave
   }
 
   /** Header X: same confirm-if-progress behaviour as hardware/gesture back. */
-  close() {
-    void this.exitConfirm.request(this.hasProgress, () => this.leave());
-  }
+  close() { this.confirmExit(); }
 }

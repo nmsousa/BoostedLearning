@@ -24,8 +24,7 @@ import { AudioService } from '../../services/audio.service';
 import { SettingsService } from '../../services/settings.service';
 import { AddWordService } from '../../services/add-word.service';
 import { FlashcardService } from '../../services/flashcard.service';
-import { BackInterceptorService } from '../../services/back-interceptor.service';
-import { ExitConfirmService } from '../../services/exit-confirm.service';
+import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { GameRulesService } from '../../services/game-rules.service';
 import { builderRulesText } from '../../shared/star-rules';
@@ -51,7 +50,7 @@ type Stage =
   standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BuilderPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
+export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
   /** The chosen-chips row, used to hit-test the pointer against chips on drag. */
   @ViewChild('slotsRow') private slotsRow?: ElementRef<HTMLElement>;
 
@@ -75,40 +74,31 @@ export class BuilderPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLe
   private flashcards = inject(FlashcardService);
   private actionSheet = inject(ActionSheetController);
   private cdr = inject(ChangeDetectorRef);
-  private backInterceptor = inject(BackInterceptorService);
-  private exitConfirm = inject(ExitConfirmService);
 
-  /** Hardware/gesture back: if the user is inside a group/phrase stage (not on
-   *  the map), confirm before leaving; otherwise leave straight away. */
-  private readonly onHardwareBack: () => Promise<boolean> =
-    () => this.exitConfirm.request(this.hasProgress, () => this.leave());
-
-  ngOnDestroy(): void { this.backInterceptor.clear(this.onHardwareBack); this.exitConfirm.reset(); }
-  ionViewWillLeave(): void { this.backInterceptor.clear(this.onHardwareBack); this.exitConfirm.reset(); }
+  ngOnDestroy(): void { this.exitSession(); }
+  ionViewWillLeave(): void { this.exitSession(); }
 
   /**
-   * True only when there's actual work to lose. Just OPENING a phrase (the
-   * Tree/journey Builder jumps straight into one) is NOT progress — the user
-   * hasn't placed anything yet. Progress means: a group flip is underway, or a
-   * phrase has at least one word placed but isn't finished. A completed phrase
-   * is already saved, so there's nothing to lose there either.
+   * True only when there's actual work to lose. A group flip is progress, as is
+   * a phrase with at least one word placed. Once the user has opened any group
+   * or phrase, `sessionTouched` also keeps the confirm armed when they return
+   * to the map — otherwise Back there left the session silently. A completed
+   * phrase is already saved, so it doesn't prompt.
    */
-  private get hasProgress(): boolean {
+  protected get hasProgress(): boolean {
+    if (this.stage.kind === 'phrase' && this.stage.done) return false;
+    if (this.sessionTouched) return true;
     if (this.stage.kind === 'group') return true;
-    if (this.stage.kind === 'phrase') return this.stage.chosen.length > 0 && !this.stage.done;
+    if (this.stage.kind === 'phrase') return this.stage.chosen.length > 0;
     return false;
   }
 
   /** Leave the Builder (shared by the X and the confirm's End). */
-  private leave(): void {
+  protected leave(): void {
     this.leaving = true;
     if (this.journeyMode) { this.navCtrl.navigateBack(this.journeyBack); return; }
     this.router.navigate(['/home']);
   }
-
-  /** Guard contract: mid-activity progress → show the shared "lose progress?"
-   *  confirm on the page (parity with Write). */
-  confirmExit(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
 
   // ── Journey Builder node: generated phrases from a skill's words ───────────
   /** True when opened as a Journey node (?mode=journey-builder&level=N). */
@@ -203,6 +193,9 @@ export class BuilderPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLe
 
   /** Completed group/phrase ids. */
   private completed = new Set<string>();
+  /** True once this session has opened a group or phrase. Keeps the exit
+   *  confirm armed after the user returns to the map. Reset by setup(). */
+  private sessionTouched = false;
 
   /** For a phrase stage: the shuffled word bank to pick from. */
   bank: string[] = [];
@@ -235,21 +228,18 @@ export class BuilderPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLe
    */
   async ionViewWillEnter(): Promise<void> {
     // Claim hardware/gesture back while the Builder is on screen.
-    this.leaving = false;
-    this.backInterceptor.register(this.onHardwareBack);
+    this.enterSession();
     // ngOnInit already ran setup for a fresh instance; only re-run on reuse.
     if (this.didSetup) await this.setup();
   }
 
   private didSetup = false;
-  /** Set once we've committed to leaving the page, so the guard lets the
-   *  navigation through (the confirm's End, the journey auto-pass, journeyNext). */
-  leaving = false;
 
   private async setup(): Promise<void> {
     this.didSetup = true;
     this.isLoading = true;
     this.journeyMode = false;
+    this.sessionTouched = false;
     this.stage = { kind: 'map' };
     this.cdr.detectChanges();
 
@@ -344,6 +334,7 @@ export class BuilderPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLe
 
   /** Load the current generated phrase into the phrase stage. */
   private openJourneyPhrase(): void {
+    this.sessionTouched = true;
     const p = this.journeyPhrases[this.journeyIndex];
     const phrase: BuilderPhrase = {
       id: `journey-${this.journeyIndex}`, unlockAfter: [],
@@ -432,6 +423,7 @@ export class BuilderPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLe
 
   // ── Group learning (flip through the words) ─────────────────────────────────
   openGroup(group: BuilderGroup): void {
+    this.sessionTouched = true;
     this.stage = { kind: 'group', group, index: 0 };
     this.cdr.detectChanges();
   }
@@ -460,6 +452,7 @@ export class BuilderPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLe
   // ── Phrase building (tap words in order) ────────────────────────────────────
   openPhrase(phrase: BuilderPhrase): void {
     if (!this.isPhraseUnlocked(phrase)) return;
+    this.sessionTouched = true;
     this.clearWrong();
     // Pool of every single-word surface form in the dataset, for bank distractors.
     const pool = (this.data?.groups ?? [])
@@ -680,9 +673,7 @@ export class BuilderPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLe
 
   /** Header X: confirm if mid-activity, else leave. `leave()` handles the
    *  journey-vs-standalone destination. */
-  close(): void {
-    void this.exitConfirm.request(this.hasProgress, () => this.leave());
-  }
+  close(): void { this.confirmExit(); }
 
   /** 0–1 progress bar for the Journey Builder node (the phrase being shown counts once built). */
   get journeyProgress(): number {

@@ -19,8 +19,7 @@ import { I18nAngularService } from '../../services/i18n.service';
 import { AddWordService } from '../../services/add-word.service';
 import { AudioService } from '../../services/audio.service';
 import { SettingsService } from '../../services/settings.service';
-import { BackInterceptorService } from '../../services/back-interceptor.service';
-import { ExitConfirmService } from '../../services/exit-confirm.service';
+import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { GameRulesService } from '../../services/game-rules.service';
 import { MATCH_SECONDS_PER_PAIR, matchScorePercent, matchRulesText, tooManyMistakes } from '../../shared/star-rules';
@@ -48,7 +47,7 @@ interface MatchItem {
   standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MatchPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
+export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private navCtrl = inject(NavController);
@@ -67,12 +66,6 @@ export class MatchPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeav
   get adminMode(): boolean { return this.settings.adminMode(); }
   /** ADMIN: how stars are earned on this board. */
   showRules(): void { void this.rules.showRules(matchRulesText(this.totalPairs, !this.isAudio)); }
-  private backInterceptor = inject(BackInterceptorService);
-  private exitConfirm = inject(ExitConfirmService);
-
-  /** Hardware/gesture back: confirm if there's progress to lose, else leave. */
-  private readonly onHardwareBack: () => Promise<boolean> =
-    () => this.exitConfirm.request(this.hasProgress, () => this.leave());
   /** How many times this view has been entered. A cold load (F5 on an exercise URL)
    *  bails out to the level page and leaves this instance cached underneath it,
    *  still on its loading spinner. Ionic REUSES that instance on the next visit
@@ -81,31 +74,23 @@ export class MatchPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeav
 
 
   ionViewWillEnter(): void {
-    this.leaving = false;
-    this.backInterceptor.register(this.onHardwareBack);
+    this.enterSession();
     // Re-entered while still loading = a stale instance left by an earlier bail-out:
     // run the setup again for the NEW route.
     if (++this.enterCount > 1 && this.isLoading) void this.ngOnInit();
 
   }
-  ionViewWillLeave(): void { 
-    this.backInterceptor.clear(this.onHardwareBack); 
-    this.exitConfirm.reset(); 
-  }
+  ionViewWillLeave(): void { this.exitSession(); }
 
   /** True when there are matched pairs or mistakes worth confirming. */
-  private get hasProgress(): boolean {
+  protected get hasProgress(): boolean {
     return this.phase !== 'complete' && (this.solvedPairs > 0 || this.mistakes > 0);
   }
 
   /** Navigate away (shared by the X button, the confirm's End, and the admin
    *  path). Marks the page as committed to leaving so the guard lets the
    *  navigation through. */
-  private leave(): void { this.leaving = true; this.navCtrl.navigateBack(this.backUrl); }
-
-  /** Guard contract: mid-session progress → show the shared "lose progress?"
-   *  confirm on the page (parity with Write). */
-  confirmExit(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
+  protected leave(): void { this.leaving = true; this.navCtrl.navigateBack(this.backUrl); }
 
   t(key: string, params?: Record<string, string | number>): string {
     return this.i18n.t(key, params);
@@ -168,9 +153,6 @@ export class MatchPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeav
   phase: MatchPhase = 'play';
   /** True while the session is being prepared (DB load). */
   isLoading = true;
-  /** Set once we've committed to leaving the page, so the guard lets the
-   *  navigation through (the confirm's End, the admin complete path, finish). */
-  leaving = false;
   mistakes = 0;
   earnedStars = 0;
   isNewBest = false;
@@ -271,8 +253,7 @@ export class MatchPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeav
 
   ngOnDestroy() {
     this.stopTimer();
-    this.backInterceptor.clear(this.onHardwareBack);
-    this.exitConfirm.reset();
+    this.exitSession();
   }
 
   /** Start the count-up timer, ticking once a second. */
@@ -580,7 +561,5 @@ export class MatchPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeav
   }
 
   /** Header X: confirm if there's progress, else leave. */
-  close() {
-    void this.exitConfirm.request(this.hasProgress, () => this.leave());
-  }
+  close() { this.confirmExit(); }
 }
