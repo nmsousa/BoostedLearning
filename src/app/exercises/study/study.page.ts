@@ -110,6 +110,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
         await this.flashcardService.adminForceComplete(this.deck.id, this.mode, this.levelNumber, stars);
       }
     }
+    this.leaving = true;
     this.navCtrl.navigateBack(this.backUrl);
   }
 
@@ -799,7 +800,10 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
     this.failedIds.add(this.currentCard.id);
     // More than half of the words wrong: stop with an encouraging message.
     if (tooManyMistakes(this.failedIds.size, this.totalUnique)) {
-      setTimeout(() => void this.rules.stopEarly(() => this.navCtrl.navigateBack(this.backUrl)), 900);
+      setTimeout(() => void this.rules.stopEarly(() => {
+        this.leaving = true;
+        this.navCtrl.navigateBack(this.backUrl);
+      }), 900);
     }
 
     // Re-queue a fresh copy at the end of the session (same direction so the
@@ -1020,6 +1024,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
     // If nothing was answered this round, there's nothing to lose — just exit
     // without the confirmation prompt.
     if (this.hasNothingToLose) {
+      this.leaving = true;
       this.navCtrl.navigateBack(this.backUrl);
       return;
     }
@@ -1090,6 +1095,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
   }
 
   finishStudy(): void {
+    this.leaving = true;
     this.navCtrl.navigateBack(this.backUrl);
   }
 

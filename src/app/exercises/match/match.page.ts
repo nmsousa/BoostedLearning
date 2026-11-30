@@ -81,7 +81,7 @@ export class MatchPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeav
 
 
   ionViewWillEnter(): void {
-
+    this.leaving = false;
     this.backInterceptor.register(this.onHardwareBack);
     // Re-entered while still loading = a stale instance left by an earlier bail-out:
     // run the setup again for the NEW route.
@@ -98,8 +98,14 @@ export class MatchPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeav
     return this.phase !== 'complete' && (this.solvedPairs > 0 || this.mistakes > 0);
   }
 
-  /** Navigate away (shared by the X button and the confirm's End). */
-  private leave(): void { this.navCtrl.navigateBack(this.backUrl); }
+  /** Navigate away (shared by the X button, the confirm's End, and the admin
+   *  path). Marks the page as committed to leaving so the guard lets the
+   *  navigation through. */
+  private leave(): void { this.leaving = true; this.navCtrl.navigateBack(this.backUrl); }
+
+  /** Guard contract: mid-session progress → show the shared "lose progress?"
+   *  confirm on the page (parity with Write). */
+  confirmExit(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
 
   t(key: string, params?: Record<string, string | number>): string {
     return this.i18n.t(key, params);
@@ -128,6 +134,7 @@ export class MatchPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeav
         await this.flashcardService.adminForceComplete(this.deck.id, this.mode, this.levelNumber, stars);
       }
     }
+    this.leaving = true;
     this.navCtrl.navigateBack(this.backUrl);
   }
 
@@ -161,6 +168,9 @@ export class MatchPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeav
   phase: MatchPhase = 'play';
   /** True while the session is being prepared (DB load). */
   isLoading = true;
+  /** Set once we've committed to leaving the page, so the guard lets the
+   *  navigation through (the confirm's End, the admin complete path, finish). */
+  leaving = false;
   mistakes = 0;
   earnedStars = 0;
   isNewBest = false;
@@ -565,6 +575,7 @@ export class MatchPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeav
   }
 
   finish() {
+    this.leaving = true;
     this.navCtrl.navigateBack(this.backUrl);
   }
 

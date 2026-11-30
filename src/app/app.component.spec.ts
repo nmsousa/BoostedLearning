@@ -12,10 +12,14 @@ describe('AppComponent', () => {
     }).compileComponents();
   });
 
-  it('should create the app', () => {
+  it('should create the app', async () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
     expect(app).toBeTruthy();
+    // AppComponent kicks off a lazy `import('./icons')`. Await that same module
+    // here so it settles before jsdom is torn down — otherwise Vitest reports
+    // an unhandled rejection from the import resolving after teardown.
+    await import('./icons');
   });
 
 });

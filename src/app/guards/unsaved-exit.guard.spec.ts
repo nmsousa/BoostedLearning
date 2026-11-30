@@ -1,10 +1,22 @@
+import { TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 import { UnsavedExitGuard } from './unsaved-exit.guard';
+import { ExitConfirmService } from '../services/exit-confirm.service';
 
 class MockStudyPage {
   hasNothingToLose = false;
   endStudyAlertOpen = false;
+  leaving = false;
   endStudy = vi.fn();
+}
+
+function setupGuard(isOpen = false): UnsavedExitGuard {
+  TestBed.configureTestingModule({
+    providers: [
+      { provide: ExitConfirmService, useValue: { isOpen } },
+    ],
+  });
+  return TestBed.inject(UnsavedExitGuard);
 }
 
 describe('UnsavedExitGuard', () => {
@@ -12,7 +24,7 @@ describe('UnsavedExitGuard', () => {
   let page: MockStudyPage;
 
   beforeEach(() => {
-    guard = new UnsavedExitGuard();
+    guard = setupGuard();
     page = new MockStudyPage();
   });
 
@@ -23,7 +35,7 @@ describe('UnsavedExitGuard', () => {
     expect(page.endStudy).not.toHaveBeenCalled();
   });
 
-  it('should allow navigation when endStudyAlertOpen is true', () => {
+  it('should block navigation when the confirm is already open', () => {
     page.endStudyAlertOpen = true;
     const result = guard.canDeactivate(page as any);
     expect(result).toBe(false);
@@ -35,23 +47,69 @@ describe('UnsavedExitGuard', () => {
     expect(result).toBe(false);
     expect(page.endStudy).toHaveBeenCalled();
   });
-});
 
-describe('UnsavedExitGuard - non-Write modes', () => {
-  it('allows navigation on pages without an endStudy method (Quiz, Match, Mix, Builder)', () => {
-    class NoEndStudyPage { hasProgress = true; }
-    const guard = new UnsavedExitGuard();
-    const result = guard.canDeactivate(new NoEndStudyPage() as any);
-    expect(result).toBe(true);
-  });
-
-  it('allows navigation when navigation is already in progress (leaving)', () => {
-    class LeavingPage { hasNothingToLose = false; endStudyAlertOpen = false; leaving = true; endStudy = vi.fn(); }
-    const guard = new UnsavedExitGuard();
-    const page = new LeavingPage();
+  it('should allow navigation when leaving is already committed', () => {
+    page.leaving = true;
     const result = guard.canDeactivate(page as any);
     expect(result).toBe(true);
     expect(page.endStudy).not.toHaveBeenCalled();
   });
 });
 
+describe('UnsavedExitGuard - non-Write modes', () => {
+  it('allows navigation on pages without an endStudy method and without a confirm contract', () => {
+    class NoEndStudyPage { hasProgress = true; }
+    const guard = setupGuard();
+    const result = guard.canDeactivate(new NoEndStudyPage() as any);
+    expect(result).toBe(true);
+  });
+
+  it('blocks navigation and triggers confirmExit when there is unsaved progress', () => {
+    const confirmExit = vi.fn();
+    class NonWritePage {
+      hasProgress = true;
+      confirmExit = confirmExit;
+    }
+    const guard = setupGuard();
+    const result = guard.canDeactivate(new NonWritePage() as any);
+    expect(result).toBe(false);
+    expect(confirmExit).toHaveBeenCalledTimes(1);
+  });
+
+  it('allows navigation when there is nothing to lose', () => {
+    const confirmExit = vi.fn();
+    class NoProgressPage {
+      hasProgress = false;
+      confirmExit = confirmExit;
+    }
+    const guard = setupGuard();
+    const result = guard.canDeactivate(new NoProgressPage() as any);
+    expect(result).toBe(true);
+    expect(confirmExit).not.toHaveBeenCalled();
+  });
+
+  it('allows navigation when leaving is already committed', () => {
+    const confirmExit = vi.fn();
+    class LeavingPage {
+      leaving = true;
+      hasProgress = true;
+      confirmExit = confirmExit;
+    }
+    const guard = setupGuard();
+    const result = guard.canDeactivate(new LeavingPage() as any);
+    expect(result).toBe(true);
+    expect(confirmExit).not.toHaveBeenCalled();
+  });
+
+  it('blocks navigation and does NOT call confirmExit when the shared confirm is already open', () => {
+    const confirmExit = vi.fn();
+    class OpenConfirmPage {
+      hasProgress = true;
+      confirmExit = confirmExit;
+    }
+    const guard = setupGuard(true);
+    const result = guard.canDeactivate(new OpenConfirmPage() as any);
+    expect(result).toBe(false);
+    expect(confirmExit).not.toHaveBeenCalled();
+  });
+});

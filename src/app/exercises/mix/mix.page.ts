@@ -59,6 +59,15 @@ export class MixPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave 
   private deck: FlashcardDeck | null = null;
   private level = 0;
   private backUrl = '/practice?mode=mix';
+  /** Set once we've committed to leaving the page, so the guard lets the
+   *  navigation through (the confirm's End, the finish path, the admin
+   *  complete path). */
+  leaving = false;
+
+  /** True when there's session work worth confirming before leaving. */
+  private get hasProgress(): boolean {
+    return this.index > 0 && this.phase === 'play';
+  }
 
   isLoading = true;
   phase: 'play' | 'done' = 'play';
@@ -94,7 +103,7 @@ export class MixPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave 
   writeResult: 'none' | 'correct' | 'wrong' = 'none';
 
   private readonly onHardwareBack: () => Promise<boolean> =
-    () => this.exitConfirm.request(this.index > 0 && this.phase === 'play', () => this.leave());
+    () => this.exitConfirm.request(this.hasProgress, () => this.leave());
 
   t(key: string, p?: Record<string, string | number>): string { return this.i18n.t(key, p); }
 
@@ -106,6 +115,7 @@ export class MixPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave 
   private enterCount = 0;
 
   ionViewWillEnter(): void {
+    this.leaving = false;
     this.backInterceptor.register(this.onHardwareBack);
     // Re-entered while still loading = a stale instance left by an earlier bail-out:
     // run the setup again for the NEW route.
@@ -349,6 +359,11 @@ export class MixPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave 
   }
 
   finish(): void { this.leave(); }
-  close(): void { void this.exitConfirm.request(this.index > 0 && this.phase === 'play', () => this.leave()); }
-  private leave(): void { this.mix.clear(); this.navCtrl.navigateBack(this.backUrl); }
+  close(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
+
+  /** Guard contract: mid-session progress → show the shared "lose progress?"
+   *  confirm on the page (parity with Write). */
+  confirmExit(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
+
+  private leave(): void { this.leaving = true; this.mix.clear(); this.navCtrl.navigateBack(this.backUrl); }
 }

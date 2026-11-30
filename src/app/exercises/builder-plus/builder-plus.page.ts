@@ -107,9 +107,15 @@ export class BuilderPlusPage implements OnInit, OnDestroy {
   }
 
   private leave(): void {
+    this.leaving = true;
     if (this.journeyMode) { this.router.navigateByUrl(this.journeyBack); return; }
     this.router.navigate(['/home']);
   }
+
+  /** Guard contract: mid-activity progress → show the shared "lose progress?"
+   *  confirm on the page (parity with Write). */
+  confirmExit(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
+
 
   // ── Journey node (generated phrases) ───────────────────────────────────────
   journeyMode = false;
@@ -182,6 +188,9 @@ export class BuilderPlusPage implements OnInit, OnDestroy {
 
   data: BuilderData | null = null;
   isLoading = true;
+  /** Set once we've committed to leaving the page, so the guard lets the
+   *  navigation through (the journey auto-pass, the recap, the confirm's End). */
+  leaving = false;
   stage: Stage = { kind: 'map' };
 
   private completed = new Set<string>();
@@ -212,6 +221,7 @@ export class BuilderPlusPage implements OnInit, OnDestroy {
   async ngOnInit(): Promise<void> { await this.setup(); }
 
   async ionViewWillEnter(): Promise<void> {
+    this.leaving = false;
     this.backInterceptor.register(this.onHardwareBack);
     if (this.didSetup) await this.setup();
   }
@@ -271,6 +281,7 @@ export class BuilderPlusPage implements OnInit, OnDestroy {
       this.isLoading = true;
       this.cdr.detectChanges();
       await this.flashcards.saveRoundProgress(deckId, 'journey-builder-plus', level, 100);
+      this.leaving = true;
       this.navCtrl.navigateBack(this.journeyBack);
       return;
     }
@@ -358,7 +369,7 @@ export class BuilderPlusPage implements OnInit, OnDestroy {
   }
 
   /** Leave the recap (progress was already saved) and return to the map. */
-  finishRecap(): void { this.navCtrl.navigateBack(this.journeyBack); }
+  finishRecap(): void { this.leaving = true; this.navCtrl.navigateBack(this.journeyBack); }
 
   private async loadDataset(): Promise<void> {
     this.loadProgress();

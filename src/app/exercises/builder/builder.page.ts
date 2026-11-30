@@ -101,9 +101,14 @@ export class BuilderPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLe
 
   /** Leave the Builder (shared by the X and the confirm's End). */
   private leave(): void {
+    this.leaving = true;
     if (this.journeyMode) { this.navCtrl.navigateBack(this.journeyBack); return; }
     this.router.navigate(['/home']);
   }
+
+  /** Guard contract: mid-activity progress → show the shared "lose progress?"
+   *  confirm on the page (parity with Write). */
+  confirmExit(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
 
   // ── Journey Builder node: generated phrases from a skill's words ───────────
   /** True when opened as a Journey node (?mode=journey-builder&level=N). */
@@ -230,12 +235,16 @@ export class BuilderPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLe
    */
   async ionViewWillEnter(): Promise<void> {
     // Claim hardware/gesture back while the Builder is on screen.
+    this.leaving = false;
     this.backInterceptor.register(this.onHardwareBack);
     // ngOnInit already ran setup for a fresh instance; only re-run on reuse.
     if (this.didSetup) await this.setup();
   }
 
   private didSetup = false;
+  /** Set once we've committed to leaving the page, so the guard lets the
+   *  navigation through (the confirm's End, the journey auto-pass, journeyNext). */
+  leaving = false;
 
   private async setup(): Promise<void> {
     this.didSetup = true;
@@ -311,6 +320,7 @@ export class BuilderPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLe
       this.isLoading = true;
       this.cdr.detectChanges();
       await this.flashcards.saveRoundProgress(deckId, 'journey-builder', level, 100);
+      this.leaving = true;
       this.navCtrl.navigateBack(this.journeyBack);
       return;
     }
@@ -376,6 +386,7 @@ export class BuilderPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLe
     }
     // All phrases done → pass the node and return to the map.
     await this.flashcards.saveRoundProgress(this.journeyDeckId, 'journey-builder', this.journeyLevel, 100);
+    this.leaving = true;
     this.navCtrl.navigateBack(this.journeyBack);
   }
 

@@ -28,6 +28,7 @@ import { I18nAngularService } from '../../services/i18n.service';
 import { SettingsService } from '../../services/settings.service';
 import { AudioService } from '../../services/audio.service';
 import { BackInterceptorService } from '../../services/back-interceptor.service';
+import { ExitConfirmService } from '../../services/exit-confirm.service';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { lookupCoreWord } from '../../maps/tree/tree-curriculum';
 import { lookupLessonWord } from '../../maps/explore-plus/lessons/lessons';
@@ -62,9 +63,25 @@ export class LearnPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeav
   private audio = inject(AudioService);
   private toast = inject(ToastController);
   private backInterceptor = inject(BackInterceptorService);
+  private exitConfirm = inject(ExitConfirmService);
   private cdr = inject(ChangeDetectorRef);
 
-  private readonly onHardwareBack: () => boolean = () => { this.leave(); return true; };
+  /** Hardware/gesture back: confirm if the user has advanced through the deck,
+   *  otherwise leave. Claims the press either way so the app never also pops. */
+  private readonly onHardwareBack: () => Promise<boolean> =
+    () => this.exitConfirm.request(this.hasProgress, () => this.leave());
+
+  /** Set once we've committed to leaving, so the route guard lets the
+   *  navigation through instead of showing the confirm again. */
+  leaving = false;
+
+  /** True when there is deck progress worth confirming before leaving. */
+  private get hasProgress(): boolean {
+    return this.phase === 'learning' && this.index > 0;
+  }
+
+  /** Guard contract: mid-deck → show the shared "lose progress?" confirm. */
+  confirmExit(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
 
   deck: FlashcardDeck | null = null;
   private levelNumber = 0;
@@ -105,15 +122,21 @@ export class LearnPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeav
 
 
   ionViewWillEnter(): void {
-
+    this.leaving = false;
     this.backInterceptor.register(this.onHardwareBack);
     // Re-entered while still loading = a stale instance left by an earlier bail-out:
     // run the setup again for the NEW route.
     if (++this.enterCount > 1 && this.isLoading) void this.ngOnInit();
 
   }
-  ionViewWillLeave(): void { this.backInterceptor.clear(this.onHardwareBack); }
-  ngOnDestroy(): void { this.backInterceptor.clear(this.onHardwareBack); }
+  ionViewWillLeave(): void {
+    this.backInterceptor.clear(this.onHardwareBack);
+    this.exitConfirm.reset();
+  }
+  ngOnDestroy(): void {
+    this.backInterceptor.clear(this.onHardwareBack);
+    this.exitConfirm.reset();
+  }
 
   async ngOnInit(): Promise<void> {
     await this.flashcards.initialize();
@@ -122,9 +145,9 @@ export class LearnPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeav
     this.isJourneyNode = !!this.route.snapshot.queryParamMap.get('from');
     this.backUrl = journeyBackUrl(this.route.snapshot.queryParamMap);
 
-    if (!deckId) { this.router.navigateByUrl(this.backUrl); return; }
+    if (!deckId) { this.leaving = true; this.router.navigateByUrl(this.backUrl); return; }
     this.deck = this.flashcards.getDeck(deckId);
-    if (!this.deck) { this.router.navigateByUrl(this.backUrl); return; }
+    if (!this.deck) { this.leaving = true; this.router.navigateByUrl(this.backUrl); return; }
 
     const levelCards: Flashcard[] = this.levelNumber > 0
       ? this.flashcards.getLevelCards(deckId, this.levelNumber)
@@ -222,6 +245,11 @@ export class LearnPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeav
     this.leave();
   }
 
-  private leave(): void { this.navCtrl.navigateBack(this.backUrl); }
-  close(): void { this.leave(); }
+  private leave(): void {
+    this.leaving = true;
+    this.navCtrl.navigateBack(this.backUrl);
+  }
+
+  /** Header X: confirm if the user already advanced through the deck. */
+  close(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
 }

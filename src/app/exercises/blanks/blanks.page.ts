@@ -23,6 +23,7 @@ import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { AddWordService } from '../../services/add-word.service';
 import { BackInterceptorService } from '../../services/back-interceptor.service';
+import { ExitConfirmService } from '../../services/exit-confirm.service';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { GameRulesService } from '../../services/game-rules.service';
 import { accuracyRulesText, tooManyMistakes } from '../../shared/star-rules';
@@ -74,6 +75,7 @@ export class BlanksPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLea
   private i18n = inject(I18nAngularService);
   private addWordService = inject(AddWordService);
   private backInterceptor = inject(BackInterceptorService);
+  private exitConfirm = inject(ExitConfirmService);
   private rules = inject(GameRulesService);
 
   /** Admin mode: shows the star-rules button. */
@@ -81,17 +83,13 @@ export class BlanksPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLea
   /** ADMIN: how stars are earned in this round. */
   showRules(): void { void this.rules.showRules(accuracyRulesText('Blanks', this.questions.length)); }
 
-  /** Hardware/gesture back → same as the header X: return to the level list /
-   *  Journey map. Registered on enter, cleared on leave. Stable ref.
-   *  AWAITS the navigation so the interceptor only resolves once the pop has
-   *  committed — otherwise a residual back signal in the window before the pop
-   *  could pop a second time (exercise → map → Home on a single press). */
-  private readonly onHardwareBack: () => Promise<boolean> = async () => {
-    await this.close();
-    return true;
-  };
+  /** Hardware/gesture back: shows the shared "lose progress?" confirm if there's
+   *  unsaved progress (claims the press), otherwise leaves. Registered on enter,
+   *  cleared on leave. Stable ref. Mirrors the other exercise modes. */
+  private readonly onHardwareBack: () => Promise<boolean> =
+    () => this.exitConfirm.request(this.hasProgress, () => this.leave());
 
-  ngOnDestroy(): void { this.backInterceptor.clear(this.onHardwareBack); }
+  ngOnDestroy(): void { this.backInterceptor.clear(this.onHardwareBack); this.exitConfirm.reset(); }
   /** How many times this view has been entered. A cold load (F5 on an exercise URL)
    *  bails out to the level page and leaves this instance cached underneath it,
    *  still on its loading spinner. Ionic REUSES that instance on the next visit
@@ -99,12 +97,28 @@ export class BlanksPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLea
   private enterCount = 0;
 
   ionViewWillEnter(): void {
+    this.leaving = false;
     this.backInterceptor.register(this.onHardwareBack);
     // Re-entered while still loading = a stale instance left by an earlier bail-out:
     // run the setup again for the NEW route.
     if (++this.enterCount > 1 && this.isLoading) void this.ngOnInit();
   }
-  ionViewWillLeave(): void { this.backInterceptor.clear(this.onHardwareBack); }
+  ionViewWillLeave(): void { this.backInterceptor.clear(this.onHardwareBack); this.exitConfirm.reset(); }
+
+  /** Set once we've committed to leaving the page, so the guard lets the
+   *  navigation through (the confirm's End, the finish path, the admin path). */
+  leaving = false;
+
+  /** True when there is unsaved progress worth confirming before leaving. */
+  private get hasProgress(): boolean {
+    return this.phase === 'play' && this.currentIndex > 0;
+  }
+
+  /** Guard contract: show the shared "lose progress?" confirm on the page. */
+  confirmExit(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
+
+  /** Navigate away (shared by the X button, the confirm's End, finish). */
+  private leave(): void { this.leaving = true; this.navCtrl.navigateBack(this.backUrl); }
 
   t(key: string, params?: Record<string, string | number>): string {
     return this.i18n.t(key, params);
@@ -152,6 +166,7 @@ export class BlanksPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLea
     if (this.levelNumber > 0 && this.deck) {
       await this.flashcardService.adminForceComplete(this.deck.id, this.mode, this.levelNumber, stars);
     }
+    this.leaving = true;
     this.navCtrl.navigateBack(this.backUrl);
   }
 
@@ -197,6 +212,7 @@ export class BlanksPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLea
     if (this.questions.length === 0) {
       if (this.mode === 'journey-blanks' && this.levelNumber > 0) {
         await this.flashcardService.saveRoundProgress(deckId, this.mode, this.levelNumber, 100);
+        this.leaving = true;
         this.navCtrl.navigateBack(this.backUrl);
         return;
       }
@@ -451,6 +467,6 @@ export class BlanksPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLea
     return a;
   }
 
-  finish(): Promise<boolean> { return this.navCtrl.navigateBack(this.backUrl); }
-  close(): Promise<boolean> { return this.navCtrl.navigateBack(this.backUrl); }
+  finish(): Promise<boolean> { this.leaving = true; return this.navCtrl.navigateBack(this.backUrl); }
+  close(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
 }

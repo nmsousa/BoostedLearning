@@ -78,6 +78,7 @@ export class QuizPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave
 
   ngOnDestroy(): void { this.backInterceptor.clear(this.onHardwareBack); this.exitConfirm.reset(); }
   async ionViewWillEnter(): Promise<void> {
+    this.leaving = false;
     this.backInterceptor.register(this.onHardwareBack);
     // Ionic caches + REUSES page instances in the nav stack, so ngOnInit runs
     // only once. Re-run setup on every entry for a reused instance (e.g. the
@@ -94,8 +95,14 @@ export class QuizPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave
       && (this.currentIndex > 0 || this.correctCount > 0 || this.mistakes > 0);
   }
 
-  /** Navigate away (shared by the X button and the confirm's End). */
-  private leave(): void { this.navCtrl.navigateBack(this.backUrl); }
+  /** Navigate away (shared by the X button, the confirm's End, and the admin
+   *  paths). Marks the page as committed to leaving so the guard lets the
+   *  navigation through. */
+  private leave(): void { this.leaving = true; this.navCtrl.navigateBack(this.backUrl); }
+
+  /** Guard contract: mid-session progress → show the shared "lose progress?"
+   *  confirm on the page (parity with Write). */
+  confirmExit(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
 
   t(key: string, params?: Record<string, string | number>): string {
     return this.i18n.t(key, params);
@@ -124,6 +131,7 @@ export class QuizPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave
         await this.flashcardService.adminForceComplete(this.deck.id, this.mode, this.levelNumber, stars);
       }
     }
+    this.leaving = true;
     this.navCtrl.navigateBack(this.backUrl);
   }
 
@@ -168,6 +176,9 @@ export class QuizPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave
   /** True while the session is being prepared (DB load). Prevents showing an
    *  empty play screen before the first question is ready. */
   isLoading = true;
+  /** Set once we've committed to leaving the page, so the guard lets the
+   *  navigation through (the confirm's End, the admin complete path, finish). */
+  leaving = false;
   mistakes = 0;
   correctCount = 0;
   earnedStars = 0;
@@ -497,6 +508,7 @@ export class QuizPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave
   }
 
   finish() {
+    this.leaving = true;
     this.navCtrl.navigateBack(this.backUrl);
   }
 

@@ -27,6 +27,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.3.76',
+    date: '2026-11-30T21:57:33Z',
+    notes: [
+      'Hardware Back now truly waits for the end-session prompt in every mode: Quiz, Match, Match Audio, Blanks, Mix, Builder, Builder+, Write, Learn and Flashcards.',
+      'Pressing Back mid-exercise shows the lose-progress prompt and STAYS on the exercise. Tap End to close the prompt and leave, or Cancel/Back again to keep playing.',
+      'With no progress yet, Back leaves immediately - no prompt.',
+      'Removed the double back handler that could navigate away while the prompt was still showing.',
+    ],
+  },
+  {
     version: '1.3.75',
     date: '2026-11-30T19:20:00Z',
     notes: [

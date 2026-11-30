@@ -12,7 +12,13 @@ import { AppRoutingModule } from './app-routing.module';
 @NgModule({
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 declarations: [AppComponent],
-  imports: [BrowserModule, IonicModule.forRoot(), AppRoutingModule],
+  // `hardwareBackButton: false` is deliberate: AppComponent owns the Android
+  // back press (see registerHardwareBackButton). If Ionic's own hardware-back
+  // handling stays enabled, its NavController ALSO pops the route on every
+  // press — in parallel with our handler — so a mid-exercise back popped the
+  // page while our confirm opened on top of it. Disabling Ionic's handler
+  // leaves exactly one owner and removes that race everywhere.
+  imports: [BrowserModule, IonicModule.forRoot({ hardwareBackButton: false }), AppRoutingModule],
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
   ],

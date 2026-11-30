@@ -6,6 +6,7 @@ import { RouterModule } from '@angular/router';
 import { IonicModule } from '@ionic/angular/lazy';
 
 import { SharedModule } from '../../shared/shared.module';
+import { UnsavedExitGuard } from '../../guards/unsaved-exit.guard';
 import { LearnPage } from './learn.page';
 
 @NgModule({
@@ -13,7 +14,7 @@ import { LearnPage } from './learn.page';
     CommonModule,
     IonicModule,
     SharedModule,
-    RouterModule.forChild([{ path: '', component: LearnPage }]),
+    RouterModule.forChild([{ path: '', component: LearnPage, canDeactivate: [UnsavedExitGuard] }]),
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 declarations: [LearnPage],

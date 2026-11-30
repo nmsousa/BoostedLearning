@@ -94,12 +94,17 @@ export class AppComponent {
     });
   }
 
+  /** Re-entrancy guard for the async back handler: a second press while the
+   *  first is still closing an overlay / popping the outlet must not queue a
+   *  second navigation. */
+  private backHandling = false;
+
   /**
    * Android hardware/gesture back: navigate back through the app instead of
    * immediately closing it. Only exit the app when we're already at the home
-   * screen (and no in-app history to pop). Any open Ionic overlay is closed
-   * first by Ionic's own handler (higher priority), so this only runs for
-   * page-level back.
+   * screen (and no in-app history to pop). This is the ONLY hardware-back
+   * handler: app.module.ts sets Ionic's `hardwareBackButton: false`, so its
+   * NavController no longer pops routes in parallel.
    */
   private registerHardwareBackButton(): void {
     if (!Capacitor.isNativePlatform()) return;
@@ -117,24 +122,35 @@ export class AppComponent {
     // home/exit. We never defer to Ionic's own outlet handler, so there's no
     // double-pop.
     App.addListener('backButton', async () => {
-      // 1) An open overlay (modal/popover/action-sheet/alert) closes first.
-      if (await this.dismissTopOverlay()) return;
+      // Ignore presses that arrive while the previous one is still being
+      // handled (e.g. the navigation animation is in flight).
+      if (this.backHandling) return;
+      this.backHandling = true;
+      try {
+        // 1) An open overlay (modal/popover/action-sheet/alert) closes first.
+        //    The exercise exit-confirm overlays are deliberately skipped: back
+        //    on them must flow to the active page (close + leave), not just
+        //    close the dialog and stay.
+        if (await this.dismissTopOverlay()) return;
 
-      // 2) The active page intercepts back to do what its own X does (e.g. the
-      //    Write exercise's "lose progress?" confirm). If it claimed the press,
-      //    STOP — don't also navigate.
-      if (await this.backInterceptor.runActive()) return;
+        // 2) The active page intercepts back to do what its own X does (e.g. the
+        //    Write exercise's "lose progress?" confirm). If it claimed the press,
+        //    STOP — don't also navigate.
+        if (await this.backInterceptor.runActive()) return;
 
-      // 3) Nobody claimed it → pop the ion-router-outlet stack ourselves (DOM
-      //    API; the outlet isn't reliably injectable here under lazy Ionic).
-      if (await this.popRouterOutlet()) return;
+        // 3) Nobody claimed it → pop the ion-router-outlet stack ourselves (DOM
+        //    API; the outlet isn't reliably injectable here under lazy Ionic).
+        if (await this.popRouterOutlet()) return;
 
-      // 4) Nothing to pop. On home → exit; otherwise go home.
-      const onHome = this.router.url === '/' || this.router.url.startsWith('/home');
-      if (onHome) {
-        void App.exitApp();
-      } else {
-        void this.router.navigate(['/home']);
+        // 4) Nothing to pop. On home → exit; otherwise go home.
+        const onHome = this.router.url === '/' || this.router.url.startsWith('/home');
+        if (onHome) {
+          void App.exitApp();
+        } else {
+          void this.router.navigate(['/home']);
+        }
+      } finally {
+        this.backHandling = false;
       }
     });
   }

@@ -18,6 +18,7 @@ import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { AddWordService } from '../../services/add-word.service';
 import { BackInterceptorService } from '../../services/back-interceptor.service';
+import { ExitConfirmService } from '../../services/exit-confirm.service';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 
 type FlipPhase = 'card' | 'complete';
@@ -41,19 +42,31 @@ export class FlipPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave
   private i18n = inject(I18nAngularService);
   private addWordService = inject(AddWordService);
   private backInterceptor = inject(BackInterceptorService);
+  private exitConfirm = inject(ExitConfirmService);
 
-  /** Hardware/gesture back → same as the header X: return to the level list /
-   *  Journey map. Registered on enter, cleared on leave. Stable ref.
-   *  AWAITS the navigation so the interceptor only resolves once the pop has
-   *  committed — otherwise `runActive()` returns true while the back-nav is
-   *  still queued, and a residual back signal in that window could pop a second
-   *  time (flip → map → Home on a single press). */
-  private readonly onHardwareBack: () => Promise<boolean> = async () => {
-    await this.close();
-    return true;
-  };
+  /** Hardware/gesture back → same as the header X: confirm if the user has
+   *  already rated/advanced through cards, else return to the level list /
+   *  Journey map. Claims the press either way so the app never also pops. */
+  private readonly onHardwareBack: () => Promise<boolean> =
+    () => this.exitConfirm.request(this.hasProgress, () => this.leave());
 
-  ngOnDestroy(): void { this.backInterceptor.clear(this.onHardwareBack); }
+  /** Set once we've committed to leaving, so the route guard lets the
+   *  navigation through instead of showing the confirm again. */
+  leaving = false;
+
+  /** True when the user has already worked through cards worth confirming. */
+  private get hasProgress(): boolean {
+    return this.phase === 'card'
+      && (this.currentIndex > 0 || this.ratedHard + this.ratedMedium + this.ratedEasy > 0);
+  }
+
+  /** Guard contract: mid-session → show the shared "lose progress?" confirm. */
+  confirmExit(): void { void this.exitConfirm.request(this.hasProgress, () => this.leave()); }
+
+  ngOnDestroy(): void {
+    this.backInterceptor.clear(this.onHardwareBack);
+    this.exitConfirm.reset();
+  }
   /** How many times this view has been entered. A cold load (F5 on an exercise URL)
    *  bails out to the level page and leaves this instance cached underneath it,
    *  still on its loading spinner. Ionic REUSES that instance on the next visit
@@ -61,12 +74,16 @@ export class FlipPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave
   private enterCount = 0;
 
   ionViewWillEnter(): void {
+    this.leaving = false;
     this.backInterceptor.register(this.onHardwareBack);
     // Re-entered while still loading = a stale instance left by an earlier bail-out:
     // run the setup again for the NEW route.
     if (++this.enterCount > 1 && this.isLoading) void this.ngOnInit();
   }
-  ionViewWillLeave(): void { this.backInterceptor.clear(this.onHardwareBack); }
+  ionViewWillLeave(): void {
+    this.backInterceptor.clear(this.onHardwareBack);
+    this.exitConfirm.reset();
+  }
 
   t(key: string, params?: Record<string, string | number>): string {
     return this.i18n.t(key, params);
@@ -95,7 +112,11 @@ export class FlipPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave
    * this used a random rating, which made 3★ still lower the green count.
    */
   private async adminCompleteLevel(stars: 0 | 1 | 2 | 3): Promise<void> {
-    if (!this.deck) { this.router.navigateByUrl(this.backUrl, { replaceUrl: true }); return; }
+    if (!this.deck) {
+      this.leaving = true;
+      this.router.navigateByUrl(this.backUrl, { replaceUrl: true });
+      return;
+    }
 
     // Stars → knowledge bucket, applied as a clean SET (not accumulate) so the
     // action is idempotent: 3★ marks every word "know it" the same way each
@@ -112,6 +133,7 @@ export class FlipPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave
       await this.flashcardService.adminForceComplete(this.deck.id, this.mode, this.levelNumber, stars);
     }
 
+    this.leaving = true;
     this.navCtrl.navigateBack(this.backUrl);
   }
 
@@ -182,12 +204,14 @@ export class FlipPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave
     }
 
     if (!deckId) {
+      this.leaving = true;
       this.router.navigateByUrl(this.backUrl);
       return;
     }
 
     this.deck = this.flashcardService.getDeck(deckId);
     if (!this.deck) {
+      this.leaving = true;
       this.router.navigateByUrl(this.backUrl);
       return;
     }
@@ -201,6 +225,7 @@ export class FlipPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave
     } else if (this.levelNumber > 0) {
       const isUnlocked = await this.flashcardService.isLevelUnlocked(deckId, this.mode, this.levelNumber);
       if (!isUnlocked) {
+        this.leaving = true;
         this.router.navigateByUrl(this.backUrl);
         return;
       }
@@ -359,11 +384,18 @@ export class FlipPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave
     this.cdr.detectChanges();
   }
 
-  finish() {
-    return this.navCtrl.navigateBack(this.backUrl);
+  /** Recap screen: leaving is intentional, so skip the confirm. */
+  finish(): Promise<boolean> {
+    return this.leave();
   }
 
-  close() {
+  /** Header X: confirm if the user already worked through cards. */
+  close(): void {
+    void this.exitConfirm.request(this.hasProgress, () => this.leave());
+  }
+
+  private leave(): Promise<boolean> {
+    this.leaving = true;
     return this.navCtrl.navigateBack(this.backUrl);
   }
 }
