@@ -52,6 +52,7 @@ export class PracticePage implements OnInit, ViewWillEnter {
     { id: 'quiz', labelKey: 'journey.node.quiz', icon: 'help', route: '/practice/quiz' },
     { id: 'write', labelKey: 'journey.node.write', icon: 'create-outline', route: '/practice/write' },
     { id: 'match', labelKey: 'journey.node.match', icon: 'git-compare-outline', route: '/practice/match' },
+    { id: 'match-audio', labelKey: 'journey.node.match', icon: 'audio-outline', route: '/practice/match' },
     { id: 'flip', labelKey: 'journey.node.flip', icon: 'albums-outline', route: '/practice/flip' },
   ];
 
@@ -143,9 +144,11 @@ export class PracticePage implements OnInit, ViewWillEnter {
     }
     const mode = this.modes.find(m => m.id === this.selectedModeId) ?? this.modes[0];
     // All practice words live in level 1 of the single-skill transient deck.
-    this.navCtrl.navigateForward([mode.route, deckId], {
-      queryParams: { level: 1, from: 'practice' },
-    });
+    // Match Audio reuses the Match page; the mode param switches it to audio
+    // (same pattern as FlashcardsPage / journey-model / tree-modes).
+    const queryParams: Record<string, string | number> = { level: 1, from: 'practice' };
+    if (mode.id === 'match-audio') queryParams['mode'] = 'match-audio';
+    this.navCtrl.navigateForward([mode.route, deckId], { queryParams });
   }
 
   /** Delete a saved list (with confirm). */

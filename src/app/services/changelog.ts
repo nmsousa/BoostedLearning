@@ -27,6 +27,14 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.3.75',
+    date: '2026-11-30T19:20:00Z',
+    notes: [
+      'Fixed the hardware Back button in the game modes (Quiz, Match, Match Audio and the others): pressing Back now closes the lose-progress prompt and leaves the exercise - just like Write mode.',
+      '"Match Audio" is back in the Practice mode list: it now opens the Match page in audio mode instead of a broken screen.',
+    ],
+  },
+  {
     version: '1.3.73',
     date: '2026-11-29T19:56:34Z',
     notes: [

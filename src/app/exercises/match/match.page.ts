@@ -88,7 +88,10 @@ export class MatchPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeav
     if (++this.enterCount > 1 && this.isLoading) void this.ngOnInit();
 
   }
-  ionViewWillLeave(): void { this.backInterceptor.clear(this.onHardwareBack); this.exitConfirm.reset(); }
+  ionViewWillLeave(): void { 
+    this.backInterceptor.clear(this.onHardwareBack); 
+    this.exitConfirm.reset(); 
+  }
 
   /** True when there are matched pairs or mistakes worth confirming. */
   private get hasProgress(): boolean {
@@ -191,7 +194,8 @@ export class MatchPage implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeav
     this.levelNumber = levelParam ? parseInt(levelParam, 10) : 0;
     // Mode from the query param. 'journey-match[-audio]' are Journey nodes
     // (back to the map); the '-audio' variants turn the left column into
-    // listen-and-match tiles. Standalone audio uses the 'match-audio' route.
+    // listen-and-match tiles. Standalone audio reuses this page with
+    // ?mode=match-audio.
     const modeParam = this.route.snapshot.queryParamMap.get('mode');
     if (modeParam === 'journey-match' || modeParam === 'journey-match-audio') {
       this.mode = modeParam;

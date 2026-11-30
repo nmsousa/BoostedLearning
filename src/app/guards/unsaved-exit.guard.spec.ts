@@ -36,3 +36,22 @@ describe('UnsavedExitGuard', () => {
     expect(page.endStudy).toHaveBeenCalled();
   });
 });
+
+describe('UnsavedExitGuard - non-Write modes', () => {
+  it('allows navigation on pages without an endStudy method (Quiz, Match, Mix, Builder)', () => {
+    class NoEndStudyPage { hasProgress = true; }
+    const guard = new UnsavedExitGuard();
+    const result = guard.canDeactivate(new NoEndStudyPage() as any);
+    expect(result).toBe(true);
+  });
+
+  it('allows navigation when navigation is already in progress (leaving)', () => {
+    class LeavingPage { hasNothingToLose = false; endStudyAlertOpen = false; leaving = true; endStudy = vi.fn(); }
+    const guard = new UnsavedExitGuard();
+    const page = new LeavingPage();
+    const result = guard.canDeactivate(page as any);
+    expect(result).toBe(true);
+    expect(page.endStudy).not.toHaveBeenCalled();
+  });
+});
+
