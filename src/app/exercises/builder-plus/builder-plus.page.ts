@@ -92,16 +92,17 @@ export class BuilderPlusPage extends ExerciseSessionBase implements OnInit, OnDe
   ngOnDestroy(): void { this.exitSession(); }
   ionViewWillLeave(): void { this.exitSession(); }
 
-  /** True only when there's actual work to lose. A group flip is progress, as
-   *  is a phrase with at least one word placed. Once the user has opened any
-   *  group or phrase, `sessionTouched` also keeps the confirm armed when they
-   *  return to the map — otherwise Back there left the session silently. The
-   *  end-of-node recap is already saved, so it never prompts. */
+  /**
+   * True only once the user has actually DONE something — flipped to another
+   * word, placed a word, or completed a group/phrase. Merely opening a group or
+   * phrase is not progress, so Back leaves immediately while the progress bar
+   * is still empty (same rule as Write). The end-of-node recap is already
+   * saved, so it never prompts.
+   */
   protected get hasProgress(): boolean {
     if (this.stage.kind === 'recap') return false;
-    if (this.stage.kind === 'phrase' && this.stage.done) return false;
-    if (this.sessionTouched) return true;
-    if (this.stage.kind === 'group') return true;
+    if (this.progressMade) return true;
+    if (this.stage.kind === 'group') return this.stage.index > 0;
     if (this.stage.kind === 'phrase') return this.stage.chosen.length > 0;
     return false;
   }
@@ -187,9 +188,10 @@ export class BuilderPlusPage extends ExerciseSessionBase implements OnInit, OnDe
   stage: Stage = { kind: 'map' };
 
   private completed = new Set<string>();
-  /** True once this session has opened a group or phrase. Keeps the exit
-   *  confirm armed after the user returns to the map. Reset by setup(). */
-  private sessionTouched = false;
+  /** True once this session has made real progress (advanced a group, placed
+   *  a word, or completed a group/phrase). Keeps the exit confirm armed after
+   *  the user returns to the map. Reset by setup(). */
+  private progressMade = false;
 
   /** The word bank to pick from (correct tokens + distractors, shuffled). A
    *  placed word is flagged used (greyed) rather than removed. */
@@ -227,7 +229,7 @@ export class BuilderPlusPage extends ExerciseSessionBase implements OnInit, OnDe
     this.didSetup = true;
     this.isLoading = true;
     this.journeyMode = false;
-    this.sessionTouched = false;
+    this.progressMade = false;
     this.stage = { kind: 'map' };
     this.cdr.detectChanges();
 
@@ -316,7 +318,6 @@ export class BuilderPlusPage extends ExerciseSessionBase implements OnInit, OnDe
    *  the bank takes so the answer area gets the same number of lines. All
    *  synchronous (before the browser paints) so there's no visible re-layout. */
   private showPhrase(phrase: BuilderPhrase, words: string[]): void {
-    this.sessionTouched = true;
     this.clearReject();
     this.bank = words.map((word, id) => ({ id, word, used: false }));
     this.stage = { kind: 'phrase', phrase, chosen: [], done: false };
@@ -400,7 +401,6 @@ export class BuilderPlusPage extends ExerciseSessionBase implements OnInit, OnDe
 
   // ── Group learning ──────────────────────────────────────────────────────────
   openGroup(group: BuilderGroup): void {
-    this.sessionTouched = true;
     this.stage = { kind: 'group', group, index: 0 };
     this.cdr.detectChanges();
   }
@@ -411,6 +411,7 @@ export class BuilderPlusPage extends ExerciseSessionBase implements OnInit, OnDe
 
   nextWord(): void {
     if (this.stage.kind !== 'group') return;
+    this.progressMade = true;
     if (this.stage.index < this.stage.group.words.length - 1) {
       this.stage = { ...this.stage, index: this.stage.index + 1 };
     } else {
@@ -443,6 +444,7 @@ export class BuilderPlusPage extends ExerciseSessionBase implements OnInit, OnDe
     // Only the tile that was tapped is judged — a duplicate twin is untouched.
     if (item.word !== expected) { this.reject(item.id); return; }
 
+    this.progressMade = true;
     this.clearReject();
     const chosen = [...this.stage.chosen, item.word];
     item.used = true;     // stays in place, greyed out (the bank never reflows)

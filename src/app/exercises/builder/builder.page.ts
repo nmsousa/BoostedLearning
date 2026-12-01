@@ -79,16 +79,14 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
   ionViewWillLeave(): void { this.exitSession(); }
 
   /**
-   * True only when there's actual work to lose. A group flip is progress, as is
-   * a phrase with at least one word placed. Once the user has opened any group
-   * or phrase, `sessionTouched` also keeps the confirm armed when they return
-   * to the map — otherwise Back there left the session silently. A completed
-   * phrase is already saved, so it doesn't prompt.
+   * True only once the user has actually DONE something — flipped to another
+   * word, placed a word, or completed a group/phrase. Merely opening a group or
+   * phrase is not progress, so Back leaves immediately while the progress bar
+   * is still empty (same rule as Write).
    */
   protected get hasProgress(): boolean {
-    if (this.stage.kind === 'phrase' && this.stage.done) return false;
-    if (this.sessionTouched) return true;
-    if (this.stage.kind === 'group') return true;
+    if (this.progressMade) return true;
+    if (this.stage.kind === 'group') return this.stage.index > 0;
     if (this.stage.kind === 'phrase') return this.stage.chosen.length > 0;
     return false;
   }
@@ -193,9 +191,10 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
 
   /** Completed group/phrase ids. */
   private completed = new Set<string>();
-  /** True once this session has opened a group or phrase. Keeps the exit
-   *  confirm armed after the user returns to the map. Reset by setup(). */
-  private sessionTouched = false;
+  /** True once this session has made real progress (advanced a group, placed
+   *  a word, or completed a group/phrase). Keeps the exit confirm armed after
+   *  the user returns to the map. Reset by setup(). */
+  private progressMade = false;
 
   /** For a phrase stage: the shuffled word bank to pick from. */
   bank: string[] = [];
@@ -239,7 +238,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     this.didSetup = true;
     this.isLoading = true;
     this.journeyMode = false;
-    this.sessionTouched = false;
+    this.progressMade = false;
     this.stage = { kind: 'map' };
     this.cdr.detectChanges();
 
@@ -334,7 +333,6 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
 
   /** Load the current generated phrase into the phrase stage. */
   private openJourneyPhrase(): void {
-    this.sessionTouched = true;
     const p = this.journeyPhrases[this.journeyIndex];
     const phrase: BuilderPhrase = {
       id: `journey-${this.journeyIndex}`, unlockAfter: [],
@@ -423,7 +421,6 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
 
   // ── Group learning (flip through the words) ─────────────────────────────────
   openGroup(group: BuilderGroup): void {
-    this.sessionTouched = true;
     this.stage = { kind: 'group', group, index: 0 };
     this.cdr.detectChanges();
   }
@@ -434,6 +431,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
 
   nextWord(): void {
     if (this.stage.kind !== 'group') return;
+    this.progressMade = true;
     if (this.stage.index < this.stage.group.words.length - 1) {
       this.stage = { ...this.stage, index: this.stage.index + 1 };
     } else {
@@ -452,7 +450,6 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
   // ── Phrase building (tap words in order) ────────────────────────────────────
   openPhrase(phrase: BuilderPhrase): void {
     if (!this.isPhraseUnlocked(phrase)) return;
-    this.sessionTouched = true;
     this.clearWrong();
     // Pool of every single-word surface form in the dataset, for bank distractors.
     const pool = (this.data?.groups ?? [])
@@ -465,6 +462,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
 
   pick(token: string): void {
     if (this.stage.kind !== 'phrase' || this.stage.done) return;
+    this.progressMade = true;
 
     // Accept ANY word in ANY order — the user is allowed to make mistakes, then
     // fix them by tapping a chosen word to remove it (or Reset). Validation

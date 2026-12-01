@@ -27,6 +27,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.3.78',
+    date: '2026-12-01T02:29:44Z',
+    notes: [
+      'Builder and Builder+ now only show the end-session prompt after you have actually made progress: moved past the first word, placed a word, or completed a group/phrase.',
+      'If the progress bar is still empty, Back leaves the activity immediately - no prompt.',
+      'The prompt still waits for you: End leaves, while Cancel or Back again keeps you in the activity.',
+    ],
+  },
+  {
     version: '1.3.77',
     date: '2026-11-30T22:37:31Z',
     notes: [
