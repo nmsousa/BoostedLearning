@@ -1,142 +1,91 @@
 # Over-the-air (OTA) updates
 
 This app uses [`@capgo/capacitor-updater`](https://github.com/Cap-go/capacitor-updater)
-in **self-hosted** mode to push updates to testers without distributing a new
-APK. Bundles are hosted free on this repo's **GitHub Releases**; a small
-Cloudflare Worker acts as the update-check endpoint.
+in **self-hosted** mode to deliver web-layer updates to testers without
+distributing a new APK. Bundles are hosted on this repository's GitHub Releases;
+a Cloudflare Worker provides the update-check endpoint.
 
 ## How it works
 
-Capgo's self-hosted "auto-update" is NOT a static file: on each launch the
-plugin sends a **POST** to its `updateUrl` and expects the *server* to compare
-versions and reply with the bundle to download. A static `updates.json` on
-GitHub Releases can't do that — GitHub rejects the POST with `422` — so the
-check goes through our Worker instead.
+Capgo's self-hosted auto-update sends a POST to the configured `updateUrl`.
+The Worker compares the installed bundle version with the latest release
+manifest and returns the bundle details only when a newer version is available.
 
-1. `capacitor.config.ts` points `CapacitorUpdater.updateUrl` at the Worker:
-   `https://boostionary-feedback.nmsousa.workers.dev/ota`
-2. On launch the plugin POSTs its current bundle version to `/ota`. The Worker
-   (`worker/src/index.ts`, `handleOta`) fetches the latest release's
-   `updates.json`, and if its `version` is strictly newer (semver) returns
-   `{ version, url, checksum }`; otherwise it returns `{ message: "up-to-date" }`.
-3. When a bundle is returned, the plugin downloads `bundle-<version>.zip` from
-   the GitHub release, verifies the checksum, and applies it on the **next** app
-   start (`directUpdate` is off, so startup stays instant/offline-safe).
-4. `AppUpdateService.init()` calls `notifyAppReady()` so a healthy launch isn't
-   rolled back.
+1. `capacitor.config.ts` points `CapacitorUpdater.updateUrl` at
+   `https://boostionary-feedback.nmsousa.workers.dev/ota`.
+2. On launch, the plugin POSTs its current bundle version to `/ota`.
+   `worker/src/index.ts` fetches the latest release's `updates.json` and
+   compares versions using semver.
+3. If an update is available, the app downloads
+   `bundle-<version>.zip`, verifies its checksum and applies it on the next
+   app start.
+4. `AppUpdateService.init()` calls `notifyAppReady()` so a healthy launch is
+   not rolled back.
 
-> The `updateUrl` is baked into the native app, so changing it (or first adding
-> the Worker) requires building and shipping a **new APK** once. After that,
-> web updates flow over OTA.
+The `updateUrl` is baked into the native app. Changing it, or initially adding
+the Worker, requires a new APK. After that, web-layer changes can ship over OTA.
 
-**Scope:** OTA updates the **web layer** (Angular/Ionic code) only. Native
-changes (adding a plugin, changing native config, bumping Capacitor) still
-require building and distributing a new APK.
+**OTA scope:** Angular/Ionic code, styles, web assets, curriculum and bundled
+audio. Native changes (adding/removing a Capacitor plugin, changing native
+configuration or native code, or changing the Capacitor native setup) require
+a new Android APK.
 
-## Publishing an update
+## The release workflow
 
-One command builds, packages **and** publishes the GitHub Release. From the
-`boosted-learning/` folder:
+The authoritative step-by-step release checklist is in the repository-root
+[`AGENTS.md`](../AGENTS.md), under **Release procedure**. Follow it for every
+release. This avoids having multiple, conflicting release procedures.
 
-```powershell
-./scripts/publish-ota.ps1 -Version 1.0.1
-```
-
-Use a version **higher** than the last published one (semver). The script:
-
-1. builds the web bundle,
-2. zips it in Capgo's required format and computes the checksum,
-3. writes `scripts/ota-out/{bundle-1.0.1.zip, updates.json}`,
-4. creates a GitHub Release tagged `v1.0.1` with both files attached (not a
-   pre-release, so `latest` resolves to it).
-
-Testers with the app installed get the update automatically on next launch.
-
-Optional flags:
-
-- `-Notes "Fix streak counter"` — custom release notes.
-- `-NoPublish` — build and package only, skip the GitHub Release (inspect the
-  output in `scripts/ota-out/` before shipping).
-
-### One-time setup
-
-Publishing uses the [GitHub CLI](https://cli.github.com/). Install and
-authenticate once:
+The publishing script is `scripts/publish-ota.ps1`. Run it from the repository
+root in Windows PowerShell:
 
 ```powershell
-winget install --id GitHub.cli
-gh auth login   # GitHub.com -> HTTPS -> Login with a web browser
+# Optional: build and package without publishing
+./scripts/publish-ota.ps1 -Version X.Y.Z -NoPublish
+
+# Build, package and publish the GitHub Release
+./scripts/publish-ota.ps1 -Version X.Y.Z -Notes "User-facing release notes"
 ```
 
-The authenticated account needs write access to `nmsousa/BoostedLearning`.
-After a fresh install, open a new terminal so `gh` is on the PATH.
+The script builds the web app, packages `www` in Capgo's required ZIP format,
+generates `scripts/ota-out/updates.json` with the bundle URL and checksum, and
+creates GitHub Release `vX.Y.Z` with both assets attached. It requires the
+GitHub CLI (`gh`) to be installed and authenticated with write access to
+`nmsousa/BoostedLearning`.
 
-## Testing the loop
+### Version, changelog and timestamps
 
-1. Install the current debug APK on a device.
-2. Make a small visible change (e.g. edit a label).
-3. Run the publish script with a bumped version and create the release.
-4. Relaunch the app — the change appears without reinstalling.
+A release requires coordinated updates to:
 
+- `package.json`: the new semantic version.
+- `src/app/services/changelog.ts`: a new entry at the top of `CHANGELOG`,
+  with the same version, user-facing notes and an ISO-8601 UTC `date`.
+- GitHub Release notes: keep these consistent with the in-app changelog notes.
 
-#  How to publish a new github release
+The What's New screen is data-driven. It reads `CHANGELOG` and formats the
+entry's `date` as a localised date and time in
+`src/app/shared/changelog-modal.component.ts`. Adding a new release entry to
+the changelog is sufficient; do not create a separate What's New page entry.
 
-Here’s a practical, one‑step workflow you can run directly from the command line.
-It will:
+Separately, `scripts/gen-build-info.mjs` runs automatically before builds and
+generates `src/build-info.ts` with the app version and build timestamp. The
+Settings/About screen displays this build timestamp. Do not edit the generated
+file manually. The same script synchronises Android `versionName` and
+`versionCode` from `package.json`.
 
-Commit the changes you just made.
-Tag the commit as v1.3.72.
-Push the commit and the tag to origin.
-Create a GitHub Release that uses the notes from the changelog you just added.
-1. Commit the staged changes
-# Make sure you’re in the project root
-```git add .
-git commit -m "Add unsaved exit guard to all game mode pages and update routing modules"
+The changelog date is the publication timestamp recorded for that release;
+the build-info timestamp is generated when the bundle is built. They describe
+different events and should not be confused.
+
+## Verify a published OTA release
+
+Check the latest manifest:
+
+```powershell
+curl.exe -sL "https://github.com/nmsousa/BoostedLearning/releases/latest/download/updates.json"
 ```
 
-2. Create the new tag
-```
-git tag v1.3.72
-```
-3. Push commit + tag
-```
-git push
-git push --tags
-```
-4. Add a changelog entry (optional but recommended)
-Open src/app/services/changelog.ts and prepend a new entry at the top:
-```ts
-export const CHANGELOG: ChangelogEntry[] = [
-  {
-    version: '1.3.72',
-    date: new Date().toISOString(),
-    notes: [
-      'Added unsaved exit guard to all game mode pages and updated routing modules'
-    ]
-  },
-  // ... existing entries
-];
-```
-Commit that change too:
-```
-git add src/app/services/changelog.ts
-git commit -m "Add changelog entry for v1.3.72"
-git push
-```
-5. Create the GitHub Release
-You can use the existing PowerShell script or the GitHub CLI.
-Using the script:
-```
-.\scripts\publish-ota.ps1 -Version 1.3.72 `
-  -Notes "Added unsaved exit guard to all game mode pages and updated routing modules"
-```
-Using the CLI:
-```
-gh release create v1.3.72 `
-  --notes "Added unsaved exit guard to all game mode pages and updated routing modules"
-```
-Both commands will:
-
-Pack the web bundle into scripts/ota-out/bundle-1.3.72.zip.
-Generate updates.json.
-Publish a GitHub Release v1.3.72 with those two assets and the notes above.
+Confirm its `version` matches the intended release and that the GitHub Release
+contains both `bundle-X.Y.Z.zip` and `updates.json`. Testers with the app
+installed receive the update on a subsequent launch, and it is applied on the
+following app start.
