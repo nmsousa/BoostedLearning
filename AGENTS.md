@@ -82,9 +82,9 @@ The normal release is an **OTA web update** published as a GitHub Release. The e
 4. Update `package.json` `version`.
 5. Prepend the matching entry to `src/app/services/changelog.ts` (newest first). Keep older entries intact. The entry must have:
    - `version` exactly matching `package.json`;
-   - `date` as an ISO-8601 UTC timestamp (for example `2026-12-01T16:30:00Z`), set immediately before the release build/publish;
+   - `date` as an ISO-8601 UTC timestamp (for example `2026-12-01T16:30:00Z`), captured immediately before the release build/publish. This is the recorded release/build time shown in What's New; it is not the exact GitHub `published_at` value, which is only known after publication;
    - `notes` matching the user-facing GitHub Release notes.
-6. The What's New UI is already wired: `src/app/shared/changelog-modal.component.ts` formats `entry.date` using the device locale and displays both date and time. Do not modify the modal just to add a release entry. A missing/invalid date is hidden.
+6. The What's New UI is already wired: `src/app/shared/changelog-modal.component.ts` formats `entry.date` using the device locale and displays both date and time. Do not modify the modal just to add a release entry. A missing/invalid date is hidden. `scripts/gen-build-info.mjs` independently records the build timestamp in `src/build-info.ts`; this is the build time, while the changelog timestamp is the recorded release/build time intended for users.
 7. Build metadata is separate: `scripts/gen-build-info.mjs` runs automatically through the `prebuild` hook and generates `src/build-info.ts` with the build timestamp. Settings/About displays this build timestamp. Never edit `src/build-info.ts` manually. The same script syncs Android `versionName` and `versionCode` from `package.json`; do not edit `android/app/build.gradle` by hand.
 8. Keep the in-app changelog notes and GitHub Release notes passed to `-Notes` consistent. Use the same wording or a concise equivalent.
 9. Run relevant tests and `npm run build`. Investigate real failures; do not dismiss failing tests as harmless. Existing warnings are not automatically failures.
