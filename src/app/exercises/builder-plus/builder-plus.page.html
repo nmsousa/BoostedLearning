@@ -100,7 +100,9 @@
 
   <!-- PHRASE: self-checking — tap/drag words in the CORRECT ORDER only -->
   <div *ngIf="stage.kind === 'phrase'" class="builder-phrase">
-    <span class="phrase-target"><app-tap-text [text]="stage.phrase.en" dir="native" [context]="stage.phrase.tokens"></app-tap-text></span>
+    <span class="phrase-target" *ngIf="!stage.phrase.reverse; else learningPrompt"><app-tap-text [text]="stage.phrase.en" dir="native" [context]="stage.phrase.tokens"></app-tap-text></span>
+    <ng-template #learningPrompt><span class="phrase-target"><app-tap-text [text]="stage.phrase.target" dir="learning"></app-tap-text></span></ng-template>
+    <span class="phrase-review" *ngIf="journeyReviewing">{{ 'builder.review' | translate }}</span>
 
     <!-- Answer area: as many dashed lines as the word bank below has rows (so
          it's always tall enough and nothing shifts while you build). Placed
@@ -133,8 +135,9 @@
     <!-- Success: check + the word "Correct" (like Write mode); the built
          phrase is shown in the chips above. -->
     <div class="phrase-result" *ngIf="stage.done">
-      <ion-icon name="checkmark-circle"></ion-icon>
-      <span class="phrase-correct">{{ 'mode.correctLabel' | translate }}</span>
+      <ion-icon *ngIf="!stage.revealed" name="checkmark-circle"></ion-icon>
+      <span class="phrase-correct" *ngIf="!stage.revealed">{{ 'mode.correctLabel' | translate }}</span>
+      <span class="phrase-correct" *ngIf="stage.revealed">{{ 'builder.answerWas' | translate }}</span>
     </div>
   </div>
 

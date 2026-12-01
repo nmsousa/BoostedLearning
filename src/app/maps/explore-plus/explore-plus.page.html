@@ -5,7 +5,11 @@
         <ion-icon name="chevron-back" aria-hidden="true"></ion-icon>
       </button>
       <h1 class="xp-title">{{ view === 'map' ? ('explorePlus.title' | translate) : testTitle }}</h1>
-      <span class="xp-head-spacer" aria-hidden="true"></span>
+      <button *ngIf="adminMode && view === 'map'; else xpSpacer" type="button" class="xp-admin-reset"
+        (click)="resetProgress()" [attr.aria-label]="'treePlus.resetProgress' | translate" [title]="'treePlus.resetProgress' | translate">
+        <ion-icon name="trash-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <ng-template #xpSpacer><span class="xp-head-spacer" aria-hidden="true"></span></ng-template>
     </div>
   </ion-toolbar>
 </ion-header>
@@ -19,15 +23,6 @@
 
   <!-- ── Lesson map ───────────────────────────────────────────────────────── -->
   <div *ngIf="!isLoading && available && view === 'map'" class="xp-body">
-    <div *ngIf="adminMode" class="xp-admin-tip">
-      <ion-icon name="shield-checkmark-outline" aria-hidden="true"></ion-icon>
-      <span>{{ 'tree.adminTip' | translate }}</span>
-      <button type="button" class="xp-admin-reset" (click)="resetProgress()" [attr.aria-label]="'treePlus.resetProgress' | translate">
-        <ion-icon name="trash-outline" aria-hidden="true"></ion-icon>
-        <span>{{ 'treePlus.resetProgress' | translate }}</span>
-      </button>
-    </div>
-
     <!-- First visit: find the right level, or start from zero. -->
     <div *ngIf="showIntro" class="xp-intro">
       <span class="xp-intro-icon" aria-hidden="true">🎯</span>

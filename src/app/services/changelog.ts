@@ -27,6 +27,17 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.4.0',
+    date: '2026-12-01T19:01:16Z',
+    notes: [
+      'Builder and Builder+ now mix in the reverse direction: first you build the English meaning of a sentence you can read, then you build the learning-language sentence from English. Early lessons start with the easier direction; later ones mix both in one session.',
+      'A wrong answer now counts for half the progress. Each missed exercise comes back once at the end of the session; if you miss it again, the correct answer is shown.',
+      'Builder and Builder+ word blocks no longer show the final punctuation, so they do not give away where the sentence ends. The sentence at the top keeps its punctuation.',
+      'Explore+ map: Reset progress moved to the top-right corner of the header (admin only), and the admin banner was removed.',
+      'Explore+ lessons: the Show words toggle is now a button in the top-right corner of the header.',
+    ],
+  },
+  {
     version: '1.3.78',
     date: '2026-12-01T02:29:44Z',
     notes: [

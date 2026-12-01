@@ -5,7 +5,11 @@
         <ion-icon name="chevron-back" aria-hidden="true"></ion-icon>
       </button>
       <h1 class="td-title">{{ node?.title }}</h1>
-      <span class="td-head-spacer" aria-hidden="true"></span>
+      <button *ngIf="isLesson && tierDef?.words?.length; else tdSpacer" type="button" class="td-words-head" [class.open]="wordsOpen"
+        (click)="toggleWords()" [attr.aria-expanded]="wordsOpen" [attr.aria-label]="(wordsOpen ? 'explorePlus.hideWords' : 'explorePlus.showWords') | translate">
+        <ion-icon name="list-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <ng-template #tdSpacer><span class="td-head-spacer" aria-hidden="true"></span></ng-template>
     </div>
   </ion-toolbar>
 </ion-header>
@@ -44,7 +48,7 @@
 
     <!-- The words this level teaches — hidden behind a toggle. -->
     <ng-container *ngIf="tierDef.words.length">
-      <button type="button" class="td-words-toggle" [class.open]="wordsOpen"
+      <button *ngIf="!isLesson" type="button" class="td-words-toggle" [class.open]="wordsOpen"
         (click)="toggleWords()" [attr.aria-expanded]="wordsOpen">
         <ion-icon name="list-outline" aria-hidden="true"></ion-icon>
         <span>{{ (wordsOpen ? 'explorePlus.hideWords' : 'explorePlus.showWords') | translate }}</span>

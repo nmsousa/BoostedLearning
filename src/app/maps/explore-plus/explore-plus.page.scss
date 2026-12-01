@@ -33,17 +33,11 @@
 .xp-below { padding-bottom: calc(28px + var(--ion-safe-area-bottom, 0px)); }
 .xp-empty { margin: 40px 10px; text-align: center; color: var(--xp-muted); }
 
-.xp-admin-tip {
-  display: flex; align-items: center; gap: 8px; margin: 2px 0 10px;
-  padding: 8px 12px; border-radius: 12px; font-size: 0.8rem; color: #ffe9a8;
-  background: rgba(255, 196, 0, 0.1); border: 1px solid rgba(255, 196, 0, 0.25);
-  span { flex: 1 1 auto; min-width: 0; }
-}
+/* Admin-only reset: a compact icon in the header's top-right corner (same footprint as the back button). */
 .xp-admin-reset {
-  margin-left: auto; display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto;
-  padding: 5px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 600;
-  color: #ffb4b4; background: rgba(255, 70, 70, 0.12); border: 1px solid rgba(255, 70, 70, 0.35); cursor: pointer;
-  ion-icon { font-size: 18px; }
+  flex: 0 0 auto; width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 18px; color: #ffb4b4; border-radius: 999px; cursor: pointer;
+  background: rgba(255, 70, 70, 0.12); border: 1px solid rgba(255, 70, 70, 0.35);
 }
 
 // ── Buttons ──────────────────────────────────────────────────────────────────

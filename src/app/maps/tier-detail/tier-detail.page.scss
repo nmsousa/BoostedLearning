@@ -18,6 +18,12 @@
 }
 .td-title { flex: 1 1 auto; margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--td-text); }
 .td-head-spacer { width: 40px; flex: 0 0 auto; }
+/* Explore+ lessons: the words toggle sits in the header's top-right corner. */
+.td-words-head {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto;
+  background: var(--td-glass); border: 1px solid var(--td-glass-line); color: var(--td-text); font-size: 20px; cursor: pointer;
+  &.open { border-color: hsla(265, 70%, 70%, 0.4); }
+}
 
 .td-content { --background: linear-gradient(180deg, #1a1346, #0b0a24); color: var(--td-text); }
 .td-loading { display: grid; place-items: center; min-height: 60vh; }

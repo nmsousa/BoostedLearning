@@ -40,11 +40,14 @@ import { builderRulesText } from '../../shared/star-rules';
 import {
   buildTokens, buildTreeTokens, generatePhrases, type GeneratedPhrase,
 } from '../../../core/phrase-builder/phrase-builder';
-import { lessonPhrases } from '../../maps/explore-plus/lessons/lessons';
+import { lessonPhrases, lessonBuildStage, lessonEnglishPool, englishTokens } from '../../maps/explore-plus/lessons/lessons';
+import { BuildRun, planBuildItems, type BuildItem } from '../../../core/phrase-builder/build-run';
+import { blockTokens } from '../../../core/phrase-builder/blocks';
 
 interface BuilderWord { text: string; translations: string[]; article?: string; lemma?: string; }
 interface BuilderGroup { id: string; category: string; name: string; order: number; words: BuilderWord[]; }
-interface BuilderPhrase { id: string; unlockAfter: string[]; target: string; en: string; tokens: string[]; }
+/** `reverse`: the learning-language sentence is the prompt and the English is built. */
+interface BuilderPhrase { id: string; unlockAfter: string[]; target: string; en: string; tokens: string[]; reverse?: boolean; }
 interface BuilderData { id: string; name: string; languageCode: string; groups: BuilderGroup[]; phrases: BuilderPhrase[]; }
 
 /** One tile in the word bank. Each tile has its own id so duplicate words are
@@ -55,7 +58,7 @@ export interface BankWord { id: number; word: string; used: boolean; }
 type Stage =
   | { kind: 'map' }
   | { kind: 'group'; group: BuilderGroup; index: number }
-  | { kind: 'phrase'; phrase: BuilderPhrase; chosen: string[]; done: boolean }
+  | { kind: 'phrase'; phrase: BuilderPhrase; chosen: string[]; done: boolean; revealed?: boolean }
   /** Journey only: the end-of-node recap of the phrases just built. */
   | { kind: 'recap' };
 
@@ -120,8 +123,11 @@ export class BuilderPlusPage extends ExerciseSessionBase implements OnInit, OnDe
   private journeyDeckId = '';
   private journeyLevel = 0;
   private journeyPhrases: GeneratedPhrase[] = [];
-  private journeyIndex = 0;
+  /** The session's exercises and progress. */
+  private journeyRun: BuildRun<BuildItem> | null = null;
   private journeyWordPool: string[] = [];
+  /** English words for the reverse (build-English) direction of a lesson. */
+  private journeyEnglishPool: string[] = [];
 
   private static readonly DATASETS: Record<string, string> = {
     nl: 'assets/decks/dutch-builder.json',
@@ -265,6 +271,7 @@ export class BuilderPlusPage extends ExerciseSessionBase implements OnInit, OnDe
       // Explore+ lessons: the lesson's AUTHORED sentences (never generated).
       this.journeyPhrases = lessonPhrases(level, 5);
       this.journeyWordPool = [];
+      this.journeyEnglishPool = lessonEnglishPool(level);
     } else if (this.flashcards.isTreeDeckId(deckId)) {
       const tokens = buildTreeTokens(current, earlier);
       this.journeyPhrases = generatePhrases(tokens, 5, 'fr', { engine: 'v2', seed: 1 + Math.floor(Math.random() * 1e6) });
@@ -284,7 +291,8 @@ export class BuilderPlusPage extends ExerciseSessionBase implements OnInit, OnDe
       return;
     }
 
-    this.journeyIndex = 0;
+    const stage = this.flashcards.isLessonDeckId(deckId) ? lessonBuildStage(level) : 'hard';
+    this.journeyRun = new BuildRun(planBuildItems(this.journeyPhrases.length, stage));
     this.isLoading = false;
     this.openJourneyPhrase();
   }
@@ -300,18 +308,22 @@ export class BuilderPlusPage extends ExerciseSessionBase implements OnInit, OnDe
   /** 0–1 progress bar for the Journey Builder+ node (the phrase being shown counts once built). */
   get journeyProgress(): number {
     if (this.stage.kind === 'recap') return 1;
-    const total = this.journeyPhrases.length || 1;
-    const built = this.stage.kind === 'phrase' && this.stage.done ? 1 : 0;
-    return Math.min(1, (this.journeyIndex + built) / total);
+    return this.journeyRun?.progress ?? 0;
   }
 
+  /** True while a failed exercise is re-asked at the end of the journey. */
+  get journeyReviewing(): boolean { return !!this.journeyRun?.isReview; }
+
   private openJourneyPhrase(): void {
-    const p = this.journeyPhrases[this.journeyIndex];
-    const phrase: BuilderPhrase = {
-      id: `journey-${this.journeyIndex}`, unlockAfter: [],
-      target: p.target, en: p.en, tokens: p.tokens,
-    };
-    this.showPhrase(phrase, this.buildBank(phrase.tokens, p.distractors ?? this.journeyWordPool));
+    const item = this.journeyRun?.current;
+    if (!item) return;
+    const p = this.journeyPhrases[item.index];
+    const phrase: BuilderPhrase = item.reverse
+      ? { id: `journey-${item.index}-en`, unlockAfter: [], target: p.target, en: p.en, tokens: blockTokens(englishTokens(p.en)), reverse: true }
+      : { id: `journey-${item.index}`, unlockAfter: [], target: p.target, en: p.en, tokens: blockTokens(p.tokens) };
+    // Reverse (English) answers draw from the lesson's English words.
+    const pool = item.reverse ? this.journeyEnglishPool : (p.distractors ?? this.journeyWordPool);
+    this.showPhrase(phrase, this.buildBank(phrase.tokens, pool));
   }
 
   /** Show a phrase: set the bank + stage, render, then measure how many rows
@@ -346,7 +358,7 @@ export class BuilderPlusPage extends ExerciseSessionBase implements OnInit, OnDe
     const inPhrase = new Set(tokens.map(t => t.toLowerCase()));
     const seen = new Set(tokens.map(t => t.toLowerCase()));
     const candidates: string[] = [];
-    for (const w of this.shuffle([...pool])) {
+    for (const w of this.shuffle(blockTokens(pool))) {
       const key = w.toLowerCase();
       if (inPhrase.has(key) || seen.has(key)) continue;
       seen.add(key);
@@ -357,8 +369,7 @@ export class BuilderPlusPage extends ExerciseSessionBase implements OnInit, OnDe
   }
 
   async journeyNext(): Promise<void> {
-    this.journeyIndex++;
-    if (this.journeyIndex < this.journeyPhrases.length) { this.openJourneyPhrase(); return; }
+    if (this.journeyRun?.complete()) { this.openJourneyPhrase(); return; }
     await this.flashcards.saveRoundProgress(this.journeyDeckId, 'journey-builder-plus', this.journeyLevel, 100);
     // Don't close instantly: show a recap of what was built first (like Learn).
     this.recapPhrases = this.journeyPhrases.map(p => ({ target: p.target, en: p.en }));
@@ -442,7 +453,18 @@ export class BuilderPlusPage extends ExerciseSessionBase implements OnInit, OnDe
     if (this.stage.kind !== 'phrase' || this.stage.done || item.used) return;
     const expected = this.stage.phrase.tokens[this.stage.chosen.length];
     // Only the tile that was tapped is judged — a duplicate twin is untouched.
-    if (item.word !== expected) { this.reject(item.id); return; }
+    if (item.word !== expected) {
+      this.journeyRun?.markWrong();
+      if (this.journeyReviewing) {
+        // Re-asked exercise: one attempt only, so reveal the answer and move on.
+        this.clearReject();
+        this.bank = this.bank.map(b => ({ ...b, used: true }));
+        this.stage = { ...this.stage, chosen: [...this.stage.phrase.tokens], done: true, revealed: true };
+        this.cdr.detectChanges();
+        return;
+      }
+      this.reject(item.id); return;
+    }
 
     this.progressMade = true;
     this.clearReject();

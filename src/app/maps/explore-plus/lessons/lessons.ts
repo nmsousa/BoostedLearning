@@ -6,6 +6,7 @@
  * sentences from `lessonPhrases(level)` (never generated).
  */
 import type { GeneratedPhrase } from '../../../../core/phrase-builder/phrase-builder';
+import type { BuildStage } from '../../../../core/phrase-builder/build-run';
 import { BANDS, type BandDef, type Lesson, type LessonBand, type LessonSentence, type LessonWord } from './lesson-types';
 import { LESSONS_PRE_A1 } from './lessons-pre-a1';
 import { LESSONS_A1 } from './lessons-a1';
@@ -111,6 +112,34 @@ export function lessonPhrases(level: number, max = 12): GeneratedPhrase[] {
   const lesson = lessonAtLevel(level);
   if (!lesson) return [];
   return shuffled(lesson.sentences).slice(0, max).map(toPhrase);
+}
+
+/**
+ * How the Build games present a lesson's sentences: pre-A1 and the first half
+ * of A1 use the easier direction only; the second half of A1 mixes both; A2+
+ * mixes both and sometimes starts with the harder direction.
+ */
+export function lessonBuildStage(level: number): BuildStage {
+  const lesson = lessonAtLevel(level);
+  if (!lesson) return 'hard';
+  if (lesson.band === 'pre-a1') return 'easy';
+  if (lesson.band === 'a1') {
+    const numberInBand = ((level - 1) % BAND_SLOTS) + 1;
+    return numberInBand <= Math.ceil(lessonsOfBand('a1').length / 2) ? 'easy' : 'mixed';
+  }
+  return 'advanced';
+}
+
+/** English words of a lesson, as distractors for the reverse (build-English) direction. */
+export function lessonEnglishPool(level: number): string[] {
+  const lesson = lessonAtLevel(level);
+  if (!lesson) return [];
+  return lesson.words.map(w => w.en.trim()).filter(w => w && !/\s/.test(w));
+}
+
+/** The word tokens of an English sentence, as the Build games bank them. */
+export function englishTokens(en: string): string[] {
+  return en.split(/\s+/).filter(Boolean);
 }
 
 /** Up to `max` sentences for Write: the French to type + every accepted answer. */

@@ -31,17 +31,20 @@ import { builderRulesText } from '../../shared/star-rules';
 import {
   buildTokens, buildTreeTokens, generatePhrases, type GeneratedPhrase,
 } from '../../../core/phrase-builder/phrase-builder';
-import { lessonPhrases } from '../../maps/explore-plus/lessons/lessons';
+import { lessonPhrases, lessonBuildStage, lessonEnglishPool, englishTokens } from '../../maps/explore-plus/lessons/lessons';
+import { BuildRun, planBuildItems, type BuildItem } from '../../../core/phrase-builder/build-run';
+import { blockTokens } from '../../../core/phrase-builder/blocks';
 
 interface BuilderWord { text: string; translations: string[]; article?: string; lemma?: string; }
 interface BuilderGroup { id: string; category: string; name: string; order: number; words: BuilderWord[]; }
-interface BuilderPhrase { id: string; unlockAfter: string[]; target: string; en: string; tokens: string[]; }
+/** `reverse`: the learning-language sentence is the prompt and the English is built. */
+interface BuilderPhrase { id: string; unlockAfter: string[]; target: string; en: string; tokens: string[]; reverse?: boolean; }
 interface BuilderData { id: string; name: string; languageCode: string; groups: BuilderGroup[]; phrases: BuilderPhrase[]; }
 
 type Stage =
   | { kind: 'map' }
   | { kind: 'group'; group: BuilderGroup; index: number }
-  | { kind: 'phrase'; phrase: BuilderPhrase; chosen: string[]; done: boolean };
+  | { kind: 'phrase'; phrase: BuilderPhrase; chosen: string[]; done: boolean; revealed?: boolean };
 
 @Component({
   selector: 'app-builder',
@@ -107,9 +110,12 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
   private journeyLevel = 0;
   /** The generated phrases to play through, and our position in them. */
   private journeyPhrases: GeneratedPhrase[] = [];
-  private journeyIndex = 0;
+  /** The session's exercises and progress (journey mode only). */
+  private journeyRun: BuildRun<BuildItem> | null = null;
   /** All word surface-forms available this chapter — the pool for distractors. */
   private journeyWordPool: string[] = [];
+  /** English words for the reverse (build-English) direction of a lesson. */
+  private journeyEnglishPool: string[] = [];
 
   /**
    * Builder datasets per learning language. Each is a hand-categorised set in
@@ -287,6 +293,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
       // Explore+ lessons: the lesson's AUTHORED sentences (never generated).
       this.journeyPhrases = lessonPhrases(level, 5);
       this.journeyWordPool = [];
+      this.journeyEnglishPool = lessonEnglishPool(level);
     } else if (this.flashcards.isTreeDeckId(deckId)) {
       // Tree: authored nouns with articles + Core chunks → the v2 generator
       // (real phrases like "un professeur et un élève"). A random seed varies
@@ -314,7 +321,8 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
       return;
     }
 
-    this.journeyIndex = 0;
+    const stage = this.flashcards.isLessonDeckId(deckId) ? lessonBuildStage(level) : 'hard';
+    this.journeyRun = new BuildRun(planBuildItems(this.journeyPhrases.length, stage));
     this.isLoading = false;
     this.openJourneyPhrase();
   }
@@ -333,15 +341,18 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
 
   /** Load the current generated phrase into the phrase stage. */
   private openJourneyPhrase(): void {
-    const p = this.journeyPhrases[this.journeyIndex];
-    const phrase: BuilderPhrase = {
-      id: `journey-${this.journeyIndex}`, unlockAfter: [],
-      target: p.target, en: p.en, tokens: p.tokens,
-    };
+    const item = this.journeyRun?.current;
+    if (!item) return;
+    const p = this.journeyPhrases[item.index];
+    const phrase: BuilderPhrase = item.reverse
+      ? { id: `journey-${item.index}-en`, unlockAfter: [], target: p.target, en: p.en, tokens: blockTokens(englishTokens(p.en)), reverse: true }
+      : { id: `journey-${item.index}`, unlockAfter: [], target: p.target, en: p.en, tokens: blockTokens(p.tokens) };
     this.clearWrong();
     // v2 phrases bring their own distractors (chosen so they never form a
     // second correct answer); legacy phrases draw from the chapter's words.
-    this.bank = this.buildBank(phrase.tokens, p.distractors ?? this.journeyWordPool);
+    // Reverse (English) answers draw from the lesson's English words.
+    const pool = item.reverse ? this.journeyEnglishPool : (p.distractors ?? this.journeyWordPool);
+    this.bank = this.buildBank(phrase.tokens, pool);
     this.stage = { kind: 'phrase', phrase, chosen: [], done: false };
     this.cdr.detectChanges();
   }
@@ -356,7 +367,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     const inPhrase = new Set(tokens.map(t => t.toLowerCase()));
     const seen = new Set(tokens.map(t => t.toLowerCase()));
     const candidates: string[] = [];
-    for (const w of this.shuffle([...pool])) {
+    for (const w of this.shuffle(blockTokens(pool))) {
       const key = w.toLowerCase();
       if (inPhrase.has(key) || seen.has(key)) continue;
       seen.add(key);
@@ -368,8 +379,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
 
   /** Advance to the next generated phrase, or finish the node. */
   async journeyNext(): Promise<void> {
-    this.journeyIndex++;
-    if (this.journeyIndex < this.journeyPhrases.length) {
+    if (this.journeyRun?.complete()) {
       this.openJourneyPhrase();
       return;
     }
@@ -516,6 +526,13 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
       this.saveProgress();
       void this.audio.playWord(stage.phrase.target, undefined, this.langCode);
     } else {
+      this.journeyRun?.markWrong();
+      if (this.journeyRun?.isReview) {
+        // Re-asked exercise: one attempt only, so reveal the answer and move on.
+        this.stage = { ...stage, chosen: [...stage.phrase.tokens], done: true, revealed: true };
+        this.cdr.detectChanges();
+        return;
+      }
       this.wrongOrder = true;
       this.shaking = true;
       if (this.wrongTimer) clearTimeout(this.wrongTimer);
@@ -673,11 +690,12 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
    *  journey-vs-standalone destination. */
   close(): void { this.confirmExit(); }
 
+  /** True while a failed exercise is re-asked at the end of the journey. */
+  get journeyReviewing(): boolean { return !!this.journeyRun?.isReview; }
+
   /** 0–1 progress bar for the Journey Builder node (the phrase being shown counts once built). */
   get journeyProgress(): number {
-    const total = this.journeyPhrases.length || 1;
-    const built = this.stage.kind === 'phrase' && this.stage.done ? 1 : 0;
-    return Math.min(1, (this.journeyIndex + built) / total);
+    return this.journeyRun?.progress ?? 0;
   }
 
   private shuffle<T>(a: T[]): T[] {

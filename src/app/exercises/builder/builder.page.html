@@ -114,7 +114,9 @@
 
   <!-- PHRASE: tap words in the right order -->
   <div *ngIf="stage.kind === 'phrase'" class="builder-phrase">
-    <span class="phrase-target"><app-tap-text [text]="stage.phrase.en" dir="native" [context]="stage.phrase.tokens"></app-tap-text></span>
+    <span class="phrase-target" *ngIf="!stage.phrase.reverse; else learningPrompt"><app-tap-text [text]="stage.phrase.en" dir="native" [context]="stage.phrase.tokens"></app-tap-text></span>
+    <ng-template #learningPrompt><span class="phrase-target"><app-tap-text [text]="stage.phrase.target" dir="learning"></app-tap-text></span></ng-template>
+    <span class="phrase-review" *ngIf="journeyReviewing">{{ 'builder.review' | translate }}</span>
 
     <!-- Chosen words. Tap one to remove it (back to the bank), or DRAG one onto
          another to reorder. When the phrase is full but out of order the slots
@@ -147,8 +149,9 @@
     <div class="phrase-result" *ngIf="stage.done">
       <!-- Just a success check: the built phrase is already shown in the chips
            above and the English prompt at the top, so neither is repeated. -->
-      <ion-icon name="checkmark-circle" color="success"></ion-icon>
-      <span class="phrase-correct">{{ 'mode.correctLabel' | translate }}</span>
+      <ion-icon *ngIf="!stage.revealed" name="checkmark-circle" color="success"></ion-icon>
+      <span class="phrase-correct" *ngIf="!stage.revealed">{{ 'mode.correctLabel' | translate }}</span>
+      <span class="phrase-correct" *ngIf="stage.revealed">{{ 'builder.answerWas' | translate }}</span>
     </div>
   </div>
 </ion-content>
