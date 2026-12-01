@@ -73,9 +73,12 @@ Settings/About screen displays this build timestamp. Do not edit the generated
 file manually. The same script synchronises Android `versionName` and
 `versionCode` from `package.json`.
 
-The changelog date is the publication timestamp recorded for that release;
-the build-info timestamp is generated when the bundle is built. They describe
-different events and should not be confused.
+The changelog date is the recorded release/build timestamp captured immediately
+before the release build/publish. It is intentionally close to publication,
+but is not the exact GitHub `published_at` timestamp (which only exists after
+the release is published). The build-info timestamp is generated automatically
+when the bundle is built. They describe different moments and should not be
+confused.
 
 ## Verify a published OTA release
 
