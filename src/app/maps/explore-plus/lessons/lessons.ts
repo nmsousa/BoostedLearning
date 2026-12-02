@@ -130,6 +130,12 @@ export function lessonBuildStage(level: number): BuildStage {
   return 'advanced';
 }
 
+/** Matching: whether this session shows English on the left (learning word on the right).
+ *  Same progression as Build: never in the easy stage; sometimes from mid-A1 on. */
+export function lessonMatchEnglishLeft(level: number, random: () => number = Math.random): boolean {
+  return lessonBuildStage(level) !== 'easy' && random() < 0.5;
+}
+
 /** English words of a lesson, as distractors for the reverse (build-English) direction. */
 export function lessonEnglishPool(level: number): string[] {
   const lesson = lessonAtLevel(level);

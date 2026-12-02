@@ -130,6 +130,7 @@ const RAW: ReadonlyArray<readonly [string, string]> = [
   ['complémentaire', 'further / additional'], ['possible', 'possible'], ['probable', 'likely'], ['doute', 'doubt'],
   // ── Tapped words the lesson lists don't cover ──
   ['as-tu', 'are you / have you'], ['fait-il', 'does he / does it'], ['étudient', 'study (they)'],
+  ['soixante-dix', 'seventy'], ['visite', 'visit / visits'], ['visiter', 'to visit'],
   ['détestons', 'hate (we)'], ['jouez', 'play (you)'], ['cinéma', 'cinema / movie theater'],
   ['parc', 'park'], ['week-end', 'weekend'], ['tu parles', 'you speak'],
   // ── Names (people and places) ──

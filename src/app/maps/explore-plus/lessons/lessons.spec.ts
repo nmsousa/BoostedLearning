@@ -1,6 +1,6 @@
 import {
   BAND_SLOTS, LESSONS, keyIndex, lessonAtLevel, lessonDeckGroups, lessonPhrases, lessonWriteItems,
-  levelOfLesson, sentenceTokens, toPhrase,
+  levelOfLesson, lessonMatchEnglishLeft, sentenceTokens, toPhrase,
 } from './lessons';
 import { BANDS } from './lesson-types';
 import {
@@ -57,7 +57,9 @@ describe('Explore+ lessons content', () => {
         expect(['l’', "l'", 'de l’', 'de l\''], `${l.id} ${w.fr}`).not.toContain(w.fr);
         expect(seen.has(w.fr.toLowerCase()), `${l.id} duplicate ${w.fr}`).toBe(false);
         seen.add(w.fr.toLowerCase());
-        if (/^(l’|les )/i.test(w.fr)) expect(w.en, `${l.id} ${w.fr}`).toMatch(/\((m|f)\.\)$/);
+        // Gender lives in `gender` metadata when set; the English gloss must not carry it.
+        if (w.gender) expect(w.en, `${l.id} ${w.fr}`).not.toMatch(/\((m|f)\.\)$/);
+        else if (/^(l’|les )/i.test(w.fr)) expect(w.en, `${l.id} ${w.fr}`).toMatch(/\((m|f)\.\)$/);
         expect(w.fr, `${l.id} uses a straight apostrophe`).not.toContain("'");
       }
     }
@@ -86,6 +88,11 @@ describe('Explore+ lessons content', () => {
     }
   });
 
+  it('keeps the full 40-sentence family bank in My family (a1-02)', () => {
+    const family = LESSONS.find(l => l.id === 'a1-02');
+    expect(family?.sentences.length).toBeGreaterThanOrEqual(40);
+  });
+
   it('uses unique sentences across the course', () => {
     const all = LESSONS.flatMap(l => l.sentences.map(x => x.fr));
     expect(new Set(all).size).toBe(all.length);
@@ -101,6 +108,23 @@ describe('Explore+ lessons content', () => {
     expect(lessonPhrases(1, 5).length).toBe(5);
     expect(lessonPhrases(999)).toEqual([]);
     expect(lessonWriteItems(1, 3).length).toBe(3);
+  });
+});
+
+describe('Explore+ matching direction', () => {
+  const always = () => 0;   // below 0.5: English on the left
+  const never = () => 0.99;
+
+  it('never puts English on the left in the easy stage (pre-A1 and first half of A1)', () => {
+    expect(lessonMatchEnglishLeft(1, always)).toBe(false);
+    expect(lessonMatchEnglishLeft(BAND_SLOTS + 1, always)).toBe(false);
+  });
+
+  it('can put English on the left from mid-A1 onwards, and only sometimes', () => {
+    const midA1 = BAND_SLOTS + 7;
+    expect(lessonMatchEnglishLeft(midA1, always)).toBe(true);
+    expect(lessonMatchEnglishLeft(midA1, never)).toBe(false);
+    expect(lessonMatchEnglishLeft(2 * BAND_SLOTS + 1, always)).toBe(true);
   });
 });
 

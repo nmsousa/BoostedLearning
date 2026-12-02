@@ -21,6 +21,7 @@ import { AudioService } from '../../services/audio.service';
 import { SettingsService } from '../../services/settings.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
+import { lessonMatchEnglishLeft } from '../../maps/explore-plus/lessons/lessons';
 import { GameRulesService } from '../../services/game-rules.service';
 import { MATCH_SECONDS_PER_PAIR, matchScorePercent, matchRulesText, tooManyMistakes } from '../../shared/star-rules';
 
@@ -129,6 +130,8 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   private mode: PracticeMode = 'match';
   /** Match Audio: left tiles play the word's audio instead of showing text. */
   isAudio = false;
+  /** Explore+ lessons only: this session shows English on the left, learning word on the right. */
+  private englishLeft = false;
   private backUrl = '/practice';
 
   // How many pairs are visible on the board at once. As each correct match is
@@ -196,6 +199,8 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
       this.mode = 'match-audio';
     }
     this.isAudio = this.mode === 'match-audio' || this.mode === 'journey-match-audio';
+    this.englishLeft = !this.isAudio && this.levelNumber > 0
+      && this.flashcardService.isLessonDeckId(deckId) && lessonMatchEnglishLeft(this.levelNumber);
 
     if (!deckId) {
       this.router.navigateByUrl(this.backUrl);
@@ -287,8 +292,16 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   }
 
   /** Build the two tiles (left + right) for one card. In audio mode the left
-   *  tile hides the word and plays its audio; the right stays the translation. */
+   *  tile hides the word and plays its audio; the right stays the translation.
+   *  In an English-left session the sides are swapped (no synonym check then). */
   private makePair(card: Flashcard): { left: MatchItem; right: MatchItem } {
+    if (this.englishLeft) {
+      const english = this.flashcardService.bestTranslation(card);
+      return {
+        left: { id: card.id, label: english, side: 'left', matched: false, wrong: false },
+        right: { id: card.id, label: card.text, side: 'right', matched: false, wrong: false },
+      };
+    }
     return {
       left: {
         id: card.id, label: card.text, side: 'left', matched: false, wrong: false,
