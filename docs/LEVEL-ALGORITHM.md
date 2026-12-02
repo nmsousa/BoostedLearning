@@ -324,7 +324,14 @@ know what's "important" in a given language):
   the accents"). An accent difference plus a letter edit is still just a `typo`.
 - **Apostrophes count as word separators.** `i'r` is two words; typing `ir` is
   one word, so they don't align → **wrong**. (A human teacher would call a
-  missing apostrophe a typo; the grader does not — it's consistent, not clever.)
+  missing apostrophe a typo; the base grader does not — it's consistent, not
+  clever.)
+- **French elision is the exception, and it is opt-in.** Write/Quiz games pass
+  `{ apostrophesOptional: true }` for `fr`, so a missing elision apostrophe
+  (`cest` for `c’est`, `lecologie` for `l’écologie`) is accepted as **one
+  typo** ("You have a typo") instead of being marked wrong for a word-count
+  change. The option never accepts a missing word, and the default stays
+  language-agnostic, so other languages are unaffected.
 - **A "letter" is a single character** (English notion). Digraphs like Welsh
   `ch`/`ll` are two letters, so `gath → chath` is two letters in place of one →
   **wrong**, even though Welsh treats `ch` as one letter.

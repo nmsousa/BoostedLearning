@@ -4,11 +4,12 @@
       <button type="button" class="td-back" (click)="back()" [attr.aria-label]="'journeyPlus.back' | translate">
         <ion-icon name="chevron-back" aria-hidden="true"></ion-icon>
       </button>
-      <h1 class="td-title">{{ node?.title }}</h1>
-      <button *ngIf="isLesson && tierDef?.words?.length; else tdSpacer" type="button" class="td-words-head" [class.open]="wordsOpen"
-        (click)="toggleWords()" [attr.aria-expanded]="wordsOpen" [attr.aria-label]="(wordsOpen ? 'explorePlus.hideWords' : 'explorePlus.showWords') | translate">
-        <ion-icon name="list-outline" aria-hidden="true"></ion-icon>
-      </button>
+      <!-- Navigation context only: the lesson title lives in the hero below. -->
+      <h1 class="td-title">{{ isLesson ? ('explorePlus.title' | translate) : node?.title }}</h1>
+ <button *ngIf="tierDef?.words?.length; else tdSpacer" type="button" class="td-words-head"
+ (click)="openWords()" [attr.aria-label]="'tier.wordsTitle' | translate">
+ <ion-icon name="list-outline" aria-hidden="true"></ion-icon>
+ </button>
       <ng-template #tdSpacer><span class="td-head-spacer" aria-hidden="true"></span></ng-template>
     </div>
   </ion-toolbar>
@@ -19,25 +20,31 @@
 
   <div *ngIf="!isLoading && node && tierDef" class="td-body" [style.--hue]="node.hue">
 
-    <!-- Hero: which node + level, with a check once the level is complete. -->
+    <!-- Content title: which lesson/node, its level, and a check when complete. -->
     <div class="td-hero" [class.core]="node.id === 'core'" [class.done]="complete">
       <span class="td-hero-emoji" aria-hidden="true">{{ node.emoji }}</span>
       <div class="td-hero-text">
-        <span class="td-hero-title" *ngIf="!isLesson">{{ node.title }}</span>
+        <span class="td-hero-title" *ngIf="isLesson">{{ node.title }}</span>
         <span class="td-hero-sub">{{ heroSub }}</span>
       </div>
       <ion-icon *ngIf="complete" name="checkmark-circle" class="td-hero-check" aria-hidden="true"></ion-icon>
     </div>
 
-    <!-- Explore+ lessons: what you'll be able to do + the grammar idea. -->
+    <!-- What you'll be able to do. -->
     <div class="td-goal" *ngIf="tierDef.goal">
-      <p class="td-goal-text">{{ tierDef.goal }}</p>
-      <p class="td-preview" *ngIf="isLesson && previewWords">{{ 'tier.wordsPreview' | translate:{ words: previewWords } }}</p>
-      <p class="td-grammar" *ngIf="tierDef.grammar">
-        <ion-icon name="bulb-outline" aria-hidden="true"></ion-icon>
-        <span>{{ tierDef.grammar }}</span>
+      <p class="td-objective">
+        <span class="td-objective-label">{{ 'tier.objective' | translate }}</span>
+        <span class="td-objective-text">{{ tierDef.goal }}</span>
       </p>
     </div>
+
+ <!-- Grammar: one clear button; the full rule opens in a sheet. -->
+ <button type="button" class="td-grammar-btn" *ngIf="tierDef.grammar" (click)="openGrammar()">
+ <ion-icon name="bulb-outline" aria-hidden="true"></ion-icon>
+ <span class="td-grammar-btn-label">{{ 'tier.grammarTip' | translate }}</span>
+ <span class="td-grammar-btn-open">{{ 'tier.grammarOpen' | translate }}</span>
+ <ion-icon name="chevron-forward" class="td-grammar-chevron" aria-hidden="true"></ion-icon>
+ </button>
 
     <!-- Level switcher: replay an earlier open level of this node. -->
     <div class="td-tiers" *ngIf="tierChoices.length > 1" role="tablist">
@@ -47,51 +54,45 @@
       </button>
     </div>
 
-    <!-- The words this level teaches — hidden behind a toggle. -->
-    <ng-container *ngIf="tierDef.words.length">
-      <button *ngIf="!isLesson" type="button" class="td-words-toggle" [class.open]="wordsOpen"
-        (click)="toggleWords()" [attr.aria-expanded]="wordsOpen">
-        <ion-icon name="list-outline" aria-hidden="true"></ion-icon>
-        <span>{{ (wordsOpen ? 'explorePlus.hideWords' : 'explorePlus.showWords') | translate }}</span>
-        <ion-icon class="td-words-caret" [name]="wordsOpen ? 'chevron-up' : 'chevron-down'" aria-hidden="true"></ion-icon>
-      </button>
-      <div class="td-words" *ngIf="wordsOpen">
-        <span class="td-word" *ngFor="let w of tierDef.words">
-          <span class="w-fr">{{ w.fr }}</span><span class="w-en">{{ w.en }}</span>
-        </span>
-      </div>
-    </ng-container>
-
     <!-- Step 1: Learn (teaches the words; opens the games). -->
     <h2 class="td-section">{{ 'tier.startHere' | translate }}</h2>
     <div class="td-mode-list" *ngIf="learnMode as m">
       <ng-container *ngTemplateOutlet="modeRow; context: { $implicit: m }"></ng-container>
     </div>
 
-    <!-- Step 2: the 7 games, any order — 5 are needed to complete the level. -->
+ <!-- Step 2: the 8 games, any order — 6 required, the rest optional. -->
     <div class="td-section-row">
       <h2 class="td-section">{{ 'tier.games' | translate }}</h2>
-      <span class="td-count" [class.full]="tierDef.progress.gamesDone >= tierDef.progress.gamesRequired"
-        [attr.aria-label]="tierDef.progress.gamesDone + ' / ' + tierDef.progress.gamesRequired">
-        {{ 'tier.requiredShort' | translate:{ done: (tierDef.progress.gamesDone > tierDef.progress.gamesRequired ? tierDef.progress.gamesRequired : tierDef.progress.gamesDone), need: tierDef.progress.gamesRequired } }}
+      <span class="td-count" [class.full]="requiredDone >= tierDef.progress.gamesRequired"
+        [attr.aria-label]="requiredDone + ' / ' + tierDef.progress.gamesRequired">
+        {{ requiredDone }} / {{ tierDef.progress.gamesRequired }}
       </span>
     </div>
     <div class="td-bar" aria-hidden="true"><span [style.width.%]="gamesPct"></span></div>
     <p class="td-hint">
       <ng-container *ngIf="gamesLocked">{{ 'tier.gamesLocked' | translate:{ learn: ('journey.node.learn' | translate) } }}</ng-container>
-      <ng-container *ngIf="!gamesLocked && !complete">{{ 'tier.gamesHint' | translate:{ need: tierDef.progress.gamesRequired, total: tierDef.progress.gamesTotal } }}</ng-container>
+      <ng-container *ngIf="!gamesLocked && !complete">
+        {{ 'tier.progressLine' | translate:{ done: requiredDone, need: tierDef.progress.gamesRequired, total: tierDef.progress.gamesTotal, min: remainingMinutes } }}
+      </ng-container>
       <ng-container *ngIf="!gamesLocked && complete">{{ 'tier.gamesDone' | translate }}</ng-container>
     </p>
     <ng-container *ngFor="let g of gameGroups; trackBy: trackGroup">
-      <h3 class="td-group">{{ g.labelKey | translate }}</h3>
-      <div class="td-mode-list">
+      <div class="td-group-head">
+        <h3 class="td-group">{{ g.labelKey | translate }}</h3>
+        <span class="td-group-meta" *ngIf="groupMinutes(g) > 0">{{ 'tier.minShort' | translate:{ n: groupMinutes(g) } }}</span>
+      </div>
+            <div class="td-mode-list">
         <ng-container *ngFor="let m of g.modes; trackBy: trackMode">
           <ng-container *ngTemplateOutlet="modeRow; context: { $implicit: m }"></ng-container>
         </ng-container>
       </div>
     </ng-container>
 
-    <!-- Optional review: Flashcards. Never gates the level. -->
+    <!-- Spaced review: earlier levels, then this level's flashcards. Never gates. -->
+    <button type="button" class="td-earlier" *ngIf="earlierTier" (click)="reviewEarlier()">
+      <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+      <span>{{ 'tier.reviewEarlier' | translate }}</span>
+    </button>
     <button type="button" class="td-review" (click)="review()">
       <ion-icon name="albums-outline" aria-hidden="true"></ion-icon>
       <span>{{ 'explorePlus.reviewFlashcards' | translate }}</span>
@@ -104,14 +105,16 @@
 <ng-template #modeRow let-m>
   <button type="button" class="td-mode" [ngClass]="'state-' + m.state" [class.next]="isNext(m)"
     [disabled]="m.state === 'locked'" (click)="onModeTap(m)"
-    [attr.aria-label]="(m.homeKey | translate) + ', ' + ('tree.unit.' + m.state | translate)">
-    <span class="td-mode-ic" [ngClass]="'accent-' + m.accent"><ion-icon [name]="m.icon" aria-hidden="true"></ion-icon></span>
+    [attr.aria-label]="(m.homeKey | translate) + ', ' + stateLabel(m)">
+    <span class="td-mode-ic"><ion-icon [name]="m.icon" aria-hidden="true"></ion-icon></span>
     <span class="td-mode-text">
       <span class="td-mode-label">{{ m.homeKey | translate }}</span>
       <span class="td-mode-desc">{{ (m.homeKey + '.desc') | translate }}</span>
-      <span class="td-mode-state">{{ 'tree.unit.' + m.state | translate }}</span>
+      <span class="td-mode-meta">
+        <span class="td-mode-state">{{ stateLabel(m) }}</span>
+        <span class="td-mode-time">· {{ 'tier.minShort' | translate:{ n: modeMinutes(m) } }}</span>
+      </span>
     </span>
-    <span class="td-tag td-tag-next" *ngIf="isNext(m)">{{ 'tier.next' | translate }}</span>
     <span class="td-tag" *ngIf="isOptional(m)">{{ 'tier.optional' | translate }}</span>
     <ion-icon *ngIf="m.state === 'done'" class="td-mode-tick" name="checkmark-circle" aria-hidden="true"></ion-icon>
     <ion-icon *ngIf="m.state === 'active'" class="td-mode-go" name="chevron-forward" aria-hidden="true"></ion-icon>
@@ -119,16 +122,16 @@
   </button>
 </ng-template>
 
-<!-- Pinned Continue: plays the next activity (Learn, then the games). -->
+<!-- Pinned contextual action: names the next activity, or reviews a finished lesson. -->
 <ion-footer *ngIf="!isLoading && node && tierDef" class="td-footer">
   <div class="td-footer-inner">
     <ion-button *ngIf="nextMode" expand="block" class="td-cta" (click)="continueNext()">
-      {{ nextLabelKey | translate:{ game: (nextMode?.homeKey ?? '') | translate } }}
+      {{ ctaLabel }}
       <ion-icon name="chevron-forward" slot="end" aria-hidden="true"></ion-icon>
     </ion-button>
-    <ion-button *ngIf="!nextMode" expand="block" color="success" class="td-cta" (click)="back()">
-      {{ 'explorePlus.levelDone' | translate }}
-      <ion-icon name="checkmark" slot="end" aria-hidden="true"></ion-icon>
+    <ion-button *ngIf="!nextMode" expand="block" color="success" class="td-cta" (click)="review()">
+      {{ 'tier.ctaReview' | translate }}
+      <ion-icon name="albums-outline" slot="end" aria-hidden="true"></ion-icon>
     </ion-button>
   </div>
 </ion-footer>

@@ -11,6 +11,23 @@ export type PartOfSpeech =
   | 'noun' | 'verb' | 'adjective' | 'adverb' | 'pronoun' | 'determiner'
   | 'preposition' | 'conjunction' | 'expression' | 'number' | 'unknown';
 
+/**
+ * A valid French answer that is NOT the form taught as the main one.
+ *
+ * Register is metadata, not correctness: "salut" answers the English "hello"
+ * just as well as "bonjour". The note is shown to the learner when they give
+ * this form, so the app can say "correct, but informal" instead of marking a
+ * legitimate translation wrong.
+ */
+export interface AcceptedFrench {
+  /** French spelling accepted as an answer (same lemma, different form). */
+  fr: string;
+  /** One-line learner-facing explanation shown when this form is accepted. */
+  note?: string;
+  /** Why this form differs from the main one. */
+  register?: 'formal' | 'neutral' | 'informal' | 'familiar';
+}
+
 export interface LessonWord {
   /** French form as displayed to the learner; nouns include their article. */
   fr: string;
@@ -27,6 +44,12 @@ export interface LessonWord {
   acceptedTranslations?: string[];
   /** French spelling / inflection variants accepted by the learning engine. */
   variants?: string[];
+  /**
+   * Other valid French answers for this English prompt, with register notes
+   * (e.g. bonjour → salut, coucou). All are accepted by Write/Quiz/etc.;
+   * the main `fr` stays the displayed answer.
+   */
+  acceptedFr?: AcceptedFrench[];
 }
 
 export interface LessonSentence {

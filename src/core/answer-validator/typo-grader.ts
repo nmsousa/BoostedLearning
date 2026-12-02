@@ -27,6 +27,18 @@
  * @module core/answer-validator
  */
 
+/** Options that relax the language-agnostic base rules for a given language. */
+export interface GradeOptions {
+  /**
+   * Treat elision apostrophes as optional: writing "cest" for "c’est" (or
+   * "c est") is accepted as a single typo instead of rejected for having a
+   * different number of words. French elision is a spelling detail, not a
+   * different answer, so learners are not marked wrong for a missing apostrophe.
+   * Off by default: the base rule stays language-agnostic.
+   */
+  apostrophesOptional?: boolean;
+}
+
 /** Outcome of grading a submission against ONE expected answer. */
 export type TypoGrade =
   | 'exact'   // identical (ignoring case / surrounding punctuation), accents incl.
@@ -54,6 +66,19 @@ function normalize(s: string, { keepAccents }: { keepAccents: boolean }): string
     .replace(/[?!.,;:«»"“”¿¡]/g, '')
     // hyphens/dashes → space
     .replace(/[\u2014\u2013-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Same text with apostrophes deleted entirely (not turned into spaces), so
+ * "c’est" and "cest" compare equal. Accents are kept.
+ */
+function withoutApostrophes(s: string): string {
+  return stripAccents((s ?? '').normalize('NFC'))
+    .toLowerCase()
+    .replace(/['‘’]/g, '')
+    .replace(/[?!.,;:«»"“”¿¡]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -96,11 +121,25 @@ function wordEditDistance(a: string, b: string): number {
  * Grade `submitted` against a single `expected` answer.
  * See the module docs / TypoGrade for the meaning of each result.
  */
-export function gradeAgainst(submitted: string, expected: string): TypoGrade {
+export function gradeAgainst(
+  submitted: string,
+  expected: string,
+  opts: GradeOptions = {},
+): TypoGrade {
   // Accent-sensitive exact check first (ignoring case + surrounding punctuation).
   const subAcc = words(submitted, true);
   const expAcc = words(expected, true);
   if (subAcc.length > 0 && subAcc.join(' ') === expAcc.join(' ')) return 'exact';
+
+  // Optional elision rule (French): the only difference is where an apostrophe
+  // sits / whether it is there at all. Accepted as one typo, with the hint.
+  const hasApostrophe = (s: string) => /['‘’]/.test(s);
+  if (opts.apostrophesOptional &&
+      hasApostrophe(submitted) !== hasApostrophe(expected) &&
+      withoutApostrophes(submitted).length > 0 &&
+      withoutApostrophes(submitted) === withoutApostrophes(expected)) {
+    return 'typo';
+  }
 
   // Accent-insensitive word lists for the typo count.
   const sub = words(submitted, false);
@@ -132,11 +171,12 @@ export function gradeAgainst(submitted: string, expected: string): TypoGrade {
 export function gradeAnswer(
   submitted: string,
   accepted: string[],
+  opts: GradeOptions = {},
 ): { grade: TypoGrade; matched: string } {
   const rank: Record<TypoGrade, number> = { exact: 3, accent: 2, typo: 1, wrong: 0 };
   let best: { grade: TypoGrade; matched: string } = { grade: 'wrong', matched: accepted[0] ?? '' };
   for (const a of accepted) {
-    const g = gradeAgainst(submitted, a);
+    const g = gradeAgainst(submitted, a, opts);
     if (rank[g] > rank[best.grade]) best = { grade: g, matched: a };
     if (g === 'exact') break;
   }

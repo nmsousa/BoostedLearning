@@ -68,6 +68,8 @@
   ion-icon { animation: none; }
 }
 .learn-en { margin: 0; font-size: 1.2rem; font-weight: 600; color: #c9cdff; }
+.learn-register { margin-top: 6px; }
+.learn-gender + .learn-register { margin-left: 6px; margin-top: 0; }
 .learn-note {
   display: flex; gap: 8px; text-align: left; margin-top: 6px;
   background: rgba(255, 196, 0, 0.1); border: 1px solid rgba(255, 196, 0, 0.22);

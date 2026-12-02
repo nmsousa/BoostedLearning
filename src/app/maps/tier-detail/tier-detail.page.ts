@@ -16,10 +16,11 @@
  */
 
 import {
-  Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy,
+  Component, OnInit, OnDestroy, Injector, inject, ChangeDetectorRef, ChangeDetectionStrategy,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NavController } from '@ionic/angular';
+import { ModalController } from '@ionic/angular/lazy';
 import { FlashcardService } from '../../services/flashcard.service';
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
@@ -30,7 +31,12 @@ import {
 import {
   TreeEngine, type LevelEngine, type TreeNode, type TreeTier, type TreeModeView,
 } from '../tree/tree-engine';
+import { modeMinutes } from '../tree/tree-modes';
 import { LessonEngine } from '../explore-plus/lesson-engine';
+import { lookupLessonWord } from '../explore-plus/lessons/lessons';
+import { LessonSheetComponent, type SheetWord } from './lesson-sheet.component';
+import { registerOf, withoutRegister } from '../../shared/register';
+import { genderOf } from '../../shared/articles';
 
 @Component({
   selector: 'app-tier-detail',
@@ -47,6 +53,7 @@ export class TierDetailPage implements OnInit, OnDestroy {
   private i18n = inject(I18nAngularService);
   private cdr = inject(ChangeDetectorRef);
   private backInterceptor = inject(BackInterceptorService);
+  private injector = inject(Injector);
 
   /** Which node ('core' or a theme id) and tier this page shows. */
   nodeId = '';
@@ -84,8 +91,50 @@ export class TierDetailPage implements OnInit, OnDestroy {
   tierDef: TreeTier | null = null;
   /** Tiers of this node that are open to play (for the level switcher). */
   tierChoices: number[] = [];
-  /** Whether the words list is expanded (collapsed by default). */
-  wordsOpen = false;
+  /** Header button: open the word list (a sheet, not inline clutter). */
+  async openWords(): Promise<void> {
+    await this.presentSheet({
+      kind: 'words',
+      title: this.t('tier.wordsTitle'),
+      words: this.sheetWords(),
+    });
+  }
+
+  /** The lesson's grammar rule, in full, in a sheet (never truncated inline). */
+  async openGrammar(): Promise<void> {
+    await this.presentSheet({
+      kind: 'grammar',
+      title: this.t('tier.grammarTitle'),
+      grammar: this.tierDef?.grammar ?? '',
+      grammarExplanation: this.tierDef?.grammarExplanation ?? '',
+      grammarExamples: this.tierDef?.grammarExamples ?? [],
+    });
+  }
+
+  /** The words with their badges (gender + register), for the word sheet. */
+  private sheetWords(): SheetWord[] {
+    return (this.tierDef?.words ?? []).map(w => {
+      const meta = this.flashcards.isLessonDeckId(this.engine.deckId) ? lookupLessonWord(w.fr) : undefined;
+      return {
+        fr: w.fr,
+        en: withoutRegister(meta?.en ?? w.en),
+        gender: genderOf(w.fr, meta?.en ?? w.en),
+        register: registerOf(meta?.en ?? w.en),
+      };
+    });
+  }
+
+  private async presentSheet(props: Record<string, unknown>): Promise<void> {
+    // Resolved lazily: injecting ModalController as a field throws NG0201 here.
+    const modalCtrl = this.injector.get(ModalController);
+    const modal = await modalCtrl.create({
+      component: LessonSheetComponent,
+      componentProps: props,
+      breakpoints: [0, 1],
+      initialBreakpoint: 1,
+    });
+    await modal.present();
+  }
 
   /** True once we've launched an exercise from here, so on coming back we know
    *  to bounce a now-finished level back to the list. */
@@ -117,12 +166,36 @@ export class TierDetailPage implements OnInit, OnDestroy {
       .map(g => ({ key: g.key, labelKey: g.labelKey, modes: games.filter(m => g.ids.includes(m.id)) }))
       .filter(g => g.modes.length > 0);
   }
-  /** Lesson hero preview: the first few French words of the level. */
-  get previewWords(): string {
-    return (this.tierDef?.words ?? []).slice(0, 4).map(w => w.fr).join(' · ');
+  /** Button label for the pinned action: name the activity it will open. */
+  get ctaLabel(): string {
+    const m = this.nextMode;
+    if (!m) return this.t('tier.ctaReview');
+    return m.id === 'learn' ? this.t('tier.ctaStartLesson') : this.t('tier.ctaContinue', { game: this.t(m.homeKey) });
   }
-  /** Button label for the pinned Continue: Learn is 'Start lesson', games name themselves. */
-  get nextLabelKey(): string { return this.nextMode?.id === 'learn' ? 'tier.ctaStartLesson' : 'tier.ctaNextGame'; }
+  /** Required games passed (capped), for the progress line. */
+  get requiredDone(): number {
+    const p = this.tierDef?.progress;
+    return p ? Math.min(p.gamesDone, p.gamesRequired) : 0;
+  }
+  /** Time still needed for everything not passed yet (Learn included). */
+  get remainingMinutes(): number {
+    return (this.tierDef?.modes ?? []).filter(m => m.state !== 'done')
+      .reduce((sum, m) => sum + modeMinutes(m.id), 0);
+  }
+  modeMinutes(m: TreeModeView): number { return modeMinutes(m.id); }
+  groupMinutes(g: { modes: TreeModeView[] }): number {
+    return g.modes.reduce((sum, m) => sum + modeMinutes(m.id), 0);
+  }
+  /** Explicit text state, so the colour/outline is never the only signal. */
+  stateLabel(m: TreeModeView): string {
+    if (m.state === 'done') return this.t('tier.state.done');
+    if (m.state === 'locked') return this.t('tier.state.locked');
+    return this.isNext(m) ? this.t('tier.state.recommended') : this.t('tier.state.available');
+  }
+  /** Spaced review: the previous authored level of this node, when there is one. */
+  get earlierTier(): number | null {
+    return this.tier > 1 && this.tierChoices.includes(this.tier - 1) ? this.tier - 1 : null;
+  }
   /** What Continue plays: the first playable, not-passed activity (Learn first,
    *  then the games in order). None once the level is complete. */
   get nextMode(): TreeModeView | null {
@@ -186,13 +259,10 @@ export class TierDetailPage implements OnInit, OnDestroy {
   // ── Actions ────────────────────────────────────────────────────────────────
   back(): void { this.navCtrl.navigateBack(this.originUrl); }
 
-  toggleWords(): void { this.wordsOpen = !this.wordsOpen; this.cdr.detectChanges(); }
-
   /** Switch to another open level of this node (e.g. replay an earlier one). */
   selectTier(t: number): void {
     if (t === this.tier || !this.node) return;
     this.tier = t;
-    this.wordsOpen = false;
     this.tierDef = this.engine.tiersFor(this.node, t).find(d => d.tier === t) ?? this.tierDef;
     this.cdr.detectChanges();
   }
@@ -204,8 +274,16 @@ export class TierDetailPage implements OnInit, OnDestroy {
 
   /** Optional Flashcards review for this level (never gates completion). */
   review(): void {
-    this.launched = true;
+    // Reviewing never finishes the level, so don't bounce back to the list.
+    this.launched = false;
     this.engine.launchReview(this.nodeId, this.tier);
+  }
+
+  /** Spaced review of the previous level's words (never gates completion). */
+  reviewEarlier(): void {
+    if (this.earlierTier == null) return;
+    this.launched = false;
+    this.engine.launchReview(this.nodeId, this.earlierTier);
   }
 
   onModeTap(m: TreeModeView): void {

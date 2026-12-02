@@ -64,6 +64,10 @@ export interface TreeTier {
   /** Explore+ lessons: what the learner can do after it, and its grammar idea. */
   goal?: string;
   grammar?: string;
+/** Explore+ lessons: the long-form rule, shown in the grammar sheet. */
+grammarExplanation?: string;
+/** Explore+ lessons: example sentences for that rule. */
+grammarExamples?: string[];
   words: CoreWord[];
   done: boolean;
   /** Learn + games progress under the 6-of-8 rule (percent, counts, complete). */

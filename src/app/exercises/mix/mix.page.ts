@@ -303,7 +303,10 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
   writeCheck(): void {
     const w = this.writeItem;
     if (!w || this.answered || !this.writeValue.trim()) return;
-    const grade = gradeAnswer(this.writeValue, w.accepted).grade;
+    const grade = gradeAnswer(this.writeValue, w.accepted, {
+      // French elision ("c’est"): a missing apostrophe is a spelling slip.
+      apostrophesOptional: this.deck?.languageCode === 'fr',
+    }).grade;
     const ok = grade !== 'wrong';
     this.answered = true;
     this.writeResult = ok ? 'correct' : 'wrong';

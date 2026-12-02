@@ -31,6 +31,7 @@ import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { lookupCoreWord } from '../../maps/tree/tree-curriculum';
 import { lookupLessonWord } from '../../maps/explore-plus/lessons/lessons';
+import { registerOf } from '../../shared/register';
 
 interface LearnCard {
   /** The word exactly as authored ("le thé") — matches the audio clip. */
@@ -38,6 +39,8 @@ interface LearnCard {
   en: string;
   /** Noun gender (shown as a badge). */
   gender?: 'm' | 'f';
+  /** Formal / informal register (shown as a badge, never in the gloss). */
+  register?: 'formal' | 'informal';
   audioUrl: string | null;
   /** Grammar/usage note (Core words). */
   note?: string;
@@ -142,6 +145,7 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
           fr: c.text,
           en: this.flashcards.bestTranslation(c),
           gender: c.gender,
+        register: c.register ?? registerOf(meta?.en ?? '') ?? undefined,
           audioUrl: c.audioUrl ?? null,
           note: meta?.note,
           icon: meta?.icon,

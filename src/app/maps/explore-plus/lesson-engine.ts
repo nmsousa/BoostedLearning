@@ -219,6 +219,8 @@ export class LessonEngine implements LevelEngine {
       label: `${band.cefr} · ${this.deps.t('xp.lessonN', { n: numberInBand })}`,
       goal: lesson.goal,
       grammar: lesson.grammar,
+grammarExplanation: lesson.grammarExplanation,
+grammarExamples: lesson.grammarExamples,
       words: lesson.words.map(w => ({ ...w, en: englishWithArticle(w.fr, w.en) })),
       done: this.complete(i),
       progress: this.progressOf(i),

@@ -19,6 +19,7 @@ import { getDatabase, FlashcardDeckEntity, FlashcardEntity, LevelProgressEntity 
 import { KnowledgeBreakdown, KnowledgeLevel } from '../../core/knowledge-level';
 import { STAR_PERCENT, starsFromPercent } from '../shared/star-rules';
 import { englishAlternatives, englishWithArticle, genderOf } from '../shared/articles';
+import { registerOf } from '../shared/register';
 import { parseDuomeHtml } from './duome-parser';
 
 /** Self-rating options in Flashcards (flip) mode. */
@@ -99,6 +100,14 @@ export interface Flashcard {
    */
   acceptedForms?: string[];
 
+  /**
+   * Learner-facing notes for accepted alternatives, keyed by form (e.g.
+   * "salut" → "Correct, but informal — use it with friends"). Authored by the
+   * Explore+ lessons, so a valid-but-less-appropriate answer is explained
+   * rather than marked wrong.
+   */
+  acceptedNotes?: Record<string, string>;
+
   /** Serialized FSRS state (JSON) for Flashcards flip mode. */
   fsrs?: string;
 
@@ -117,6 +126,12 @@ export interface Flashcard {
 
   /** Grammatical gender of an article + noun (Tree decks). Drives the gender badge. */
   gender?: 'm' | 'f';
+
+  /**
+   * Register of the word (tu/vous, formal/informal). Drives the register
+   * badge; it is never written as a "(formal)" suffix in the gloss.
+   */
+  register?: 'formal' | 'informal';
 }
 
 /** Per-word user priority override for practice queues. */
@@ -905,7 +920,10 @@ export class FlashcardService {
    */
   registerTreeDeck(
     languageCode: string,
-    groups: { skill: string; words: { fr: string; en: string }[] }[],
+    groups: {
+      skill: string;
+      words: { fr: string; en: string; accepted?: string[]; notes?: Record<string, string> }[];
+    }[],
     idPrefix = 'tree',
   ): string {
     const deckId = `${idPrefix}-${languageCode}`;
@@ -924,6 +942,11 @@ export class FlashcardService {
           // Only the first alternative is shown ("hello", not "hello / good morning"); the rest stay as accepted answers.
           translations: englishAlternatives(w.en).map(e => englishWithArticle(w.fr, e)),
           gender: genderOf(w.fr, w.en) ?? undefined,
+        register: registerOf(w.en) ?? undefined,
+          // Authored alternatives (e.g. salut/coucou for "hello") are valid
+          // answers even though only the main form is shown.
+          ...(w.accepted?.length ? { acceptedForms: [w.fr, ...w.accepted] } : {}),
+          ...(w.notes && Object.keys(w.notes).length ? { acceptedNotes: w.notes } : {}),
           // Prefer the bundled LOCAL clip (offline) → streamed course clip →
           // (handled later) device TTS.
           audioUrl:
@@ -2178,6 +2201,24 @@ export class FlashcardService {
     return formsByPrompt;
   }
 
+  /**
+   * Every accepted answer for a card: the authored alternatives carried by the
+   * card (Explore+ lessons) first, then deck-wide synonyms sharing the prompt.
+   * De-duplicated case/accent-insensitively; the card's own text stays first so
+   * it is what the app reveals as "the answer".
+   */
+  private mergeAcceptedForms(card: Flashcard, fromDeck: string[] | undefined): string[] {
+    const out: string[] = [];
+    const seen = new Set<string>();
+    for (const form of [...(card.acceptedForms ?? []), ...(fromDeck ?? [card.text])]) {
+      const key = this.normalizeKey(form);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      out.push(form);
+    }
+    return out.length ? out : [card.text];
+  }
+
   getDedupedCards(deckId: string): Flashcard[] {
     const deck = this.getDeck(deckId);
     if (!deck) return [];
@@ -2201,7 +2242,7 @@ export class FlashcardService {
       const key = keyOf(card);
       if (seen.has(key)) continue;
       seen.add(key);
-      result.push({ ...card, acceptedForms: formsByPrompt.get(key) ?? [card.text] });
+      result.push({ ...card, acceptedForms: this.mergeAcceptedForms(card, formsByPrompt.get(key)) });
     }
 
     // Cache against the current cards reference (invalidated when it changes).
@@ -2271,7 +2312,7 @@ export class FlashcardService {
             if (seen.has(key)) continue;
             seen.add(key);
           }
-          cards.push({ ...card, acceptedForms: formsByPrompt.get(key) ?? [card.text] });
+          cards.push({ ...card, acceptedForms: this.mergeAcceptedForms(card, formsByPrompt.get(key)) });
         }
         return cards;
       })

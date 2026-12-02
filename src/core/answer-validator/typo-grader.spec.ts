@@ -64,6 +64,23 @@ describe('typo-grader — accents & apostrophes', () => {
   });
 });
 
+describe('typo-grader — French elision (opt-in)', () => {
+  it('accepts a missing apostrophe as one typo', () => {
+    expect(gradeAgainst('cest', "c'est", { apostrophesOptional: true })).toBe('typo');
+    expect(gradeAnswer('cest', ["c'est"], { apostrophesOptional: true }).grade).toBe('typo');
+    expect(gradeAnswer('lecologie', ["l'écologie"], { apostrophesOptional: true }).matched).toBe("l'écologie");
+  });
+  it('accepts an apostrophe typed as a space', () => {
+    expect(gradeAgainst('c est', "c'est", { apostrophesOptional: true })).toBe('exact');
+  });
+  it('is off by default: a missing apostrophe is still a different word', () => {
+    expect(gradeAgainst('cest', "c'est")).toBe('wrong');
+  });
+  it('does not accept a missing word', () => {
+    expect(gradeAgainst('est', "c'est", { apostrophesOptional: true })).toBe('wrong');
+  });
+});
+
 describe('gradeAnswer — best across accepted answers', () => {
   it('prefers exact over typo', () => {
     expect(gradeAnswer('gath', ['cath', 'gath']).grade).toBe('exact');

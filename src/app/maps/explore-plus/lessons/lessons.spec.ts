@@ -1,6 +1,6 @@
 import {
-  BAND_SLOTS, LESSONS, keyIndex, lessonAtLevel, lessonDeckGroups, lessonPhrases, lessonWriteItems,
-  levelOfLesson, lessonMatchEnglishLeft, sentenceTokens, toPhrase,
+  BAND_SLOTS, LESSONS, keyIndex, lessonAtLevel, lessonDeckGroups, lessonPhrases, lessonWordAnswers,
+  lessonWriteItems, levelOfLesson, lessonMatchEnglishLeft, sentenceTokens, toPhrase,
 } from './lessons';
 import { BANDS } from './lesson-types';
 import {
@@ -45,7 +45,9 @@ describe('Explore+ lessons content', () => {
   it('gives every lesson enough words and sentences for all the games', () => {
     for (const l of LESSONS) {
       expect(l.words.length, l.id).toBeGreaterThanOrEqual(10);   // Match boards, Quiz options
-      expect(l.sentences.length, l.id).toBeGreaterThanOrEqual(8); // Builder (5), Mix, Write
+      // A deep bank keeps practice rounds from repeating the same items. Keep it
+      // at 20 so a full 8-game cycle plus replay does not exhaust the lesson.
+      expect(l.sentences.length, l.id).toBeGreaterThanOrEqual(20);
       expect(l.goal && l.grammar && l.icon, l.id).toBeTruthy();
     }
   });
@@ -91,6 +93,29 @@ describe('Explore+ lessons content', () => {
   it('keeps the full 40-sentence family bank in My family (a1-02)', () => {
     const family = LESSONS.find(l => l.id === 'a1-02');
     expect(family?.sentences.length).toBeGreaterThanOrEqual(40);
+  });
+
+  it('carries accepted French alternatives and their context notes into the deck', () => {
+    const helloLevel = levelOfLesson('pa1-01');
+    const hello = lessonDeckGroups()[helloLevel - 1].words.find(w => w.fr === 'bonjour');
+    // "hello" accepts the taught form plus the informal/familiar greetings.
+    expect(hello?.accepted).toEqual(expect.arrayContaining(['salut', 'coucou']));
+    expect(hello?.notes?.['salut']).toMatch(/informal/i);
+    expect(hello?.notes?.['coucou']).toMatch(/informal|friend/i);
+
+    // An accepted alternative is never the taught form repeated, and always
+    // carries an explanation, so a valid-but-less-appropriate answer can be
+    // explained instead of marked wrong.
+    for (const l of LESSONS) {
+      for (const w of l.words) {
+        const { accepted, notes } = lessonWordAnswers(w);
+        for (const form of accepted) {
+          expect(form.trim(), `${l.id} ${w.fr}`).toBeTruthy();
+          expect(form, `${l.id} ${w.fr}`).not.toContain("'");
+          expect(notes[form]?.length ?? 0, `${l.id} ${w.fr} → ${form}`).toBeGreaterThan(10);
+        }
+      }
+    }
   });
 
   it('uses unique sentences across the course', () => {

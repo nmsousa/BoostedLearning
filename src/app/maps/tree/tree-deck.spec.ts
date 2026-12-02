@@ -78,6 +78,26 @@ describe('Tree synthetic deck level mapping', () => {
     expect(cards.find(c => c.text === 'je suis')!.audioUrl).toBeUndefined();
   });
 
+  it('accepts authored alternatives for a prompt and keeps their notes', () => {
+    const deckId = svc.registerTreeDeck('fr', [
+      { skill: 'Hello', words: [
+        {
+          fr: 'bonjour', en: 'hello',
+          accepted: ['salut', 'coucou'],
+          notes: { salut: 'Correct, but informal.', coucou: 'Correct, but very informal.' },
+        },
+        { fr: 'merci', en: 'thank you' },
+      ] },
+    ], 'tree-v2');
+
+    // The taught form is shown first and the alternatives are accepted too.
+    for (const card of [svc.getDedupedCards(deckId)[0], svc.getLevelCards(deckId, 1)[0]]) {
+      expect(card.text).toBe('bonjour');
+      expect(card.acceptedForms).toEqual(['bonjour', 'salut', 'coucou']);
+      expect(card.acceptedNotes?.['salut']).toMatch(/informal/);
+    }
+  });
+
   it('shows the authored English, never the course deck\'s curated overrides', () => {
     const deckId = svc.registerTreeDeck('fr', [{ skill: 'Core 3', words: [{ fr: 'ma', en: 'my (f.)' }] }], 'tree-v2');
     expect(svc.bestTranslation(svc.getLevelCards(deckId, 1)[0])).toBe('my (f.)');

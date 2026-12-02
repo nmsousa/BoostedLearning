@@ -10,6 +10,8 @@
  * as authored, because there the note IS the meaning.
  */
 
+import { withoutRegister } from './register';
+
 export type Gender = 'm' | 'f';
 
 const NOTE_RE = /\s*\((m|f)\.\)\s*$/;
@@ -31,7 +33,8 @@ export function genderOf(fr: string, en = ''): Gender | null {
   if (!art) return null;
   if (art === 'le' || art === 'un') return 'm';
   if (art === 'la' || art === 'une') return 'f';
-  const note = NOTE_RE.exec(en);
+  // The gender note may be followed by other brackets ("hotel (m.) (formal)").
+  const note = /(?:\(\s*(m|f)\s*\.\))/i.exec(en);
   return note ? (note[1] as Gender) : null;
 }
 
@@ -41,9 +44,11 @@ export function genderOf(fr: string, en = ''): Gender | null {
  * ("un café", "coffee") → "a coffee". Anything else is returned unchanged.
  */
 export function englishWithArticle(fr: string, en: string): string {
+  // Register is a badge, not part of the gloss ("le métro", "metro (formal)").
+  const gloss = withoutRegister(en);
   const art = frenchArticle(fr);
-  if (!art) return en;
-  const bare = en.replace(NOTE_RE, '').trim();
+  if (!art) return gloss;
+  const bare = gloss.replace(NOTE_RE, '').trim();
   if (/^(the|a|an|some)\s/i.test(bare)) return bare;
   if (art === 'un' || art === 'une') return `${/^[aeiou]/i.test(bare) ? 'an' : 'a'} ${bare}`;
   if (art === 'des') return `some ${bare}`;

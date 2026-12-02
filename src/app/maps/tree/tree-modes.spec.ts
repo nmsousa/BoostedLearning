@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { convertToParamMap } from '@angular/router';
 import {
-  TREE_MODES, REQUIRED_GAMES, GAME_COUNT, isGameMode, tierProgress, modeStates, isModePassed, type TreeModeDef,
+  TREE_MODES, REQUIRED_GAMES, GAME_COUNT, isGameMode, tierProgress, modeStates, isModePassed,
+  modeMinutes, type TreeModeDef,
 } from './tree-modes';
 import { journeyBackUrl, tierDetailUrl, tierOriginUrl } from '../journey/journey-back';
 import { topicLevelsUpTo, themeLevelOf } from './tree-curriculum';
@@ -129,5 +130,17 @@ describe('isModePassed (an activity stays completed once you earn a star)', () =
   it('is not passed with no stars and a low score, or no record at all', () => {
     expect(isModePassed({ bestStars: 0, bestScore: 40 })).toBe(false);
     expect(isModePassed(undefined)).toBe(false);
+  });
+});
+
+describe('modeMinutes (time estimates on the level page)', () => {
+  it('gives every activity a positive, sane estimate', () => {
+    for (const m of TREE_MODES) {
+      expect(modeMinutes(m.id), m.id).toBeGreaterThanOrEqual(1);
+      expect(modeMinutes(m.id), m.id).toBeLessThanOrEqual(10);
+    }
+  });
+  it('falls back for an unknown mode id instead of returning NaN', () => {
+    expect(modeMinutes('nope')).toBe(3);
   });
 });

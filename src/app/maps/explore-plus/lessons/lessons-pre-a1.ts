@@ -2,11 +2,12 @@
  * Explore+ — Pre-A1 (absolute beginner).
  * All vocabulary is introduced here before it is reused in A1.
  */
-import { type Lesson, type LessonWord, s } from './lesson-types';
+import { type AcceptedFrench, type Lesson, type LessonWord, s } from './lesson-types';
 
-type WordRow = [fr: string, en: string, note?: string, icon?: string];
-const words = (rows: WordRow[]): LessonWord[] => rows.map(([fr, en, note, icon]) => ({
+type WordRow = [fr: string, en: string, note?: string, icon?: string, accepted?: AcceptedFrench[]];
+const words = (rows: WordRow[]): LessonWord[] => rows.map(([fr, en, note, icon, accepted]) => ({
   fr, en, ...(note ? { note } : {}), ...(icon ? { icon } : {}),
+  ...(accepted?.length ? { acceptedFr: accepted } : {}),
 }));
 
 export const LESSONS_PRE_A1: Lesson[] = [
@@ -21,17 +22,27 @@ export const LESSONS_PRE_A1: Lesson[] = [
     prerequisites: [],
     learningObjectives: ['Recognise and use common greetings', 'Thank someone and respond to thanks', 'Choose a polite or informal greeting'],
     words: words([
-      ['bonjour', 'hello / good morning', 'The usual greeting during the day.', '👋'],
-      ['salut', 'hi / bye (informal)', 'Use with friends, family and people you know well.', '🙋'],
+      ['bonjour', 'hello / good morning', 'The usual greeting during the day.', '👋', [
+        { fr: 'salut', register: 'informal', note: 'Correct — but « salut » is informal. Use « bonjour » with strangers, in shops and in formal situations.' },
+        { fr: 'coucou', register: 'familiar', note: 'Correct — but « coucou » is very informal and friendly. Best with close friends and family, never in formal situations.' },
+      ]],
+      ['salut', 'hi / bye (informal)', 'Use with friends, family and people you know well.', '🙋', [
+        { fr: 'bonjour', register: 'neutral', note: 'Correct and safe — « bonjour » is neutral and polite; « salut » is the informal choice.' },
+        { fr: 'coucou', register: 'familiar', note: 'Correct — « coucou » is even more familiar, for people you are close to.' },
+      ]],
       ['bonsoir', 'good evening', 'A greeting used in the evening.', '🌙'],
       ['bonne journée', 'have a good day', 'A friendly farewell, not usually the first greeting.'],
       ['bonne soirée', 'have a good evening', 'A farewell wishing someone a pleasant evening.'],
       ['bonne nuit', 'good night', 'Usually said when someone is going to bed.'],
-      ['au revoir', 'goodbye', 'A standard polite farewell.', '🚶'],
+      ['au revoir', 'goodbye', 'A standard polite farewell.', '🚶', [
+        { fr: 'salut', register: 'informal', note: 'Correct — « salut » also means “bye”. It is informal; « au revoir » is the neutral and polite choice.' },
+      ]],
       ['à bientôt', 'see you soon', 'A farewell when you expect to meet again.'],
       ['merci', 'thank you', 'Merci beaucoup means “thank you very much”.', '🙏'],
       ['de rien', 'you’re welcome', 'A common informal response to merci.'],
-      ['s’il vous plaît', 'please (formal)', 'With tu: s’il te plaît.', '🤲'],
+      ['s’il vous plaît', 'please (formal)', 'With tu: s’il te plaît.', '🤲', [
+        { fr: 's’il te plaît', register: 'informal', note: 'Correct with « tu » — « s’il te plaît » is the informal form; use « s’il vous plaît » with strangers or several people.' },
+      ]],
       ['oui', 'yes', ''],
       ['non', 'no', ''],
       ['ça va', 'how are you? / I’m okay', 'The intonation and context show whether it is a question or an answer.', '🙂'],

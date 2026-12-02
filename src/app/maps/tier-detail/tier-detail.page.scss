@@ -2,7 +2,7 @@
 // overriding it pushes the pinned footer below the screen.
 :host {
   --td-text: #eef1ff;
-  --td-muted: #9aa0d4;
+  --td-muted: #aeb4e6;
   --td-glass: rgba(255, 255, 255, 0.05);
   --td-glass-line: rgba(255, 255, 255, 0.1);
   --td-green: #2dd36f;
@@ -10,80 +10,71 @@
 
 // Solid header (the top colour of the page gradient) so the previous page's
 // header never shows through during the transition.
-.td-header ion-toolbar { --background: #1a1346; --border-width: 0; }
+.td-header ion-toolbar { --background: #1a1346; --border-width: 0; padding-top: env(safe-area-inset-top); }
 .td-head { display: flex; align-items: center; gap: 8px; padding: 4px 8px; }
 .td-back {
-  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
   background: transparent; border: none; color: var(--td-text); font-size: 22px; cursor: pointer;
 }
-.td-title { flex: 1 1 auto; margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--td-text); }
-.td-head-spacer { width: 40px; flex: 0 0 auto; }
+// Navigation context ("Explore+"), not the lesson title: that is in the hero.
+.td-title { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.02em; color: var(--td-text); opacity: 0.9; }
+.td-head-spacer { width: 44px; flex: 0 0 auto; }
 /* Explore+ lessons: the words toggle sits in the header's top-right corner. */
 .td-words-head {
-  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto;
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto;
   background: var(--td-glass); border: 1px solid var(--td-glass-line); color: var(--td-text); font-size: 20px; cursor: pointer;
-  &.open { border-color: hsla(265, 70%, 70%, 0.4); }
-}
+  }
 
 .td-content { --background: linear-gradient(180deg, #1a1346, #0b0a24); color: var(--td-text); }
 .td-loading { display: grid; place-items: center; min-height: 60vh; }
-.td-body { padding: 8px 14px calc(120px + var(--ion-safe-area-bottom, 0px)); animation: td-slide 0.2s ease; }
+.td-body { padding: 8px 14px calc(112px + var(--ion-safe-area-bottom, 0px)); animation: td-slide 0.2s ease; }
 @keyframes td-slide { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 :host-context(.reduced-motion) .td-body { animation: none; }
 
 // ── Hero ─────────────────────────────────────────────────────────────────────
 .td-hero {
-  display: flex; align-items: center; gap: 14px; padding: 18px 16px; border-radius: 18px; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 18px; margin-bottom: 14px;
   // A plain title card: it is not clickable, so no outline (outlines mean "tap me" / "next").
   background: var(--td-glass);
   &.core { background: linear-gradient(145deg, #6a4fd0, #4a2fa0); }
 }
 .td-hero-emoji {
-  flex: 0 0 auto; width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center;
-  font-size: 28px; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.3);
+  flex: 0 0 auto; width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center;
+  font-size: 27px; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.3);
 }
 .td-hero.core .td-hero-emoji { border-radius: 50%; }
-.td-hero-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.td-hero-title { font-size: 1.3rem; font-weight: 800; color: #fff; }
-.td-hero-sub { font-size: 0.8rem; color: rgba(255, 255, 255, 0.8); font-weight: 600; }
+.td-hero-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.td-hero-title { font-size: 1.25rem; font-weight: 800; line-height: 1.25; color: #fff; overflow-wrap: anywhere; }
+.td-hero-sub {
+  font-size: 0.78rem; color: rgba(255, 255, 255, 0.92); font-weight: 700;
+  padding: 2px 9px; border-radius: 999px; background: rgba(0, 0, 0, 0.22);
+}
 .td-hero-check { flex: 0 0 auto; font-size: 26px; color: #8cf0bb; }
 
-// Explore+ lesson goal + grammar idea, under the hero.
-.td-goal { margin: -4px 2px 14px; }
-.td-preview { margin: 0 2px 8px; font-size: 0.84rem; color: #c9cdff; line-height: 1.35; }
-.td-goal-text { margin: 0 0 6px; font-size: 0.95rem; font-weight: 600; color: #eef1ff; line-height: 1.35; }
-.td-grammar {
-  display: flex; gap: 8px; align-items: flex-start; margin: 0;
-  font-size: 0.82rem; color: #c9cdff; line-height: 1.35;
-  ion-icon { flex: 0 0 auto; font-size: 17px; color: #ffd76a; margin-top: 1px; }
+// Objective ("You'll be able to…") + chips previewing the target words.
+.td-goal { margin: 0 2px 12px; }
+.td-objective { margin: 0; font-size: 0.95rem; line-height: 1.4; color: #eef1ff; }
+.td-objective-label { display: block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: #b9c0ff; margin-bottom: 3px; }
+.td-objective-text { font-weight: 600; }
+
+// Grammar: a single, quiet button; the rule opens in a sheet.
+.td-grammar-btn {
+ display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; margin: 0 0 12px;
+ border-radius: 14px; background: var(--td-glass); border: 1px solid var(--td-glass-line);
+ color: var(--td-text); font-size: 0.88rem; font-weight: 700; cursor: pointer; text-align: left;
+ > ion-icon:first-child { flex: 0 0 auto; font-size: 18px; color: #ffd76a; }
+ .td-grammar-btn-label { flex: 1 1 auto; }
+ .td-grammar-btn-open { flex: 0 0 auto; font-size: 0.8rem; font-weight: 600; color: var(--td-muted); }
+ .td-grammar-chevron { flex: 0 0 auto; font-size: 16px; color: var(--td-muted); }
+ &:active { transform: scale(0.995); }
 }
 
 // ── Level switcher ───────────────────────────────────────────────────────────
 .td-tiers { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
 .td-tier {
-  padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 0.82rem; font-weight: 700;
+  min-width: 44px; min-height: 34px; padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 0.82rem; font-weight: 700;
   background: var(--td-glass); border: 1px solid var(--td-glass-line); color: var(--td-muted);
   &.active { color: #fff; border-color: #8ea2ff; background: rgba(106, 92, 255, 0.28); }
-}
-
-// ── Words toggle ─────────────────────────────────────────────────────────────
-.td-words-toggle {
-  display: flex; align-items: center; gap: 8px; width: 100%;
-  padding: 10px 12px; margin-bottom: 10px; border-radius: 12px; cursor: pointer;
-  background: var(--td-glass); border: 1px solid var(--td-glass-line);
-  color: var(--td-text); font-size: 0.85rem; font-weight: 600;
-  > ion-icon:first-child { flex: 0 0 auto; font-size: 17px; color: var(--td-muted); }
-  span { flex: 1 1 auto; text-align: left; }
-  .td-words-caret { flex: 0 0 auto; font-size: 16px; color: var(--td-muted); }
-  &.open { border-color: hsla(265, 70%, 70%, 0.4); }
-}
-.td-words { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; animation: td-slide 0.2s ease; }
-:host-context(.reduced-motion) .td-words { animation: none; }
-.td-word {
-  display: inline-flex; flex-direction: column; gap: 1px; padding: 5px 9px; border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
-  .w-fr { font-weight: 700; font-size: 0.85rem; }
-  .w-en { font-size: 0.7rem; color: var(--td-muted); }
 }
 
 // ── Sections ─────────────────────────────────────────────────────────────────
@@ -91,63 +82,71 @@
   margin: 16px 2px 8px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--td-muted);
 }
-.td-section-row { display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  .td-section { margin-bottom: 4px; } }
-// "3/5" counter next to the Games heading.
-.td-count {
-  flex: 0 0 auto; margin-top: 12px; padding: 2px 10px; border-radius: 999px;
-  font-size: 0.78rem; font-weight: 800; color: #c9cdff;
-  background: rgba(255, 255, 255, 0.08); border: 1px solid var(--td-glass-line);
-  &.full { color: #0b2a1a; background: var(--td-green); border-color: var(--td-green); }
+.td-section-row {
+ display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 16px 2px 8px;
+ .td-section { margin: 0; }
 }
-.td-hint { margin: 0 2px 8px; font-size: 0.82rem; color: var(--td-muted); line-height: 1.35; }
-.td-bar { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin: 0 2px 8px;
-  span { display: block; height: 100%; border-radius: 4px; background: var(--td-green); transition: width 0.3s ease; } }
-.td-group { margin: 12px 2px 6px; font-size: 0.78rem; font-weight: 700; color: var(--td-muted); }
+// "4 / 6" required-games counter, on the heading row and clear of the bar.
+.td-count {
+ flex: 0 0 auto; padding: 3px 10px; border-radius: 999px;
+ font-size: 0.8rem; font-weight: 800; color: #dfe3ff;
+ background: rgba(255, 255, 255, 0.08); border: 1px solid var(--td-glass-line);
+ &.full { color: #0b2a1a; background: var(--td-green); border-color: var(--td-green); }
+}
+.td-hint { margin: 0 2px 10px; font-size: 0.84rem; color: #b9bfe8; line-height: 1.4; }
+.td-bar { height: 5px; border-radius: 5px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin: 0 2px 10px;
+  span { display: block; height: 100%; border-radius: 5px; background: var(--td-green); transition: width 0.3s ease; } }
+.td-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 16px 2px 2px; }
+.td-group { margin: 0; font-size: 0.8rem; font-weight: 800; color: #dfe3ff; }
+.td-group-meta { flex: 0 0 auto; font-size: 0.72rem; font-weight: 700; color: var(--td-muted); }
 
 // ── Activity rows ────────────────────────────────────────────────────────────
 .td-mode-list { display: flex; flex-direction: column; gap: 8px; margin: 0 0 6px; }
 .td-mode {
   display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
-  min-height: 56px; padding: 14px; border-radius: 14px; cursor: pointer; color: var(--td-text);
-  background: var(--td-glass); border: 1px solid var(--td-glass-line); font-weight: 600;
-  .td-mode-ic { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
-    background: rgba(255, 255, 255, 0.08); ion-icon { font-size: 19px; } }
-  .td-mode-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-  .td-mode-label { font-size: 0.95rem; }
-  .td-mode-desc { font-size: 0.8rem; font-weight: 500; line-height: 1.3; color: #b9bfe8; }
-  .td-mode-state { font-size: 0.68rem; font-weight: 700; line-height: 1.3; text-transform: uppercase; letter-spacing: 0.04em; color: var(--td-muted); }
+  min-height: 60px; padding: 12px 14px; border-radius: 14px; cursor: pointer; color: var(--td-text);
+  // One surface, no heavy per-card borders: spacing does the separating.
+  background: var(--td-glass); border: 1px solid transparent; font-weight: 600;
+  .td-mode-ic {
+    flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+    background: rgba(255, 255, 255, 0.07); color: #d5d9ff;
+    ion-icon { font-size: 20px; }
+  }
+  .td-mode-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .td-mode-label { font-size: 0.96rem; line-height: 1.25; }
+  .td-mode-desc { font-size: 0.84rem; font-weight: 500; line-height: 1.35; color: #c6cbf0; }
+  .td-mode-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; margin-top: 1px; }
+  .td-mode-state { font-size: 0.72rem; font-weight: 800; line-height: 1.3; text-transform: uppercase; letter-spacing: 0.04em; color: #b9bfe8; }
+  .td-mode-time { font-size: 0.72rem; font-weight: 600; color: #a9b0e0; }
   .td-mode-tick { flex: 0 0 auto; font-size: 22px; color: var(--td-green); }
   .td-mode-go { flex: 0 0 auto; font-size: 20px; color: #8ea2ff; }
   .td-mode-lock { flex: 0 0 auto; font-size: 16px; color: var(--td-muted); }
   .td-tag {
-    flex: 0 0 auto; padding: 1px 8px; border-radius: 999px; font-size: 0.66rem; font-weight: 700;
+    flex: 0 0 auto; padding: 1px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 700;
     color: var(--td-muted); border: 1px solid var(--td-glass-line);
   }
-  // Icon colours match the home page cards (write / match / quiz / builder).
-  .td-mode-ic {
-    &.accent-write   { color: var(--ion-color-secondary); }
-    &.accent-match         { color: var(--mode-match); }
-    &.accent-match-audio   { color: var(--mode-match-audio); }
-    &.accent-quiz          { color: var(--ion-color-success); }
-    &.accent-builder       { color: var(--mode-builder); }
-    &.accent-builder-plus  { color: var(--mode-builder-plus); }
-    &.accent-blanks        { color: var(--ion-color-danger); }
-  }
-  &.state-done { border-color: rgba(45, 211, 111, 0.4); .td-mode-ic { color: var(--td-green); } }
+  &.state-done .td-mode-ic { color: var(--td-green); background: rgba(45, 211, 111, 0.14); }
+  &.state-done .td-mode-state { color: #8cf0bb; }
   // Every unlocked, not-yet-passed activity is playable; only the NEXT one
-  // (what Continue plays) gets the highlight.
-  &.state-active.next { border-color: var(--next-hl, #a9b6ff); box-shadow: 0 0 0 1px var(--next-hl, #a9b6ff); }
-  &.state-locked { opacity: 0.45; cursor: default; }
+  // (what Continue plays) gets the outline + "Recommended" label.
+  &.state-active.next {
+    border-color: var(--next-hl, #a9b6ff); box-shadow: 0 0 0 1px var(--next-hl, #a9b6ff);
+    background: rgba(142, 162, 255, 0.12);
+    .td-mode-state { color: #cfd7ff; }
+  }
+  &.state-locked { opacity: 0.5; cursor: default; }
+  &:active:not([disabled]) { transform: scale(0.995); }
 }
 
+.td-earlier,
 .td-review {
   display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
-  padding: 12px; border-radius: 14px; cursor: pointer; margin-top: 14px;
+  padding: 12px; border-radius: 14px; cursor: pointer; margin-top: 12px;
   background: transparent; border: 1px dashed var(--td-glass-line); color: var(--td-muted);
   font-size: 0.9rem; font-weight: 600;
   ion-icon { font-size: 18px; }
 }
+.td-earlier { margin-top: 14px; }
 
 // ── Pinned Continue footer ───────────────────────────────────────────────────
 .td-footer {
@@ -157,9 +156,17 @@
     max-width: 480px; margin: 0 auto;
     padding: 8px 14px calc(10px + var(--ion-safe-area-bottom, 0px));
   }
-  .td-cta { --border-radius: 14px; font-weight: 700; min-height: 52px; }
-}
-.td-footer-spacer { height: 96px; }
+  .td-cta { --border-radius: 14px; font-weight: 700; min-height: 52px; }}
+.td-footer-spacer { height: 104px; }
 
 // Keep the scroll track unobtrusive.
 .td-content::part(scroll) { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.15) transparent; }
+
+// Short viewports: tighten the hero so the games list stays reachable.
+@media (max-height: 680px) {
+  .td-hero { padding: 12px; margin-bottom: 10px; }
+  .td-hero-emoji { width: 44px; height: 44px; font-size: 23px; }
+  .td-hero-title { font-size: 1.1rem; }
+  .td-objective { font-size: 0.9rem; }
+  .td-body { padding-top: 4px; }
+}

@@ -65,6 +65,17 @@ export function isGameMode(m: { id: string }): boolean { return m.id !== 'learn'
 /** Number of game modes available per level (8 today). */
 export const GAME_COUNT = TREE_MODES.filter(isGameMode).length;
 
+/** Rough time a mode takes, for the "~4 min left" estimates on the level page. */
+export const MODE_MINUTES: Record<TreeModeDef['id'], number> = {
+  learn: 3, flip: 2, quiz: 2, write: 3, match: 2, 'match-audio': 3,
+  builder: 3, 'builder-plus': 3, blanks: 3, mix: 4,
+};
+
+/** Estimated minutes for a mode id (unknown ids fall back to 3). */
+export function modeMinutes(id: string): number {
+  return MODE_MINUTES[id as TreeModeDef['id']] ?? 3;
+}
+
 export type ModeState = 'done' | 'active' | 'locked';
 
 /** A level's progress under the completion rule. */

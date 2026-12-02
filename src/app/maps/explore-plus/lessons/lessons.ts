@@ -49,13 +49,42 @@ export function levelOfLesson(id: string): number {
   return b * BAND_SLOTS + lessonsOfBand(lesson.band).indexOf(lesson) + 1;
 }
 
+/** A word as the lesson deck receives it, with every accepted French form. */
+export interface LessonDeckWord {
+  fr: string;
+  en: string;
+  /** Other valid French answers (spelling variants + `acceptedFr` entries). */
+  accepted?: string[];
+  /** Learner-facing note per accepted form, so a valid alternative can be explained. */
+  notes?: Record<string, string>;
+}
+
+/** Accepted alternatives of a lesson word, plus their notes. */
+export function lessonWordAnswers(w: LessonWord): { accepted: string[]; notes: Record<string, string> } {
+  const accepted = [...new Set([...(w.variants ?? []), ...(w.acceptedFr ?? []).map(a => a.fr)])]
+    .filter(f => f.trim() && f.trim().toLowerCase() !== w.fr.trim().toLowerCase());
+  const notes: Record<string, string> = {};
+  for (const alt of w.acceptedFr ?? []) if (alt.note) notes[alt.fr] = alt.note;
+  return { accepted, notes };
+}
+
 /** The deck groups to register: one per slot, in level order. */
-export function lessonDeckGroups(): { skill: string; words: { fr: string; en: string }[] }[] {
+export function lessonDeckGroups(): { skill: string; words: LessonDeckWord[] }[] {
   return Array.from({ length: BANDS.length * BAND_SLOTS }, (_v, i) => {
     const lesson = lessonAtLevel(i + 1);
-    return lesson
-      ? { skill: lesson.title, words: lesson.words.map(w => ({ fr: w.fr, en: w.en })) }
-      : { skill: `— ${i + 1}`, words: [{ fr: '—', en: '—' }] };
+    if (!lesson) return { skill: `— ${i + 1}`, words: [{ fr: '—', en: '—' }] };
+    return {
+      skill: lesson.title,
+      words: lesson.words.map(w => {
+        const { accepted, notes } = lessonWordAnswers(w);
+        return {
+          fr: w.fr,
+          en: w.en,
+          ...(accepted.length ? { accepted } : {}),
+          ...(Object.keys(notes).length ? { notes } : {}),
+        };
+      }),
+    };
   });
 }
 

@@ -42,6 +42,8 @@ interface StudyCard {
    * shown when the answer is revealed. Includes this card's own word.
    */
   acceptedForms: string[];
+  /** Notes for accepted alternatives, keyed by form (e.g. "salut" → informal). */
+  acceptedNotes?: Record<string, string>;
 }
 
 @Component({
@@ -123,6 +125,11 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
   /** True while the session is being prepared (DB load). */
   isLoading = true;
   feedbackResult: FeedbackResult = 'incorrect';
+  /**
+   * Explanation shown when a valid alternative (rather than the taught form)
+   * was accepted, e.g. "salut" for "hello": correct, but informal.
+   */
+  alternateNote = '';
   
   // Level info
   levelNumber = 0;
@@ -347,6 +354,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
         : (mixed && index % 5 === 0 ? 'target-to-en' : 'en-to-target')) as CardDirection,
       isRetry: false,
       acceptedForms: card.acceptedForms ?? [card.text],
+      ...(card.acceptedNotes ? { acceptedNotes: card.acceptedNotes } : {}),
     }));
   }
 
@@ -813,7 +821,26 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
       direction: this.currentStudyCard.direction,
       isRetry: true,
       acceptedForms: this.currentStudyCard.acceptedForms,
+      ...(this.currentStudyCard.acceptedNotes ? { acceptedNotes: this.currentStudyCard.acceptedNotes } : {}),
     });
+  }
+
+  /**
+   * Note to show when the learner answered with an accepted alternative rather
+   * than the form the lesson teaches (e.g. "salut" for "hello"). The answer is
+   * still correct; the note only explains the register/context, so a legitimate
+   * translation is never marked wrong for being less formal.
+   */
+  private noteForAcceptedAlternative(answer: string, validAnswers: string[]): string {
+    const notes = this.currentStudyCard?.acceptedNotes;
+    if (!notes || !answer) return '';
+    const primary = (validAnswers[0] ?? '').trim().toLowerCase();
+    const key = answer.trim().toLowerCase();
+    if (!key || key === primary) return '';
+    const direct = notes[answer];
+    if (direct) return direct;
+    const found = Object.entries(notes).find(([form]) => form.trim().toLowerCase() === key);
+    return found?.[1] ?? '';
   }
 
   /**
@@ -839,11 +866,16 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
     // only 'wrong' is a miss. Write has a free-text keyboard, so there is no
     // "can't edit the tile" trap — we never show the amber retry here; we just
     // accept with a note (accent/typo) or mark it wrong.
-    const { grade, matched } = gradeAnswer(this.submittedAnswer, validAnswers);
+    const { grade, matched } = gradeAnswer(this.submittedAnswer, validAnswers, {
+      // French elision ("c’est", "l’école"): a missing apostrophe is a
+      // spelling slip, not a different answer.
+      apostrophesOptional: this.deck?.languageCode === 'fr',
+    });
 
     if (grade !== 'wrong') {
       this.nearMiss = grade === 'accent' ? 'accent' : grade === 'typo' ? 'typo' : 'none';
       this.correctAnswer = matched || validAnswers[0];
+      this.alternateNote = this.noteForAcceptedAlternative(this.correctAnswer, validAnswers);
       this.feedbackResult = 'correct';
       // A perfect first-try answer (no hint, no typo/accent slip) earns the
       // "correct" stat; an accepted slip OR a hint counts as a mistake for
@@ -891,6 +923,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
     this.isRetryAttempt = true;
     this.userAnswer = '';
     this.nearMiss = 'none';
+    this.alternateNote = '';
     this.phase = 'question';
     // Only keep a hint if the user actually revealed one; otherwise clear it
     // so no empty "______" mask shows up unprompted.
@@ -913,6 +946,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
     this.submittedAnswer = '';
     this.isRetryAttempt = false;
     this.nearMiss = 'none';
+    this.alternateNote = '';
     this.hintRevealed = 0;
     this.hintText = '';
     this.usedHint = false;
