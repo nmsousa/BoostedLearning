@@ -23,13 +23,13 @@ const definitions: Record<string, Omit<GrammarPoint, 'lessonId' | 'band'>> = {
   },
   'polite-requests-fixed-expressions': {
     id: 'polite-requests-fixed-expressions', title: 'Polite expressions',
-    explanation: 'Learn s’il vous plaît as a polite fixed expression. With tu, say s’il te plaît. Merci and de rien form a common thank-you exchange.',
-    examples: ['Un café, s’il vous plaît.', 'Merci beaucoup. — De rien.'], prerequisites: ['greetings-and-register'],
+    explanation: 'S’il vous plaît means “please” and goes with vous: strangers, shop staff, several people. With tu it becomes s’il te plaît — the same word, following the person you are speaking to. Merci and de rien form a common thank-you exchange: merci beaucoup, then de rien.',
+    examples: ['Un café, s’il vous plaît.', 'Un café, s’il te plaît.', 'Merci beaucoup. — De rien.'], prerequisites: ['greetings-and-register'],
   },
   'subject-pronouns-je-tu-vous': {
-    id: 'subject-pronouns-je-tu-vous', title: 'Subject pronouns: je, tu, vous',
-    explanation: 'Je means I, tu is informal singular you, and vous is polite singular or plural you.',
-    examples: ['Je suis Léa.', 'Tu es Alex ?', 'Vous êtes monsieur Martin ?'], prerequisites: [],
+    id: 'subject-pronouns-je-tu-vous', title: 'You: tu or vous?',
+    explanation: 'French has two words for “you”. Use tu for one person you know well — friends, family, classmates, children. Use vous for one adult you do not know well, and for any group of people, however close. Strangers, shop assistants, teachers and older people get vous; when in doubt, start with vous and let the other person invite tu. Only one letter in the verb usually shows the difference: tu es / vous êtes, tu as / vous avez, tu parles / vous parlez. Je means I.',
+    examples: ['Je suis Léa.', 'Tu es Alex ?', 'Vous êtes monsieur Martin ?', 'Tu as faim ? — Vous avez faim, madame ?'], prerequisites: [],
   },
   'etre-present-singular': {
     id: 'etre-present-singular', title: 'Être in the present',
