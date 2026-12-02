@@ -32,6 +32,7 @@
     <!-- Explore+ lessons: what you'll be able to do + the grammar idea. -->
     <div class="td-goal" *ngIf="tierDef.goal">
       <p class="td-goal-text">{{ tierDef.goal }}</p>
+      <p class="td-preview" *ngIf="isLesson && previewWords">{{ 'tier.wordsPreview' | translate:{ words: previewWords } }}</p>
       <p class="td-grammar" *ngIf="tierDef.grammar">
         <ion-icon name="bulb-outline" aria-hidden="true"></ion-icon>
         <span>{{ tierDef.grammar }}</span>
@@ -72,19 +73,23 @@
       <h2 class="td-section">{{ 'tier.games' | translate }}</h2>
       <span class="td-count" [class.full]="tierDef.progress.gamesDone >= tierDef.progress.gamesRequired"
         [attr.aria-label]="tierDef.progress.gamesDone + ' / ' + tierDef.progress.gamesRequired">
-        {{ tierDef.progress.gamesDone > tierDef.progress.gamesRequired ? tierDef.progress.gamesRequired : tierDef.progress.gamesDone }}/{{ tierDef.progress.gamesRequired }}
+        {{ 'tier.requiredShort' | translate:{ done: (tierDef.progress.gamesDone > tierDef.progress.gamesRequired ? tierDef.progress.gamesRequired : tierDef.progress.gamesDone), need: tierDef.progress.gamesRequired } }}
       </span>
     </div>
+    <div class="td-bar" aria-hidden="true"><span [style.width.%]="gamesPct"></span></div>
     <p class="td-hint">
       <ng-container *ngIf="gamesLocked">{{ 'tier.gamesLocked' | translate:{ learn: ('journey.node.learn' | translate) } }}</ng-container>
       <ng-container *ngIf="!gamesLocked && !complete">{{ 'tier.gamesHint' | translate:{ need: tierDef.progress.gamesRequired, total: tierDef.progress.gamesTotal } }}</ng-container>
       <ng-container *ngIf="!gamesLocked && complete">{{ 'tier.gamesDone' | translate }}</ng-container>
     </p>
-    <div class="td-mode-list">
-      <ng-container *ngFor="let m of gameModes; trackBy: trackMode">
-        <ng-container *ngTemplateOutlet="modeRow; context: { $implicit: m }"></ng-container>
-      </ng-container>
-    </div>
+    <ng-container *ngFor="let g of gameGroups; trackBy: trackGroup">
+      <h3 class="td-group">{{ g.labelKey | translate }}</h3>
+      <div class="td-mode-list">
+        <ng-container *ngFor="let m of g.modes; trackBy: trackMode">
+          <ng-container *ngTemplateOutlet="modeRow; context: { $implicit: m }"></ng-container>
+        </ng-container>
+      </div>
+    </ng-container>
 
     <!-- Optional review: Flashcards. Never gates the level. -->
     <button type="button" class="td-review" (click)="review()">
@@ -106,6 +111,7 @@
       <span class="td-mode-desc">{{ (m.homeKey + '.desc') | translate }}</span>
       <span class="td-mode-state">{{ 'tree.unit.' + m.state | translate }}</span>
     </span>
+    <span class="td-tag td-tag-next" *ngIf="isNext(m)">{{ 'tier.next' | translate }}</span>
     <span class="td-tag" *ngIf="isOptional(m)">{{ 'tier.optional' | translate }}</span>
     <ion-icon *ngIf="m.state === 'done'" class="td-mode-tick" name="checkmark-circle" aria-hidden="true"></ion-icon>
     <ion-icon *ngIf="m.state === 'active'" class="td-mode-go" name="chevron-forward" aria-hidden="true"></ion-icon>
@@ -117,7 +123,7 @@
 <ion-footer *ngIf="!isLoading && node && tierDef" class="td-footer">
   <div class="td-footer-inner">
     <ion-button *ngIf="nextMode" expand="block" class="td-cta" (click)="continueNext()">
-      {{ (nextMode?.id === 'learn' ? 'tier.ctaStartLesson' : 'tier.ctaNextGame') | translate }}
+      {{ nextLabelKey | translate:{ game: (nextMode?.homeKey ?? '') | translate } }}
       <ion-icon name="chevron-forward" slot="end" aria-hidden="true"></ion-icon>
     </ion-button>
     <ion-button *ngIf="!nextMode" expand="block" color="success" class="td-cta" (click)="back()">

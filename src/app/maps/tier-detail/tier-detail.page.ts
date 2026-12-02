@@ -104,6 +104,25 @@ export class TierDetailPage implements OnInit, OnDestroy {
   get complete(): boolean { return !!this.tierDef?.progress.complete; }
   get learnMode(): TreeModeView | null { return this.tierDef?.modes.find(m => m.id === 'learn') ?? null; }
   get gameModes(): TreeModeView[] { return (this.tierDef?.modes ?? []).filter(m => m.id !== 'learn'); }
+  /** The games grouped by the skill they train, in display order. */
+  get gameGroups(): { key: string; labelKey: string; modes: TreeModeView[] }[] {
+    const groups = [
+      { key: 'recall', labelKey: 'tier.group.recall', ids: ['quiz', 'match', 'flip'] },
+      { key: 'listening', labelKey: 'tier.group.listening', ids: ['match-audio'] },
+      { key: 'production', labelKey: 'tier.group.production', ids: ['write', 'builder', 'builder-plus', 'blanks'] },
+      { key: 'mix', labelKey: 'tier.group.mix', ids: ['mix'] },
+    ];
+    const games = this.gameModes;
+    return groups
+      .map(g => ({ key: g.key, labelKey: g.labelKey, modes: games.filter(m => g.ids.includes(m.id)) }))
+      .filter(g => g.modes.length > 0);
+  }
+  /** Lesson hero preview: the first few French words of the level. */
+  get previewWords(): string {
+    return (this.tierDef?.words ?? []).slice(0, 4).map(w => w.fr).join(' · ');
+  }
+  /** Button label for the pinned Continue: Learn is 'Start lesson', games name themselves. */
+  get nextLabelKey(): string { return this.nextMode?.id === 'learn' ? 'tier.ctaStartLesson' : 'tier.ctaNextGame'; }
   /** What Continue plays: the first playable, not-passed activity (Learn first,
    *  then the games in order). None once the level is complete. */
   get nextMode(): TreeModeView | null {
@@ -231,5 +250,12 @@ export class TierDetailPage implements OnInit, OnDestroy {
   }
 
   trackMode(_i: number, m: { id: string }): string { return m.id; }
+  trackGroup(_i: number, g: { key: string }): string { return g.key; }
+  /** Games-progress bar fill, 0–100 (capped at the required count). */
+  get gamesPct(): number {
+    const p = this.tierDef?.progress;
+    if (!p || !p.gamesRequired) return 0;
+    return Math.min(100, (100 * p.gamesDone) / p.gamesRequired);
+  }
   trackTier(_i: number, t: number): number { return t; }
 }
