@@ -93,7 +93,7 @@ describe('LessonEngine', () => {
     expect(node.title).toBe(LESSONS[0].title);
     const [tier] = engine.tiersFor(node, 1);
     expect(tier.goal).toBe(LESSONS[0].goal);
-    expect(tier.label).toContain('Pre-A1');
+    expect(tier.label).toContain('A1');
     expect(tier.modes[0].state).toBe('active'); // Learn
     engine.launchMode(id, 1, 0);
     expect(nav.navigateForward).toHaveBeenCalledWith(['/practice/learn', 'lesson-fr'], expect.objectContaining({

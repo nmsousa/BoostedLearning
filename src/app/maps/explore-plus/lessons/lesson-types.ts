@@ -91,7 +91,9 @@ export interface BandDef {
 }
 
 export const BANDS: readonly BandDef[] = [
-  { id: 'pre-a1', cefr: 'Pre-A1', nameKey: 'xp.band.preA1', hue: 195 },
+  // Pre-A1 is shown as the first part of A1 (same label, hue and numbering);
+  // its id stays 'pre-a1' so saved progress and level slots are unchanged.
+  { id: 'pre-a1', cefr: 'A1', nameKey: 'xp.band.a1', hue: 262 },
   { id: 'a1', cefr: 'A1', nameKey: 'xp.band.a1', hue: 262 },
   { id: 'a2', cefr: 'A2', nameKey: 'xp.band.a2', hue: 22 },
   { id: 'b1', cefr: 'B1', nameKey: 'xp.band.b1', hue: 150 },

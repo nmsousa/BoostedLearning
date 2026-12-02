@@ -104,7 +104,7 @@ export class ExplorePlusPage implements OnInit, OnDestroy {
   get focusedCard(): LessonCard | null { return this.cards[this.focused] ?? null; }
   /** Very first visit: offer the initial placement test (only then). */
   get showIntro(): boolean { return !this.engine.startChosen && !this.engine.anyProgress; }
-  bandLessonCount(band: LessonBand): number { return LESSONS.filter(l => l.band === band).length; }
+  bandLessonCount(band: LessonBand): number { const cefr = bandOf(band).cefr; return LESSONS.filter(l => bandOf(l.band).cefr === cefr).length; }
 
   t(key: string, params?: Record<string, string | number>): string { return this.i18n.t(key, params); }
   bandLabel(b: BandDef | null | undefined): string { return b ? `${b.cefr} · ${this.t(b.nameKey)}` : ''; }
@@ -138,9 +138,12 @@ export class ExplorePlusPage implements OnInit, OnDestroy {
   private async load(initialScroll: boolean): Promise<void> {
     await this.engine.load();
     this.cards = this.engine.cards();
+    // One chip per CEFR label (Pre-A1 is folded into A1).
+    const seen = new Set<string>();
     this.chips = BANDS
+      .filter(band => !seen.has(band.cefr) && seen.add(band.cefr))
       .map(band => {
-        const own = this.cards.filter(c => c.band.id === band.id);
+        const own = this.cards.filter(c => c.band.cefr === band.cefr);
         return { band, first: own[0]?.index ?? -1, done: own.filter(c => c.state === 'done').length, total: own.length };
       })
       .filter(c => c.total > 0);
@@ -151,11 +154,21 @@ export class ExplorePlusPage implements OnInit, OnDestroy {
 
   // ── Carousel ────────────────────────────────────────────────────────────────
   private scrollRaf = 0;
+  /** Target scrollLeft of a smooth programmatic scroll still in flight (null = none). */
+  private smoothTarget: number | null = null;
+  private smoothTimer = 0;
 
   onTrackScroll(): void {
     if (this.scrollRaf) return;
     this.scrollRaf = requestAnimationFrame(() => {
       this.scrollRaf = 0;
+      // While a smooth scroll animates towards its target, the intermediate
+      // positions must not move the header (it would flicker through bands).
+      const track = this.trackRef?.nativeElement;
+      if (this.smoothTarget !== null && track) {
+        if (Math.abs(track.scrollLeft - this.smoothTarget) > 2) return;
+        this.endSmoothScroll();
+      }
       const i = this.indexAtCentre();
       if (i !== this.focused) { this.focused = i; this.cdr.detectChanges(); }
     });
@@ -184,8 +197,20 @@ export class ExplorePlusPage implements OnInit, OnDestroy {
       const track = this.trackRef?.nativeElement;
       const step = this.cardStep();
       if (!track || !step) return;
-      track.scrollTo({ left: this.focused * step, behavior: smooth ? 'smooth' : 'auto' });
+      const left = this.focused * step;
+      if (smooth) {
+        this.endSmoothScroll();
+        this.smoothTarget = left;
+        // Fallback in case the scroll never reaches the target (e.g. already there).
+        this.smoothTimer = window.setTimeout(() => this.endSmoothScroll(), 1000);
+      }
+      track.scrollTo({ left, behavior: smooth ? 'smooth' : 'auto' });
     }, smooth ? 60 : 0);
+  }
+
+  private endSmoothScroll(): void {
+    this.smoothTarget = null;
+    if (this.smoothTimer) { clearTimeout(this.smoothTimer); this.smoothTimer = 0; }
   }
 
   jumpToBand(chip: BandChip): void {

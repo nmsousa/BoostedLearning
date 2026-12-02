@@ -86,3 +86,6 @@ src/build-info.ts
 .tmp-preview/
 # Local compiled verification scratch (never committed)
 .tmp-verify/
+
+# Git worktrees used for parallel branches
+/.worktrees/

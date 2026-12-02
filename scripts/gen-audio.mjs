@@ -23,8 +23,10 @@
  *   node scripts/gen-audio.mjs --dry-run         # list what WOULD be generated
  *   node scripts/gen-audio.mjs --placement       # only the Explore+ test listening items
  *   node scripts/gen-audio.mjs --replace-duolingo  # re-make the borrowed
- *                                                  # Duolingo clips with OUR TTS
- *                                                  # voice, for one uniform voice
+ *                                                  # Duolingo clips with a random
+ *                                                  # TTS voice (female or male)
+ *   node scripts/gen-audio.mjs --mix-voices      # re-voice TTS clips still on
+ *                                                  # the old single voice
  *
  * Output:
  *   src/assets/audio/fr/<key>.mp3
@@ -42,6 +44,7 @@ import './load-env.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { build } from 'esbuild';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(fileURLToPath(import.meta.url), '..', '..');
@@ -55,7 +58,19 @@ const LANG = 'fr-FR';
 // short isolated words (le/un/je/à/y → near-silent), which this app has a lot
 // of. Neural2 is reliable on 1–2 letter words and supports SSML (for a future
 // "slow" version). Override via GOOGLE_TTS_VOICE if ever needed.
-const VOICE = process.env.GOOGLE_TTS_VOICE || 'fr-FR-Neural2-A';
+// Clips get a random voice from this pool so the app is not always one gender.
+// Set GOOGLE_TTS_VOICE to force a single voice.
+const VOICES_FEMALE = ['fr-FR-Neural2-A', 'fr-FR-Neural2-C', 'fr-FR-Neural2-E'];
+const VOICES_MALE = ['fr-FR-Neural2-B', 'fr-FR-Neural2-D'];
+const VOICE_POOL = process.env.GOOGLE_TTS_VOICE
+  ? [process.env.GOOGLE_TTS_VOICE]
+  : [...VOICES_FEMALE, ...VOICES_MALE];
+/** The single voice used by earlier runs (before voices were mixed). */
+const LEGACY_VOICE = 'fr-FR-Neural2-A';
+const VOICE = VOICE_POOL.join(' / ');
+function pickVoice() {
+  return VOICE_POOL[Math.floor(Math.random() * VOICE_POOL.length)];
+}
 const API_KEY = process.env.GOOGLE_TTS_API_KEY || '';
 
 const args = new Set(process.argv.slice(2));
@@ -64,6 +79,8 @@ const DRY_RUN = args.has('--dry-run');
 /** Regenerate every clip currently sourced from Duolingo using OUR TTS voice,
  *  so the whole Tree shares one voice. Needs the API key. */
 const REPLACE_DUOLINGO = args.has('--replace-duolingo');
+// Re-make TTS clips still on the legacy single female voice with a random voice.
+const MIX_VOICES = args.has('--mix-voices');
 /** Voice only the Explore+ placement-test listening items. */
 const PLACEMENT = args.has('--placement');
 const PLACEMENT_BANK = path.join(ROOT, 'src/app/maps/explore-plus/lessons/placement-bank.ts');
@@ -88,7 +105,7 @@ function fileKey(text) {
 
 // ── Collect the text to voice ────────────────────────────────────────────────
 
-function collectTexts() {
+async function collectTexts() {
   // --placement: ONLY the listening transcripts of the Explore+ placement tests.
   if (PLACEMENT) {
     const bank = fs.readFileSync(PLACEMENT_BANK, 'utf8');
@@ -114,7 +131,24 @@ function collectTexts() {
       }
     }
   }
+  // Explore+ lessons (words + sentences), compiled from TypeScript with esbuild.
+  const lessons = await loadExploreLessons();
+  for (const lesson of lessons) {
+    for (const w of lesson.words ?? []) if (w.fr) words.add(w.fr);
+    if (!WORDS_ONLY) for (const s of lesson.sentences ?? []) if (s.fr) sentences.add(s.fr);
+  }
   return { words: [...words], sentences: [...sentences] };
+}
+
+async function loadExploreLessons() {
+  // Bundle in memory (no temp file) and import the result as a data: URL.
+  const result = await build({
+    entryPoints: [path.join(ROOT, 'src/app/maps/explore-plus/lessons/lessons.ts')],
+    bundle: true, format: 'esm', platform: 'node', write: false, logLevel: 'error',
+  });
+  const code = result.outputFiles[0].text;
+  const mod = await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
+  return mod.LESSONS ?? [];
 }
 
 /** Map normalized French text → recording URL from the course deck. */
@@ -195,7 +229,7 @@ async function download(url) {
 /** The placeholder shipped in .env.example / .env — not a usable key. */
 const DUMMY_KEY = 'ABCDEF';
 
-async function synthesize(text) {
+async function synthesize(text, voice) {
   if (!API_KEY) throw new Error('GOOGLE_TTS_API_KEY not set');
   if (API_KEY === DUMMY_KEY) throw new Error('GOOGLE_TTS_API_KEY is the dummy placeholder — put your real key in .env');
   const res = await fetch(
@@ -205,7 +239,7 @@ async function synthesize(text) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         input: { text },
-        voice: { languageCode: LANG, name: VOICE },
+        voice: { languageCode: LANG, name: voice },
         audioConfig: { audioEncoding: 'MP3', speakingRate: 0.95 },
       }),
     },
@@ -243,7 +277,7 @@ async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const manifest = loadManifest();
   const recordings = loadRecordingIndex();
-  const { words, sentences } = collectTexts();
+  const { words, sentences } = await collectTexts();
   const all = [...words, ...sentences];
 
   const keyState = !API_KEY ? 'MISSING' : API_KEY === DUMMY_KEY ? 'DUMMY (edit .env)' : 'set';
@@ -267,7 +301,8 @@ async function main() {
     // Replace mode: if this clip is (or was) a Duolingo recording, re-make it
     // with our TTS voice so the Tree ends up in one consistent voice.
     const wantReVoice =
-      REPLACE_DUOLINGO && existing && existing.source !== 'tts';
+      (REPLACE_DUOLINGO && existing && existing.source !== 'tts') ||
+      (MIX_VOICES && existing && existing.source === 'tts' && existing.voice === LEGACY_VOICE);
 
     if (haveFile && !wantReVoice) {
       // Keep the file; make sure the manifest entry is present/complete.
@@ -285,8 +320,9 @@ async function main() {
         process.stdout.write(`🎧 ${text}\n`);
       } else {
         stats.ttsChars += text.length;
-        if (!DRY_RUN) fs.writeFileSync(dest, await synthesize(text));
-        manifest[key] = { file, source: 'tts', voice: VOICE };
+        const voice = pickVoice();
+        if (!DRY_RUN) fs.writeFileSync(dest, await synthesize(text, voice));
+        manifest[key] = { file, source: 'tts', voice };
         if (wantReVoice) { stats.replaced++; process.stdout.write(`♻️  ${text}\n`); }
         else { stats.tts++; process.stdout.write(`🗣️  ${text}\n`); }
       }
@@ -331,7 +367,7 @@ async function main() {
   console.log('Manifest sources:', JSON.stringify(bySource));
   console.log(`~${stats.ttsChars} TTS characters used (Google free tier: ~1,000,000/month on Neural2).`);
   if (bySource.duolingo) {
-    console.log(`Tip: ${bySource.duolingo} clips are still Duolingo recordings. Run with --replace-duolingo to re-voice them all with ${VOICE}.`);
+    console.log(`Tip: ${bySource.duolingo} clips are still Duolingo recordings. Run with --replace-duolingo to re-voice them all with a random voice (${VOICE}).`);
   }
   if (!API_KEY && stats.tts === 0 && stats.failed > 0) {
     console.log('Tip: set GOOGLE_TTS_API_KEY to generate the non-recorded words/sentences.');
