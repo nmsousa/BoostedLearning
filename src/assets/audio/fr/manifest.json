@@ -1,18 +1,21 @@
 {
   "acheter": {
     "file": "acheter-beb2029c.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 816
   },
   "admettre": {
     "file": "admettre-cdfa00b3.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 816
   },
   "adorer": {
     "file": "adorer-9bc4168b.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 816
   },
   "afin de": {
     "file": "afin-de-c9578e5a.mp3",
@@ -22,28 +25,33 @@
   },
   "afin que": {
     "file": "afin-que-5a12b1af.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 936
   },
   "aider": {
     "file": "aider-938a1747.mp3",
-    "source": "duolingo",
-    "durMs": 1608
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 672
   },
   "aimer": {
     "file": "aimer-893f0deb.mp3",
-    "source": "duolingo",
-    "durMs": 1584
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 672
   },
   "aller": {
     "file": "aller-3f7a5e61.mp3",
-    "source": "duolingo",
-    "durMs": 1536
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 552
   },
   "allumer": {
     "file": "allumer-2447c05f.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 768
   },
   "allô, c'est paul.": {
     "file": "allô-c-est-paul-81e78a32.mp3",
@@ -59,18 +67,21 @@
   },
   "allô": {
     "file": "allô-35c71733.mp3",
-    "source": "duolingo",
-    "durMs": 1536
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 672
   },
   "alors": {
     "file": "alors-781ccdd2.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 816
   },
   "américain": {
     "file": "américain-cfd3346c.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 936
   },
   "américaine": {
     "file": "américaine-b95c668f.mp3",
@@ -80,8 +91,9 @@
   },
   "anglais": {
     "file": "anglais-1ef51e30.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 648
   },
   "anglaise": {
     "file": "anglaise-a6d3ff2f.mp3",
@@ -91,8 +103,9 @@
   },
   "annoncer": {
     "file": "annoncer-f879cd3b.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 792
   },
   "apparemment, ils ont changé d'avis.": {
     "file": "apparemment-ils-ont-changé-d-avis-8685bb9f.mp3",
@@ -108,13 +121,15 @@
   },
   "apparemment": {
     "file": "apparemment-723ace94.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 912
   },
   "appeler": {
     "file": "appeler-3f9a6a9a.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 744
   },
   "appelez la police, s'il vous plaît.": {
     "file": "appelez-la-police-s-il-vous-plaît-e828c339.mp3",
@@ -130,13 +145,15 @@
   },
   "applaudir": {
     "file": "applaudir-778b82ea.mp3",
-    "source": "duolingo",
-    "durMs": 1920
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 960
   },
   "apprendre": {
     "file": "apprendre-cce3b5ca.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 960
   },
   "après le dîner, je me couche.": {
     "file": "après-le-dîner-je-me-couche-ac8e9a68.mp3",
@@ -146,38 +163,45 @@
   },
   "après": {
     "file": "après-a1e9fc12.mp3",
-    "source": "duolingo",
-    "durMs": 1632
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 768
   },
   "arriver": {
     "file": "arriver-b1611c11.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 792
   },
   "arrêter": {
     "file": "arrêter-19dc19a1.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 816
   },
   "assez de": {
     "file": "assez-de-256082dd.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 840
   },
   "assez": {
     "file": "assez-168812a0.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 744
   },
   "assister à": {
     "file": "assister-à-7d5e0f36.mp3",
-    "source": "duolingo",
-    "durMs": 1968
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 912
   },
   "atteindre": {
     "file": "atteindre-f4238c1a.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 936
   },
   "attendez ici, s'il vous plaît.": {
     "file": "attendez-ici-s-il-vous-plaît-fbdb7a44.mp3",
@@ -193,8 +217,9 @@
   },
   "attendre": {
     "file": "attendre-8dc27547.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 792
   },
   "attention, le train à destination de lille partira voie douze au lieu de la voie huit.": {
     "file": "attention-le-train-à-destination-de-lill-b388c678.mp3",
@@ -204,8 +229,9 @@
   },
   "au cas où": {
     "file": "au-cas-où-80e77660.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 744
   },
   "au revoir, léa !": {
     "file": "au-revoir-léa-d0b1265b.mp3",
@@ -227,18 +253,21 @@
   },
   "au revoir": {
     "file": "au-revoir-c5289209.mp3",
-    "source": "duolingo",
-    "durMs": 1848
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 912
   },
   "au": {
     "file": "au-f095160c.mp3",
-    "source": "duolingo",
-    "durMs": 1344
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 552
   },
   "augmenter": {
     "file": "augmenter-9f422c9a.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 888
   },
   "aujourd'hui, c'est lundi.": {
     "file": "aujourd-hui-c-est-lundi-9d8abf59.mp3",
@@ -260,18 +289,21 @@
   },
   "aujourd'hui": {
     "file": "aujourd-hui-6df94695.mp3",
-    "source": "duolingo",
-    "durMs": 1920
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 792
   },
   "auquel": {
     "file": "auquel-37ee29db.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 816
   },
   "aussi": {
     "file": "aussi-4cea2290.mp3",
-    "source": "duolingo",
-    "durMs": 1632
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 744
   },
   "autrefois, il n'y avait pas de voitures.": {
     "file": "autrefois-il-n-y-avait-pas-de-voitures-312844ba.mp3",
@@ -287,8 +319,9 @@
   },
   "autrefois": {
     "file": "autrefois-0ae39602.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 816
   },
   "autrement dit": {
     "file": "autrement-dit-a0d1c833.mp3",
@@ -298,18 +331,21 @@
   },
   "auxquelles": {
     "file": "auxquelles-fc58362c.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 840
   },
   "auxquels": {
     "file": "auxquels-66a2fb92.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 840
   },
   "avant": {
     "file": "avant-aaadc0a2.mp3",
-    "source": "duolingo",
-    "durMs": 1536
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 600
   },
   "avec plaisir !": {
     "file": "avec-plaisir-a2dc6f25.mp3",
@@ -325,13 +361,15 @@
   },
   "avec plaisir": {
     "file": "avec-plaisir-6fbdf268.mp3",
-    "source": "duolingo",
-    "durMs": 2160
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1056
   },
   "avec": {
     "file": "avec-84c87a11.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 840
   },
   "avoir besoin de": {
     "file": "avoir-besoin-de-ac6a975f.mp3",
@@ -359,13 +397,15 @@
   },
   "avoir": {
     "file": "avoir-00300ba4.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 744
   },
   "beau": {
     "file": "beau-dafde1bc.mp3",
-    "source": "duolingo",
-    "durMs": 1464
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 672
   },
   "beaucoup de jeunes sont dépendants des écrans.": {
     "file": "beaucoup-de-jeunes-sont-dépendants-des-é-f2dd8de5.mp3",
@@ -375,13 +415,15 @@
   },
   "beaucoup de": {
     "file": "beaucoup-de-fae9bee2.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 864
   },
   "beaucoup": {
     "file": "beaucoup-87538fd4.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 696
   },
   "belge": {
     "file": "belge-5dded2df.mp3",
@@ -391,8 +433,9 @@
   },
   "belle": {
     "file": "belle-f8a0648f.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 672
   },
   "bien qu'il soit fatigué, il continue à travailler.": {
     "file": "bien-qu-il-soit-fatigué-il-continue-à-tr-788fc0ec.mp3",
@@ -414,18 +457,21 @@
   },
   "bien que": {
     "file": "bien-que-244d92ec.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 840
   },
   "bien": {
     "file": "bien-d4e2f608.mp3",
-    "source": "duolingo",
-    "durMs": 1512
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 600
   },
   "bientôt": {
     "file": "bientôt-b6e1eb57.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 840
   },
   "blesser": {
     "file": "blesser-2a9635a3.mp3",
@@ -435,8 +481,9 @@
   },
   "boire": {
     "file": "boire-6a3aec98.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 744
   },
   "bon marché": {
     "file": "bon-marché-c373ee19.mp3",
@@ -446,8 +493,9 @@
   },
   "bon": {
     "file": "bon-3b4f1440.mp3",
-    "source": "duolingo",
-    "durMs": 1464
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 648
   },
   "bonjour, je voudrais un café, s'il vous plaît.": {
     "file": "bonjour-je-voudrais-un-café-s-il-vous-pl-76d82666.mp3",
@@ -475,8 +523,9 @@
   },
   "bonjour": {
     "file": "bonjour-1f71e0f4.mp3",
-    "source": "duolingo",
-    "durMs": 1872
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 768
   },
   "bonne journée, alex !": {
     "file": "bonne-journée-alex-5ef87c3b.mp3",
@@ -492,8 +541,9 @@
   },
   "bonne journée": {
     "file": "bonne-journée-b9b33119.mp3",
-    "source": "duolingo",
-    "durMs": 1968
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 960
   },
   "bonne nuit, léa.": {
     "file": "bonne-nuit-léa-76d574b5.mp3",
@@ -509,8 +559,9 @@
   },
   "bonne nuit": {
     "file": "bonne-nuit-706e1f35.mp3",
-    "source": "duolingo",
-    "durMs": 1848
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 768
   },
   "bonne soirée, madame.": {
     "file": "bonne-soirée-madame-f7eb2dea.mp3",
@@ -520,8 +571,9 @@
   },
   "bonne soirée": {
     "file": "bonne-soirée-21a2a790.mp3",
-    "source": "duolingo",
-    "durMs": 1968
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 936
   },
   "bonsoir, alex !": {
     "file": "bonsoir-alex-76ca656b.mp3",
@@ -543,8 +595,9 @@
   },
   "bonsoir": {
     "file": "bonsoir-5e8405ef.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1056
   },
   "bruxelles est en belgique.": {
     "file": "bruxelles-est-en-belgique-ae8ac4b1.mp3",
@@ -776,8 +829,9 @@
   },
   "c'est": {
     "file": "c-est-f47b8cdc.mp3",
-    "source": "duolingo",
-    "durMs": 1512
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 672
   },
   "c'était l'été et il faisait beau.": {
     "file": "c-était-l-été-et-il-faisait-beau-74ea39e6.mp3",
@@ -799,8 +853,9 @@
   },
   "c'était": {
     "file": "c-était-e948bceb.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 720
   },
   "ce dont j'ai besoin, c'est de repos.": {
     "file": "ce-dont-j-ai-besoin-c-est-de-repos-60fded5d.mp3",
@@ -816,8 +871,9 @@
   },
   "ce dont": {
     "file": "ce-dont-3f65f520.mp3",
-    "source": "duolingo",
-    "durMs": 1632
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 744
   },
   "ce film a reçu un prix important.": {
     "file": "ce-film-a-reçu-un-prix-important-b78f513c.mp3",
@@ -839,8 +895,9 @@
   },
   "ce jour-là": {
     "file": "ce-jour-là-0dc6ae23.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 912
   },
   "ce livre est ennuyeux.": {
     "file": "ce-livre-est-ennuyeux-3372e66b.mp3",
@@ -898,8 +955,9 @@
   },
   "ce que": {
     "file": "ce-que-e57ec6b5.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 768
   },
   "ce qui m'intéresse, c'est l'histoire.": {
     "file": "ce-qui-m-intéresse-c-est-l-histoire-53273ccf.mp3",
@@ -915,8 +973,9 @@
   },
   "ce qui": {
     "file": "ce-qui-f40cc3a7.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 720
   },
   "ce restaurant est cher ; néanmoins, il est excellent.": {
     "file": "ce-restaurant-est-cher-néanmoins-il-est--46ebf0df.mp3",
@@ -944,8 +1003,9 @@
   },
   "ce serait": {
     "file": "ce-serait-03cdb1e8.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 768
   },
   "ce soir, je reste à la maison.": {
     "file": "ce-soir-je-reste-à-la-maison-a9f72c72.mp3",
@@ -961,8 +1021,9 @@
   },
   "ce soir": {
     "file": "ce-soir-5f05d67e.mp3",
-    "source": "duolingo",
-    "durMs": 1872
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 936
   },
   "ce sont des amis.": {
     "file": "ce-sont-des-amis-8d739a58.mp3",
@@ -984,8 +1045,9 @@
   },
   "cependant": {
     "file": "cependant-7c8f1f67.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 912
   },
   "certes, c'est difficile, mais c'est possible.": {
     "file": "certes-c-est-difficile-mais-c-est-possib-7c7539f5.mp3",
@@ -1079,23 +1141,27 @@
   },
   "chanter": {
     "file": "chanter-b2754abc.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 840
   },
   "chaud": {
     "file": "chaud-27500618.mp3",
-    "source": "duolingo",
-    "durMs": 1536
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 696
   },
   "cher": {
     "file": "cher-e925fcaa.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 816
   },
   "choisir": {
     "file": "choisir-aa593702.mp3",
-    "source": "duolingo",
-    "durMs": 1920
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 960
   },
   "choisis un mot de passe difficile à deviner.": {
     "file": "choisis-un-mot-de-passe-difficile-à-devi-7fb94b3e.mp3",
@@ -1111,13 +1177,15 @@
   },
   "cinq": {
     "file": "cinq-64a7f9da.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 744
   },
   "cliquer": {
     "file": "cliquer-b2e964c7.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 792
   },
   "combien coûte ce jus ?": {
     "file": "combien-coûte-ce-jus-7872b789.mp3",
@@ -1169,18 +1237,21 @@
   },
   "combien de": {
     "file": "combien-de-73d72ebe.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 816
   },
   "combien": {
     "file": "combien-f3f28a3b.mp3",
-    "source": "duolingo",
-    "durMs": 1608
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 792
   },
   "commander": {
     "file": "commander-bb8e5f5d.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 864
   },
   "comme il n'y avait plus de place, nous sommes partis.": {
     "file": "comme-il-n-y-avait-plus-de-place-nous-so-0cd8b33d.mp3",
@@ -1196,13 +1267,15 @@
   },
   "comme": {
     "file": "comme-a1537b8d.mp3",
-    "source": "duolingo",
-    "durMs": 1608
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 696
   },
   "commencer": {
     "file": "commencer-2b62dec5.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 840
   },
   "comment est-ce que tu t'appelles ?": {
     "file": "comment-est-ce-que-tu-t-appelles-1f6faa97.mp3",
@@ -1254,18 +1327,21 @@
   },
   "comment": {
     "file": "comment-118a9989.mp3",
-    "source": "duolingo",
-    "durMs": 1536
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 696
   },
   "comprendre": {
     "file": "comprendre-8e178448.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1032
   },
   "confortable": {
     "file": "confortable-d202a3fd.mp3",
-    "source": "duolingo",
-    "durMs": 1968
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 984
   },
   "connecter": {
     "file": "connecter-7badff0e.mp3",
@@ -1275,23 +1351,27 @@
   },
   "conseiller": {
     "file": "conseiller-e98d3ab2.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 912
   },
   "construire": {
     "file": "construire-1a62cad3.mp3",
-    "source": "duolingo",
-    "durMs": 1944
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1080
   },
   "content": {
     "file": "content-040f06fd.mp3",
-    "source": "duolingo",
-    "durMs": 1584
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 696
   },
   "continuer": {
     "file": "continuer-26de0730.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 864
   },
   "continuez jusqu'à la gare.": {
     "file": "continuez-jusqu-à-la-gare-01e15e5b.mp3",
@@ -1325,8 +1405,9 @@
   },
   "convaincre": {
     "file": "convaincre-765752f5.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 960
   },
   "cordialement, julie martin.": {
     "file": "cordialement-julie-martin-a7019e10.mp3",
@@ -1342,13 +1423,15 @@
   },
   "cordialement": {
     "file": "cordialement-1e3747f8.mp3",
-    "source": "duolingo",
-    "durMs": 1848
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 912
   },
   "courir": {
     "file": "courir-001b7ca0.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 792
   },
   "coûter cher": {
     "file": "coûter-cher-cef2803a.mp3",
@@ -1358,23 +1441,27 @@
   },
   "coûter": {
     "file": "coûter-4359173f.mp3",
-    "source": "duolingo",
-    "durMs": 1584
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 672
   },
   "croire": {
     "file": "croire-d3c2daa6.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 840
   },
   "cuisiner": {
     "file": "cuisiner-9d9b3da9.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 840
   },
   "célèbre": {
     "file": "célèbre-1b9a04e5.mp3",
-    "source": "duolingo",
-    "durMs": 1848
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 936
   },
   "d'abord, je me douche.": {
     "file": "d-abord-je-me-douche-a00b9702.mp3",
@@ -1384,8 +1471,9 @@
   },
   "d'abord": {
     "file": "d-abord-fb7e7545.mp3",
-    "source": "duolingo",
-    "durMs": 1848
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 912
   },
   "d'accord, à ce soir !": {
     "file": "d-accord-à-ce-soir-30a4d4f0.mp3",
@@ -1395,8 +1483,9 @@
   },
   "d'accord": {
     "file": "d-accord-8ca9661f.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 936
   },
   "d'habitude, elle prenait le bus à sept heures.": {
     "file": "d-habitude-elle-prenait-le-bus-à-sept-he-36d32a8d.mp3",
@@ -1412,8 +1501,9 @@
   },
   "d'habitude": {
     "file": "d-habitude-f5a56056.mp3",
-    "source": "duolingo",
-    "durMs": 1920
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 984
   },
   "d'un autre côté": {
     "file": "d-un-autre-côté-a7841f4f.mp3",
@@ -1483,18 +1573,21 @@
   },
   "dans": {
     "file": "dans-d2c149c4.mp3",
-    "source": "duolingo",
-    "durMs": 1488
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 600
   },
   "danser": {
     "file": "danser-8b03b1b6.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 768
   },
   "de l'": {
     "file": "de-l-65f4010d.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1320
   },
   "de l'eau": {
     "file": "de-l-eau-a9e5fe0c.mp3",
@@ -1510,13 +1603,15 @@
   },
   "de la": {
     "file": "de-la-685af106.mp3",
-    "source": "duolingo",
-    "durMs": 1536
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 720
   },
   "de laquelle": {
     "file": "de-laquelle-89eed19e.mp3",
-    "source": "duolingo",
-    "durMs": 1920
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 888
   },
   "de nombreuses espèces sont menacées.": {
     "file": "de-nombreuses-espèces-sont-menacées-b29292d1.mp3",
@@ -1550,8 +1645,9 @@
   },
   "de rien": {
     "file": "de-rien-e88b303c.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 744
   },
   "demain, c'est mardi.": {
     "file": "demain-c-est-mardi-d2062c99.mp3",
@@ -1573,8 +1669,9 @@
   },
   "demain": {
     "file": "demain-6a7d17c8.mp3",
-    "source": "duolingo",
-    "durMs": 1632
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 696
   },
   "demander si": {
     "file": "demander-si-788d60d0.mp3",
@@ -1584,13 +1681,15 @@
   },
   "depuis": {
     "file": "depuis-f8cccbc8.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 840
   },
   "derrière": {
     "file": "derrière-274ca4ed.mp3",
-    "source": "duolingo",
-    "durMs": 1848
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 864
   },
   "des amis": {
     "file": "des-amis-c3b7485d.mp3",
@@ -1618,18 +1717,21 @@
   },
   "des": {
     "file": "des-e9d596e7.mp3",
-    "source": "duolingo",
-    "durMs": 1488
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 600
   },
   "desquelles": {
     "file": "desquelles-b3533b56.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 816
   },
   "desquels": {
     "file": "desquels-1a9e84ae.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 912
   },
   "deux blessés ont été transportés à l'hôpital.": {
     "file": "deux-blessés-ont-été-transportés-à-l-hôp-fed16ef8.mp3",
@@ -1645,23 +1747,27 @@
   },
   "deux": {
     "file": "deux-503c02f0.mp3",
-    "source": "duolingo",
-    "durMs": 1488
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 624
   },
   "devant": {
     "file": "devant-83ac1c4e.mp3",
-    "source": "duolingo",
-    "durMs": 1608
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 768
   },
   "devoir": {
     "file": "devoir-f586983d.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 864
   },
   "difficile": {
     "file": "difficile-65c70232.mp3",
-    "source": "duolingo",
-    "durMs": 2016
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1032
   },
   "dimanche, nous avons fait une randonnée en forêt, puis nous avons déjeuné dans un petit village.": {
     "file": "dimanche-nous-avons-fait-une-randonnée-e-e005ee71.mp3",
@@ -1671,8 +1777,9 @@
   },
   "dimanche": {
     "file": "dimanche-786dc31c.mp3",
-    "source": "duolingo",
-    "durMs": 1848
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 912
   },
   "dire que cette mesure a échoué partout relève sans doute de la formule. qu'elle ait produit, dans certains contextes, des effets bien moins probants qu'annoncé, voilà qui me paraît en revanche difficile à contester.": {
     "file": "dire-que-cette-mesure-a-échoué-partout-r-f76085e8.mp3",
@@ -1688,13 +1795,15 @@
   },
   "diriger": {
     "file": "diriger-0c6ae63f.mp3",
-    "source": "duolingo",
-    "durMs": 1896
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 840
   },
   "dix": {
     "file": "dix-26ecab45.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 744
   },
   "dix-huit": {
     "file": "dix-huit-43d8db20.mp3",
@@ -1710,13 +1819,15 @@
   },
   "dix-sept": {
     "file": "dix-sept-59a9336f.mp3",
-    "source": "duolingo",
-    "durMs": 1896
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 864
   },
   "donc": {
     "file": "donc-ec19ec8e.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 744
   },
   "donnez-moi la carte, s'il vous plaît.": {
     "file": "donnez-moi-la-carte-s-il-vous-plaît-01b6413e.mp3",
@@ -1726,23 +1837,27 @@
   },
   "dont": {
     "file": "dont-74ba1c7f.mp3",
-    "source": "duolingo",
-    "durMs": 1464
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 576
   },
   "douter": {
     "file": "douter-00e8339c.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 792
   },
   "doux": {
     "file": "doux-42313de7.mp3",
-    "source": "duolingo",
-    "durMs": 1440
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 648
   },
   "douze": {
     "file": "douze-35d2dc35.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 744
   },
   "du fromage": {
     "file": "du-fromage-80da9663.mp3",
@@ -1782,43 +1897,51 @@
   },
   "du": {
     "file": "du-fa114377.mp3",
-    "source": "duolingo",
-    "durMs": 1464
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 648
   },
   "duquel": {
     "file": "duquel-61def18f.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 816
   },
   "découvrir": {
     "file": "découvrir-2ae0261c.mp3",
-    "source": "duolingo",
-    "durMs": 1944
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1080
   },
   "déjà": {
     "file": "déjà-3b0a54ef.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 768
   },
   "délicieux": {
     "file": "délicieux-1e8a3e94.mp3",
-    "source": "duolingo",
-    "durMs": 1896
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 888
   },
   "démissionner": {
     "file": "démissionner-3ca0f083.mp3",
-    "source": "duolingo",
-    "durMs": 1968
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 960
   },
   "démontrer": {
     "file": "démontrer-d908431d.mp3",
-    "source": "duolingo",
-    "durMs": 1896
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 864
   },
   "déménager": {
     "file": "déménager-85b759f6.mp3",
-    "source": "duolingo",
-    "durMs": 1992
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 936
   },
   "dépendant": {
     "file": "dépendant-18b27625.mp3",
@@ -1828,8 +1951,9 @@
   },
   "dépenser": {
     "file": "dépenser-56c62e00.mp3",
-    "source": "duolingo",
-    "durMs": 1848
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 888
   },
   "dépêche-toi, sinon nous allons être en retard.": {
     "file": "dépêche-toi-sinon-nous-allons-être-en-re-b2cdb06e.mp3",
@@ -1857,18 +1981,21 @@
   },
   "désolé": {
     "file": "désolé-08688a84.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 840
   },
   "détester": {
     "file": "détester-b491ed5c.mp3",
-    "source": "duolingo",
-    "durMs": 1872
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 960
   },
   "détruire": {
     "file": "détruire-4a9f6d8e.mp3",
-    "source": "duolingo",
-    "durMs": 1896
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 912
   },
   "elle a annoncé qu'elle partait le lendemain.": {
     "file": "elle-a-annoncé-qu-elle-partait-le-lendem-c44b3e1f.mp3",
@@ -2340,13 +2467,15 @@
   },
   "elles": {
     "file": "elles-c7727a8d.mp3",
-    "source": "duolingo",
-    "durMs": 1488
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 624
   },
   "embaucher": {
     "file": "embaucher-f22f67d5.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 792
   },
   "en automne, il pleut souvent.": {
     "file": "en-automne-il-pleut-souvent-bf4d8e0b.mp3",
@@ -2356,8 +2485,9 @@
   },
   "en effet": {
     "file": "en-effet-e5aee351.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 744
   },
   "en faisant": {
     "file": "en-faisant-caf21894.mp3",
@@ -2379,8 +2509,9 @@
   },
   "en panne": {
     "file": "en-panne-7763dfbf.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 840
   },
   "en raison de travaux dans la rue de la gare, le bus numéro cinq s'arrête provisoirement devant la mairie.": {
     "file": "en-raison-de-travaux-dans-la-rue-de-la-g-1909d885.mp3",
@@ -2396,8 +2527,9 @@
   },
   "en revanche": {
     "file": "en-revanche-19a221bd.mp3",
-    "source": "duolingo",
-    "durMs": 1920
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 888
   },
   "en travaillant": {
     "file": "en-travaillant-40fee1d5.mp3",
@@ -2419,8 +2551,9 @@
   },
   "en": {
     "file": "en-094b0fe0.mp3",
-    "source": "duolingo",
-    "durMs": 1344
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 624
   },
   "enchanté, marc.": {
     "file": "enchanté-marc-6e5ae216.mp3",
@@ -2436,23 +2569,27 @@
   },
   "enchanté": {
     "file": "enchanté-62ac7519.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 816
   },
   "enfin": {
     "file": "enfin-11a593e7.mp3",
-    "source": "duolingo",
-    "durMs": 1608
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 672
   },
   "ennuyeux": {
     "file": "ennuyeux-44ab5566.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 768
   },
   "ensemble": {
     "file": "ensemble-56040ec4.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 888
   },
   "ensuite, je m'habille.": {
     "file": "ensuite-je-m-habille-8f279daa.mp3",
@@ -2468,28 +2605,33 @@
   },
   "ensuite": {
     "file": "ensuite-af29526f.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 912
   },
   "entraîner": {
     "file": "entraîner-d6cc7f8c.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 768
   },
   "envisager": {
     "file": "envisager-6ec629cd.mp3",
-    "source": "duolingo",
-    "durMs": 1920
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1008
   },
   "envoyer": {
     "file": "envoyer-74004a08.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 840
   },
   "espagnol": {
     "file": "espagnol-1535cd51.mp3",
-    "source": "duolingo",
-    "durMs": 1968
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1032
   },
   "espagnole": {
     "file": "espagnole-c16dc9aa.mp3",
@@ -2499,8 +2641,9 @@
   },
   "essayer": {
     "file": "essayer-73185db1.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 744
   },
   "est-ce que tu habites à paris ?": {
     "file": "est-ce-que-tu-habites-à-paris-afaec578.mp3",
@@ -2516,23 +2659,27 @@
   },
   "est-ce que": {
     "file": "est-ce-que-84272704.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 744
   },
   "et demie": {
     "file": "et-demie-8097444c.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 720
   },
   "et quart": {
     "file": "et-quart-b20928b3.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 864
   },
   "et": {
     "file": "et-a5bc1d9b.mp3",
-    "source": "duolingo",
-    "durMs": 1344
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 552
   },
   "excusez-moi, léa.": {
     "file": "excusez-moi-léa-37e17fcb.mp3",
@@ -2554,18 +2701,21 @@
   },
   "excusez-moi": {
     "file": "excusez-moi-f24d0288.mp3",
-    "source": "duolingo",
-    "durMs": 2016
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 960
   },
   "expliquer": {
     "file": "expliquer-32756bde.mp3",
-    "source": "duolingo",
-    "durMs": 1872
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 888
   },
   "facile": {
     "file": "facile-ad97b505.mp3",
-    "source": "duolingo",
-    "durMs": 1896
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 912
   },
   "faire du": {
     "file": "faire-du-3053c83a.mp3",
@@ -2587,18 +2737,21 @@
   },
   "faire": {
     "file": "faire-9d62f39f.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 792
   },
   "fatigué": {
     "file": "fatigué-0df629ed.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 816
   },
   "fermer": {
     "file": "fermer-736a22d1.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 792
   },
   "finalement, elle a trouvé ses clés sous le canapé.": {
     "file": "finalement-elle-a-trouvé-ses-clés-sous-l-7ce7dfa9.mp3",
@@ -2614,18 +2767,21 @@
   },
   "finalement": {
     "file": "finalement-ca37bc0b.mp3",
-    "source": "duolingo",
-    "durMs": 1848
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 888
   },
   "finir": {
     "file": "finir-aedea076.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 816
   },
   "français": {
     "file": "français-68437bf9.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 768
   },
   "française": {
     "file": "française-c64c4af3.mp3",
@@ -2635,33 +2791,39 @@
   },
   "froid": {
     "file": "froid-889d38e3.mp3",
-    "source": "duolingo",
-    "durMs": 1584
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 696
   },
   "gagner": {
     "file": "gagner-7c169499.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 720
   },
   "gentil": {
     "file": "gentil-61ef485e.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 744
   },
   "gentille": {
     "file": "gentille-7d012fdf.mp3",
-    "source": "duolingo",
-    "durMs": 1992
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 960
   },
   "goûter": {
     "file": "goûter-475d36ad.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 768
   },
   "grand": {
     "file": "grand-6d22906e.mp3",
-    "source": "duolingo",
-    "durMs": 1584
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 624
   },
   "grande": {
     "file": "grande-35272bf8.mp3",
@@ -2671,8 +2833,9 @@
   },
   "grave": {
     "file": "grave-83d8fafd.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 792
   },
   "grâce à ton aide, j'ai réussi.": {
     "file": "grâce-à-ton-aide-j-ai-réussi-88a381b5.mp3",
@@ -2688,28 +2851,33 @@
   },
   "grâce à": {
     "file": "grâce-à-28f2898b.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 816
   },
   "guérir": {
     "file": "guérir-ca2fbe13.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 912
   },
   "génial": {
     "file": "génial-ac57aae4.mp3",
-    "source": "duolingo",
-    "durMs": 1848
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 960
   },
   "habiter": {
     "file": "habiter-4643f5ef.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 720
   },
   "heureux": {
     "file": "heureux-734302f4.mp3",
-    "source": "duolingo",
-    "durMs": 1632
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 624
   },
   "hier soir, il a fait une promenade.": {
     "file": "hier-soir-il-a-fait-une-promenade-2054d2a9.mp3",
@@ -2749,18 +2917,21 @@
   },
   "hier": {
     "file": "hier-00cc01ac.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 912
   },
   "huit": {
     "file": "huit-8b84f324.mp3",
-    "source": "duolingo",
-    "durMs": 1584
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 648
   },
   "ici": {
     "file": "ici-084c402a.mp3",
-    "source": "duolingo",
-    "durMs": 1632
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 768
   },
   "il a dit qu'il viendrait demain.": {
     "file": "il-a-dit-qu-il-viendrait-demain-1f1d33df.mp3",
@@ -3046,8 +3217,9 @@
   },
   "il est": {
     "file": "il-est-59e71ce5.mp3",
-    "source": "duolingo",
-    "durMs": 1560
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 624
   },
   "il faisait beau quand nous sommes partis.": {
     "file": "il-faisait-beau-quand-nous-sommes-partis-cedc0523.mp3",
@@ -3189,8 +3361,9 @@
   },
   "il faut": {
     "file": "il-faut-208a649c.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 672
   },
   "il fera chaud ce week-end.": {
     "file": "il-fera-chaud-ce-week-end-767dd4ce.mp3",
@@ -3314,8 +3487,9 @@
   },
   "il pleut": {
     "file": "il-pleut-24f614ee.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 768
   },
   "il s'est fait voler son portefeuille.": {
     "file": "il-s-est-fait-voler-son-portefeuille-2a3174b2.mp3",
@@ -3541,8 +3715,9 @@
   },
   "il y a": {
     "file": "il-y-a-e213c820.mp3",
-    "source": "duolingo",
-    "durMs": 1608
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 624
   },
   "il y avait beaucoup d'arbres.": {
     "file": "il-y-avait-beaucoup-d-arbres-180f2c65.mp3",
@@ -3558,8 +3733,9 @@
   },
   "il y avait": {
     "file": "il-y-avait-9312e1ce.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 792
   },
   "il y en a beaucoup dans le frigo.": {
     "file": "il-y-en-a-beaucoup-dans-le-frigo-4b06cdc0.mp3",
@@ -3575,8 +3751,9 @@
   },
   "il y en a": {
     "file": "il-y-en-a-a56a80ad.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 792
   },
   "il écoute la radio le matin.": {
     "file": "il-écoute-la-radio-le-matin-9f0d7986.mp3",
@@ -3694,8 +3871,9 @@
   },
   "ils": {
     "file": "ils-43f57e1f.mp3",
-    "source": "duolingo",
-    "durMs": 1464
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 576
   },
   "imparfait": {
     "file": "imparfait-06a65029.mp3",
@@ -3705,38 +3883,45 @@
   },
   "incertain": {
     "file": "incertain-e0b382d3.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 936
   },
   "infirmier": {
     "file": "infirmier-c0e68514.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 816
   },
   "internet": {
     "file": "internet-4d0fb475.mp3",
-    "source": "duolingo",
-    "durMs": 1920
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1032
   },
   "intéressant": {
     "file": "intéressant-d04363d7.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 888
   },
   "intéresser": {
     "file": "intéresser-3033c6aa.mp3",
-    "source": "duolingo",
-    "durMs": 1896
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 912
   },
   "inventer": {
     "file": "inventer-997c7d8b.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 792
   },
   "inviter": {
     "file": "inviter-cdc16415.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 840
   },
   "j'achète": {
     "file": "j-achète-ce205800.mp3",
@@ -4058,8 +4243,9 @@
   },
   "j'ai": {
     "file": "j-ai-737be102.mp3",
-    "source": "duolingo",
-    "durMs": 1512
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 576
   },
   "j'aime beaucoup ma famille.": {
     "file": "j-aime-beaucoup-ma-famille-0e39b95b.mp3",
@@ -4111,8 +4297,9 @@
   },
   "j'aimerais": {
     "file": "j-aimerais-203e9c0f.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 744
   },
   "j'aurai": {
     "file": "j-aurai-e4dedae9.mp3",
@@ -4206,8 +4393,9 @@
   },
   "j'habite": {
     "file": "j-habite-d1fb0fb3.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 888
   },
   "j'irai": {
     "file": "j-irai-86954d33.mp3",
@@ -4277,8 +4465,9 @@
   },
   "je crois que": {
     "file": "je-crois-que-b8c81eb4.mp3",
-    "source": "duolingo",
-    "durMs": 1920
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 936
   },
   "je cuisine aujourd'hui.": {
     "file": "je-cuisine-aujourd-hui-38322471.mp3",
@@ -4426,8 +4615,9 @@
   },
   "je m'appelle": {
     "file": "je-m-appelle-0a4809b7.mp3",
-    "source": "duolingo",
-    "durMs": 1944
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 984
   },
   "je mange une pomme.": {
     "file": "je-mange-une-pomme-e8fe44d0.mp3",
@@ -4611,8 +4801,9 @@
   },
   "je ne sais pas": {
     "file": "je-ne-sais-pas-cb8e6620.mp3",
-    "source": "duolingo",
-    "durMs": 1920
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 840
   },
   "je ne sais pas.": {
     "file": "je-ne-sais-pas-c921e86e.mp3",
@@ -5396,8 +5587,9 @@
   },
   "je voudrais": {
     "file": "je-voudrais-98cb57f3.mp3",
-    "source": "duolingo",
-    "durMs": 1848
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 864
   },
   "je vous conseille de réserver à l'avance.": {
     "file": "je-vous-conseille-de-réserver-à-l-avance-5af73523.mp3",
@@ -5425,18 +5617,21 @@
   },
   "je": {
     "file": "je-68d2ad23.mp3",
-    "source": "duolingo",
-    "durMs": 1488
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 552
   },
   "jeudi": {
     "file": "jeudi-86bdcfaa.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 792
   },
   "jeune": {
     "file": "jeune-1fe20e97.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 696
   },
   "jouer au": {
     "file": "jouer-au-eb02721c.mp3",
@@ -5446,13 +5641,15 @@
   },
   "jouer": {
     "file": "jouer-54e6c1ed.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 720
   },
   "l'": {
     "file": "l-8bb896e7.mp3",
-    "source": "duolingo",
-    "durMs": 1440
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1128
   },
   "l'accident a entraîné un long bouchon.": {
     "file": "l-accident-a-entraîné-un-long-bouchon-4a2bfb6b.mp3",
@@ -6110,8 +6307,9 @@
   },
   "la fête": {
     "file": "la-fête-3cd69169.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 888
   },
   "la gare est près du restaurant.": {
     "file": "la-gare-est-près-du-restaurant-632c6572.mp3",
@@ -6235,8 +6433,9 @@
   },
   "la monnaie": {
     "file": "la-monnaie-ccc00208.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 768
   },
   "la montagne": {
     "file": "la-montagne-ac681cdf.mp3",
@@ -6582,8 +6781,9 @@
   },
   "la tête": {
     "file": "la-tête-918d731d.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 864
   },
   "la valise": {
     "file": "la-valise-d4f659a6.mp3",
@@ -6647,13 +6847,15 @@
   },
   "la": {
     "file": "la-3efd4c0f.mp3",
-    "source": "duolingo",
-    "durMs": 1416
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 672
   },
   "laisser": {
     "file": "laisser-63707dda.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 720
   },
   "laissez un message après le bip.": {
     "file": "laissez-un-message-après-le-bip-ace8bb66.mp3",
@@ -6663,8 +6865,9 @@
   },
   "laquelle": {
     "file": "laquelle-f7d25d0b.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 768
   },
   "le bagage": {
     "file": "le-bagage-1fc4d859.mp3",
@@ -7052,8 +7255,9 @@
   },
   "le jour où": {
     "file": "le-jour-où-6cefbfab.mp3",
-    "source": "duolingo",
-    "durMs": 1872
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 888
   },
   "le journaliste a expliqué la situation.": {
     "file": "le-journaliste-a-expliqué-la-situation-e27260db.mp3",
@@ -7183,8 +7387,9 @@
   },
   "le matin": {
     "file": "le-matin-9f84dd60.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 864
   },
   "le menu": {
     "file": "le-menu-adea7b09.mp3",
@@ -7260,8 +7465,9 @@
   },
   "le ménage": {
     "file": "le-ménage-7b73451d.mp3",
-    "source": "duolingo",
-    "durMs": 2040
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 912
   },
   "le métier": {
     "file": "le-métier-c312cbe4.mp3",
@@ -7751,8 +7957,9 @@
   },
   "le temps": {
     "file": "le-temps-8f2eb5ca.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 744
   },
   "le thé est très chaud.": {
     "file": "le-thé-est-très-chaud-d5bb26d2.mp3",
@@ -7762,8 +7969,9 @@
   },
   "le thé": {
     "file": "le-thé-0fe47b0d.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 720
   },
   "le théâtre": {
     "file": "le-théâtre-d4fd2ea4.mp3",
@@ -7875,13 +8083,15 @@
   },
   "le": {
     "file": "le-593b743b.mp3",
-    "source": "duolingo",
-    "durMs": 1416
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 504
   },
   "lequel": {
     "file": "lequel-b51fad12.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 864
   },
   "les cartes": {
     "file": "les-cartes-f5c80359.mp3",
@@ -8143,58 +8353,69 @@
   },
   "les": {
     "file": "les-cd6487de.mp3",
-    "source": "duolingo",
-    "durMs": 1440
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 624
   },
   "lesquelles": {
     "file": "lesquelles-cfc9a597.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 888
   },
   "lesquels": {
     "file": "lesquels-f3460581.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 888
   },
   "lire": {
     "file": "lire-64be944d.mp3",
-    "source": "duolingo",
-    "durMs": 1608
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 720
   },
   "livrer": {
     "file": "livrer-017cdead.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 720
   },
   "loin de": {
     "file": "loin-de-fbd0b3f6.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 768
   },
   "louer": {
     "file": "louer-eb1a9b12.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 624
   },
   "lui": {
     "file": "lui-843da8e9.mp3",
-    "source": "duolingo",
-    "durMs": 1536
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 648
   },
   "lundi": {
     "file": "lundi-de23adaa.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 792
   },
   "là": {
     "file": "là-989190ed.mp3",
-    "source": "duolingo",
-    "durMs": 1416
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 600
   },
   "là-bas": {
     "file": "là-bas-aae1658c.mp3",
-    "source": "duolingo",
-    "durMs": 1584
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 768
   },
   "ma collègue arrive à dix heures.": {
     "file": "ma-collègue-arrive-à-dix-heures-fdaf988f.mp3",
@@ -8318,8 +8539,9 @@
   },
   "ma": {
     "file": "ma-1382244e.mp3",
-    "source": "duolingo",
-    "durMs": 1392
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 648
   },
   "madame, monsieur": {
     "file": "madame-monsieur-5ac27b23.mp3",
@@ -8335,23 +8557,27 @@
   },
   "madame": {
     "file": "madame-7867bbbe.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 888
   },
   "maintenant": {
     "file": "maintenant-f709c8dc.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 840
   },
   "mais": {
     "file": "mais-4f728e8f.mp3",
-    "source": "duolingo",
-    "durMs": 1416
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 648
   },
   "malade": {
     "file": "malade-f57c6ecd.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 720
   },
   "malgré la pluie, nous sommes sortis.": {
     "file": "malgré-la-pluie-nous-sommes-sortis-48aa200c.mp3",
@@ -8367,18 +8593,21 @@
   },
   "malgré": {
     "file": "malgré-ac8206b5.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 840
   },
   "manger": {
     "file": "manger-707a62b1.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 696
   },
   "marcher": {
     "file": "marcher-ea77cf01.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 768
   },
   "mardi, je parle français.": {
     "file": "mardi-je-parle-français-367bb4b7.mp3",
@@ -8388,13 +8617,15 @@
   },
   "mardi": {
     "file": "mardi-912a883e.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 768
   },
   "mauvais": {
     "file": "mauvais-7bd47784.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 744
   },
   "merci !": {
     "file": "merci-29543744.mp3",
@@ -8422,13 +8653,15 @@
   },
   "merci": {
     "file": "merci-9f98291e.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 720
   },
   "mercredi": {
     "file": "mercredi-a6bbc9bc.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 912
   },
   "mes amis parlent français.": {
     "file": "mes-amis-parlent-français-0c70f527.mp3",
@@ -8486,18 +8719,21 @@
   },
   "mes": {
     "file": "mes-9c2cef27.mp3",
-    "source": "duolingo",
-    "durMs": 1416
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 672
   },
   "midi": {
     "file": "midi-8a25185f.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 672
   },
   "minuit": {
     "file": "minuit-c2db7a58.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 744
   },
   "moins cher": {
     "file": "moins-cher-fec10e88.mp3",
@@ -8507,8 +8743,9 @@
   },
   "moins": {
     "file": "moins-8332c9c5.mp3",
-    "source": "duolingo",
-    "durMs": 1488
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 648
   },
   "moins… que": {
     "file": "moins-que-c4651136.mp3",
@@ -8656,8 +8893,9 @@
   },
   "mon": {
     "file": "mon-33febd43.mp3",
-    "source": "duolingo",
-    "durMs": 1440
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 600
   },
   "monsieur, s'il vous plaît.": {
     "file": "monsieur-s-il-vous-plaît-36cad5b3.mp3",
@@ -8667,13 +8905,15 @@
   },
   "monsieur": {
     "file": "monsieur-8af4ee78.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 720
   },
   "motivé": {
     "file": "motivé-da73d46b.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 888
   },
   "même s'il pleut, je sortirai.": {
     "file": "même-s-il-pleut-je-sortirai-c2337d5b.mp3",
@@ -8707,8 +8947,9 @@
   },
   "nager": {
     "file": "nager-7febd5a4.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 792
   },
   "ne cliquez jamais sur un lien douteux.": {
     "file": "ne-cliquez-jamais-sur-un-lien-douteux-02ff5f7d.mp3",
@@ -8724,13 +8965,15 @@
   },
   "nettoyer": {
     "file": "nettoyer-ea0b1578.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 888
   },
   "neuf": {
     "file": "neuf-1371484d.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 744
   },
   "ne… jamais": {
     "file": "ne-jamais-7c6035c0.mp3",
@@ -8776,8 +9019,9 @@
   },
   "non": {
     "file": "non-37031f99.mp3",
-    "source": "duolingo",
-    "durMs": 1488
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 600
   },
   "notre objectif est de réduire le gaspillage.": {
     "file": "notre-objectif-est-de-réduire-le-gaspill-c15e46b0.mp3",
@@ -9165,13 +9409,15 @@
   },
   "nous": {
     "file": "nous-fd6392d0.mp3",
-    "source": "duolingo",
-    "durMs": 1464
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 624
   },
   "nouveau": {
     "file": "nouveau-cafe5f11.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 768
   },
   "nuancer": {
     "file": "nuancer-7f1a5662.mp3",
@@ -9187,13 +9433,15 @@
   },
   "obtenir": {
     "file": "obtenir-9fe2ebde.mp3",
-    "source": "duolingo",
-    "durMs": 1872
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 960
   },
   "occupé": {
     "file": "occupé-3fd92d23.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 768
   },
   "on a retrouvé un témoin.": {
     "file": "on-a-retrouvé-un-témoin-8ac36ab6.mp3",
@@ -9221,18 +9469,21 @@
   },
   "on": {
     "file": "on-db3d405b.mp3",
-    "source": "duolingo",
-    "durMs": 1320
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 552
   },
   "onze": {
     "file": "onze-9fd8fa2d.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 672
   },
   "organiser": {
     "file": "organiser-b2363d96.mp3",
-    "source": "duolingo",
-    "durMs": 1944
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 912
   },
   "ou": {
     "file": "ou-d5f10c9b.mp3",
@@ -9242,8 +9493,9 @@
   },
   "oublier": {
     "file": "oublier-1865c7c9.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 792
   },
   "oui, je comprends, merci.": {
     "file": "oui-je-comprends-merci-a547c6fc.mp3",
@@ -9259,8 +9511,9 @@
   },
   "oui": {
     "file": "oui-5898fc86.mp3",
-    "source": "duolingo",
-    "durMs": 1416
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 528
   },
   "ouvre la fenêtre, s'il te plaît.": {
     "file": "ouvre-la-fenêtre-s-il-te-plaît-8bda5f8d.mp3",
@@ -9276,8 +9529,9 @@
   },
   "ouvrir": {
     "file": "ouvrir-a52ede37.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 816
   },
   "où est la banque ?": {
     "file": "où-est-la-banque-bd7300f7.mp3",
@@ -9323,8 +9577,9 @@
   },
   "où": {
     "file": "où-47bb7acd.mp3",
-    "source": "duolingo",
-    "durMs": 1320
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 504
   },
   "par conséquent, la réunion est reportée.": {
     "file": "par-conséquent-la-réunion-est-reportée-524f11c3.mp3",
@@ -9346,8 +9601,9 @@
   },
   "parce que": {
     "file": "parce-que-aecab78d.mp3",
-    "source": "duolingo",
-    "durMs": 1632
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 936
   },
   "pardon, je ne comprends pas.": {
     "file": "pardon-je-ne-comprends-pas-712c1280.mp3",
@@ -9363,13 +9619,15 @@
   },
   "pardon": {
     "file": "pardon-00e1de3f.mp3",
-    "source": "duolingo",
-    "durMs": 1560
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 744
   },
   "parfois": {
     "file": "parfois-cb11db56.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 816
   },
   "paris est en france.": {
     "file": "paris-est-en-france-958f41d6.mp3",
@@ -9391,23 +9649,27 @@
   },
   "parler": {
     "file": "parler-c1c0b234.mp3",
-    "source": "duolingo",
-    "durMs": 1584
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 744
   },
   "partager": {
     "file": "partager-7c566c14.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 936
   },
   "partir": {
     "file": "partir-6309f68c.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 816
   },
   "pas encore": {
     "file": "pas-encore-e6c53cab.mp3",
-    "source": "duolingo",
-    "durMs": 1872
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 912
   },
   "passer un examen": {
     "file": "passer-un-examen-ab100673.mp3",
@@ -9417,8 +9679,9 @@
   },
   "payer": {
     "file": "payer-63ef7a06.mp3",
-    "source": "duolingo",
-    "durMs": 1584
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 720
   },
   "pendant que je cuisinais, le téléphone a sonné.": {
     "file": "pendant-que-je-cuisinais-le-téléphone-a--30c012d7.mp3",
@@ -9434,13 +9697,15 @@
   },
   "pendant que": {
     "file": "pendant-que-0723e41b.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 864
   },
   "pendant": {
     "file": "pendant-672c6729.mp3",
-    "source": "duolingo",
-    "durMs": 1560
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 768
   },
   "penser à": {
     "file": "penser-à-ce1075a9.mp3",
@@ -9450,18 +9715,21 @@
   },
   "perdre": {
     "file": "perdre-99f47077.mp3",
-    "source": "duolingo",
-    "durMs": 1632
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 792
   },
   "permettre": {
     "file": "permettre-718df23d.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 840
   },
   "petit": {
     "file": "petit-0f6878f1.mp3",
-    "source": "duolingo",
-    "durMs": 1032
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 648
   },
   "petite": {
     "file": "petite-c61410e3.mp3",
@@ -9483,8 +9751,9 @@
   },
   "peut-être": {
     "file": "peut-être-1495cc89.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 912
   },
   "plus tard, j'aimerais vivre à la campagne.": {
     "file": "plus-tard-j-aimerais-vivre-à-la-campagne-760f5952.mp3",
@@ -9500,13 +9769,15 @@
   },
   "plus tard": {
     "file": "plus-tard-aca8937f.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 888
   },
   "plus": {
     "file": "plus-6a8437dd.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 624
   },
   "plus… que": {
     "file": "plus-que-80adec45.mp3",
@@ -9516,13 +9787,15 @@
   },
   "polluer": {
     "file": "polluer-a38525e8.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 720
   },
   "portugais": {
     "file": "portugais-b8520cf9.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 840
   },
   "portugaise": {
     "file": "portugaise-a957fef9.mp3",
@@ -9532,8 +9805,9 @@
   },
   "postuler": {
     "file": "postuler-a3a059e3.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 888
   },
   "pour + inf.": {
     "file": "pour-inf-938705e1.mp3",
@@ -9555,8 +9829,9 @@
   },
   "pour que": {
     "file": "pour-que-e2d0ddf8.mp3",
-    "source": "duolingo",
-    "durMs": 1608
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 816
   },
   "pourquoi est-ce que tu étudies ?": {
     "file": "pourquoi-est-ce-que-tu-étudies-3533db2a.mp3",
@@ -9572,8 +9847,9 @@
   },
   "pourquoi": {
     "file": "pourquoi-9a3e86e7.mp3",
-    "source": "duolingo",
-    "durMs": 1632
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 792
   },
   "pourriez-vous m'aider à porter ma valise ?": {
     "file": "pourriez-vous-m-aider-à-porter-ma-valise-9b47780d.mp3",
@@ -9607,8 +9883,9 @@
   },
   "pourtant": {
     "file": "pourtant-551e1c23.mp3",
-    "source": "duolingo",
-    "durMs": 1584
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 792
   },
   "pouvez-vous appeler un médecin ?": {
     "file": "pouvez-vous-appeler-un-médecin-57053fb7.mp3",
@@ -9630,13 +9907,15 @@
   },
   "pouvoir": {
     "file": "pouvoir-3db01bf6.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 936
   },
   "prendre": {
     "file": "prendre-f5cf5e12.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 744
   },
   "prends de l'argent au cas où.": {
     "file": "prends-de-l-argent-au-cas-où-926937b5.mp3",
@@ -9664,43 +9943,51 @@
   },
   "professeur": {
     "file": "professeur-e718ab41.mp3",
-    "source": "duolingo",
-    "durMs": 1944
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1080
   },
   "promettre": {
     "file": "promettre-5d9377af.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 912
   },
   "propre": {
     "file": "propre-f6828e55.mp3",
-    "source": "duolingo",
-    "durMs": 1632
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 720
   },
   "protéger": {
     "file": "protéger-38792ec4.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 912
   },
   "prouver": {
     "file": "prouver-76707885.mp3",
-    "source": "duolingo",
-    "durMs": 1632
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 744
   },
   "près de": {
     "file": "près-de-6ecffa5a.mp3",
-    "source": "duolingo",
-    "durMs": 1584
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 744
   },
   "préférer": {
     "file": "préférer-79ebd3e7.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 792
   },
   "préparer": {
     "file": "préparer-da84cbf3.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 792
   },
   "prévenez-moi afin que je puisse vous aider.": {
     "file": "prévenez-moi-afin-que-je-puisse-vous-aid-2c1f1549.mp3",
@@ -9710,8 +9997,9 @@
   },
   "prévenir": {
     "file": "prévenir-94a73d5c.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 936
   },
   "préviens-moi pour que je puisse m'organiser.": {
     "file": "préviens-moi-pour-que-je-puisse-m-organi-df0b67ce.mp3",
@@ -9721,8 +10009,9 @@
   },
   "prévoir": {
     "file": "prévoir-38c79e61.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 864
   },
   "prévois un pull, il fera froid ce soir.": {
     "file": "prévois-un-pull-il-fera-froid-ce-soir-1e8278ed.mp3",
@@ -9732,8 +10021,9 @@
   },
   "publier": {
     "file": "publier-ff70c566.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 792
   },
   "puisque le magasin est fermé, nous reviendrons demain.": {
     "file": "puisque-le-magasin-est-fermé-nous-revien-e9a6eb2a.mp3",
@@ -9749,8 +10039,9 @@
   },
   "puisque": {
     "file": "puisque-0e97a493.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 792
   },
   "qu'est-ce que tu regardes ?": {
     "file": "qu-est-ce-que-tu-regardes-adcfd9ab.mp3",
@@ -9760,8 +10051,9 @@
   },
   "qu'est-ce que": {
     "file": "qu-est-ce-que-c081be93.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 768
   },
   "qu'est-ce qui s'est passé hier soir ?": {
     "file": "qu-est-ce-qui-s-est-passé-hier-soir-f056e19f.mp3",
@@ -9825,23 +10117,27 @@
   },
   "quand": {
     "file": "quand-70d2b886.mp3",
-    "source": "duolingo",
-    "durMs": 1440
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 552
   },
   "quatorze": {
     "file": "quatorze-ae9c35e7.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 816
   },
   "quatre": {
     "file": "quatre-1f411dda.mp3",
-    "source": "duolingo",
-    "durMs": 1584
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 720
   },
   "que": {
     "file": "que-57b5ca45.mp3",
-    "source": "duolingo",
-    "durMs": 1416
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 648
   },
   "quel est le salaire pour ce poste ?": {
     "file": "quel-est-le-salaire-pour-ce-poste-a5e387ee.mp3",
@@ -9887,13 +10183,15 @@
   },
   "quel âge": {
     "file": "quel-âge-6eafcf7a.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 792
   },
   "quel": {
     "file": "quel-1c23aad4.mp3",
-    "source": "duolingo",
-    "durMs": 1608
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 648
   },
   "quelle est la météo ?": {
     "file": "quelle-est-la-météo-730a68cd.mp3",
@@ -9921,8 +10219,9 @@
   },
   "quelle": {
     "file": "quelle-779e20a4.mp3",
-    "source": "duolingo",
-    "durMs": 1608
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 624
   },
   "quelles sont vos compétences ?": {
     "file": "quelles-sont-vos-compétences-0b38d5b8.mp3",
@@ -9932,8 +10231,9 @@
   },
   "quelques": {
     "file": "quelques-5a3f8fe1.mp3",
-    "source": "duolingo",
-    "durMs": 1608
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 744
   },
   "qui / que / où": {
     "file": "qui-que-où-d999ef70.mp3",
@@ -9955,13 +10255,15 @@
   },
   "qui": {
     "file": "qui-61f611a4.mp3",
-    "source": "duolingo",
-    "durMs": 1440
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 624
   },
   "quinze": {
     "file": "quinze-6c00d38d.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 744
   },
   "quoi de neuf ?": {
     "file": "quoi-de-neuf-71664a7f.mp3",
@@ -9971,8 +10273,9 @@
   },
   "quoi": {
     "file": "quoi-6675b131.mp3",
-    "source": "duolingo",
-    "durMs": 1464
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 600
   },
   "quoique la ville soit chère, j'aime y vivre.": {
     "file": "quoique-la-ville-soit-chère-j-aime-y-viv-87b1b6d3.mp3",
@@ -9994,78 +10297,93 @@
   },
   "raconter": {
     "file": "raconter-a8b172f5.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 840
   },
   "ranger": {
     "file": "ranger-e8126c64.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 720
   },
   "rappeler": {
     "file": "rappeler-0fd8e6e5.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 720
   },
   "rarement": {
     "file": "rarement-0250e7ca.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 792
   },
   "rater": {
     "file": "rater-5e688143.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 720
   },
   "reconnaître": {
     "file": "reconnaître-f28b487e.mp3",
-    "source": "duolingo",
-    "durMs": 1944
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 936
   },
   "recycler": {
     "file": "recycler-b612316f.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 960
   },
   "regarder": {
     "file": "regarder-25320ba0.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 840
   },
   "regretter": {
     "file": "regretter-5025221f.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 864
   },
   "rembourser": {
     "file": "rembourser-1be8fc1e.mp3",
-    "source": "duolingo",
-    "durMs": 1920
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 960
   },
   "rencontrer": {
     "file": "rencontrer-06a672ac.mp3",
-    "source": "duolingo",
-    "durMs": 1848
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 960
   },
   "riche": {
     "file": "riche-e333d1ce.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 768
   },
   "récemment": {
     "file": "récemment-b326495c.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 816
   },
   "réduire": {
     "file": "réduire-ba986755.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 960
   },
   "réparer": {
     "file": "réparer-a6b8cc5a.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 864
   },
   "répondre que": {
     "file": "répondre-que-e91ac98b.mp3",
@@ -10093,18 +10411,21 @@
   },
   "réserver": {
     "file": "réserver-9c578279.mp3",
-    "source": "duolingo",
-    "durMs": 1872
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 936
   },
   "réussir": {
     "file": "réussir-d59c814b.mp3",
-    "source": "duolingo",
-    "durMs": 1968
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 912
   },
   "réviser": {
     "file": "réviser-ae1f8079.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 816
   },
   "s'appeler": {
     "file": "s-appeler-dc4afa5a.mp3",
@@ -10114,8 +10435,9 @@
   },
   "s'habiller": {
     "file": "s-habiller-40305c5c.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 816
   },
   "s'il fait beau demain, nous irons à la plage.": {
     "file": "s-il-fait-beau-demain-nous-irons-à-la-pl-40eb6033.mp3",
@@ -10131,8 +10453,9 @@
   },
   "s'il vous plaît": {
     "file": "s-il-vous-plaît-55a7fcd9.mp3",
-    "source": "duolingo",
-    "durMs": 1872
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 840
   },
   "s'il était parti à temps, il n'aurait pas raté son train.": {
     "file": "s-il-était-parti-à-temps-il-n-aurait-pas-e22f62b2.mp3",
@@ -10154,8 +10477,9 @@
   },
   "s'organiser": {
     "file": "s-organiser-2e42649d.mp3",
-    "source": "duolingo",
-    "durMs": 2064
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 984
   },
   "salut, léa !": {
     "file": "salut-léa-df95400d.mp3",
@@ -10171,8 +10495,9 @@
   },
   "salut": {
     "file": "salut-1bfbdf35.mp3",
-    "source": "duolingo",
-    "durMs": 1632
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 720
   },
   "samedi dernier, nous avons regardé un film.": {
     "file": "samedi-dernier-nous-avons-regardé-un-fil-241b2366.mp3",
@@ -10200,8 +10525,9 @@
   },
   "samedi": {
     "file": "samedi-785ee49b.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 864
   },
   "sans doute est-il déjà parti.": {
     "file": "sans-doute-est-il-déjà-parti-4667c0d4.mp3",
@@ -10211,8 +10537,9 @@
   },
   "sans doute": {
     "file": "sans-doute-0572a29c.mp3",
-    "source": "duolingo",
-    "durMs": 1848
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 840
   },
   "sans ton aide, je n'aurais jamais réussi.": {
     "file": "sans-ton-aide-je-n-aurais-jamais-réussi-cb70bd86.mp3",
@@ -10222,13 +10549,15 @@
   },
   "sans": {
     "file": "sans-1fc85368.mp3",
-    "source": "duolingo",
-    "durMs": 1488
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 648
   },
   "sauvegarder": {
     "file": "sauvegarder-97c9d96e.mp3",
-    "source": "duolingo",
-    "durMs": 1944
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 960
   },
   "se blesser": {
     "file": "se-blesser-cda90cd0.mp3",
@@ -10244,18 +10573,21 @@
   },
   "se coucher": {
     "file": "se-coucher-e25d50c3.mp3",
-    "source": "duolingo",
-    "durMs": 1896
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 936
   },
   "se disputer": {
     "file": "se-disputer-613b4dec.mp3",
-    "source": "duolingo",
-    "durMs": 2016
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1008
   },
   "se doucher": {
     "file": "se-doucher-7433d0fa.mp3",
-    "source": "duolingo",
-    "durMs": 1320
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 912
   },
   "se dépêcher": {
     "file": "se-dépêcher-05dccad0.mp3",
@@ -10265,23 +10597,27 @@
   },
   "se lever": {
     "file": "se-lever-2c9184dd.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 840
   },
   "se marier": {
     "file": "se-marier-34cf2fd4.mp3",
-    "source": "duolingo",
-    "durMs": 1896
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 936
   },
   "se passer": {
     "file": "se-passer-ac415868.mp3",
-    "source": "duolingo",
-    "durMs": 1896
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 936
   },
   "se promener": {
     "file": "se-promener-4bb98023.mp3",
-    "source": "duolingo",
-    "durMs": 1968
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 936
   },
   "se rendre compte": {
     "file": "se-rendre-compte-3af541fe.mp3",
@@ -10291,23 +10627,27 @@
   },
   "se reposer": {
     "file": "se-reposer-ed7d1cb7.mp3",
-    "source": "duolingo",
-    "durMs": 2016
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 960
   },
   "se réconcilier": {
     "file": "se-réconcilier-c31d5877.mp3",
-    "source": "duolingo",
-    "durMs": 2208
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1200
   },
   "se réveiller": {
     "file": "se-réveiller-6f484a7b.mp3",
-    "source": "duolingo",
-    "durMs": 1992
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 984
   },
   "se sentir": {
     "file": "se-sentir-f5a7420b.mp3",
-    "source": "duolingo",
-    "durMs": 2088
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 984
   },
   "se souvenir de": {
     "file": "se-souvenir-de-92c471fb.mp3",
@@ -10317,13 +10657,15 @@
   },
   "se souvenir": {
     "file": "se-souvenir-2bc90df0.mp3",
-    "source": "duolingo",
-    "durMs": 2064
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1008
   },
   "seize": {
     "file": "seize-44b55eac.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 720
   },
   "selon la radio, la grève continue.": {
     "file": "selon-la-radio-la-grève-continue-1f468ad3.mp3",
@@ -10363,18 +10705,21 @@
   },
   "selon": {
     "file": "selon-3b30015f.mp3",
-    "source": "duolingo",
-    "durMs": 1632
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 672
   },
   "sept": {
     "file": "sept-56b0df75.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 696
   },
   "servir": {
     "file": "servir-4f28de7a.mp3",
-    "source": "duolingo",
-    "durMs": 1848
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 864
   },
   "si + imparfait": {
     "file": "si-imparfait-1dbc09d6.mp3",
@@ -10480,18 +10825,21 @@
   },
   "si": {
     "file": "si-7dd9b338.mp3",
-    "source": "duolingo",
-    "durMs": 1512
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 696
   },
   "sinon": {
     "file": "sinon-39abfeda.mp3",
-    "source": "duolingo",
-    "durMs": 1608
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 696
   },
   "six": {
     "file": "six-bec9703f.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 744
   },
   "son projet est de devenir architecte.": {
     "file": "son-projet-est-de-devenir-architecte-40e561e1.mp3",
@@ -10501,8 +10849,9 @@
   },
   "sortir": {
     "file": "sortir-8b291026.mp3",
-    "source": "duolingo",
-    "durMs": 1920
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 888
   },
   "soudain, il a commencé à pleuvoir.": {
     "file": "soudain-il-a-commencé-à-pleuvoir-ab3c79bd.mp3",
@@ -10518,28 +10867,33 @@
   },
   "soudain": {
     "file": "soudain-0a8329a5.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 768
   },
   "souligner": {
     "file": "souligner-4f61f85e.mp3",
-    "source": "duolingo",
-    "durMs": 1896
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 840
   },
   "sous": {
     "file": "sous-c42f1b72.mp3",
-    "source": "duolingo",
-    "durMs": 1512
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 624
   },
   "souvent": {
     "file": "souvent-b7011368.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 696
   },
   "stressé": {
     "file": "stressé-e9c8618d.mp3",
-    "source": "duolingo",
-    "durMs": 1896
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 888
   },
   "sur le papier, le dispositif paraît exemplaire. sur le terrain, les résultats sont beaucoup plus contrastés, notamment pour les petites structures qui disposent de moins de moyens.": {
     "file": "sur-le-papier-le-dispositif-paraît-exemp-edaaf109.mp3",
@@ -10549,23 +10903,27 @@
   },
   "sur": {
     "file": "sur-3d54fd66.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 744
   },
   "sympa": {
     "file": "sympa-35bc7247.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 744
   },
   "ta": {
     "file": "ta-00a6ba21.mp3",
-    "source": "duolingo",
-    "durMs": 1392
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 720
   },
   "tard": {
     "file": "tard-9473d936.mp3",
-    "source": "duolingo",
-    "durMs": 1560
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 720
   },
   "terminer": {
     "file": "terminer-ad37562a.mp3",
@@ -10575,13 +10933,15 @@
   },
   "timide": {
     "file": "timide-003db359.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 744
   },
   "tomber": {
     "file": "tomber-a633e311.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 768
   },
   "ton frère ? je le vois samedi.": {
     "file": "ton-frère-je-le-vois-samedi-5c2e6977.mp3",
@@ -10591,13 +10951,15 @@
   },
   "ton": {
     "file": "ton-5e4b6ad2.mp3",
-    "source": "duolingo",
-    "durMs": 1392
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 648
   },
   "toujours": {
     "file": "toujours-a249f75b.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 864
   },
   "tournez à droite près de l'école.": {
     "file": "tournez-à-droite-près-de-l-école-d79f68b9.mp3",
@@ -10631,18 +10993,21 @@
   },
   "tous les jours": {
     "file": "tous-les-jours-b20c41a3.mp3",
-    "source": "duolingo",
-    "durMs": 1920
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 984
   },
   "tousser": {
     "file": "tousser-56e9c240.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 696
   },
   "tout droit": {
     "file": "tout-droit-edd09a48.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 768
   },
   "tout à coup, une voiture a tourné à droite.": {
     "file": "tout-à-coup-une-voiture-a-tourné-à-droit-35299f74.mp3",
@@ -10652,28 +11017,33 @@
   },
   "tout à coup": {
     "file": "tout-à-coup-0ff92095.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 816
   },
   "toutefois": {
     "file": "toutefois-b33c0b0f.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 864
   },
   "travailler": {
     "file": "travailler-faa00b14.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 792
   },
   "treize": {
     "file": "treize-e9794c9a.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 744
   },
   "triste": {
     "file": "triste-f47590ee.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 840
   },
   "trois billets, s'il vous plaît.": {
     "file": "trois-billets-s-il-vous-plaît-a4e02708.mp3",
@@ -10683,8 +11053,9 @@
   },
   "trois": {
     "file": "trois-dff3ee8d.mp3",
-    "source": "duolingo",
-    "durMs": 1560
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 624
   },
   "trop d'écrans nuisent au sommeil des enfants.": {
     "file": "trop-d-écrans-nuisent-au-sommeil-des-enf-804f291f.mp3",
@@ -10694,8 +11065,9 @@
   },
   "trop de": {
     "file": "trop-de-a0ca2741.mp3",
-    "source": "duolingo",
-    "durMs": 1608
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 768
   },
   "trop tard": {
     "file": "trop-tard-6329a364.mp3",
@@ -10705,18 +11077,21 @@
   },
   "trop": {
     "file": "trop-687ccffb.mp3",
-    "source": "duolingo",
-    "durMs": 1488
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 648
   },
   "trouver": {
     "file": "trouver-f49ea405.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 696
   },
   "très": {
     "file": "très-48697b1e.mp3",
-    "source": "duolingo",
-    "durMs": 1464
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 624
   },
   "tu adores le film ?": {
     "file": "tu-adores-le-film-b14547a4.mp3",
@@ -10822,8 +11197,9 @@
   },
   "tu as": {
     "file": "tu-as-eff5c69d.mp3",
-    "source": "duolingo",
-    "durMs": 1536
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 672
   },
   "tu aurais pu me prévenir.": {
     "file": "tu-aurais-pu-me-prévenir-2a811aaa.mp3",
@@ -11073,8 +11449,9 @@
   },
   "télécharger": {
     "file": "télécharger-76272044.mp3",
-    "source": "duolingo",
-    "durMs": 1944
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1056
   },
   "téléchargez l'application pour vous connecter.": {
     "file": "téléchargez-l-application-pour-vous-conn-8581e64d.mp3",
@@ -11084,8 +11461,9 @@
   },
   "tôt": {
     "file": "tôt-72988ef4.mp3",
-    "source": "duolingo",
-    "durMs": 1416
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 576
   },
   "un ami et une amie.": {
     "file": "un-ami-et-une-amie-1f8b7194.mp3",
@@ -11449,13 +11827,15 @@
   },
   "un peu de": {
     "file": "un-peu-de-9ea44616.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 816
   },
   "un peu": {
     "file": "un-peu-c7880a0a.mp3",
-    "source": "duolingo",
-    "durMs": 1632
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 648
   },
   "un plombier": {
     "file": "un-plombier-5e9eb568.mp3",
@@ -11621,8 +12001,9 @@
   },
   "un": {
     "file": "un-dd3bc42b.mp3",
-    "source": "duolingo",
-    "durMs": 1296
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 576
   },
   "une amie": {
     "file": "une-amie-4b8b8597.mp3",
@@ -11998,28 +12379,33 @@
   },
   "une": {
     "file": "une-e3bae98d.mp3",
-    "source": "duolingo",
-    "durMs": 1512
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 600
   },
   "utiliser": {
     "file": "utiliser-7888b83d.mp3",
-    "source": "duolingo",
-    "durMs": 1896
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 912
   },
   "vacciner": {
     "file": "vacciner-4c7258a0.mp3",
-    "source": "duolingo",
-    "durMs": 1848
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 912
   },
   "vendredi": {
     "file": "vendredi-851996c0.mp3",
-    "source": "duolingo",
-    "durMs": 1896
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 936
   },
   "venir": {
     "file": "venir-2b89b886.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 912
   },
   "veuillez agréer mes salutations distinguées.": {
     "file": "veuillez-agréer-mes-salutations-distingu-300220c3.mp3",
@@ -12041,33 +12427,39 @@
   },
   "veuillez": {
     "file": "veuillez-61c73128.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 792
   },
   "vieil": {
     "file": "vieil-9f4f300b.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 792
   },
   "vieille": {
     "file": "vieille-fb02853f.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 816
   },
   "vieux": {
     "file": "vieux-ce584ac7.mp3",
-    "source": "duolingo",
-    "durMs": 1536
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 672
   },
   "vingt": {
     "file": "vingt-ae2b1a2b.mp3",
-    "source": "duolingo",
-    "durMs": 1488
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 624
   },
   "visiter": {
     "file": "visiter-b02f9e9b.mp3",
-    "source": "duolingo",
-    "durMs": 1848
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 840
   },
   "voici des amis.": {
     "file": "voici-des-amis-1714b69b.mp3",
@@ -12173,8 +12565,9 @@
   },
   "vouloir": {
     "file": "vouloir-1623eb89.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 888
   },
   "vous allez à la banque en voiture ?": {
     "file": "vous-allez-à-la-banque-en-voiture-f033fc6a.mp3",
@@ -12400,13 +12793,15 @@
   },
   "vous": {
     "file": "vous-e136abe3.mp3",
-    "source": "duolingo",
-    "durMs": 1440
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 552
   },
   "voyager": {
     "file": "voyager-f67a1883.mp3",
-    "source": "duolingo",
-    "durMs": 1896
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 912
   },
   "vraisemblablement": {
     "file": "vraisemblablement-e8bff0b4.mp3",
@@ -12416,8 +12811,9 @@
   },
   "y": {
     "file": "y-95cb0bfd.mp3",
-    "source": "duolingo",
-    "durMs": 1296
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 888
   },
   "zéro, un, deux.": {
     "file": "zéro-un-deux-3982f2fa.mp3",
@@ -12427,8 +12823,9 @@
   },
   "zéro": {
     "file": "zéro-efc58ff1.mp3",
-    "source": "duolingo",
-    "durMs": 1680
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 744
   },
   "à bientôt, léa !": {
     "file": "à-bientôt-léa-8a06d9ed.mp3",
@@ -12444,13 +12841,15 @@
   },
   "à bientôt": {
     "file": "à-bientôt-d4123f40.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 816
   },
   "à cause de": {
     "file": "à-cause-de-af9ab3af.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 912
   },
   "à condition que tu réserves, nous aurons une table.": {
     "file": "à-condition-que-tu-réserves-nous-aurons--caeb32d6.mp3",
@@ -12460,23 +12859,27 @@
   },
   "à condition que": {
     "file": "à-condition-que-dcdb2a82.mp3",
-    "source": "duolingo",
-    "durMs": 2088
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1152
   },
   "à côté de": {
     "file": "à-côté-de-2ce05b1a.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 936
   },
   "à droite": {
     "file": "à-droite-0bb35c17.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 816
   },
   "à gauche": {
     "file": "à-gauche-9fc634bf.mp3",
-    "source": "duolingo",
-    "durMs": 1800
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 792
   },
   "à l'avenir, je ferai plus de sport.": {
     "file": "à-l-avenir-je-ferai-plus-de-sport-d400cfbd.mp3",
@@ -12510,8 +12913,9 @@
   },
   "à laquelle": {
     "file": "à-laquelle-abc8124c.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 936
   },
   "à midi, je mange du pain.": {
     "file": "à-midi-je-mange-du-pain-d7711c0a.mp3",
@@ -12551,13 +12955,15 @@
   },
   "à mon avis": {
     "file": "à-mon-avis-65d4b36e.mp3",
-    "source": "duolingo",
-    "durMs": 1848
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 888
   },
   "à pied": {
     "file": "à-pied-2eb95082.mp3",
-    "source": "duolingo",
-    "durMs": 1656
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 672
   },
   "à ta place, je ne dirais rien.": {
     "file": "à-ta-place-je-ne-dirais-rien-50914569.mp3",
@@ -12573,13 +12979,15 @@
   },
   "à ta place": {
     "file": "à-ta-place-86eb30ef.mp3",
-    "source": "duolingo",
-    "durMs": 1920
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1008
   },
   "à temps": {
     "file": "à-temps-8d82eb1d.mp3",
-    "source": "duolingo",
-    "durMs": 1584
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 696
   },
   "à vélo": {
     "file": "à-vélo-b5496e99.mp3",
@@ -12589,8 +12997,9 @@
   },
   "à": {
     "file": "à-c34f17a3.mp3",
-    "source": "duolingo",
-    "durMs": 1320
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1128
   },
   "ça coûte deux euros.": {
     "file": "ça-coûte-deux-euros-e9cd5468.mp3",
@@ -12606,8 +13015,9 @@
   },
   "ça coûte": {
     "file": "ça-coûte-cb17d389.mp3",
-    "source": "duolingo",
-    "durMs": 1824
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 864
   },
   "ça va, madame ?": {
     "file": "ça-va-madame-6b137bd1.mp3",
@@ -12623,23 +13033,27 @@
   },
   "ça va": {
     "file": "ça-va-8c4f8326.mp3",
-    "source": "duolingo",
-    "durMs": 1608
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 648
   },
   "échanger": {
     "file": "échanger-4b24971c.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 864
   },
   "échouer": {
     "file": "échouer-51afde87.mp3",
-    "source": "duolingo",
-    "durMs": 1752
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 720
   },
   "écouter": {
     "file": "écouter-44702721.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 840
   },
   "étant donné que le budget est limité, il faut faire des choix.": {
     "file": "étant-donné-que-le-budget-est-limité-il--0ea79707.mp3",
@@ -12661,18 +13075,21 @@
   },
   "éteindre": {
     "file": "éteindre-08c68d0f.mp3",
-    "source": "duolingo",
-    "durMs": 1776
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 936
   },
   "étudier": {
     "file": "étudier-6d6f3566.mp3",
-    "source": "duolingo",
-    "durMs": 1728
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 864
   },
   "éviter": {
     "file": "éviter-35141c5f.mp3",
-    "source": "duolingo",
-    "durMs": 1704
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 816
   },
   "être arrêté": {
     "file": "être-arrêté-a5bcf92e.mp3",
@@ -12700,7 +13117,8 @@
   },
   "être": {
     "file": "être-6b230159.mp3",
-    "source": "duolingo",
-    "durMs": 1584
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 624
   }
 }
