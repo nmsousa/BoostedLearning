@@ -42,7 +42,42 @@ const plain = (s: string): string => s.replace(EDGE, '').replace(/\s+/g, ' ');
  */
 export function meaningsOf(fr: string, en: string): string[] {
   const e = frenchArticle(fr) ? en.replace(/\s*\((m|f)\.\)\s*$/, '') : en;
-  return e.split(/\s+\/\s+|\s*;\s*/).map(x => x.trim()).filter(Boolean);
+  return splitMeanings(e);
+}
+
+/**
+ * "hello / good morning" → two meanings. A slash INSIDE a parenthetical is part
+ * of one meaning ("you (plural / formal)" stays whole, so the French word still
+ * matches the English "you").
+ */
+function splitMeanings(en: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let cur = '';
+  for (const ch of en) {
+    if (ch === '(') depth++;
+    else if (ch === ')' && depth > 0) depth--;
+    if (depth === 0 && (ch === '/' || ch === ';')) { out.push(cur); cur = ''; continue; }
+    cur += ch;
+  }
+  out.push(cur);
+  return out.map(x => x.trim()).filter(Boolean);
+}
+
+/** English auxiliaries: never a word of their own in a French answer. */
+const AUXILIARIES = new Set([
+  'am', 'is', 'are', 'was', 'were', 'do', 'does', 'did', 'have', 'has', 'had',
+  'will', 'would', 'can', 'could', 'should', 'shall', 'may', 'might', 'must',
+]);
+
+/** True when this French form is one of the words or blocks of the answer. */
+function inAnswer(candidate: string, frKeys: readonly string[]): boolean {
+  if (!frKeys.length) return false;
+  const padded = ` ${frKeys.join(' ')} `;
+  const ck = normKey(candidate);
+  const bare = normKey(candidate.replace(/^(le|la|les|un|une|des)\s+|^l['’]/i, ''));
+  if (ck.endsWith("'")) return frKeys.some(k => k.startsWith(ck));
+  return padded.includes(` ${ck} `) || (!!bare && padded.includes(` ${bare} `));
 }
 
 /** Irregular English forms → the base word (both sides of a match are reduced the same way). */
@@ -234,16 +269,16 @@ export class Glossary {
 
   /** Meanings of one word: exact, then elision, then plural / feminine forms. */
   private single(key: string): { meanings: string[]; extra: string[]; elision?: string } {
-    const exact = this.map.get(key);
-    if (exact) return { meanings: exact, extra: [] };
     const ap = key.indexOf("'");
-    if (ap > 0 && ap < key.length - 1) {
-      const prefix = key.slice(0, ap + 1);
-      const el = ELISIONS[prefix];
-      if (el) {
-        const rest = key.slice(ap + 1);
-        return { meanings: this.map.get(rest) ?? this.variant(rest) ?? [], extra: [`${curly(prefix)} = ${el}`], elision: prefix };
-      }
+    const prefix = ap > 0 && ap < key.length - 1 ? key.slice(0, ap + 1) : '';
+    const el = prefix ? ELISIONS[prefix] : '';
+    const exact = this.map.get(key);
+    // A known word still lends its article to the English side ("l’addition"
+    // is the answer for "the bill"), without adding a note to the French popup.
+    if (exact) return { meanings: exact, extra: [], elision: el ? prefix : undefined };
+    if (el) {
+      const rest = key.slice(ap + 1);
+      return { meanings: this.map.get(rest) ?? this.variant(rest) ?? [], extra: [`${curly(prefix)} = ${el}`], elision: prefix };
     }
     return { meanings: this.variant(key) ?? [], extra: [] };
   }
@@ -318,14 +353,7 @@ export class Glossary {
     const list = [...(this.exact.get(raw) ?? []), ...(this.inverse.get(key) ?? []), ...(ELISION_INVERSE.get(key) ?? [])]
       .filter((c, i, all) => all.findIndex(x => normKey(x) === normKey(c)) === i);
     if (!frKeys.length) return list.slice(0, 3);
-    const padded = ` ${frKeys.join(' ')} `;
-    const inSentence = (c: string): boolean => {
-      const ck = normKey(c);
-      const bare = normKey(c.replace(/^(le|la|les|un|une|des)\s+|^l['’]/i, ''));
-      if (ck.endsWith("'")) return frKeys.some(k => k.startsWith(ck));
-      return padded.includes(` ${ck} `) || (!!bare && padded.includes(` ${bare} `));
-    };
-    const here = list.filter(inSentence);
+    const here = list.filter(c => inAnswer(c, frKeys));
     if (here.length) return here.slice(0, 3);
     return onlyInSentence ? [] : list.slice(0, 3);
   }
@@ -357,6 +385,7 @@ export class Glossary {
           const raw = words.slice(i, i + v.length).map(w => normKey(w.token)).join(' ');
           const alts = (this.exact.get(raw) ?? [])
             .filter(c => normKey(c) !== normKey(display) && normKey(c.replace(/^(le|la|les|un|une|des)\s+|^l['’]/i, '')) !== normKey(display))
+            .filter(c => !frKeys.length || inAnswer(c, frKeys))
             .slice(0, 2);
           claims.push({ start: i, len: v.length, lines: [display, ...(alts.length ? [alts.join(' / ')] : [])] });
           for (let k = 0; k < v.length; k++) owner[i + k] = claims.length - 1;
@@ -366,8 +395,8 @@ export class Glossary {
     };
 
     const fr = this.frSegments(frTokens);
-    for (const seg of fr) claim(seg.meanings.flatMap(enVariants), seg.display);            // each French word / block
-    for (const seg of fr) {                                                                  // then elisions: l’ = the
+    for (const seg of fr) claim(seg.meanings.flatMap(enVariants), seg.display); // each French word / block
+    for (const seg of fr) { // then elisions: l’ = the
       if (seg.elision) claim(ELISIONS[seg.elision].split(' / ').flatMap(enVariants), curly(seg.elision));
     }
 
@@ -381,10 +410,25 @@ export class Glossary {
       }
     }
     // Finally, one word left on each side: they go together.
-    const unclaimedFr = fr.filter(seg => !claims.some(c => c.lines[0] === seg.display || c.lines[0] === (seg.elision ? curly(seg.elision) : '')));
+    const unclaimedFr = fr.filter(seg => seg.display && !claims.some(c => c.lines[0] === seg.display || c.lines[0] === (seg.elision ? curly(seg.elision) : '')));
     const leftoverEn = norm.map((w, i) => (w && owner[i] === -1 && !/^(a|an|the|of|to|is|are)$/.test(w) ? i : -1)).filter(i => i >= 0);
     if (leftoverEn.length > 0 && leftoverEn.length === unclaimedFr.length && leftoverEn.length <= 2) {
       leftoverEn.forEach((i, k) => claim([[norm[i]]], unclaimedFr[k].display));
+    }
+
+    // "Are you going…" → "Vous allez…": an auxiliary the French never spells
+    // out joins the word it helps ("Are you" → vous) instead of taking an
+    // unrelated meaning from the reverse dictionary.
+    const byStart = new Map(claims.map(c => [c.start, c]));
+    for (let i = 0; i < n; i++) {
+      if (owner[i] !== -1 || !AUXILIARIES.has(norm[i] ?? '')) continue;
+      const next = byStart.get(i + 1);
+      if (!next) continue;
+      byStart.delete(next.start);
+      next.start = i;
+      next.len += 1;
+      byStart.set(i, next);
+      owner[i] = owner[i + 1];
     }
 
     const claimAt = new Map(claims.map(c => [c.start, c]));
@@ -401,7 +445,9 @@ export class Glossary {
         if (!free(i, len) || norm.slice(i, i + len).some(w => !w)) continue;
         if (len === 1 && NO_FRENCH.has(norm[i])) continue;
         const raw = words.slice(i, i + len).map(w => normKey(w.token)).join(' ');
-        const cands = this.inverseFor(norm.slice(i, i + len).join(' '), raw, frKeys, false);
+        // With the answer in hand, only the forms it actually uses: a first
+        // translation the exercise would mark wrong is worse than none.
+        const cands = this.inverseFor(norm.slice(i, i + len).join(' '), raw, frKeys, frKeys.length > 0);
         if (!cands.length) continue;
         out.push({ text: words.slice(i, i + len).map(w => w.text).join(' '), lines: [cands.join(' / ')] });
         i += len;

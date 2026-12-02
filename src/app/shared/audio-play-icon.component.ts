@@ -30,7 +30,8 @@ const WAVE_ANIM_MS = 1190;
   imports: [CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <svg class="ap-svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">
+    <svg class="ap-svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"
+    [style.width]="cssSize" [style.height]="cssSize">
       <path d="M232 416a23.88 23.88 0 0 1-14.2-4.68 8 8 0 0 1-.66-.51L125.76 336H56a24 24 0 0 1-24-24V200a24 24 0 0 1 24-24h69.75l91.37-74.81a8 8 0 0 1 .66-.51A24 24 0 0 1 256 120v272a24 24 0 0 1-24 24"/>
         <ng-container *ngIf="!animating">
           <path class="wave" d="M320 336a16 16 0 0 1-14.29-23.19c9.49-18.87 14.3-38 14.3-56.81 0-19.38-4.66-37.94-14.25-56.73a16 16 0 0 1 28.5-14.54C346.19 208.12 352 231.44 352 256c0 23.86-6 47.81-17.7 71.19A16 16 0 0 1 320 336"/>
@@ -92,7 +93,8 @@ export class AudioPlayIconComponent implements OnChanges, OnDestroy {
   @Input() size = '';
 
   @HostBinding('class.tone-inherit') get toneInherit(): boolean { return this.tone === 'inherit'; }
-  @HostBinding('style.--ap-size') get sizeVar(): string | null { return this.size || null; }
+  /** The svg's size, bound directly so the size input always takes effect. */
+  get cssSize(): string | null { return this.size || null; }
 
   /** True while the waves are mid-animation (they show still otherwise). */
   animating = false;

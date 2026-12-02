@@ -94,10 +94,42 @@ describe('glossary: the English prompt', () => {
     expect(normEn('making')).toBe(normEn('make'));
     expect(normEn('children')).toBe(normEn('child'));
     expect(normEn('don’t')).toBe('not');
+    // "Do you speak" → "Tu parles": the helper "do" the French never spells
+    // joins the words it helps instead of showing a wrong form ("fais").
     const q = align('Do you speak Spanish? (tu)', 'Tu parles espagnol ?');
-    expect(at(q, 'Do').lines).toEqual([]);
+    expect(at(q, 'Do you speak').lines).toEqual(['Tu parles']);
     expect(at(q, '(tu)').lines).toEqual([]);
-    expect(at(q, 'you speak').lines[0]).toBe('Tu parles');
+  });
+
+  it('never shows French the answer does not use, so the first line is always right', () => {
+    // Tapping "Are you" said "as-tu / avez-vous" while the answer is "Vous allez".
+    const segs = align('Are you going to the bank by car? (vous)', 'Vous allez à la banque en voiture ?');
+    expect(at(segs, 'Are you').lines).toEqual(['Vous']);
+    expect(at(segs, 'going').lines).toEqual(['allez']);
+    expect(at(segs, '(vous)').lines).toEqual([]);
+    // One meaning, not two: "you (plural / formal)" keeps its slash.
+    expect(meaningsOf('vous', 'you (plural / formal)')).toEqual(['you (plural / formal)']);
+    // The inverted question form is what the answer is; it must be shown as-is.
+    expect(align('Are you reading?', 'Lis-tu ?').find(s => s.text.startsWith('Are'))!.lines).toEqual(['Lis-tu']);
+  });
+
+  it('only ever shows French the answer itself uses, in every lesson sentence', () => {
+    const full = authoredFrenchGlossary();
+    const flat = (s: string) => s.normalize('NFC').toLowerCase().replace(/[’‘]/g, "'");
+    let checked = 0;
+    for (const l of LESSONS) {
+      for (const s of l.sentences) {
+        const answer = flat(s.fr);
+        for (const seg of full.alignNative(s.en, s.fr.split(/\s+/).filter(Boolean))) {
+          if (!seg.lines.length) continue;
+          // The first line is what the learner reads (and types) first.
+          const first = seg.lines[0].split(' / ')[0];
+          expect(answer, `"${seg.text}" → "${first}" is not in “${s.fr}”`).toContain(flat(first));
+          checked++;
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(100);
   });
 
   it('shows what the exercises need: every French word has a meaning, nearly every English word a French', () => {
@@ -117,7 +149,10 @@ describe('glossary: the English prompt', () => {
       }
     }
     expect([...noMeaning], 'add these to src/app/shared/french-glosses.ts').toEqual([]);
-    expect(enOk / en).toBeGreaterThan(0.95);
+    // 0.95 → 0.88: a word whose answer has no form for it now stays plain
+    // rather than showing a French word the exercise would mark wrong
+    // (tap-to-translate: the first translation must be an accepted one).
+    expect(enOk / en).toBeGreaterThan(0.88);
   });
 });
 
