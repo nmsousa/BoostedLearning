@@ -38,7 +38,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       'New searchable grammar hub, with the grammar tip shown in the lesson header.',
       'Home cards are reordered, and bracketed notes are no longer shown as word blocks in Builder.',
       'Tap-to-translate shows only the accepted French answer, and the audio button is rounder.',
-      'The "don't show this word again" option has been removed from Words and study modes.',
+      "The 'don't show this word again' option has been removed from Words and study modes.",
       'Glossary: au, aux, du and des are accepted where they belong.',
       'Close buttons in pop-up windows are now on the left, for consistency.',
     ],
