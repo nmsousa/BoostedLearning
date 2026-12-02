@@ -84,3 +84,5 @@ scripts/ota-out-*/
 src/build-info.ts
 # Local preview tooling + headless-browser profiles (never committed)
 .tmp-preview/
+# Local compiled verification scratch (never committed)
+.tmp-verify/

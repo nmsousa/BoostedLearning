@@ -31,7 +31,7 @@ import {
 import {
   TreeEngine, type LevelEngine, type TreeNode, type TreeTier, type TreeModeView,
 } from '../tree/tree-engine';
-import { modeMinutes } from '../tree/tree-modes';
+import { GAME_GROUPS, GAME_ORDER, modeMinutes } from '../tree/tree-modes';
 import { LessonEngine } from '../explore-plus/lesson-engine';
 import { lookupLessonWord } from '../explore-plus/lessons/lessons';
 import { LessonSheetComponent, type SheetWord } from './lesson-sheet.component';
@@ -155,14 +155,8 @@ export class TierDetailPage implements OnInit, OnDestroy {
   get gameModes(): TreeModeView[] { return (this.tierDef?.modes ?? []).filter(m => m.id !== 'learn'); }
   /** The games grouped by the skill they train, in display order. */
   get gameGroups(): { key: string; labelKey: string; modes: TreeModeView[] }[] {
-    const groups = [
-      { key: 'recall', labelKey: 'tier.group.recall', ids: ['quiz', 'match', 'flip'] },
-      { key: 'listening', labelKey: 'tier.group.listening', ids: ['match-audio'] },
-      { key: 'production', labelKey: 'tier.group.production', ids: ['write', 'builder', 'builder-plus', 'blanks'] },
-      { key: 'mix', labelKey: 'tier.group.mix', ids: ['mix'] },
-    ];
     const games = this.gameModes;
-    return groups
+    return GAME_GROUPS
       .map(g => ({ key: g.key, labelKey: g.labelKey, modes: games.filter(m => g.ids.includes(m.id)) }))
       .filter(g => g.modes.length > 0);
   }
@@ -196,11 +190,17 @@ export class TierDetailPage implements OnInit, OnDestroy {
   get earlierTier(): number | null {
     return this.tier > 1 && this.tierChoices.includes(this.tier - 1) ? this.tier - 1 : null;
   }
-  /** What Continue plays: the first playable, not-passed activity (Learn first,
-   *  then the games in order). None once the level is complete. */
+  /** What Continue plays: the first playable, not-passed activity, walking the
+   *  page top to bottom (Learn, then every game group in order). None once the
+   *  level is complete. */
   get nextMode(): TreeModeView | null {
     if (this.complete) return null;
-    return (this.tierDef?.modes ?? []).find(m => m.state === 'active') ?? null;
+    const modes = this.tierDef?.modes ?? [];
+    const learn = modes.find(m => m.id === 'learn' && m.state === 'active');
+    if (learn) return learn;
+    return [...GAME_ORDER]
+      .map(id => modes.find(m => m.id === id && m.state === 'active'))
+      .find((m): m is TreeModeView => !!m) ?? null;
   }
   isNext(m: TreeModeView): boolean { return this.nextMode?.id === m.id; }
   /** After completing, the games not yet played are just extra practice. */

@@ -50,6 +50,22 @@ export const TREE_MODES: readonly TreeModeDef[] = [
   { id: 'mix',     mode: 'journey-mix',     route: '/practice/mix',             icon: 'shuffle-outline',     labelKey: 'home.mode.mix', homeKey: 'home.mode.mix', accent: '' },
 ];
 
+/**
+ * Games grouped by the skill they train, in the order the level page shows
+ * them. This is also the order "next activity" follows, so the game you are
+ * sent to is always the next card on screen (Quiz → Match → Match audio →
+ * Write → …), never a card from a later group.
+ */
+export const GAME_GROUPS: readonly { key: string; labelKey: string; ids: readonly string[] }[] = [
+  { key: 'recall', labelKey: 'tier.group.recall', ids: ['quiz', 'match', 'flip'] },
+  { key: 'listening', labelKey: 'tier.group.listening', ids: ['match-audio'] },
+  { key: 'production', labelKey: 'tier.group.production', ids: ['write', 'builder', 'builder-plus', 'blanks'] },
+  { key: 'mix', labelKey: 'tier.group.mix', ids: ['mix'] },
+];
+
+/** Every game id in display order (Learn is handled separately). */
+export const GAME_ORDER: readonly string[] = GAME_GROUPS.flatMap(g => g.ids);
+
 // ── Completion rule ───────────────────────────────────────────────────────────
 // A level is complete when its Learn step is done AND at least REQUIRED_GAMES of
 // the GAME modes (every mode except Learn) are passed — in ANY order. The rest

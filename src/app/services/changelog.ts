@@ -27,6 +27,18 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.5.0',
+    date: '2026-12-02T03:44:05Z',
+    notes: [
+      "Alternative correct answers are now accepted. If you write \"salut\" for \"hello\", \"tu\" instead of \"vous\", or another valid variant, Boostionary marks it correct and tells you when it is the natural choice.",
+      "Formal and informal are shown as a badge next to the word instead of \"(formal)\" cluttering the translation.",
+      "The level page is cleaner: the random word previews and the new-words counter are gone, and the header button opens the complete word list.",
+      "The grammar tip now opens a proper grammar page with the rule, a plain-language explanation and examples.",
+      "The next activity now follows the order on screen, so after Quiz you get Match, then Match audio, then Write.",
+      "Small fixes: the Completed label no longer wraps awkwardly, and the skill headings have room to breathe.",
+    ],
+  },
+  {
     version: '1.4.0',
     date: '2026-12-01T19:01:16Z',
     notes: [

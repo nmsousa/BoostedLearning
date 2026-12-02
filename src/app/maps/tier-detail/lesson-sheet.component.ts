@@ -28,21 +28,22 @@ export interface SheetWord {
   imports: [CommonModule, IonicModule, GenderBadgeComponent, RegisterBadgeComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ion-header class="ls-header">
+    <ion-header class="ls-header ion-no-border">
       <ion-toolbar>
         <ion-title>{{ title }}</ion-title>
         <ion-buttons slot="end">
-          <ion-button (click)="close()" [attr.aria-label]="t('tier.close')">
+          <ion-button class="ls-close" (click)="close()" [attr.aria-label]="t('tier.close')">
             <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
           </ion-button>
         </ion-buttons>
       </ion-toolbar>
     </ion-header>
 
-    <ion-content class="ls-content">
+    <ion-content class="ls-content" [fullscreen]="true">
       <div class="ls-wrap" *ngIf="kind === 'words'; else grammarTpl">
+        <p class="ls-lead">{{ words.length }} {{ t('tier.wordsUnit') }}</p>
         <ul class="ls-words">
-          <li *ngFor="let w of words; trackBy: trackWord">
+          <li class="ls-word" *ngFor="let w of words; trackBy: trackWord">
             <div class="ls-word-text">
               <span class="ls-word-fr">{{ w.fr }}</span>
               <span class="ls-word-en">{{ w.en }}</span>
@@ -56,32 +57,94 @@ export interface SheetWord {
       </div>
 
       <ng-template #grammarTpl>
-        <div class="ls-wrap">
-          <p class="ls-grammar">{{ grammar }}</p>
-          <p class="ls-grammar" *ngIf="grammarExplanation">{{ grammarExplanation }}</p>
-          <ul class="ls-examples" *ngIf="grammarExamples?.length">
-            <li *ngFor="let ex of grammarExamples">{{ ex }}</li>
-          </ul>
+        <div class="ls-wrap ls-grammar">
+          <section class="ls-rule-card" *ngIf="grammar">
+            <span class="ls-eyebrow">
+              <ion-icon name="bulb-outline" aria-hidden="true"></ion-icon>
+              {{ t('tier.grammarTip') }}
+            </span>
+            <p class="ls-rule">{{ grammar }}</p>
+          </section>
+
+          <section class="ls-block" *ngIf="grammarExplanation">
+            <h2 class="ls-block-title">{{ t('tier.grammarMore') }}</h2>
+            <p class="ls-body">{{ grammarExplanation }}</p>
+          </section>
+
+          <section class="ls-block" *ngIf="grammarExamples?.length">
+            <h2 class="ls-block-title">{{ t('tier.grammarExamples') }}</h2>
+            <ul class="ls-examples">
+              <li class="ls-example" *ngFor="let ex of grammarExamples">{{ ex }}</li>
+            </ul>
+          </section>
         </div>
       </ng-template>
     </ion-content>
   `,
   styles: [`
-    .ls-header ion-toolbar { --background: #1a1346; --color: #eef1ff; --border-width: 0; }
-    .ls-content { --background: #0b0a24; color: #eef1ff; }
-    .ls-wrap { padding: 8px 16px calc(24px + var(--ion-safe-area-bottom, 0px)); }
-    .ls-words { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-    .ls-words li {
-      display: flex; align-items: center; gap: 12px;
-      padding: 12px 14px; border-radius: 14px;
-      background: rgba(255, 255, 255, 0.05);
+    :host { display: flex; flex-direction: column; height: 100%; }
+    .ls-header ion-toolbar {
+      --background: #1a1346; --color: #eef1ff; --border-width: 0;
+      --min-height: 56px; padding-top: env(safe-area-inset-top);
     }
-    .ls-word-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .ls-header ion-title { font-size: 1rem; font-weight: 700; }
+    .ls-close { --color: #c6cbf0; font-size: 22px; }
+
+    .ls-content {
+      --background: linear-gradient(180deg, #1a1346, #0b0a24);
+      --padding-bottom: calc(28px + var(--ion-safe-area-bottom, 0px));
+      color: #eef1ff;
+    }
+    .ls-content::part(scroll) { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.15) transparent; }
+
+    .ls-wrap { max-width: 560px; margin: 0 auto; padding: 12px 16px 8px; }
+    .ls-lead {
+      margin: 0 2px 12px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #aeb4e6;
+    }
+
+    /* ── Words ─────────────────────────────────────────────────────────── */
+    .ls-words { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .ls-word {
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+      border-radius: 14px; background: rgba(255, 255, 255, 0.05);
+    }
+    .ls-word-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
     .ls-word-fr { font-weight: 700; font-size: 0.98rem; overflow-wrap: anywhere; }
     .ls-word-en { font-size: 0.84rem; color: #c6cbf0; }
     .ls-badges { display: inline-flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
-    .ls-grammar { margin: 0 0 12px; font-size: 0.95rem; line-height: 1.5; color: #e6e9ff; }
-    .ls-examples { margin: 0; padding-left: 18px; color: #c6cbf0; font-size: 0.9rem; line-height: 1.6; }
+
+    /* ── Grammar ───────────────────────────────────────────────────────── */
+    .ls-grammar { display: flex; flex-direction: column; gap: 20px; padding-top: 4px; }
+    .ls-rule-card {
+      position: relative; overflow: hidden;
+      padding: 16px 18px 18px 20px; border-radius: 18px;
+      background: linear-gradient(145deg, rgba(122, 96, 255, 0.22), rgba(10, 9, 35, 0.35));
+      border: 1px solid rgba(150, 130, 255, 0.25);
+    }
+    .ls-rule-card::before {
+      content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px;
+      border-radius: 0 3px 3px 0; background: #8ea2ff;
+    }
+    .ls-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px;
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+      color: #cfc6ff;
+    }
+    .ls-eyebrow ion-icon { font-size: 15px; color: #ffd76a; }
+    .ls-rule { margin: 0; font-size: 1.02rem; line-height: 1.65; font-weight: 600; color: #f1f3ff; }
+    .ls-block { padding: 0 2px; }
+    .ls-block-title {
+      margin: 0 0 8px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.09em;
+      text-transform: uppercase; color: #aeb4e6;
+    }
+    .ls-body { margin: 0; font-size: 0.95rem; line-height: 1.7; color: #dcdefa; }
+    .ls-examples { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .ls-example {
+      padding: 12px 14px; border-radius: 12px; font-size: 0.95rem; line-height: 1.5;
+      color: #eef1ff; background: rgba(255, 255, 255, 0.04);
+      border-left: 2px solid rgba(142, 162, 255, 0.55);
+    }
   `],
 })
 export class LessonSheetComponent {

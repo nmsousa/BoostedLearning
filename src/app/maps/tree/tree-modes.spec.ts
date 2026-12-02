@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { convertToParamMap } from '@angular/router';
 import {
-  TREE_MODES, REQUIRED_GAMES, GAME_COUNT, isGameMode, tierProgress, modeStates, isModePassed,
-  modeMinutes, type TreeModeDef,
+  TREE_MODES, REQUIRED_GAMES, GAME_COUNT, GAME_GROUPS, GAME_ORDER, isGameMode, tierProgress,
+  modeStates, isModePassed, modeMinutes, type TreeModeDef,
 } from './tree-modes';
 import { journeyBackUrl, tierDetailUrl, tierOriginUrl } from '../journey/journey-back';
 import { topicLevelsUpTo, themeLevelOf } from './tree-curriculum';
@@ -50,6 +50,21 @@ describe('level completion rule (Learn + 6 of 8 games)', () => {
     expect(p.gamesDone).toBe(8);
     expect(p.complete).toBe(true);
     expect(p.percent).toBe(100);
+  });
+});
+
+describe('game groups drive the "next activity" order', () => {
+  it('lists every game exactly once, in the order the level page shows them', () => {
+    const grouped: string[] = GAME_GROUPS.flatMap(g => g.ids);
+    expect(grouped).toEqual([...GAME_ORDER]);
+    expect(new Set(grouped).size).toBe(grouped.length);
+    expect(grouped).toHaveLength(GAME_COUNT);
+  });
+
+  it('puts recall before listening before production, so Quiz is followed by Match', () => {
+    expect(GAME_ORDER.indexOf('quiz')).toBeLessThan(GAME_ORDER.indexOf('match'));
+    expect(GAME_ORDER.indexOf('match')).toBeLessThan(GAME_ORDER.indexOf('match-audio'));
+    expect(GAME_ORDER.indexOf('match-audio')).toBeLessThan(GAME_ORDER.indexOf('write'));
   });
 });
 
