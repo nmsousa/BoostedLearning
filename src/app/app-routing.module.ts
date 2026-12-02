@@ -40,6 +40,11 @@ const routes: Routes = [
     loadChildren: () => import('./words/words.module').then( m => m.WordsPageModule)
   },
   {
+    // Grammar hub: every Explore+ rule in one searchable reference.
+    path: 'grammar',
+    loadChildren: () => import('./grammar/grammar.module').then( m => m.GrammarPageModule)
+  },
+  {
     // Dev/testing "how it works" page (reached from Settings → Admin).
     path: 'admin',
     loadChildren: () => import('./admin/admin.module').then( m => m.AdminPageModule)

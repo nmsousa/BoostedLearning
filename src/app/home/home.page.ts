@@ -305,6 +305,11 @@ export class HomePage implements OnInit {
     this.router.navigate(['/settings']);
   }
 
+  /** Open the grammar hub: every Explore+ rule on one searchable page. */
+  navigateToGrammar(): void {
+    void this.router.navigate(['/grammar']);
+  }
+
   /** Open the "report a problem" feedback form from the home page. */
   reportProblem(): void {
     void this.addWordService.reportProblem({

@@ -1,0 +1,105 @@
+<ion-header class="gr-header ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" [text]="''" class="gr-back"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ t('grammar.title') }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="gr-content" [fullscreen]="true">
+  <div class="gr-body">
+    <header class="gr-hero">
+      <p class="gr-eyebrow">{{ t('grammar.eyebrow') }}</p>
+      <h1 class="gr-title">{{ t('grammar.hero') }}</h1>
+      @if (searching) {
+        <p class="gr-sub">{{ resultCount }} {{ t('grammar.results') }} “{{ query }}”</p>
+      } @else {
+        <p class="gr-sub">{{ totalCount }} {{ t('grammar.points') }} · {{ t('grammar.sub') }}</p>
+      }
+    </header>
+
+    <div class="gr-search">
+      <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
+      <input
+        type="search"
+        inputmode="search"
+        autocomplete="off"
+        [value]="query"
+        (input)="onSearch($any($event.target).value)"
+        [attr.placeholder]="t('grammar.search')"
+        [attr.aria-label]="t('grammar.search')" />
+      @if (searching) {
+        <button type="button" class="gr-clear" (click)="clearSearch()"
+          [attr.aria-label]="t('grammar.clear')">
+          <ion-icon name="close-circle" aria-hidden="true"></ion-icon>
+        </button>
+      }
+    </div>
+
+    <!-- Beginner shortcuts: the four rules that explain the rest. -->
+    @if (!searching) {
+      <nav class="gr-start" [attr.aria-label]="t('grammar.startHere')">
+        <p class="gr-start-label">{{ t('grammar.startHere') }}</p>
+        <div class="gr-chips">
+          @for (id of startHere; track id) {
+            @if (hasPoint(id)) {
+              <button type="button" class="gr-chip" (click)="jumpTo(id)">{{ chipTitle(id) }}</button>
+            }
+          }
+        </div>
+      </nav>
+
+      <nav class="gr-jump" [attr.aria-label]="t('grammar.bands')">
+        @for (s of sections; track s.id) {
+          <button type="button" class="gr-jump-btn" (click)="jumpToBand(s.id)">{{ s.cefr }}</button>
+        }
+      </nav>
+    }
+
+    @for (s of visibleSections; track s.id) {
+      <section class="gr-band" [id]="'band-' + s.id" [style.--hue]="s.hue">
+        <div class="gr-band-head">
+          <span class="gr-band-cefr">{{ s.cefr }}</span>
+          <span class="gr-band-name">{{ t(s.nameKey) }}</span>
+          <span class="gr-band-rule"></span>
+          <span class="gr-band-count">{{ s.points.length }}</span>
+        </div>
+
+        @for (p of s.points; track p.id) {
+          <article class="gr-card" [id]="'point-' + p.id" [class.open]="isOpen(p.id)"
+            (click)="toggle(p.id)">
+            <div class="gr-card-head">
+              <h2 class="gr-card-title">{{ p.title }}</h2>
+              <ion-icon class="gr-card-chev"
+                [name]="isOpen(p.id) ? 'chevron-up' : 'chevron-down'" aria-hidden="true"></ion-icon>
+            </div>
+            <p class="gr-card-meta">{{ p.lessonLabel }}</p>
+
+            @if (isOpen(p.id)) {
+              <div class="gr-card-more">
+                <p class="gr-card-body">{{ p.explanation }}</p>
+                @if (p.examples.length) {
+                  <ul class="gr-examples">
+                    @for (ex of p.examples; track ex) {
+                      <li>{{ ex }}</li>
+                    }
+                  </ul>
+                }
+              </div>
+            } @else if (p.examples.length) {
+              <p class="gr-card-peek">{{ p.examples[0] }}</p>
+            }
+          </article>
+        }
+      </section>
+    }
+
+    @if (!resultCount) {
+      <p class="gr-empty">
+        <span class="gr-empty-emoji" aria-hidden="true">🔍</span>
+        {{ t('grammar.empty') }}
+      </p>
+    }
+  </div>
+</ion-content>

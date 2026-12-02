@@ -165,6 +165,25 @@ export function lessonMatchEnglishLeft(level: number, random: () => number = Mat
   return lessonBuildStage(level) !== 'easy' && random() < 0.5;
 }
 
+/**
+ * Match: how many pairs are on the board at once.
+ *
+ * Beginners should not meet five pairs in their first lesson: Pre-A1 opens on
+ * three, A1 grows from three to four halfway through the band, and only A2 and
+ * above use the full board of five.
+ */
+export function lessonMatchPairs(level: number): number {
+  if (!Number.isFinite(level) || level < 1) return 5;
+  const band = BANDS[Math.floor((level - 1) / BAND_SLOTS)];
+  if (!band) return 5;
+  if (band.id === 'pre-a1') return 3;
+  if (band.id === 'a1') {
+    const inBand = ((level - 1) % BAND_SLOTS) + 1;
+    return inBand <= Math.ceil(lessonsOfBand('a1').length / 2) ? 3 : 4;
+  }
+  return 5;
+}
+
 /** English words of a lesson, as distractors for the reverse (build-English) direction. */
 export function lessonEnglishPool(level: number): string[] {
   const lesson = lessonAtLevel(level);

@@ -21,7 +21,7 @@ import { AudioService } from '../../services/audio.service';
 import { SettingsService } from '../../services/settings.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
-import { lessonMatchEnglishLeft } from '../../maps/explore-plus/lessons/lessons';
+import { lessonMatchEnglishLeft, lessonMatchPairs } from '../../maps/explore-plus/lessons/lessons';
 import { GameRulesService } from '../../services/game-rules.service';
 import { MATCH_SECONDS_PER_PAIR, matchScorePercent, matchRulesText, tooManyMistakes } from '../../shared/star-rules';
 
@@ -137,7 +137,9 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   // How many pairs are visible on the board at once. As each correct match is
   // made, the cleared pair is immediately replaced with a fresh one (if any
   // remain in the queue), so the board stays filled instead of draining.
-  private readonly VISIBLE_PAIRS = 5;
+  // Explore+ lessons start smaller (3 in Pre-A1, then 4 in A1) and only use
+  // the full board of five from A2 onwards.
+  private visiblePairs = 5;
 
   // Words not yet placed on the board.
   private queue: Flashcard[] = [];
@@ -199,8 +201,12 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
       this.mode = 'match-audio';
     }
     this.isAudio = this.mode === 'match-audio' || this.mode === 'journey-match-audio';
+    const isLessonDeck = this.flashcardService.isLessonDeckId(deckId);
     this.englishLeft = !this.isAudio && this.levelNumber > 0
-      && this.flashcardService.isLessonDeckId(deckId) && lessonMatchEnglishLeft(this.levelNumber);
+      && isLessonDeck && lessonMatchEnglishLeft(this.levelNumber);
+    this.visiblePairs = isLessonDeck && this.levelNumber > 0
+      ? lessonMatchPairs(this.levelNumber)
+      : 5;
 
     if (!deckId) {
       this.router.navigateByUrl(this.backUrl);
@@ -319,9 +325,9 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
     void this.audio.playWord(item.audioText, item.audioUrl, this.settings.learningLanguage());
   }
 
-  /** Initial board fill: up to VISIBLE_PAIRS pairs from the queue. */
+  /** Initial board fill: up to this level's board size from the queue. */
   private fillBoard() {
-    const first = this.queue.splice(0, this.VISIBLE_PAIRS);
+    const first = this.queue.splice(0, this.visiblePairs);
     const lefts: MatchItem[] = [];
     const rights: MatchItem[] = [];
     for (const card of first) {

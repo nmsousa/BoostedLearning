@@ -34,6 +34,7 @@ import {
 import { GAME_GROUPS, GAME_ORDER, modeMinutes } from '../tree/tree-modes';
 import { LessonEngine } from '../explore-plus/lesson-engine';
 import { lookupLessonWord } from '../explore-plus/lessons/lessons';
+import { grammarForLesson } from '../explore-plus/lessons/grammar';
 import { LessonSheetComponent, type SheetWord } from './lesson-sheet.component';
 import { registerOf, withoutRegister } from '../../shared/register';
 import { genderOf } from '../../shared/articles';
@@ -108,6 +109,7 @@ export class TierDetailPage implements OnInit, OnDestroy {
       grammar: this.tierDef?.grammar ?? '',
       grammarExplanation: this.tierDef?.grammarExplanation ?? '',
       grammarExamples: this.tierDef?.grammarExamples ?? [],
+      grammarPointId: this.isLesson ? (grammarForLesson(this.nodeId)[0]?.id ?? '') : '',
     });
   }
 

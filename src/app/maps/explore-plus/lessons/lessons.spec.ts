@@ -1,6 +1,6 @@
 import {
   BAND_SLOTS, LESSONS, keyIndex, lessonAtLevel, lessonDeckGroups, lessonPhrases, lessonWordAnswers,
-  lessonWriteItems, levelOfLesson, lessonMatchEnglishLeft, sentenceTokens, toPhrase,
+  lessonWriteItems, levelOfLesson, lessonMatchEnglishLeft, lessonMatchPairs, sentenceTokens, toPhrase,
 } from './lessons';
 import { BANDS } from './lesson-types';
 import {
@@ -150,6 +150,45 @@ describe('Explore+ matching direction', () => {
     expect(lessonMatchEnglishLeft(midA1, always)).toBe(true);
     expect(lessonMatchEnglishLeft(midA1, never)).toBe(false);
     expect(lessonMatchEnglishLeft(2 * BAND_SLOTS + 1, always)).toBe(true);
+  });
+});
+
+describe('Explore+ matching board size', () => {
+  it('uses three pairs throughout Pre-A1', () => {
+    for (let level = 1; level <= BAND_SLOTS; level++) {
+      expect(lessonMatchPairs(level)).toBe(3);
+    }
+  });
+
+  it('grows A1 from three to four pairs halfway through the band', () => {
+    const a1Levels = Array.from({ length: BAND_SLOTS }, (_v, i) => BAND_SLOTS + i + 1)
+      .filter(level => lessonAtLevel(level)?.band === 'a1');
+    if (a1Levels.length === 0) return;
+    const half = Math.ceil(a1Levels.length / 2);
+    a1Levels.forEach((level, i) => {
+      expect(lessonMatchPairs(level)).toBe(i < half ? 3 : 4);
+    });
+    // The band never uses the full five-pair board.
+    expect(Math.max(...a1Levels.map(lessonMatchPairs))).toBe(4);
+  });
+
+  it('uses the full board of five from A2 onwards', () => {
+    expect(lessonMatchPairs(2 * BAND_SLOTS + 1)).toBe(5);
+    expect(lessonMatchPairs(4 * BAND_SLOTS)).toBe(5);
+  });
+
+  it('falls back to five outside the authored bands', () => {
+    expect(lessonMatchPairs(0)).toBe(5);
+    expect(lessonMatchPairs(-3)).toBe(5);
+    expect(lessonMatchPairs(4 * BAND_SLOTS + 1)).toBe(5);
+  });
+
+  it('never asks a Pre-A1 lesson for more pairs than it has words', () => {
+    for (let level = 1; level <= BAND_SLOTS; level++) {
+      const lesson = lessonAtLevel(level);
+      if (!lesson) continue;
+      expect(lessonMatchPairs(level)).toBeLessThanOrEqual(lesson.words.length);
+    }
   });
 });
 
