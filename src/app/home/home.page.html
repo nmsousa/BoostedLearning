@@ -39,7 +39,6 @@
 
 <ion-content [fullscreen]="true">
 
-
   <!-- Loading state -->
   <div *ngIf="isLoading" class="loading-container">
     <ion-spinner name="crescent"></ion-spinner>
@@ -56,16 +55,6 @@
     <section class="practice-section">
       <h3 class="section-title">{{ 'home.practice' | translate }}</h3>
       <div class="mode-grid">
-        <!-- Explore (formerly Tree+): the main vertical curriculum map. Only
-             for languages with an authored Tree; admins still see it with a
-             "Not available" badge for other languages. -->
-        <button type="button" class="mode-card tree" *ngIf="showModeCard(treeAvailable)"
-          [class.unavailable]="!treeAvailable" (click)="startTreePlus()">
-          <span class="na-badge" *ngIf="!treeAvailable">{{ 'home.mode.naBadge' | translate }}</span>
-          <ion-icon name="list-outline"></ion-icon>
-          <span class="mode-name">{{ 'home.mode.explore' | translate }}</span>
-          <span class="mode-desc">{{ 'home.mode.explore.desc' | translate }}</span>
-        </button>
 
         <!-- Explore+: stacked Core 1 / Themes 1 / Core 2 / … vertical list. -->
         <button type="button" class="mode-card tree" *ngIf="showModeCard(treeAvailable)"
@@ -83,13 +72,6 @@
           <span class="mode-desc">{{ 'home.mode.journeyPP.desc' | translate }}</span>
         </button>
 
-        <!-- The individual activities, in the same order Explore presents them. -->
-        <button type="button" class="mode-card learn" (click)="startMode('learn')">
-          <ion-icon name="school-outline"></ion-icon>
-          <span class="mode-name">{{ 'home.mode.learn' | translate }}</span>
-          <span class="mode-desc">{{ 'home.mode.learn.desc' | translate }}</span>
-        </button>
-
         <!-- Practice: drill a saved list, your mistakes, or all words. NEW. -->
         <button type="button" class="mode-card practice" (click)="startPractice()">
           <span class="new-badge">{{ 'home.mode.newBadge' | translate }}</span>
@@ -98,11 +80,19 @@
           <span class="mode-desc">{{ 'home.mode.practice.desc' | translate }}</span>
         </button>
 
-        <!-- Grammar hub: the whole Explore+ grammar reference in one page. -->
+        <!-- Grammar hub: the whole Explore+ grammar reference in one page. NEW. -->
         <button type="button" class="mode-card grammar" (click)="navigateToGrammar()">
+          <span class="new-badge">{{ 'home.mode.newBadge' | translate }}</span>
           <ion-icon name="book-outline"></ion-icon>
           <span class="mode-name">{{ 'home.mode.grammar' | translate }}</span>
           <span class="mode-desc">{{ 'home.mode.grammar.desc' | translate }}</span>
+        </button>
+
+        <!-- Learn sits right before Mix: both are ways into a session. -->
+        <button type="button" class="mode-card learn" (click)="startMode('learn')">
+          <ion-icon name="school-outline"></ion-icon>
+          <span class="mode-name">{{ 'home.mode.learn' | translate }}</span>
+          <span class="mode-desc">{{ 'home.mode.learn.desc' | translate }}</span>
         </button>
 
         <!-- Mix: a session mixing several activity types. NEW. -->
@@ -143,6 +133,7 @@
           <span class="mode-desc">{{ 'home.mode.matchAudio.desc' | translate }}</span>
         </button>
 
+        <!-- Builder: assemble the sentence. -->
         <button type="button" class="mode-card builder" (click)="startBuilder()">
           <ion-icon name="construct-outline"></ion-icon>
           <span class="mode-name">{{ 'home.mode.builder' | translate }}</span>
@@ -151,7 +142,6 @@
 
         <button type="button" class="mode-card builder builder-plus" (click)="startBuilderPlus()">
           <ion-icon name="construct"></ion-icon>
-          <span class="new-badge">{{ 'home.mode.newBadge' | translate }}</span>
           <span class="mode-name">{{ 'home.mode.builderPlus' | translate }}</span>
           <span class="mode-desc">{{ 'home.mode.builderPlus.desc' | translate }}</span>
         </button>
@@ -164,10 +154,11 @@
         </button>
 
         <!-- Being retired: marked with a red "Delete" badge, kept at the end.
-             Also Tree-content gated (hidden for non-Tree languages unless admin). -->
+          Also Tree-content gated (hidden for non-Tree languages unless admin). -->
         <button type="button" class="mode-card tree to-delete" *ngIf="showModeCard(treeAvailable)"
           [class.unavailable]="!treeAvailable" (click)="startTree()">
           <span class="delete-badge">{{ 'home.mode.deleteBadge' | translate }}</span>
+          <span class="na-badge" *ngIf="!treeAvailable">{{ 'home.mode.naBadge' | translate }}</span>
           <ion-icon name="git-network-outline"></ion-icon>
           <span class="mode-name">{{ 'home.mode.tree' | translate }}</span>
           <span class="mode-desc">{{ 'home.mode.tree.desc' | translate }}</span>
@@ -179,7 +170,18 @@
           <span class="mode-name">{{ 'home.mode.journeyPlus' | translate }}</span>
           <span class="mode-desc">{{ 'home.mode.journeyPlus.desc' | translate }}</span>
         </button>
+
+        <!-- Explore (formerly Tree+): the old vertical map, now retired. -->
+        <button type="button" class="mode-card tree to-delete" *ngIf="showModeCard(treeAvailable)"
+          [class.unavailable]="!treeAvailable" (click)="startTreePlus()">
+          <span class="delete-badge">{{ 'home.mode.deleteBadge' | translate }}</span>
+          <span class="na-badge" *ngIf="!treeAvailable">{{ 'home.mode.naBadge' | translate }}</span>
+          <ion-icon name="list-outline"></ion-icon>
+          <span class="mode-name">{{ 'home.mode.explore' | translate }}</span>
+          <span class="mode-desc">{{ 'home.mode.explore.desc' | translate }}</span>
+        </button>
       </div>
+
     </section>
 
     <!-- Your words: hero banner showing the knowledge breakdown

@@ -6,6 +6,11 @@
       </button>
       <!-- Navigation context only: the lesson title lives in the hero below. -->
       <h1 class="td-title">{{ isLesson ? ('explorePlus.title' | translate) : node?.title }}</h1>
+ <!-- Grammar: one tap, next to the word list. -->
+ <button *ngIf="tierDef?.grammar" type="button" class="td-words-head td-grammar-head"
+ (click)="openGrammar()" [attr.aria-label]="'tier.grammarTip' | translate">
+ <ion-icon name="bulb-outline" aria-hidden="true"></ion-icon>
+ </button>
  <button *ngIf="tierDef?.words?.length; else tdSpacer" type="button" class="td-words-head"
  (click)="openWords()" [attr.aria-label]="'tier.wordsTitle' | translate">
  <ion-icon name="list-outline" aria-hidden="true"></ion-icon>
@@ -37,14 +42,6 @@
         <span class="td-objective-text">{{ tierDef.goal }}</span>
       </p>
     </div>
-
- <!-- Grammar: one clear button; the full rule opens in a sheet. -->
- <button type="button" class="td-grammar-btn" *ngIf="tierDef.grammar" (click)="openGrammar()">
- <ion-icon name="bulb-outline" aria-hidden="true"></ion-icon>
- <span class="td-grammar-btn-label">{{ 'tier.grammarTip' | translate }}</span>
- <span class="td-grammar-btn-open">{{ 'tier.grammarOpen' | translate }}</span>
- <ion-icon name="chevron-forward" class="td-grammar-chevron" aria-hidden="true"></ion-icon>
- </button>
 
     <!-- Level switcher: replay an earlier open level of this node. -->
     <div class="td-tiers" *ngIf="tierChoices.length > 1" role="tablist">

@@ -13,6 +13,7 @@ import { I18nAngularService } from '../../services/i18n.service';
 import { GenderBadgeComponent } from '../../shared/gender-badge.component';
 import { RegisterBadgeComponent } from '../../shared/register-badge.component';
 import type { Register } from '../../shared/register';
+import { splitSentences } from '../../shared/sentence-lines';
 
 export type LessonSheetKind = 'words' | 'grammar';
 
@@ -75,12 +76,16 @@ export interface SheetWord {
             </section>
           }
 
-          @if (grammarExplanation) {
-            <section class="ls-block">
-              <h2 class="ls-block-title">{{ t('tier.grammarMore') }}</h2>
-              <p class="ls-body">{{ grammarExplanation }}</p>
-            </section>
-          }
+ @if (explanationLines.length) {
+ <section class="ls-block">
+ <h2 class="ls-block-title">{{ t('tier.grammarMore') }}</h2>
+ <div class="ls-lines">
+ @for (line of explanationLines; track $index) {
+ <p class="ls-body">{{ line }}</p>
+ }
+ </div>
+ </section>
+ }
 
           @if (grammarExamples.length) {
             <section class="ls-block">
@@ -161,6 +166,12 @@ export interface SheetWord {
         text-transform: uppercase; color: #aeb4e6;
       }
       .ls-body { margin: 0; font-size: 0.95rem; line-height: 1.7; color: #dcdefa; }
+ .ls-lines { display: flex; flex-direction: column; gap: 10px; }
+ .ls-lines .ls-body {
+ padding: 10px 12px; border-radius: 12px;
+ background: rgba(255, 255, 255, 0.04);
+ border-left: 2px solid rgba(255, 215, 106, 0.45);
+ }
       .ls-examples { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
       .ls-example {
         padding: 12px 14px; border-radius: 12px; font-size: 0.95rem; line-height: 1.5;
@@ -193,6 +204,13 @@ export interface SheetWord {
     @Input() grammarExamples: string[] = [];
     /** Grammar-hub id of this lesson's rule, for the deep link. */
     @Input() grammarPointId = '';
+
+ /**
+ * The explanation is authored as running prose ("Bonjour is the normal
+ * daytime greeting. Bonsoir is used in the evening. …"); split it into
+ * sentences so the sheet reads as separate lines, not one block.
+ */
+ get explanationLines(): string[] { return splitSentences(this.grammarExplanation); }
 
     t(key: string): string { return this.i18n.t(key); }
 
