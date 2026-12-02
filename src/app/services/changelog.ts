@@ -27,6 +27,23 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.6.0',
+    date: '2026-12-02T19:45:00Z',
+    notes: [
+      'Write mode has progressive hints: each press of Hints reveals a little more, from the first letter and the word count up to the full answer. Hints no longer show the trailing full stop, question or exclamation mark.',
+      'The hint box is a softer colour so it reads well in every theme, including Slate.',
+      'Pronunciation: every word and sentence now has a spoken clip, with a random male or female voice for each one. Where no clip exists, the sound button stays quiet instead of showing an error.',
+      'Explore+ lessons: the level cards no longer flicker when you tap a CEFR band, and Pre-A1 is shown as A1 (level numbers and your progress are unchanged).',
+      "Explore+ lessons: tu/vous is explained before \"s'il vous plait\", and word icons were added.",
+      'New searchable grammar hub, with the grammar tip shown in the lesson header.',
+      'Home cards are reordered, and bracketed notes are no longer shown as word blocks in Builder.',
+      'Tap-to-translate shows only the accepted French answer, and the audio button is rounder.',
+      'The "don't show this word again" option has been removed from Words and study modes.',
+      'Glossary: au, aux, du and des are accepted where they belong.',
+      'Close buttons in pop-up windows are now on the left, for consistency.',
+    ],
+  },
+  {
     version: '1.5.0',
     date: '2026-12-02T03:44:05Z',
     notes: [
