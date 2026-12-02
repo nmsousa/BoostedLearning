@@ -152,6 +152,7 @@
       <ion-icon *ngIf="!stage.revealed" name="checkmark-circle" color="success"></ion-icon>
       <span class="phrase-correct" *ngIf="!stage.revealed">{{ 'mode.correctLabel' | translate }}</span>
       <span class="phrase-correct" *ngIf="stage.revealed">{{ 'builder.answerWas' | translate }}</span>
+      <span class="result-nl" *ngIf="stage.revealed">{{ stage.phrase.reverse ? stage.phrase.en : stage.phrase.target }}</span>
     </div>
   </div>
 </ion-content>
