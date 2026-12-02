@@ -1,6 +1,6 @@
 import {
   BAND_SLOTS, LESSONS, keyIndex, lessonAtLevel, lessonDeckGroups, lessonPhrases, lessonWordAnswers,
-  lessonWriteItems, levelOfLesson, lessonMatchEnglishLeft, lessonMatchPairs, sentenceTokens, toPhrase,
+  lessonWriteItems, englishTokens, levelOfLesson, lessonMatchEnglishLeft, lessonMatchPairs, sentenceTokens, toPhrase,
 } from './lessons';
 import { BANDS } from './lesson-types';
 import {
@@ -49,6 +49,19 @@ describe('Explore+ lessons content', () => {
       // at 20 so a full 8-game cycle plus replay does not exhaust the lesson.
       expect(l.sentences.length, l.id).toBeGreaterThanOrEqual(20);
       expect(l.goal && l.grammar && l.icon, l.id).toBeTruthy();
+    }
+  });
+
+  it('never banks a bracketed note as an English word', () => {
+    expect(englishTokens('Do you speak Spanish? (tu)')).toEqual(['Do', 'you', 'speak', 'Spanish?']);
+    expect(sentenceTokens('Tu parles (tu) espagnol ?')).toEqual(['Tu', 'parles', 'espagnol']);
+    // Every authored sentence: a note stays in the prompt, never in the bank.
+    for (const l of LESSONS) {
+      for (const x of l.sentences) {
+        for (const t of englishTokens(x.en)) {
+          expect(t, `${l.id}: ${x.en}`).not.toMatch(/[()\[\]]/);
+        }
+      }
     }
   });
 

@@ -6,6 +6,7 @@
  * sentences from `lessonPhrases(level)` (never generated).
  */
 import type { GeneratedPhrase } from '../../../../core/phrase-builder/phrase-builder';
+import { stripNotes } from '../../../../core/phrase-builder/blocks';
 import type { BuildStage } from '../../../../core/phrase-builder/build-run';
 import { BANDS, type BandDef, type Lesson, type LessonBand, type LessonSentence, type LessonWord } from './lesson-types';
 import { LESSONS_PRE_A1 } from './lessons-pre-a1';
@@ -100,10 +101,10 @@ export function lookupLessonWord(fr: string): LessonWord | undefined {
 
 /** The sentence's words, without punctuation ("Bonjour, madame !" → Bonjour, madame). */
 export function sentenceTokens(fr: string): string[] {
-  return fr
+  return stripNotes(fr)
     .split(/\s+/)
-    .map(t => t.replace(/^[«"“(¿¡]+/, '').replace(/[.,!?;:…»"”)]+$/, ''))
-    .filter(Boolean);
+    .map((t) => t.replace(/^[«"“(¿¡]+/, '').replace(/[.,!?;:…»"”)]+$/, ''))
+    .filter((t) => Boolean(t) && !/[()\[\]]/.test(t));
 }
 
 /** Index of the sentence's focus word in its tokens (-1 if missing). */
@@ -191,9 +192,13 @@ export function lessonEnglishPool(level: number): string[] {
   return lesson.words.map(w => w.en.trim()).filter(w => w && !/\s/.test(w));
 }
 
-/** The word tokens of an English sentence, as the Build games bank them. */
+/**
+ * The word tokens of an English sentence, as the Build games bank them.
+ * Parenthetical notes ("(tu)", "(formal)") are dropped: they describe the
+ * French, they are not part of the English sentence.
+ */
 export function englishTokens(en: string): string[] {
-  return en.split(/\s+/).filter(Boolean);
+  return stripNotes(en).split(/\s+/).filter(Boolean);
 }
 
 /** Up to `max` sentences for Write: the French to type + every accepted answer. */
