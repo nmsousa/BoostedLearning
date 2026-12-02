@@ -95,14 +95,13 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     return this.i18n.t(key, params);
   }
 
-  /** Open the header menu: add a word, or hide the current word. */
+  /** Open the header menu: add a word. */
   async openMenu(): Promise<void> {
     await this.addWordService.openModeMenu({
       languageCode: this.deck?.languageCode,
       currentWord: this.currentCard?.text ?? null,
       correctAnswer: this.currentCard ? this.flashcardService.bestTranslation(this.currentCard) : null,
       modeName: this.t('mode.titleQuiz'),
-      onHidden: () => this.skipHiddenCard(),
       showAutoPlayToggle: true,
       onAdminComplete: (stars) => this.adminCompleteLevel(stars, false),
       onAdminCompleteAll: this.singlePass ? undefined : (stars) => this.adminCompleteLevel(stars, true),
@@ -123,16 +122,6 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
   }
 
   /** After hiding the current word, move to the next question. */
-  private skipHiddenCard(): void {
-    this.currentIndex++;
-    if (this.currentIndex >= this.cards.length) {
-      this.completeSession();
-    } else {
-      this.loadQuestion();
-    }
-    this.cdr.detectChanges();
-  }
-
   deck: FlashcardDeck | null = null;
   levelNumber = 0;
   /** Progress namespace: 'quiz' normally, 'journey-quiz' as a Journey node. */

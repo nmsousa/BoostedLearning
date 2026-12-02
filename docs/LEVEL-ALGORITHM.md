@@ -111,11 +111,11 @@ A word's chance of appearing in a review slice is proportional to its
 weight(word) = missRate(word) * recencyBoost(word) * priorityFactor(word)
 missRate     = incorrect / max(1, seen)   (unseen = 0.5 neutral)
 recencyBoost = 1 + (was missed in the last session ? 0.5 : 0)
-priorityFactor = boost:1.5 | normal:1.0 | hide:0  (hidden never shown)
+priorityFactor = boost:1.5 | normal:1.0
 ```
 
 So a word appears often when: you miss it a lot, you missed it recently, or you
-marked it "boost". It stops appearing when marked "hide".
+marked it "boost".
 
 ## 6b. Flashcards mode — free practice & knowledge breakdown
 
@@ -257,11 +257,11 @@ saves its result under the node mode via the normal `saveRoundProgress`
   values derived from this document (unlock rule, star thresholds, round
   composition, and — when opened for a specific word — why it's shown).
 
-## 8. Per-word priority overrides ("mostrar mais vezes" / "ocultar da prática")
+## 8. Per-word priority overrides ("mostrar mais vezes")
 
 In **As tuas palavras** (Your words) the "⋮" menu on a word opens an action
-sheet with three choices, stored as the word's `priority` (`WordPriority =
-'boost' | 'normal' | 'hide'`, persisted per card and applied to every form that
+sheet with two choices, stored as the word's `priority` (`WordPriority =
+'boost' | 'normal'`, persisted per card and applied to every form that
 shares the prompt, e.g. de/het). They only change **how often a word is shown in
 practice** — never its stats, its knowledge bucket, or which level it belongs
 to.
@@ -274,21 +274,10 @@ Surfaces the word sooner, across modes:
   regardless of their FSRS due date** (ahead of due/new words).
 - Row shows an ▲ `arrow-up-circle` badge.
 
-### "Ocultar da prática" → `hide`
-Removes the word from practice entirely:
-- Excluded from Quick Study and the Flashcards queue (`excludeHidden`) and from
-  the playable set used by Match and friends (`playableCards`).
-- Row shows an 🚫 `eye-off` badge and dims; a status filter (All / Enabled /
-  Hidden) appears in Your words once at least one word is hidden, so hidden
-  words remain findable and can be restored.
-- **Not** removed from level membership or the Flashcards knowledge breakdown
-  (§6b) — `getLevelCards` counts the fixed word set and does not filter hidden
-  words. Hiding affects *practice selection only*, not the level's definition.
-
 ### "Normal" → `normal`
 Clears any override: default scheduling, no badge.
 
-Hiding/boosting is a pure practice-queue override and does not unlock levels,
+Boosting is a pure practice-queue override and does not unlock levels,
 award stars, or alter round composition.
 
 ## 9. Typed-answer acceptance: typos, accents & the amber "close" state

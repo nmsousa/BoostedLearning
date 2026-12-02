@@ -124,7 +124,10 @@ describe('glossary: the English prompt', () => {
           if (!seg.lines.length) continue;
           // The first line is what the learner reads (and types) first.
           const first = seg.lines[0].split(' / ')[0];
-          expect(answer, `"${seg.text}" → "${first}" is not in “${s.fr}”`).toContain(flat(first));
+          // "à" and "de" contract with le/les ("au football" is "à le football"), so accept those forms too.
+          const m = flat(first).match(/^(le|les) (.+)$/);
+          const forms = m ? [flat(first), `${m[1] === 'le' ? 'au' : 'aux'} ${m[2]}`, `${m[1] === 'le' ? 'du' : 'des'} ${m[2]}`] : [flat(first)];
+          expect(forms.some(form => answer.includes(form)), `"${seg.text}" → "${first}" is not in “${s.fr}”`).toBe(true);
           checked++;
         }
       }

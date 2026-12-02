@@ -51,7 +51,7 @@ export class AdminPage {
     'Match only: 3-star time = pairs × seconds-per-pair. Seconds-per-pair starts at 2.2s and tightens by 0.2s every 3 levels (floor 1.1s), so deeper levels demand faster play. Other modes are untimed.';
 
   readonly frequencyRule =
-    'A word appears in review proportionally to its weakness: missRate × recency × priority. missRate = incorrect / seen (unseen = 0.5). Missed recently adds +50%. "Boost" ×1.5, "Hide" never shows.';
+    'A word appears in review proportionally to its weakness: missRate × recency × priority. missRate = incorrect / seen (unseen = 0.5). Missed recently adds +50%. "Boost" ×1.5.';
 
   // ── Typed-answer acceptance (Write): typos & accents ──────────────────────
   readonly typoIntro =

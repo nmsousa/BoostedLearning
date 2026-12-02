@@ -26,6 +26,7 @@ import { accuracyRulesText, tooManyMistakes } from '../../shared/star-rules';
 import { englishAlternatives } from '../../shared/articles';
 import { synonymsOf } from '../../shared/synonyms';
 import { generateWritePhraseCards } from '../../../core/phrase-builder/phrase-builder';
+import { buildWriteHintStages } from '../../../core/write-hints';
 import { lessonWriteItems } from '../../maps/explore-plus/lessons/lessons';
 
 type StudyPhase = 'question' | 'feedback' | 'complete';
@@ -84,14 +85,13 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
    *  same confirm-and-exit path as the header X. Stable ref for register/clear. */
   private readonly onHardwareBack: () => Promise<boolean> = () => this.handleBack();
 
-  /** Open the header menu: add a word, or hide the current word. */
+  /** Open the header menu: add a word. */
   async openMenu(): Promise<void> {
     await this.addWordService.openModeMenu({
       languageCode: this.deck?.languageCode,
       currentWord: this.currentCard?.text ?? null,
       correctAnswer: this.targetWord ?? null,
       modeName: this.t('mode.titleWrite'),
-      onHidden: () => this.nextCard(),
       showAutoPlayToggle: true,
       onAdminComplete: (stars) => this.adminCompleteLevel(stars, false),
       // Write is a 5-round mode (unless a single-pass journey node) → offer
@@ -172,10 +172,9 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
    */
   nearMiss: 'none' | 'accent' | 'typo' = 'none';
   
-  // Hint system - each click reveals one more character of the answer.
-  // When all characters are revealed, the answer is shown.
-  hintRevealed = 0;      // how many characters are currently revealed
-  hintText = '';
+  // Hint system - each click shows the next progressive hint stage.
+  // The stage after the last one reveals the answer (see buildWriteHintStages).
+  hintStep = 0;          // how many hint stages are currently shown
   usedHint = false;      // Track if any hint was used for this card
   revealedViaHint = false; // true when the answer was fully revealed via hints
 
@@ -724,60 +723,44 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
   }
 
   /**
-   * Total number of letters (excludes spaces) in the answer.
+   * The hint answer without trailing sentence punctuation (. ? ! …).
+   * Users never need to type it, so it is not hinted either.
    */
-  private get hintLetterCount(): number {
-    return this.hintAnswer.replace(/\s/g, '').length;
+  private get hintBasis(): string {
+    return this.hintAnswer.replace(/[.?!…]+$/u, '').trimEnd();
   }
 
-  /**
-   * Build the masked hint string. Reveals the first `hintRevealed` letters
-   * (spaces are always shown, and don't count toward the reveal budget).
-   * Example: "of" with 1 revealed -> "o _"; "nodig hebben" with 3 -> "nod__ ______".
-   */
-  generateHint(): string {
-    const answer = this.hintAnswer;
-    // No answer, or no letters revealed yet -> no hint to show.
-    if (!answer || this.hintRevealed <= 0) return '';
-
-    let revealedSoFar = 0;
-    let result = '';
-
-    for (const ch of answer) {
-      if (ch === ' ') {
-        result += '  ';  // keep word separation visible
-        continue;
-      }
-      if (revealedSoFar < this.hintRevealed) {
-        result += ch;
-        revealedSoFar++;
-      } else {
-        result += '_';
-      }
-    }
-
-    return result.trim();
+  /** Hint stages for the current card. The last stage is the full answer. */
+  private get hintStages() {
+    return buildWriteHintStages(this.hintBasis);
   }
 
-  /** True when the hint button should be disabled (whole answer revealed). */
+  /** Text of the latest shown hint stage, or '' when no hint is shown yet. */
+  get hintText(): string {
+    const stage = this.hintStages[this.hintStep - 1];
+    if (!stage) return '';
+    return stage.kind === 'wordCount'
+      ? this.i18n.t('mode.hintWordCount', { count: stage.count })
+      : stage.mask;
+  }
+
+  /** True when the hint button should be disabled (no hint stage left). */
   get hintExhausted(): boolean {
-    return this.hintRevealed >= this.hintLetterCount;
+    return this.hintStep >= this.hintStages.length;
   }
 
   /**
-   * Reveal one more letter of the answer. When the full answer is revealed,
-   * mark the card as "given up" and move to the incorrect feedback.
+   * Show the next hint stage. Once the stage after the last one is requested
+   * (the answer is due), mark the card as "given up" and move to the
+   * incorrect feedback.
    */
   showHint(): void {
     this.usedHint = true;
+    this.hintStep = Math.min(this.hintStep + 1, this.hintStages.length);
 
-    // Reveal one more letter.
-    this.hintRevealed = Math.min(this.hintRevealed + 1, this.hintLetterCount);
-    this.hintText = this.generateHint();
-
-    // If the whole word is now revealed, show the answer (counts as incorrect
-    // for scoring, but presented as a friendly reveal rather than "gave up").
-    if (this.hintRevealed >= this.hintLetterCount) {
+    // The whole answer is now due, so show it (counts as incorrect for scoring,
+    // presented as a friendly reveal rather than "gave up").
+    if (this.hintExhausted) {
       this.revealedViaHint = true;
       this.correctAnswer = this.hintAnswer;
       this.feedbackResult = 'incorrect';
@@ -914,8 +897,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
    */
   showHintInAlmost(): void {
     this.usedHint = true;
-    this.hintRevealed = Math.min(this.hintRevealed + 1, this.hintLetterCount);
-    this.hintText = this.generateHint();
+    this.hintStep = Math.min(this.hintStep + 1, this.hintStages.length);
     this.cdr.detectChanges();
   }
 
@@ -925,9 +907,6 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
     this.nearMiss = 'none';
     this.alternateNote = '';
     this.phase = 'question';
-    // Only keep a hint if the user actually revealed one; otherwise clear it
-    // so no empty "______" mask shows up unprompted.
-    this.hintText = this.hintRevealed > 0 ? this.generateHint() : '';
     this.focusInput();
   }
 
@@ -947,8 +926,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
     this.isRetryAttempt = false;
     this.nearMiss = 'none';
     this.alternateNote = '';
-    this.hintRevealed = 0;
-    this.hintText = '';
+    this.hintStep = 0;
     this.usedHint = false;
     this.revealedViaHint = false;
 

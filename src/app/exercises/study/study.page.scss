@@ -172,9 +172,11 @@
   font-weight: 700;
   font-family: 'Courier New', monospace;
   letter-spacing: 4px;
-  // Dark text on the yellow tint for proper contrast (was yellow-on-yellow).
-  color: var(--ion-color-warning-contrast);
-  background: var(--ion-color-warning);
+  // Soft, translucent yellow tint with normal theme text: readable on every
+  // theme (incl. Slate) without the glaring solid yellow block.
+  color: var(--ion-text-color);
+  background: color-mix(in srgb, var(--ion-color-warning) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ion-color-warning) 40%, transparent);
   padding: 10px 18px;
   border-radius: 8px;
   display: inline-block;

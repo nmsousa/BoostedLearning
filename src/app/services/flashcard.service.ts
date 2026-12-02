@@ -119,7 +119,6 @@ export interface Flashcard {
   /**
    * User override for how often this word appears in practice:
    * - 'boost': surface more often (weighted up in queues),
-   * - 'hide': never show in practice,
    * - undefined/'normal': default behaviour.
    */
   priority?: WordPriority;
@@ -135,7 +134,7 @@ export interface Flashcard {
 }
 
 /** Per-word user priority override for practice queues. */
-export type WordPriority = 'boost' | 'normal' | 'hide';
+export type WordPriority = 'boost' | 'normal';
 
 /** A single graded attempt outcome, for the last-3-results mastery display. */
 export type WordResult = 'correct' | 'incorrect';
@@ -514,7 +513,8 @@ export class FlashcardService {
           card.streak = savedProgress.streak;
           card.recentResults = savedProgress.recentResults;
           card.fsrs = savedProgress.fsrs;
-          card.priority = savedProgress.priority;
+          // Only 'boost' is a stored override; anything else is the default.
+          card.priority = savedProgress.priority === 'boost' ? 'boost' : undefined;
         }
       }
     }
@@ -1171,17 +1171,6 @@ export class FlashcardService {
       .sort((a, b) => rank(a.code) - rank(b.code) || a.name.localeCompare(b.name));
   }
 
-  /** Drop words the user chose to hide from practice. */
-  private excludeHidden(cards: Flashcard[]): Flashcard[] {
-    return cards.filter(c => c.priority !== 'hide');
-  }
-
-  /** Public form of excludeHidden, for pages that serve level cards directly
-   *  (e.g. Flashcards flip) so hidden words don't appear in a level session. */
-  excludeHiddenCards(cards: Flashcard[]): Flashcard[] {
-    return this.excludeHidden(cards);
-  }
-
   /** Extra score added to 'boost' words so they surface sooner. */
   private readonly BOOST_SCORE = 600;
 
@@ -1194,8 +1183,7 @@ export class FlashcardService {
     
     const now = new Date();
     // Use de-duplicated prompts so Quick Study never repeats the same prompt.
-    // Hidden words are excluded entirely.
-    const cards = this.excludeHidden([...this.getDedupedCards(deckId)]);
+    const cards = [...this.getDedupedCards(deckId)];
     
     // Calculate priority score for each card
     const scored = cards.map(card => {
@@ -1485,8 +1473,7 @@ export class FlashcardService {
    * (hard) gives it a near-immediate due date via FSRS.
    */
   getFlashcardQueue(deckId: string, maxCards: number = 20): Flashcard[] {
-    // Hidden words never appear in the queue.
-    const cards = this.excludeHidden(this.getDedupedCards(deckId));
+    const cards = this.getDedupedCards(deckId);
     if (cards.length === 0) return [];
 
     const now = Date.now();
@@ -1869,12 +1856,11 @@ export class FlashcardService {
 
   /**
    * Filter a card list down to those suitable for the matching/quiz modes:
-   * excludes cards identical in both languages, and words the user has chosen
-   * to hide from practice. Centralized here so every mode (and every future
+   * excludes cards identical in both languages. Centralized here so every mode (and every future
    * language) applies the same content rules.
    */
   playableCards(cards: Flashcard[]): Flashcard[] {
-    return cards.filter(c => !this.isSameInBothLanguages(c) && c.priority !== 'hide');
+    return cards.filter(c => !this.isSameInBothLanguages(c));
   }
 
   // ============================================
@@ -1970,7 +1956,7 @@ export class FlashcardService {
   /**
    * How many of the deck's words the learner currently does NOT know (red /
    * 'learning' in the Flashcards breakdown). Drives the "practice unknowns"
-   * button's visibility. Counts live cards, skips hidden ones, and de-dupes by
+   * button's visibility. Counts live cards and de-dupes by
    * prompt so a word with several forms counts once.
    */
   countUnknownCards(deckId: string): number {
@@ -1981,14 +1967,14 @@ export class FlashcardService {
    * Up to `max` words the learner marked "don't know" (red / 'learning'),
    * for the "practice the words I don't know" Flashcards session. Rating one
    * "know it" there flips it green in its level (rateFlashcard clears the red).
-   * Hidden words are excluded; de-duped by prompt; weakest-first ordering.
+   * De-duped by prompt; weakest-first ordering.
    */
   getUnknownCards(deckId: string, max = 20): Flashcard[] {
     const deck = this.getDeck(deckId);
     if (!deck) return [];
     const seen = new Set<string>();
     const unknown: Flashcard[] = [];
-    for (const card of this.excludeHiddenCards(deck.cards)) {
+    for (const card of deck.cards) {
       if (!this.hasBeenStudied(card)) continue;
       if (this.flipKnowledgeBucket(card) !== 'learning') continue;
       const key = this.normalizeKey(card.text);
@@ -2568,7 +2554,7 @@ export class FlashcardService {
     missedThisLevel: string[] = []
   ): Flashcard[] {
     // Exclude words hidden from practice (getLevelCards returns the fixed set).
-    const levelCards = this.excludeHidden(this.getLevelCards(deckId, levelNumber));
+    const levelCards = this.getLevelCards(deckId, levelNumber);
     if (levelCards.length === 0) return [];
 
     const r = Math.max(1, Math.min(this.ROUNDS_PER_LEVEL, round));

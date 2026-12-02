@@ -6,8 +6,8 @@
  *  - text search (word or translation),
  *  - filtering by knowledge level (all / learning / familiar / known),
  *  - sorting (needs practice, most/least seen, accuracy, A-Z),
- *  - per-word priority overrides (boost / normal / hide) that affect how
- *    often a word appears in practice.
+ *  - per-word priority overrides (boost / normal) that affect how often a
+ *    word appears in practice.
  *
  * @module app/words
  */
@@ -24,7 +24,7 @@ import { PracticeListService } from '../services/practice-list.service';
 import { KnowledgeLevel } from '../../core/knowledge-level';
 
 type Filter = 'all' | KnowledgeLevel;
-type SortKey = 'needsPractice' | 'mostSeen' | 'leastSeen' | 'accuracyHigh' | 'accuracyLow' | 'alpha' | 'hiddenLast';
+type SortKey = 'needsPractice' | 'mostSeen' | 'leastSeen' | 'accuracyHigh' | 'accuracyLow' | 'alpha';
 
 @Component({
   selector: 'app-words',
@@ -84,7 +84,6 @@ export class WordsPage implements OnInit, ViewWillEnter {
     { value: 'accuracyHigh', labelKey: 'words.sort.accuracyHigh' },
     { value: 'accuracyLow', labelKey: 'words.sort.accuracyLow' },
     { value: 'alpha', labelKey: 'words.sort.alpha' },
-    { value: 'hiddenLast', labelKey: 'words.sort.hiddenLast' },
   ];
 
   /** True once the service is ready, so ionViewWillEnter can safely reload. */
@@ -144,9 +143,6 @@ export class WordsPage implements OnInit, ViewWillEnter {
     const q = this.search.trim().toLowerCase();
     let list = this.allWords;
 
-    // Hidden words are no longer filtered out here — they stay in the list and
-    // the "hidden last" sort option pushes them to the end (so the hide state
-    // is managed via sorting, not a separate filter chip that duplicated "All").
     // Empty selection = "All" (no level filter). Otherwise keep words whose
     // level is among the selected ones (multi-select).
     if (this.selectedLevels.length > 0) {
@@ -207,12 +203,6 @@ export class WordsPage implements OnInit, ViewWillEnter {
       case 'accuracyHigh': return b.accuracy - a.accuracy || b.attempts - a.attempts;
       case 'accuracyLow': return a.accuracy - b.accuracy || b.attempts - a.attempts;
       case 'alpha': return a.text.localeCompare(b.text);
-      case 'hiddenLast': {
-        // Hidden words sink to the bottom; within each group, worst-first.
-        const ah = a.priority === 'hide' ? 1 : 0;
-        const bh = b.priority === 'hide' ? 1 : 0;
-        return ah - bh || b.missRate - a.missRate || b.attempts - a.attempts;
-      }
       case 'needsPractice':
       default:
         // Rank by the same last-3 results the dots show, so what looks worst
@@ -275,7 +265,7 @@ export class WordsPage implements OnInit, ViewWillEnter {
     void this.audio.playWord(w.text, w.audioUrl, this.settings.learningLanguage());
   }
 
-  /** Open the priority action sheet for a word (boost / normal / hide). */
+  /** Open the priority action sheet for a word (boost / normal). */
   async openPriority(w: StudiedWord, event?: Event) {
     event?.stopPropagation();
     const buttons: any[] = [
@@ -285,21 +275,12 @@ export class WordsPage implements OnInit, ViewWillEnter {
         handler: () => { this.setPriority(w, 'boost'); },
       },
     ];
-    // "Normal" clears an existing boost/hide — only meaningful when one is set.
+    // "Normal" clears an existing boost — only meaningful when one is set.
     if (w.priority !== 'normal') {
       buttons.push({
         text: this.t('words.priority.normal'),
         icon: 'remove-circle-outline',
         handler: () => { this.setPriority(w, 'normal'); },
-      });
-    }
-    // Don't offer "hide" for an already-hidden word (use "normal" to unhide).
-    if (w.priority !== 'hide') {
-      buttons.push({
-        text: this.t('words.priority.hide'),
-        icon: 'eye-off-outline',
-        role: 'destructive',
-        handler: () => { this.setPriority(w, 'hide'); },
       });
     }
     buttons.push({ text: this.t('common.cancel'), icon: 'close-outline', role: 'cancel' });
@@ -354,7 +335,6 @@ export class WordsPage implements OnInit, ViewWillEnter {
   /** Icon shown on a row for its current priority (none for 'normal'). */
   priorityIcon(w: StudiedWord): string | null {
     if (w.priority === 'boost') return 'arrow-up-circle';
-    if (w.priority === 'hide') return 'eye-off';
     return null;
   }
 

@@ -243,7 +243,6 @@
       .priority-flag {
         font-size: 15px;
         &.boost { color: var(--ion-color-primary); }
-        &.hide { color: var(--ion-color-medium); }
       }
 
       // "Custom" pill on words the user added.
@@ -317,9 +316,6 @@
   }
 
   // Dim words the user has hidden from practice.
-  &.hidden-word {
-    opacity: 0.55;
-  }
 }
 
 .skeleton-list .word-row .sk-dot {

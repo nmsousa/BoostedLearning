@@ -115,7 +115,6 @@
          keyboard support for a11y. -->
     <div class="word-row" *ngFor="let w of words; trackBy: trackByWord"
       role="button" tabindex="0"
-      [class.hidden-word]="w.priority === 'hide'"
       [class.custom]="w.isCustom"
       [class.selected]="selectMode && isSelected(w)"
       (click)="onRowTap(w)" (keydown.enter)="onRowTap(w)" (keydown.space)="onRowTap(w)">
@@ -134,7 +133,7 @@
         <span class="word-target">
           {{ w.text }}
           <ion-icon *ngIf="priorityIcon(w)" [name]="priorityIcon(w)" class="priority-flag"
-            [class.boost]="w.priority === 'boost'" [class.hide]="w.priority === 'hide'"></ion-icon>
+            [class.boost]="w.priority === 'boost'"></ion-icon>
           <!-- A word the user added themselves (not from the app's decks). -->
           <span *ngIf="w.isCustom" class="custom-badge">
             <ion-icon name="person-add-outline" aria-hidden="true"></ion-icon>{{ 'words.customBadge' | translate }}

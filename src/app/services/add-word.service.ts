@@ -19,10 +19,8 @@ import { FeedbackService } from './feedback.service';
 export interface ModeMenuOptions {
   /** Target language code for adding words. */
   languageCode?: string;
-  /** The word currently shown, enabling the "hide this word" action. */
+  /** The word currently shown (used by the problem report). */
   currentWord?: string | null;
-  /** Called after the current word was hidden (e.g. to advance the card). */
-  onHidden?: () => void;
   /** Practice mode name (e.g. 'Quiz'), included in a problem report. */
   modeName?: string;
   /** The expected/correct answer for the current word (for a report). */
@@ -79,8 +77,7 @@ export class AddWordService {
   }
 
   /**
-   * Open the in-exercise header menu (the 3-dots action): hide the current
-   * word and report a problem. "Add a new word" is intentionally NOT here —
+   * Open the in-exercise header menu (the 3-dots action): report a problem. "Add a new word" is intentionally NOT here —
    * it belongs on the levels-list page, not mid-game — unless a caller opts in
    * via `allowAddWord`.
    */
@@ -106,19 +103,6 @@ export class AddWordService {
         text: t('mode.addWord'),
         icon: 'add-circle-outline',
         handler: () => { this.promptAddWord(lang); },
-      });
-    }
-
-    if (opts.currentWord) {
-      buttons.push({
-        text: t('mode.hideThisWord'),
-        icon: 'eye-off-outline',
-        role: 'destructive',
-        handler: async () => {
-          await this.flashcards.setWordPriority(opts.currentWord as string, 'hide', lang);
-          await this.toast(t('mode.hiddenToast'));
-          opts.onHidden?.();
-        },
       });
     }
 

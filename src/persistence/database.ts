@@ -67,10 +67,10 @@ export interface FlashcardEntity {
    */
   fsrs?: string;
   /**
-   * User override for practice frequency: 'boost' (more often), 'hide'
-   * (never shown), or undefined/'normal' (default). Not indexed.
+   * User override for practice frequency: 'boost' (more often), or
+   * undefined/'normal' (default). Not indexed.
    */
-  priority?: 'boost' | 'normal' | 'hide';
+  priority?: 'boost' | 'normal';
 }
 
 export interface FlashcardDeckEntity {

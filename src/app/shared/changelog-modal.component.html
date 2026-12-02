@@ -1,11 +1,11 @@
 <ion-header class="ion-no-border">
   <ion-toolbar>
-    <ion-title>{{ headerTitle }}</ion-title>
-    <ion-buttons slot="end">
+    <ion-buttons slot="start">
       <ion-button (click)="close()" [attr.aria-label]="t('common.close')">
         <ion-icon slot="icon-only" name="close-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
+    <ion-title>{{ headerTitle }}</ion-title>
   </ion-toolbar>
 </ion-header>
 

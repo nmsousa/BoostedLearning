@@ -66,14 +66,13 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     return this.i18n.t(key, params);
   }
 
-  /** Open the header menu: add a word, or hide the current word. */
+  /** Open the header menu: add a word. */
   async openMenu(): Promise<void> {
     await this.addWordService.openModeMenu({
       languageCode: this.deck?.languageCode,
       currentWord: this.currentCard?.text ?? null,
       correctAnswer: this.currentCard ? this.flashcardService.bestTranslation(this.currentCard) : null,
       modeName: this.t('mode.titleFlip'),
-      onHidden: () => this.skipHiddenCard(),
       // Admin shortcut: finish the session now. Like the other modes it writes
       // progress/stars, and (flip-specific) it also gives each would-be-played
       // card a RANDOM self-rating so the knowledge breakdown looks played.
@@ -115,15 +114,6 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
   }
 
   /** After hiding the current word, advance to the next card. */
-  private skipHiddenCard(): void {
-    this.currentIndex++;
-    this.isFlipped = false;
-    if (this.currentIndex >= this.cards.length) {
-      this.completeSession();
-    }
-    this.cdr.detectChanges();
-  }
-
   deck: FlashcardDeck | null = null;
   levelNumber = 0;
   /** Progress namespace: 'flip' normally, 'journey-flip' as a Journey node. */
@@ -206,11 +196,7 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
         this.router.navigateByUrl(this.backUrl);
         return;
       }
-      // Exclude words the user hid from practice (getLevelCards returns the
-      // fixed level set, which still includes hidden words).
-      this.cards = this.flashcardService.excludeHiddenCards(
-        this.flashcardService.getLevelCards(deckId, this.levelNumber)
-      );
+      this.cards = this.flashcardService.getLevelCards(deckId, this.levelNumber);
     } else {
       this.cards = this.flashcardService.getFlashcardQueue(deckId, 20);
     }
