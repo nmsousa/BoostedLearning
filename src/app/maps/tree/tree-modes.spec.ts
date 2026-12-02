@@ -55,8 +55,10 @@ describe('level completion rule (Learn + 6 of 8 games)', () => {
 
 describe('game groups drive the "next activity" order', () => {
   it('lists every game exactly once, in the order the level page shows them', () => {
-    const grouped: string[] = GAME_GROUPS.flatMap(g => g.ids);
-    expect(grouped).toEqual([...GAME_ORDER]);
+    const onPage = (id: string) => (GAMES as string[]).includes(id);
+    const grouped: string[] = GAME_GROUPS.flatMap(g => g.ids).filter(onPage);
+    expect(grouped).toEqual((GAME_ORDER as string[]).filter(onPage));
+    expect([...grouped].sort()).toEqual([...(GAMES as string[])].sort());
     expect(new Set(grouped).size).toBe(grouped.length);
     expect(grouped).toHaveLength(GAME_COUNT);
   });

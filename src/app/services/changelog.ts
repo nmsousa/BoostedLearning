@@ -36,6 +36,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       "The grammar tip now opens a proper grammar page with the rule, a plain-language explanation and examples.",
       "The next activity now follows the order on screen, so after Quiz you get Match, then Match audio, then Write.",
       "Small fixes: the Completed label no longer wraps awkwardly, and the skill headings have room to breathe.",
+      "Tap-to-translate now knows the words from the B1 and B2 sentence banks, so fewer words come up blank.",
     ],
   },
   {

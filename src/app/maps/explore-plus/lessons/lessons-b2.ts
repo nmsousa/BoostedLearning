@@ -102,7 +102,7 @@ export const LESSONS_B2: Lesson[] = [
     words: [
       { fr: 'pour que', en: 'so that', note: '+ subjunctive.' },
       { fr: 'afin de', en: 'in order to', note: '+ infinitive.' },
-      { fr: 'afin que', en: 'so that (formal)' },
+      { fr: 'afin que', en: 'in order that (formal)' },
       { fr: 'à condition que', en: 'provided that' },
       { fr: 'à moins que', en: 'unless' },
       { fr: 'de peur de', en: 'for fear of', note: '+ infinitive when the subject is the same.' },

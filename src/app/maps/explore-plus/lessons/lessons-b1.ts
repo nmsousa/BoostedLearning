@@ -99,8 +99,8 @@ export const LESSONS_B1: Lesson[] = [
     goal: 'Give advice, make suggestions and ask politely.',
     grammar: 'Conditionnel présent = future stem + imparfait endings (-ais, -ais, -ait, -ions, -iez, -aient): je pourrais, tu devrais, ce serait. Use it for hypothetical situations, advice and polite requests.',
     words: [
-      { fr: 'tu devrais', en: 'you should (informal)', icon: '👉' },
-      { fr: 'vous devriez', en: 'you should (formal)' },
+      { fr: 'tu devrais', en: 'you should (tu)', icon: '👉' },
+      { fr: 'vous devriez', en: 'you should (vous)' },
       { fr: 'je pourrais', en: 'I could' },
       { fr: 'pourriez-vous', en: 'could you (formal)', icon: '🙏' },
       { fr: 'j’aimerais', en: 'I would like', icon: '✨' },
