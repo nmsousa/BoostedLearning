@@ -434,3 +434,6 @@ ion-button.admin-ctl {
   &.tp-above .tp-arrow { bottom: -6px; border-right: 1px solid rgba(90, 209, 155, 0.5); border-bottom: 1px solid rgba(90, 209, 155, 0.5); }
 }
 .reduced-motion .tp-popup { transition: none; }
+
+/* Lesson sheets: drag handle sits lower, clear of the top edge. */
+ion-modal.lesson-sheet-modal::part(handle) { top: 14px; }

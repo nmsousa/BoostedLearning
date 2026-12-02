@@ -13,6 +13,8 @@ export const LESSONS_A2: Lesson[] = [
     title: 'Getting around',
     goal: 'Say where you’re going and how you travel.',
     grammar: 'aller: je vais, tu vas, il va, nous allons, vous allez, ils vont. à + le = au. en train, en bus, à pied, à vélo.',
+    grammarExplanation: 'The verb aller (to go) is irregular: je vais, tu vas, il/elle va, nous allons, vous allez, ils/elles vont. Use à before a place: à Paris, à la gare. With le, à becomes au (au cinéma); with les it becomes aux (aux toilettes). To say how you travel, use en for transport you sit in (en train, en bus, en voiture) and à for things you ride or walk (à pied, à vélo).',
+    grammarExamples: ['Je vais à la gare. — I’m going to the station.', 'Tu vas au cinéma ? — Are you going to the cinema?', 'Nous allons en train. — We are going by train.', 'Il va au travail à vélo. — He goes to work by bike.', 'Vous allez où ? — Where are you going?'],
     words: [
       { fr: 'je vais', en: 'I go / I’m going', icon: '🚶' },
       { fr: 'tu vas', en: 'you go (informal)' },
@@ -55,6 +57,8 @@ export const LESSONS_A2: Lesson[] = [
     title: 'Plans and invitations',
     goal: 'Talk about your plans, invite someone and answer an invitation.',
     grammar: 'Near future: aller + infinitive (je vais manger). Invite: tu veux… ? Answer: avec plaisir / désolé, je ne peux pas.',
+    grammarExplanation: 'To talk about the near future, use the present of aller followed by an infinitive: je vais manger (I am going to eat). The negative goes around aller: je ne vais pas venir (I am not going to come). To invite someone, say tu veux… ? (do you want to…?). Accept with avec plaisir (with pleasure) and decline politely with désolé, je ne peux pas (sorry, I can’t).',
+    grammarExamples: ['Tu veux manger avec nous ? — Do you want to eat with us?', 'Je vais regarder un film ce soir. — I’m going to watch a film tonight.', 'Avec plaisir ! — With pleasure!', 'Désolé, je ne peux pas venir. — Sorry, I can’t come.'],
     words: [
       { fr: 'ce soir', en: 'tonight', icon: '🌙' },
       { fr: 'samedi prochain', en: 'next Saturday', icon: '📆' },
@@ -97,6 +101,8 @@ export const LESSONS_A2: Lesson[] = [
     title: 'Last weekend',
     goal: 'Say what you did, with the passé composé (avoir).',
     grammar: 'Passé composé with avoir: subject + avoir in the present + past participle (j’ai mangé, tu as vu, il a fait). In a negative sentence, ne…pas surrounds the auxiliary: je n’ai pas mangé. With pas encore, the meaning is “not yet”.',
+    grammarExplanation: 'The passé composé describes a completed action in the past. Form it with avoir in the present plus the past participle: j’ai mangé (I ate / I have eaten), tu as vu (you saw), il a fait (he did). Regular -er verbs form the participle by changing -er to -é (parler → parlé). In the negative, ne…pas goes around the auxiliary, not the participle: je n’ai pas mangé (I didn’t eat). Pas encore means not yet.',
+    grammarExamples: ['J’ai mangé une pizza. — I ate a pizza.', 'Tu as vu le film ? — Did you see the film?', 'Il a fait du sport. — He did some sport.', 'Nous n’avons pas encore joué. — We haven’t played yet.'],
     words: [
       { fr: 'j’ai mangé', en: 'I ate / I have eaten', icon: '🍽️', note: '-er verbs → -é: manger → mangé.' },
       { fr: 'j’ai regardé', en: 'I watched', icon: '📺' },
@@ -139,6 +145,8 @@ export const LESSONS_A2: Lesson[] = [
     title: 'A trip',
     goal: 'Tell someone about a trip, with the passé composé (être).',
     grammar: 'Some common movement verbs use être in the passé composé: aller, partir, arriver and rester. Form: subject + être in the present + past participle. The past participle agrees with the subject: elle est allée (feminine singular), ils sont partis (masculine/mixed plural), elles sont parties (feminine plural).',
+    grammarExplanation: 'A small group of verbs of movement and change, such as aller, partir, arriver and rester, use être instead of avoir in the passé composé: je suis allé (I went), elle est partie (she left). The past participle agrees with the subject, like an adjective: add -e for feminine, -s for plural and -es for feminine plural. Learn these verbs as a group.',
+    grammarExamples: ['Je suis allé au musée. — I went to the museum.', 'Elle est partie à huit heures. — She left at eight o’clock.', 'Nous sommes arrivés en retard. — We arrived late.', 'Ils sont restés à l’hôtel. — They stayed at the hotel.', 'Elles sont allées en ville. — They went into town.'],
     words: [
       { fr: 'je suis allé', en: 'I went', icon: '🚶', note: 'A woman writes je suis allée.' },
       { fr: 'je suis parti', en: 'I left', icon: '🚪', note: 'A woman writes je suis partie.' },
@@ -181,6 +189,8 @@ export const LESSONS_A2: Lesson[] = [
     title: 'My daily routine',
     goal: 'Describe your day with reflexive verbs.',
     grammar: 'A reflexive verb is used with a reflexive pronoun before the conjugated verb: je me lève, tu te lèves, il se lève, nous nous levons, vous vous levez. Before a vowel or mute h, me / te / se become m’ / t’ / s’: je m’habille.',
+    grammarExplanation: 'Reflexive verbs describe actions you do to yourself, such as se lever (to get up) and se laver (to wash). Use a reflexive pronoun before the conjugated verb: je me lève, tu te lèves, il se lève, nous nous levons, vous vous levez, ils se lèvent. Before a vowel, me, te and se become m’, t’ and s’: je m’habille (I get dressed). In the negative: je ne me lève pas (I don’t get up).',
+    grammarExamples: ['Je me réveille à sept heures. — I wake up at seven.', 'Tu t’habilles vite. — You get dressed quickly.', 'Ils se couchent tard. — They go to bed late.', 'Vous vous appelez comment ? — What is your name?'],
     words: [
       { fr: 'se lever', en: 'to get up', icon: '⏰', note: 'je me lève, tu te lèves.' },
       { fr: 'se réveiller', en: 'to wake up', icon: '😴' },
@@ -223,6 +233,8 @@ export const LESSONS_A2: Lesson[] = [
     title: 'At the doctor',
     goal: 'Say where it hurts, explain how you feel and ask for an appointment.',
     grammar: 'Use avoir mal à + definite article + body part: à la tête, au ventre (à + le = au), aux dents (à + les = aux). For symptoms, use avoir: j’ai de la fièvre, j’ai mal à la gorge.',
+    grammarExplanation: 'Use avoir mal à to say that something hurts. The preposition à combines with the article: à la tête (head), au ventre (stomach, à + le = au), aux dents (teeth, à + les = aux). For illnesses and symptoms, use avoir without mal: j’ai de la fièvre (I have a fever), j’ai de la toux (I have a cough). Use il faut (you must / you need) to say what the patient should do.',
+    grammarExamples: ['J’ai mal à la tête. — I have a headache.', 'Il a mal au ventre. — He has a stomach ache.', 'Elle a mal aux dents. — She has toothache.', 'J’ai de la fièvre depuis hier. — I have had a fever since yesterday.', 'Il faut prendre un médicament. — You need to take some medicine.'],
     words: [
       { fr: 'la tête', en: 'head', icon: '🤕' },
       { fr: 'le ventre', en: 'stomach / belly', icon: '🤢' },
@@ -265,6 +277,8 @@ export const LESSONS_A2: Lesson[] = [
     title: 'Clothes and shopping',
     goal: 'Buy clothes and compare things.',
     grammar: 'For comparisons, use plus + adjective + que (more… than), moins + adjective + que (less… than), and aussi + adjective + que (as… as). The adjective agrees with the noun: une veste plus chère. Trop + adjective means “too”: trop grand, trop chère.',
+    grammarExplanation: 'Use plus + adjective + que for ‘more … than’, moins + adjective + que for ‘less … than’, and aussi + adjective + que for ‘as … as’. The adjective agrees with the noun it describes: une veste plus chère (a more expensive jacket), des chaussures plus chères. Only the second part of the comparison changes: que is always used.',
+    grammarExamples: ['Cette veste est plus chère que celle-là. — This jacket is more expensive than that one.', 'Ce pull est moins cher que la veste. — This jumper is less expensive than the jacket.', 'Ces chaussures sont aussi confortables que les baskets. — These shoes are as comfortable as the trainers.', 'Une robe plus longue. — A longer dress.'],
     words: [
       { fr: 'le pantalon', en: 'trousers / pants', icon: '👖', note: 'Singular in French: un pantalon.' },
       { fr: 'la chemise', en: 'shirt', icon: '👔' },
@@ -307,6 +321,8 @@ export const LESSONS_A2: Lesson[] = [
     title: 'At work',
     goal: 'Talk about your job, your colleagues and your working day.',
     grammar: 'For professions, French commonly uses être + profession without an indefinite article: je suis infirmier / elle est professeure. Use the present tense with depuis for an action or situation that began in the past and continues now: je travaille ici depuis lundi (I have been working here since Monday).',
+    grammarExplanation: 'To say your job, use être + profession without un or une: je suis infirmier (I am a nurse), elle est professeure (she is a teacher). Use the present with depuis for something that started in the past and is still going on: je travaille ici depuis lundi (I have been working here since Monday). Depuis + present is used for ongoing situations, not finished ones.',
+    grammarExamples: ['Je suis ingénieur. — I am an engineer.', 'Elle est professeure de français. — She is a French teacher.', 'Il est serveur dans un café. — He is a waiter in a café.', 'Je travaille ici depuis deux ans. — I have been working here for two years.'],
     words: [
       { fr: 'le travail', en: 'work / job', icon: '💼' },
       { fr: 'le bureau', en: 'office', icon: '🏢', note: 'Also means desk.' },
@@ -349,6 +365,8 @@ export const LESSONS_A2: Lesson[] = [
     title: 'Feelings and opinions',
     goal: 'Say how you feel and give a simple opinion with a reason.',
     grammar: 'je pense que…, à mon avis…, parce que…; c’est + masculine adjective (c’est génial).',
+    grammarExplanation: 'Use je pense que… (I think that…), à mon avis… (in my opinion…) and parce que… (because…) to give opinions and reasons. To say that something is great or bad, use c’est + adjective: c’est génial (it’s great). After c’est, the adjective stays in the masculine form: c’est important, not importante.',
+    grammarExamples: ['Je pense que c’est une bonne idée. — I think it’s a good idea.', 'À mon avis, ce film est nul. — In my opinion, this film is rubbish.', 'Je n’aime pas ça, parce que c’est trop long. — I don’t like it, because it’s too long.', 'C’est génial ! — It’s brilliant!'],
     words: [
       { fr: 'je pense que', en: 'I think that', icon: '💭' },
       { fr: 'à mon avis', en: 'in my opinion', icon: '🗣️' },
@@ -391,6 +409,8 @@ export const LESSONS_A2: Lesson[] = [
     title: 'When I was little',
     goal: 'Describe habits and situations in the past with the imparfait.',
     grammar: 'Imparfait for habits and descriptions: j’étais, j’avais, je jouais, c’était. Endings -ais, -ais, -ait, -ions, -iez, -aient.',
+    grammarExplanation: 'The imparfait describes habits, descriptions and situations in the past: j’étais (I was), j’avais (I had), je jouais (I used to play), c’était (it was). Form it from the nous form of the present: remove -ons and add -ais, -ais, -ait, -ions, -iez, -aient (nous jouons → je jouais). The main exception is être, which uses the stem ét- (j’étais).',
+    grammarExamples: ['Quand j’étais petit, je jouais dehors. — When I was little, I used to play outside.', 'Nous avions un grand jardin. — We had a big garden.', 'C’était un bon temps. — It was a good time.', 'Chaque été, on allait à la mer. — Every summer, we used to go to the seaside.'],
     words: [
       { fr: 'j’étais', en: 'I was', icon: '🕰️' },
       { fr: 'j’avais', en: 'I had' },
@@ -433,6 +453,8 @@ export const LESSONS_A2: Lesson[] = [
     title: 'Problems and help',
     goal: 'Explain a problem, ask for help and understand simple instructions.',
     grammar: 'Imperative (no subject): attendez, appelez-moi. Pouvez-vous + infinitive for polite requests. il faut + infinitive.',
+    grammarExplanation: 'Use the imperative to give instructions, with no subject pronoun: attendez (wait), appelez-moi (call me). Pouvez-vous + infinitive makes a polite request: Pouvez-vous m’aider ? (Can you help me?). Il faut + infinitive means one must or it is necessary to: il faut appeler la police (you have to call the police).',
+    grammarExamples: ['Attendez, s’il vous plaît. — Wait, please.', 'Appelez-moi demain. — Call me tomorrow.', 'Pouvez-vous répéter ? — Can you repeat that?', 'Il faut partir maintenant. — We have to leave now.'],
     words: [
       { fr: 'aider', en: 'to help', icon: '🆘' },
       { fr: 'pouvez-vous', en: 'can you (formal)', icon: '🙏' },
@@ -475,6 +497,8 @@ export const LESSONS_A2: Lesson[] = [
     title: 'Phone and messages',
     goal: 'Make a phone call, leave a message and use le, la and lui.',
     grammar: 'Direct object pronouns (le, la, les) and the indirect object pronoun lui usually go immediately before the conjugated verb: je le vois, je la connais, je lui parle. With an infinitive, the pronoun goes before the infinitive it belongs to: je vais le rappeler. Te becomes t’ before a vowel: je t’appelle.',
+    grammarExplanation: 'Direct object pronouns (le, la, les) and lui (to him / to her) go before the conjugated verb: je le vois (I see him), je la connais (I know her), je lui parle (I speak to him). With an infinitive, the pronoun goes before the infinitive it belongs to: je vais le rappeler (I’m going to call him back). Before a vowel, te becomes t’: je t’appelle (I’m calling you).',
+    grammarExamples: ['Je la connais bien. — I know her well.', 'Je lui envoie un texto. — I’m sending him a text.', 'Je vais le rappeler ce soir. — I’m going to call him back tonight.', 'Je t’attends devant la gare. — I’m waiting for you in front of the station.'],
     words: [
       { fr: 'un appel', en: 'call', icon: '📞' },
       { fr: 'un message', en: 'message', icon: '💬' },

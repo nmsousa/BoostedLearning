@@ -1,5 +1,6 @@
 import { Component, inject, effect } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
 import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { StatusBar, Style } from '@capacitor/status-bar';
@@ -8,6 +9,7 @@ import { AppUpdateService } from './services/app-update.service';
 import { FeedbackService } from './services/feedback.service';
 import { FlashcardService } from './services/flashcard.service';
 import { BackInterceptorService } from './services/back-interceptor.service';
+import { isRestorableRoute, readRememberedRoute, rememberRoute } from './services/last-route';
 
 @Component({
   selector: 'app-root',
@@ -37,6 +39,33 @@ export class AppComponent {
     this.registerIcons();
     this.registerHardwareBackButton();
     this.syncStatusBarWithTheme();
+    this.trackAndRestoreRoute();
+  }
+
+  /**
+   * Android can throw the WebView away while the app is in the background
+   * (screenshots, app switching, memory pressure). The app then cold-starts at
+   * "/" and would show home. Remember the current screen and, on native start,
+   * return to it once the first navigation (the home redirect) has finished.
+   * Only native is affected, so browser tabs keep their normal behaviour.
+   */
+  private trackAndRestoreRoute(): void {
+    if (!Capacitor.isNativePlatform()) return;
+    let firstNavigation = true;
+    this.router.events
+      .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+      .subscribe(e => {
+        const url = e.urlAfterRedirects;
+        if (firstNavigation) {
+          firstNavigation = false;
+          const saved = readRememberedRoute(localStorage);
+          if (saved && isRestorableRoute(saved) && url.split(/[?#]/)[0] === '/home') {
+            void this.router.navigateByUrl(saved);
+            return;
+          }
+        }
+        rememberRoute(localStorage, url);
+      });
   }
 
   /**

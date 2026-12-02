@@ -12,6 +12,8 @@ export const LESSONS_B1: Lesson[] = [
     title: 'Telling a story',
     goal: 'Tell a story in the past: the background and what happened.',
     grammar: 'Use the imparfait for background, descriptions and repeated or ongoing past actions (il faisait beau, je marchais). Use the passé composé for completed events that move the story forward (soudain, j’ai vu…). The two tenses often appear together: je marchais quand j’ai vu Paul.',
+    grammarExplanation: 'Use the imparfait for the background of a story: descriptions, weather, habits and things that were going on (il faisait beau, je marchais). Use the passé composé for events that happened once and move the story forward. The two often appear together: je marchais quand j’ai vu Paul (I was walking when I saw Paul). The background is in the imparfait; the sudden event is in the passé composé.',
+    grammarExamples: ['Il faisait froid et il pleuvait. — It was cold and it was raining.', 'Soudain, j’ai entendu un bruit. — Suddenly, I heard a noise.', 'Je lisais quand le téléphone a sonné. — I was reading when the phone rang.', 'Elle habitait à Lyon à cette époque. — She lived in Lyon at that time.'],
     words: [
       { fr: 'soudain', en: 'suddenly', icon: '⚡' },
       { fr: 'tout à coup', en: 'all of a sudden', icon: '💥' },
@@ -55,6 +57,8 @@ export const LESSONS_B1: Lesson[] = [
     title: 'The future',
     goal: 'Talk about future plans and make predictions.',
     grammar: 'For most -er and -ir verbs, form the futur simple with the infinitive + -ai, -as, -a, -ons, -ez, -ont (je parlerai, je finirai). For -re verbs, remove the final -e (je prendrai). Common irregular stems: ser-, aur-, ir-, fer-, pourr-, viendr-.',
+    grammarExplanation: 'The futur simple is used for future events and plans. For most -er and -ir verbs, add -ai, -as, -a, -ons, -ez, -ont to the infinitive (je parlerai, je finirai). For -re verbs, drop the final -e first (je prendrai). Some verbs have irregular stems you must learn: aller → ir- (j’irai), être → ser- (je serai), avoir → aur- (j’aurai), faire → fer- (je ferai).',
+    grammarExamples: ['Demain, je travaillerai à la maison. — Tomorrow, I will work at home.', 'Tu finiras ton travail ce soir ? — Will you finish your work tonight?', 'Nous prendrons le train. — We will take the train.', 'Il sera là à huit heures. — He will be there at eight o’clock.'],
     words: [
       { fr: 'je serai', en: 'I will be' },
       { fr: 'j’aurai', en: 'I will have' },
@@ -98,6 +102,8 @@ export const LESSONS_B1: Lesson[] = [
     title: 'Advice and polite requests',
     goal: 'Give advice, make suggestions and ask politely.',
     grammar: 'Conditionnel présent = future stem + imparfait endings (-ais, -ais, -ait, -ions, -iez, -aient): je pourrais, tu devrais, ce serait. Use it for hypothetical situations, advice and polite requests.',
+    grammarExplanation: 'The conditionnel présent expresses what would happen, advice and polite requests. Form it with the future stem and the imparfait endings: -ais, -ais, -ait, -ions, -iez, -aient (je pourrais, tu devrais, ce serait). Use it for hypothetical situations, for advice (tu devrais dormir — you should sleep) and for softer requests (je voudrais… — I would like…).',
+    grammarExamples: ['Je pourrais venir demain. — I could come tomorrow.', 'Tu devrais parler au médecin. — You should speak to the doctor.', 'Ce serait mieux. — That would be better.', 'Vous pourriez fermer la porte ? — Could you close the door?'],
     words: [
       { fr: 'tu devrais', en: 'you should (tu)', icon: '👉' },
       { fr: 'vous devriez', en: 'you should (vous)' },
@@ -141,6 +147,8 @@ export const LESSONS_B1: Lesson[] = [
     title: 'If…',
     goal: 'Talk about conditions and imaginary situations.',
     grammar: 'For a real or possible condition: si + présent → présent / futur (si tu viens, on ira). For an imaginary or less likely situation: si + imparfait → conditionnel présent (si j’avais le temps, je voyagerais). Do not put the futur or conditionnel immediately after si in these conditional patterns. Note: au cas où is different and is commonly followed by the conditionnel.',
+    grammarExplanation: 'Si (if) follows two patterns. For a real or possible situation, use si + present, then present or futur: si tu viens, on ira (if you come, we will go). For an imagined or unlikely situation, use si + imparfait, then conditionnel présent: si j’avais le temps, je voyagerais (if I had the time, I would travel). Never put the futur or conditionnel directly after si.',
+    grammarExamples: ['Si tu as faim, mange quelque chose. — If you are hungry, eat something.', 'Si on part maintenant, on arrivera à l’heure. — If we leave now, we will arrive on time.', 'Si j’étais riche, j’achèterais une maison. — If I were rich, I would buy a house.', 'Si j’avais plus de temps, j’apprendrais le piano. — If I had more time, I would learn the piano.'],
     words: [
       { fr: 'si', en: 'if', icon: '❓', note: 'si + il → s’il.' },
       { fr: 'même si', en: 'even if' },
@@ -184,6 +192,8 @@ export const LESSONS_B1: Lesson[] = [
     title: 'Linking ideas',
     goal: 'Join sentences with qui, que, où and dont.',
     grammar: 'In a relative clause, qui is the subject (le livre qui est là), que is the direct object (le livre que je lis), où refers to a place or time (la ville où je vis; le jour où je suis parti), and dont replaces de + noun or pronoun (le livre dont j’ai besoin; le film dont je parle).',
+    grammarExplanation: 'Relative pronouns join two clauses. Qui is the subject of the second clause (le livre qui est là — the book that is there). Que is the object (le livre que je lis — the book I am reading). Où refers to a place or a time (la ville où je vis — the city where I live). Dont replaces de + noun (le livre dont j’ai besoin — the book I need).',
+    grammarExamples: ['C’est l’ami qui m’a aidé. — He’s the friend who helped me.', 'Le film que nous avons vu était super. — The film that we saw was great.', 'Le restaurant où nous mangeons est près de la gare. — The restaurant where we eat is near the station.', 'La personne dont je parle habite à Paris. — The person I’m talking about lives in Paris.'],
     words: [
       { fr: 'qui', en: 'who / which (subject)' },
       { fr: 'que', en: 'that / which (object)', note: 'que → qu’ before a vowel.' },
@@ -226,6 +236,8 @@ export const LESSONS_B1: Lesson[] = [
     title: 'y and en',
     goal: 'Avoid repeating places and quantities with y and en.',
     grammar: 'y replaces a place introduced by à / dans / chez, or a thing introduced by à when the verb requires it (je vais à Paris → j’y vais; je pense à mon examen → j’y pense). en replaces de + noun or an indefinite / quantified noun (je parle de ce livre → j’en parle; j’ai trois frères → j’en ai trois). They normally go before the conjugated verb.',
+    grammarExplanation: 'Y and en replace nouns so you don’t repeat them. Y replaces a place introduced by à, dans or chez (je vais à Paris → j’y vais — I go there), or a thing introduced by à (je pense à mon examen → j’y pense — I think about it). En replaces a noun introduced by de, or a quantity (j’ai trois frères → j’en ai trois — I have three of them). Both normally go before the conjugated verb.',
+    grammarExamples: ['J’y vais demain. — I’m going there tomorrow.', 'J’y pense souvent. — I think about it often.', 'J’en ai trois. — I have three of them.', 'Il en veut deux. — He wants two of them.', 'J’en parle aussi. — I talk about it too.'],
     words: [
       { fr: 'j’y vais', en: 'I’m going there', icon: '🚶' },
       { fr: 'j’en ai', en: 'I have some', icon: '👜' },
@@ -268,6 +280,8 @@ export const LESSONS_B1: Lesson[] = [
     title: 'A job interview',
     goal: 'Talk about your experience, skills and motivation in an interview.',
     grammar: 'Use depuis + present for something that began in the past and is still continuing (je travaille ici depuis trois ans). Use il y a + a past event to say “ago” (j’ai commencé il y a deux ans). Use pendant for a completed duration (j’ai travaillé à Londres pendant six mois).',
+    grammarExplanation: 'To talk about time, use depuis + present for something that started in the past and is still going on: je travaille ici depuis trois ans (I have been working here for three years). Use il y a + past for ‘ago’: j’ai commencé il y a deux ans (I started two years ago). Use pendant for a finished period: j’ai travaillé à Londres pendant six mois (I worked in London for six months).',
+    grammarExamples: ['J’habite ici depuis 2020. — I have lived here since 2020.', 'Il y a une heure, il pleuvait. — An hour ago, it was raining.', 'Elle a étudié pendant trois ans. — She studied for three years.', 'Je travaille ici depuis lundi. — I have been working here since Monday.'],
     words: [
       { fr: 'un entretien', en: 'interview', icon: '🤝' },
       { fr: 'un poste', en: 'job / position', icon: '💼' },
@@ -311,6 +325,8 @@ export const LESSONS_B1: Lesson[] = [
     title: 'Problems at home',
     goal: 'Explain a problem at home and arrange a repair.',
     grammar: 'faire + infinitive = have something done (je fais réparer la machine). Negatives: ne… plus (no longer), ne… jamais (never), ne… rien (nothing).',
+    grammarExplanation: 'Faire + infinitive means to have something done by someone else: je fais réparer la machine (I am having the machine repaired). Negatives can be used in these combinations: ne… plus means no longer, ne… jamais means never, and ne… rien means nothing. In the passé composé, the negative goes around the auxiliary: je n’ai jamais vu ça (I have never seen that).',
+    grammarExamples: ['Je fais nettoyer la voiture. — I am having the car cleaned.', 'Il ne fume plus. — He no longer smokes.', 'Elle ne mange jamais de viande. — She never eats meat.', 'Je ne vois rien. — I can’t see anything.'],
     words: [
       { fr: 'une fuite', en: 'leak', icon: '💧' },
       { fr: 'en panne', en: 'broken down / out of order', icon: '🚫' },
@@ -353,6 +369,8 @@ export const LESSONS_B1: Lesson[] = [
     title: 'Opinions and feelings',
     goal: 'Give and defend an opinion, and react to news.',
     grammar: 'je crois que + indicative. je ne pense pas que, il faut que, je suis content que, j’ai peur que + subjunctive (que je sois, que tu viennes, que nous fassions).',
+    grammarExplanation: 'The subjunctive is used after expressions of opinion, emotion, necessity and doubt, when there is a different subject after que: il faut que tu viennes (you have to come), j’ai peur que tu sois malade (I’m afraid you are ill). Learn the common forms: que je sois, que tu viennes, que nous fassions. After je crois que, use the indicative, because you are stating a belief.',
+    grammarExamples: ['Il faut que tu parles au chef. — You have to speak to the boss.', 'Je suis content que tu sois là. — I’m happy that you are here.', 'Je ne pense pas qu’il vienne. — I don’t think he is coming.', 'Je crois qu’il vient demain. — I think he is coming tomorrow.'],
     words: [
       { fr: 'je crois que', en: 'I believe that', icon: '💭' },
       { fr: 'je ne pense pas que', en: 'I don’t think that', note: '+ subjunctive.' },
@@ -396,6 +414,8 @@ export const LESSONS_B1: Lesson[] = [
     title: 'Reporting what people say',
     goal: 'Report what someone said, asked or promised.',
     grammar: 'In reported speech after a past reporting verb, the futur often becomes the conditionnel (il a dit : « Je viendrai » → il a dit qu’il viendrait) and the présent often becomes the imparfait (elle a dit : « Je suis libre » → elle a dit qu’elle était libre). The tense may stay unchanged when the information is still true or the speaker wants to present it as current. Report yes/no questions with demander si…; use ce que for “what” as the object.',
+    grammarExplanation: 'In reported speech, the tenses move back after a past verb such as il a dit. A futur often becomes the conditionnel: « Je viendrai » → il a dit qu’il viendrait (he said he would come). A présent often becomes the imparfait: « Je suis libre » → elle a dit qu’elle était libre (she said she was free). Yes/no questions use si, and ‘what’ uses ce que.',
+    grammarExamples: ['Il a dit qu’il viendrait. — He said he would come.', 'Elle a dit qu’elle était fatiguée. — She said she was tired.', 'Je lui ai demandé si elle avait faim. — I asked her if she was hungry.', 'Il m’a demandé ce que je voulais. — He asked me what I wanted.'],
     words: [
       { fr: 'dire que', en: 'to say that', icon: '🗣️' },
       { fr: 'demander si', en: 'to ask whether', icon: '❓' },

@@ -13,6 +13,8 @@ export const LESSONS_B2: Lesson[] = [
     title: 'Nuance and concession',
     goal: 'Admit a point and still defend your view.',
     grammar: 'bien que / quoique + subjunctive; même si + indicative; malgré + noun; pourtant, cependant, néanmoins, en revanche to contrast.',
+    grammarExplanation: 'Concession means ‘even though’. Bien que and quoique are followed by the subjunctive: bien que je sois fatigué (although I am tired). Même si is followed by the indicative: même s’il pleut (even if it rains). Malgré is followed by a noun: malgré la pluie (despite the rain). To contrast ideas in a main clause, use pourtant, cependant or néanmoins (however), and en revanche (on the other hand).',
+    grammarExamples: ['Bien qu’il soit fatigué, il travaille. — Although he is tired, he works.', 'Même s’il pleut, nous sortirons. — Even if it rains, we will go out.', 'Malgré la pluie, nous sommes sortis. — Despite the rain, we went out.', 'Il est doué ; pourtant, il travaille peu. — He is gifted; however, he works little.'],
     words: [
       { fr: 'bien que', en: 'although', note: '+ subjunctive: bien qu’il soit tard.' },
       { fr: 'même si', en: 'even if', note: '+ indicative.' },
@@ -56,6 +58,8 @@ export const LESSONS_B2: Lesson[] = [
     title: 'Cause and consequence',
     goal: 'Explain causes and consequences in a structured way.',
     grammar: 'Cause: parce que, puisque (obvious), comme (at the start), étant donné que, grâce à (good), à cause de (bad). Consequence: donc, c’est pourquoi, par conséquent, si bien que.',
+    grammarExplanation: 'Cause links: parce que (because) is the everyday choice; puisque (since) is used when the reason is already obvious; grâce à is used for positive causes and à cause de for negative ones. Consequence links: donc (so), par conséquent (therefore), c’est pourquoi (that’s why) and si bien que (so that, as a result).',
+    grammarExamples: ['Je reste à la maison parce que je suis malade. — I’m staying home because I’m ill.', 'Grâce à toi, j’ai réussi. — Thanks to you, I succeeded.', 'À cause de la grève, le train est annulé. — Because of the strike, the train is cancelled.', 'Il pleuvait, donc nous sommes restés. — It was raining, so we stayed.'],
     words: [
       { fr: 'puisque', en: 'since (obvious reason)' },
       { fr: 'comme', en: 'as (at the start of a sentence)' },
@@ -99,6 +103,8 @@ export const LESSONS_B2: Lesson[] = [
     title: 'Purpose and conditions',
     goal: 'Say why you do something and under which conditions.',
     grammar: 'When the subject is the same, use pour / afin de + infinitive (je travaille pour réussir). When the subjects are different, use pour que / afin que + subjunctive (je t’aide pour que tu réussisses). à condition que and à moins que take the subjunctive. de peur de + infinitive is used when the subject is the same; de peur que + subjunctive is used when the subjects are different.',
+    grammarExplanation: 'When both verbs have the same subject, use pour or afin de + infinitive: je travaille pour réussir (I work to succeed). When the subjects differ, use pour que or afin que + subjunctive: je t’aide pour que tu réussisses (I help you so that you succeed). À condition que and à moins que also take the subjunctive.',
+    grammarExamples: ['Je fais du sport afin de rester en forme. — I exercise to stay in shape.', 'Je te prête mon livre pour que tu puisses l’étudier. — I lend you my book so that you can study it.', 'Je viendrai à condition qu’il fasse beau. — I’ll come on condition the weather is nice.', 'Je ne sors pas, à moins qu’il ne pleuve. — I won’t go out, unless it rains.'],
     words: [
       { fr: 'pour que', en: 'so that', note: '+ subjunctive.' },
       { fr: 'afin de', en: 'in order to', note: '+ infinitive.' },
@@ -142,6 +148,8 @@ export const LESSONS_B2: Lesson[] = [
     title: 'Regrets and past hypotheses',
     goal: 'Talk about regrets and what could have happened.',
     grammar: 'Conditionnel passé = avoir / être in the conditionnel + past participle (j’aurais dû, je serais venu). si + plus-que-parfait → conditionnel passé (si j’avais su, je serais venu).',
+    grammarExplanation: 'The conditionnel passé expresses regrets and hypothetical situations in the past. Form it with the conditionnel of avoir or être, plus the past participle: j’aurais dû (I should have), je serais venu (I would have come). In si-sentences about the past, use si + plus-que-parfait, then conditionnel passé: si j’avais su, je serais venu (if I had known, I would have come).',
+    grammarExamples: ['J’aurais dû partir plus tôt. — I should have left earlier.', 'Elle serait venue si elle avait pu. — She would have come if she had been able to.', 'Si j’avais su, je ne serais pas allé. — If I had known, I wouldn’t have gone.', 'Nous aurions aimé vous voir. — We would have liked to see you.'],
     words: [
       { fr: 'j’aurais dû', en: 'I should have', icon: '😔' },
       { fr: 'j’aurais pu', en: 'I could have' },
@@ -184,6 +192,8 @@ export const LESSONS_B2: Lesson[] = [
     title: 'The news and the passive',
     goal: 'Understand and report the news with the passive voice.',
     grammar: 'Passive = être + past participle, which agrees with the subject (la loi a été votée); par = by. Alternatives: on (on a retrouvé…) and se faire + infinitive.',
+    grammarExplanation: 'The passive is formed with être + past participle, and the participle agrees with the subject: la loi a été votée (the law was passed). The agent is introduced with par (by). French often avoids the passive and uses on (they / people) instead: on a retrouvé le sac (the bag was found). Use se faire + infinitive for something that happens to someone: il s’est fait voler son sac (his bag was stolen).',
+    grammarExamples: ['Le film a été tourné à Paris. — The film was shot in Paris.', 'Le livre a été écrit par un journaliste. — The book was written by a journalist.', 'On a retrouvé les clés. — The keys were found.', 'Elle s’est fait opérer hier. — She had an operation yesterday.'],
     words: [
       { fr: 'être voté', en: 'to be passed (a law)', icon: '🗳️', note: 'La loi a été votée.' },
       { fr: 'être arrêté', en: 'to be arrested', icon: '🚔' },
@@ -227,6 +237,8 @@ export const LESSONS_B2: Lesson[] = [
     title: 'Precise relative pronouns',
     goal: 'Build precise sentences with lequel, auquel, ce qui, ce que and ce dont.',
     grammar: 'After a preposition, lequel agrees with the noun: lequel, laquelle, lesquels, lesquelles (avec lequel / avec laquelle). With à: auquel, à laquelle, auxquels, auxquelles. With de: duquel, de laquelle, desquels, desquelles. Use ce qui when “what” is the subject (ce qui m’intéresse), ce que when it is the direct object (ce que tu dis), and ce dont with a verb or expression followed by de (ce dont j’ai besoin).',
+    grammarExplanation: 'Lequel and its forms refer back to a noun after a preposition and agree with it: lequel, laquelle, lesquels, lesquelles (avec lequel / avec laquelle). After à they contract: auquel, à laquelle, auxquels, auxquelles. After de: duquel, de laquelle, desquels, desquelles. Ce qui (what, as subject), ce que (what, as object) and ce dont (after a verb with de) refer to an idea rather than a named noun.',
+    grammarExamples: ['La maison dans laquelle j’habite est ancienne. — The house I live in is old.', 'Les amis avec lesquels je pars en vacances. — The friends I’m going on holiday with.', 'Le sujet auquel je pense est important. — The subject I’m thinking about is important.', 'Ce qui m’intéresse, c’est la musique. — What interests me is music.', 'Je sais ce que tu veux. — I know what you want.'],
     words: [
       { fr: 'lequel', en: 'which (masculine singular)' },
       { fr: 'laquelle', en: 'which (feminine singular)' },
@@ -278,6 +290,8 @@ export const LESSONS_B2: Lesson[] = [
     title: 'Environment and society',
     goal: 'Discuss environmental issues with precise vocabulary.',
     grammar: 'Formal style turns verbs into nouns: réduire → la réduction, augmenter → l’augmentation, protéger → la protection.',
+    grammarExplanation: 'Formal and written French often turns verbs into nouns, which makes the style more formal and compact: réduire → la réduction (reduction), augmenter → l’augmentation (increase), protéger → la protection (protection). Many of these nouns end in -tion, -sion or -ment. Learning these pairs helps you understand articles and reports on society and the environment.',
+    grammarExamples: ['la réduction des déchets — the reduction of waste', 'la protection de la nature — the protection of nature', 'l’augmentation du prix — the rise in price', 'la production d’énergie — the production of energy'],
     words: [
       { fr: 'la planète', en: 'planet', icon: '🌍' },
       { fr: 'les déchets', en: 'waste', gender: 'masculine', icon: '🗑️' },
@@ -320,6 +334,8 @@ export const LESSONS_B2: Lesson[] = [
     title: 'Digital life',
     goal: 'Talk about technology, its benefits and its risks.',
     grammar: 'The gérondif is en + present participle and can express simultaneous action or means: en travaillant (while / by working). For most verbs, form the present participle from the nous form by removing -ons and adding -ant: nous faisons → faisant. Important irregular forms include étant (être), ayant (avoir) and sachant (savoir).',
+    grammarExplanation: 'The gérondif is en + present participle. It describes two things happening at the same time, or the means by which something is done: en travaillant (while working, or by working). To form the present participle, take the nous form, remove -ons and add -ant: nous parlons → parlant. Some are irregular: étant (être), ayant (avoir), sachant (savoir).',
+    grammarExamples: ['Il écoute la radio en cuisinant. — He listens to the radio while cooking.', 'On apprend en pratiquant. — You learn by practising.', 'En sortant, n’oublie pas tes clés. — When you go out, don’t forget your keys.', 'Elle a réussi en travaillant beaucoup. — She succeeded by working hard.'],
     words: [
       { fr: 'en travaillant', en: 'while working / by working' },
       { fr: 'en faisant', en: 'while doing / by doing' },
@@ -362,6 +378,8 @@ export const LESSONS_B2: Lesson[] = [
     title: 'Formal emails',
     goal: 'Write a clear and polite formal email.',
     grammar: 'Formal register: vous, veuillez + infinitive, je vous prie de…, je me permets de…, and fixed openings and closings.',
+    grammarExplanation: 'Formal emails use vous and a formal tone. Useful structures include veuillez + infinitive (veuillez trouver ci-joint… — please find attached…), je vous prie de… (I kindly ask you to…) and je me permets de… (I take the liberty of…). Open with Madame or Monsieur, and close with a formula such as Je vous prie d’agréer, Madame, mes salutations distinguées (Yours faithfully).',
+    grammarExamples: ['Veuillez trouver ci-joint mon CV. — Please find my CV attached.', 'Je vous prie de bien vouloir m’excuser. — Please accept my apologies.', 'Je me permets de vous contacter. — I am taking the liberty of contacting you.', 'Je vous prie d’agréer, Madame, mes salutations distinguées. — Yours faithfully.'],
     words: [
       { fr: 'Madame, Monsieur', en: 'Dear Sir or Madam', icon: '✉️' },
       { fr: 'je me permets de', en: 'I am writing to / allow me to' },
@@ -404,6 +422,8 @@ export const LESSONS_B2: Lesson[] = [
     title: 'Probability and doubt',
     goal: 'Express probability, doubt and uncertainty precisely.',
     grammar: 'il est possible que, il se peut que and je doute que are normally followed by the subjunctive. Il est probable que is commonly followed by the indicative; the subjunctive is also possible when the speaker emphasises uncertainty. Peut-être que is normally followed by the indicative. sans doute usually means “probably”, while sans aucun doute means “without any doubt”.',
+    grammarExplanation: 'Expressions of doubt and possibility are usually followed by the subjunctive: il se peut que, il est possible que and je doute que (I doubt that). Il est probable que is usually followed by the indicative. Peut-être que takes the indicative. Sans doute means ‘probably’, while sans aucun doute means ‘without any doubt’.',
+    grammarExamples: ['Il se peut qu’il soit en retard. — He may be late.', 'Je doute que ce soit vrai. — I doubt that it is true.', 'Il est probable qu’il viendra. — He will probably come.', 'Peut-être qu’elle connaît la réponse. — Maybe she knows the answer.', 'Il viendra sans doute demain. — He will probably come tomorrow.'],
     words: [
       { fr: 'il est possible que', en: 'it is possible that', note: '+ subjunctive.' },
       { fr: 'il se peut que', en: 'it may be that', note: '+ subjunctive.' },

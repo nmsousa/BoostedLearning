@@ -27,6 +27,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.6.1',
+    date: '2026-12-02T22:10:00Z',
+    notes: [
+      'Returning to the app after switching apps or taking a screenshot brings you back to the screen you were on, instead of the home page.',
+      'Explore+ lessons: grammar explanations for A2, B1 and B2 are fuller, with English guidance and French examples.',
+      'Explore+ lessons: the drag handle sits a little lower, away from the top edge.',
+      'Builder: after a wrong answer in a review, the correct sentence is shown under "The answer was".',
+    ],
+  },
+  {
     version: '1.6.0',
     date: '2026-12-02T19:45:00Z',
     notes: [

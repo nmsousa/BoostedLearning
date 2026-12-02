@@ -132,6 +132,7 @@ export class TierDetailPage implements OnInit, OnDestroy {
     const modal = await modalCtrl.create({
       component: LessonSheetComponent,
       componentProps: props,
+      cssClass: 'lesson-sheet-modal',
       breakpoints: [0, 1],
       initialBreakpoint: 1,
     });
