@@ -92,4 +92,18 @@ describe('AudioService when nothing can play', () => {
     await audio.playWord('inconnu', null, 'fr');
     expect(audio.playKind()).toBeNull();
   });
+
+  it('fails silently (no reason, so no toast) when there is no clip and no voice', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        AudioService,
+        { provide: HttpClient, useValue: { get: () => of({}) } },
+        { provide: SettingsService, useValue: { audioSpeed: () => 1 } },
+      ],
+    });
+    const audio = TestBed.inject(AudioService);
+    const res = await audio.playWord('inconnu', null, 'fr');
+    expect(res.ok).toBe(false);
+    expect(res.reason).toBeUndefined();
+  });
 });

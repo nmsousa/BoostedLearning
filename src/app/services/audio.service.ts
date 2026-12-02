@@ -303,7 +303,14 @@ export class AudioService {
       // Recorded failed (network/expired URL) — fall through to TTS.
     }
 
-    // 3. Device TTS as a last resort.
-    return this.playTts(text, langCode, rate);
+    // 3. Device TTS as a last resort. With no clip AND no device voice there is
+    //    nothing to say: fail silently (no reason → no toast) so a word that has
+    //    no generated audio yet doesn't show a confusing device-speech message.
+    const tts = await this.playTts(text, langCode, rate);
+    if (!tts.ok && (!this.tts.isSupported() || !this.tts.hasVoiceFor(LANG_TO_BCP47[langCode] ?? langCode))) {
+      console.warn(`AudioService: no audio for "${text}" (${langCode})`);
+      return { ok: false };
+    }
+    return tts;
   }
 }

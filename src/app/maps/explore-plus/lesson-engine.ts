@@ -137,8 +137,9 @@ export class LessonEngine implements LevelEngine {
     const current = this.currentIndex();
     const perBand = new Map<string, number>();
     return LESSONS.map((lesson, index) => {
-      const n = (perBand.get(lesson.band) ?? 0) + 1;
-      perBand.set(lesson.band, n);
+      const cefr = bandOf(lesson.band).cefr;
+      const n = (perBand.get(cefr) ?? 0) + 1;
+      perBand.set(cefr, n);
       const state: LessonState = this.complete(index) ? 'done' : this.unlocked(index) ? 'active' : 'locked';
       return {
         lesson, index, level: this.levelAt(index), band: bandOf(lesson.band), numberInBand: n,
@@ -207,7 +208,7 @@ export class LessonEngine implements LevelEngine {
     if (i < 0) return [];
     const lesson = LESSONS[i];
     const band = bandOf(lesson.band);
-    const numberInBand = LESSONS.slice(0, i + 1).filter(l => l.band === lesson.band).length;
+    const numberInBand = LESSONS.slice(0, i + 1).filter(l => bandOf(l.band).cefr === band.cefr).length;
     const level = this.levelAt(i);
     const states = modeStates(m => this.passedModes.has(`${level}:${m.mode}`), true);
     const modes: TreeModeView[] = TREE_MODES.map((m, mi) => ({

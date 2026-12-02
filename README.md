@@ -238,6 +238,18 @@ under `src/assets/audio/<lang>/`, with a `manifest.json` mapping each normalized
 text to its file. The app prefers a bundled local clip, then a streamed course
 recording, then device TTS.
 
+Generate or update the clips (needs `GOOGLE_TTS_API_KEY` in `.env`; existing
+clips are skipped):
+
+```powershell
+node scripts/gen-audio.mjs --dry-run   # list what would be generated
+node scripts/gen-audio.mjs             # generate missing clips
+```
+
+The text covered is every Tree word and example sentence, plus the French words
+and sentences of the Explore+ lessons. If a word has no clip and the device has
+no voice, playback fails silently (no toast).
+
 Each clip's origin is tracked in the manifest so the mix of voices can be made
 uniform later:
 
