@@ -23,7 +23,7 @@
     <div class="td-hero" [class.core]="node.id === 'core'" [class.done]="complete">
       <span class="td-hero-emoji" aria-hidden="true">{{ node.emoji }}</span>
       <div class="td-hero-text">
-        <span class="td-hero-title">{{ node.title }}</span>
+        <span class="td-hero-title" *ngIf="!isLesson">{{ node.title }}</span>
         <span class="td-hero-sub">{{ heroSub }}</span>
       </div>
       <ion-icon *ngIf="complete" name="checkmark-circle" class="td-hero-check" aria-hidden="true"></ion-icon>
@@ -92,6 +92,7 @@
       <span>{{ 'explorePlus.reviewFlashcards' | translate }}</span>
     </button>
   </div>
+  <div class="td-footer-spacer" aria-hidden="true"></div>
 </ion-content>
 
 <!-- One activity row (Learn or a game). -->

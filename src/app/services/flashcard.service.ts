@@ -1138,9 +1138,14 @@ export class FlashcardService {
         seen.set(code, LANGUAGE_NAMES[code] ?? deck.name ?? code.toUpperCase());
       }
     }
+    // Main learning languages first (French, then Dutch), the rest A–Z.
+    const rank = (code: string): number => {
+      const i = ['fr', 'nl'].indexOf(code);
+      return i === -1 ? Number.MAX_SAFE_INTEGER : i;
+    };
     return [...seen.entries()]
       .map(([code, name]) => ({ code, name }))
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .sort((a, b) => rank(a.code) - rank(b.code) || a.name.localeCompare(b.name));
   }
 
   /** Drop words the user chose to hide from practice. */

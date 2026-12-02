@@ -40,7 +40,7 @@ export interface AppSettings {
   notificationsEnabled: boolean;
   reducedDistraction: boolean; // hides non-essential gamification
   flashcardDirection: FlashcardDirection; // typing direction in flashcard study
-  learningLanguage: string; // code of the language being learned, e.g. 'nl'
+  learningLanguage: string; // code of the language being learned, e.g. 'fr'
   adminMode: boolean; // dev/test tools (hidden in production builds)
   autoPlayAudio: boolean; // auto-play the word's audio on a correct answer (Write/Quiz)
   testerName: string; // optional name/nick attached to feedback reports
@@ -59,7 +59,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   notificationsEnabled: false,
   reducedDistraction: false,
   flashcardDirection: 'target-only',
-  learningLanguage: 'nl',
+  learningLanguage: 'fr',
   // ON by default during the testing phase so the admin shortcuts are always
   // available on a fresh install without having to re-enable them. This is a
   // TEMPORARY testing convenience — see docs/TODO.md ("remove Admin mode"):
@@ -108,15 +108,11 @@ export class SettingsService {
 
   // Computed effective theme (resolves 'system')
   readonly effectiveTheme = computed<'light' | 'dark'>(() => {
-    // The 'light' colour theme forces light mode regardless of the dark/system
-    // setting; all other named palettes are dark.
-    if (this.settingsSignal().colorTheme === 'light') return 'light';
-
-    const theme = this.settingsSignal().theme;
-    if (theme === 'system') {
-      return this.getSystemTheme();
-    }
-    return theme;
+    // The Settings page only exposes the colour palette, so every named dark
+    // palette must force dark mode (the OS setting must not turn it light).
+    // Only the 'light' palette shows a light UI.
+    if (this.settingsSignal().colorTheme !== 'light') return 'dark';
+    return 'light';
   });
 
   constructor() {
