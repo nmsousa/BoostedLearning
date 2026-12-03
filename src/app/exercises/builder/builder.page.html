@@ -99,7 +99,6 @@
   <div *ngIf="stage.kind === 'phrase'" class="builder-phrase">
     <span class="phrase-target" *ngIf="!stage.phrase.reverse; else learningPrompt"><app-tap-text [text]="stage.phrase.en" dir="native" [context]="stage.phrase.tokens"></app-tap-text></span>
     <ng-template #learningPrompt><span class="phrase-target"><app-tap-text [text]="stage.phrase.target" dir="learning"></app-tap-text></span></ng-template>
-    <span class="phrase-review" *ngIf="journeyReviewing">{{ 'builder.review' | translate }}</span>
 
     <!-- Chosen words. Tap one to remove it (back to the bank), or DRAG one onto
          another to reorder. When the phrase is full but out of order the slots

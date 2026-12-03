@@ -360,6 +360,8 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     const pool = item.reverse ? this.journeyEnglishPool : (p.distractors ?? this.journeyWordPool);
     this.bank = this.buildBank(phrase.tokens, pool);
     this.stage = { kind: 'phrase', phrase, chosen: [], done: false };
+    // A learning-language prompt is always read aloud when it appears.
+    if (phrase.reverse) void this.audio.playWord(phrase.target, undefined, this.langCode);
     this.cdr.detectChanges();
   }
 
@@ -714,24 +716,13 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
       return;
     }
 
-    // Chosen chip: follows the finger smoothly (no transition during drag).
+    // Chosen chip: follows the finger like a bank block. The row stays still and
+    // a drop marker shows the gap; the reorder happens on release (onPointerUp).
     this.dragTransform = `translate(${dx}px, ${dy}px) scale(1.06)`;
     const from = this.dragIndex;
     if (from === null) return;
     const target = this.insertionIndexAtPoint(ev.clientX, ev.clientY, from);
     this.dropIndex = target === null ? null : target + (target >= from ? 1 : 0);
-    if (target !== null) {
-      // The insertion index excludes the dragged chip; splice it into that gap.
-      const chosen = [...this.stage.chosen];
-      const [moved] = chosen.splice(from, 1);
-      chosen.splice(target, 0, moved);
-      this.stage = { ...this.stage, chosen, done: false };
-      this.dragIndex = target;
-      this.dropIndex = target;
-      this.dragStartX = ev.clientX; // re-anchor so the transform stays small
-      this.dragStartY = ev.clientY;
-      this.dragTransform = 'scale(1.06)';
-    }
     this.cdr.detectChanges();
   }
 
@@ -774,10 +765,13 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
         chosen.splice(Math.min(drop, chosen.length), 0, word);
         this.stage = { ...this.stage, chosen, done: false };
       }
-    } else if (source === 'slot' && drop === null && slotAt !== null) {
-      // Dragged off the word row: remove that block (it returns to the bank).
+    } else if (source === 'slot' && slotAt !== null) {
       const chosen = [...this.stage.chosen];
-      chosen.splice(slotAt, 1);
+      const [moved] = chosen.splice(slotAt, 1);
+      // Dropped off the word row (drop === null): the block is simply removed
+      // and returns to the bank. Otherwise `drop` is a gap in the original row;
+      // convert it to an index among the remaining chips.
+      if (drop !== null) chosen.splice(drop > slotAt ? drop - 1 : drop, 0, moved);
       this.stage = { ...this.stage, chosen, done: false };
     }
     this.cdr.detectChanges();
@@ -826,7 +820,6 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
   close(): void { this.confirmExit(); }
 
   /** True while a failed exercise is re-asked at the end of the journey. */
-  get journeyReviewing(): boolean { return !!this.journeyRun?.isReview; }
 
   /** 0–1 progress bar for the Journey Builder node (the phrase being shown counts once built). */
   get journeyProgress(): number {

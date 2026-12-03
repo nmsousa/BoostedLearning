@@ -27,6 +27,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.7.1',
+    date: '2026-12-03T04:05:27Z',
+    notes: [
+      'Builder: the learning-language sentence is read aloud as soon as it appears.',
+      'Builder: the "Review" label under the sentence has been removed.',
+      'Builder: dragging a word that is already in the answer now follows your finger, like words from the word bank. It drops into place when you let go.',
+    ],
+  },
+  {
     version: '1.7.0',
     date: '2026-12-03T03:41:06Z',
     notes: [
