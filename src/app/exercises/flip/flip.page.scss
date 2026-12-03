@@ -112,16 +112,16 @@
 // Front = Dutch. Deep blue/purple gradient matching the Learn card (the
 // preferred look), rather than the teal primary.
 .flip-card-front {
-  background: linear-gradient(180deg, rgba(36, 44, 110, 0.96), rgba(18, 22, 60, 0.98));
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #eef1ff;
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-line);
+  color: var(--app-on-page);
 }
 
 // Back = English. Uses a deeper blue than the teal front (it's the same word,
 // not a failed exercise, so it must not read as "wrong"/red).
 .flip-card-back {
-  background: linear-gradient(145deg, #1e3a8a, #152a63);
-  color: #ffffff;
+  background: linear-gradient(145deg, rgba(var(--ion-color-primary-rgb), 0.30), rgba(var(--ion-color-primary-rgb), 0.10)), var(--ion-card-background, var(--ion-background-color));
+  color: var(--app-on-page);
   transform: rotateY(180deg);
 }
 
@@ -133,7 +133,7 @@
   opacity: 0.85;
   padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--app-glass-strong);
 }
 
 .card-word {
@@ -380,13 +380,13 @@
   height: 40px;
   border: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--app-glass-strong);
   cursor: pointer;
   flex-shrink: 0;
-  color: #fff;
+  color: var(--app-on-page);
   font-size: 22px;               // base size for the slow (gauge) icon
 
-  ion-icon { font-size: 20px; color: #fff; }
+  ion-icon { font-size: 20px; color: var(--app-on-page); }
 
   &:active { transform: scale(0.94); }
 

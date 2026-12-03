@@ -57,8 +57,8 @@ export class AudioService {
   /** The slower speed the 4th hearing of a word plays at. */
   private readonly SLOW_RATE = 0.6;
 
-  /** How many hearings of the same word play at the normal speed before the next
-   *  one is slower (then the cycle starts over). */
+  /** How many hearings of the same word play at the normal speed before the
+   *  slow speed takes over. Once slow, a word stays slow. */
   private static readonly NORMAL_HEARINGS = 3;
 
   /** The word being heard and how many times in a row it has played. Hearing a
@@ -272,13 +272,12 @@ export class AudioService {
     langCode: string,
   ): Promise<{ ok: boolean; reason?: string }> {
     // ONE audio button: the first 3 hearings of a word are at the normal speed and
-    // the 4th is slower, then it starts over. Hearing counts every play, including
-    // a page's own auto-play. A different word restarts the count.
+    // from the 4th on it stays slow. Hearing counts every play, including a page's
+    // own auto-play. A different word restarts the count.
     const key = this.audioKey(text);
     if (this.hearing.key !== key) this.hearing = { key, count: 0 };
     this.hearing.count++;
     const slow = this.hearing.count > AudioService.NORMAL_HEARINGS;
-    if (slow) this.hearing.count = 0;
     const rate = slow ? this.SLOW_RATE : undefined;
     // Publish which speed is starting, and bump the play counter so the audio icon
     // replays its sound-wave animation (also when it is a repeat).

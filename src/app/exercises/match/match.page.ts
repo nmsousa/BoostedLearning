@@ -204,8 +204,9 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
     const isLessonDeck = this.flashcardService.isLessonDeckId(deckId);
     this.englishLeft = !this.isAudio && this.levelNumber > 0
       && isLessonDeck && lessonMatchEnglishLeft(this.levelNumber);
+    // A board never shows fewer than 4 pairs (lessonMatchPairs can return 3).
     this.visiblePairs = isLessonDeck && this.levelNumber > 0
-      ? lessonMatchPairs(this.levelNumber)
+      ? Math.max(4, lessonMatchPairs(this.levelNumber))
       : 5;
 
     if (!deckId) {

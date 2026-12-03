@@ -38,6 +38,37 @@
 @import "@ionic/angular/css/palettes/dark.class.css";
 
 /**
+ * Shared page surfaces
+ * -----------------------------------------------------
+ * Mode pages used to hard-code the old purple background, which ignored the
+ * selected palette (and made light themes unreadable). These tokens derive
+ * every surface from the active Ionic theme, so new pages get the same look
+ * by using the same variables.
+ */
+:root {
+  --app-page-bg: linear-gradient(180deg, var(--ion-toolbar-background), var(--ion-background-color));
+  --app-on-page: var(--ion-text-color);
+  // A translucent card that works on both dark and light palettes.
+  --app-card-bg:
+    linear-gradient(180deg, rgba(var(--ion-color-primary-rgb), 0.20), rgba(var(--ion-color-primary-rgb), 0.04)),
+    var(--ion-card-background, var(--ion-background-color));
+  --app-glass: rgba(var(--ion-text-color-rgb), 0.06);
+  --app-glass-strong: rgba(var(--ion-text-color-rgb), 0.1);
+  --app-line: rgba(var(--ion-text-color-rgb), 0.14);
+  --app-muted: var(--ion-color-medium);
+}
+
+// Exercise pages that do not set a background still get the same themed
+// gradient as Learn / Mix / Write, so modes never fall back to a flat sheet.
+ion-content.quiz-content,
+ion-content.match-content,
+ion-content.blanks-content,
+ion-content.builder-content {
+  --background: var(--app-page-bg);
+  color: var(--app-on-page);
+}
+
+/**
  * App-wide max-width constraint
  * -----------------------------------------------------
  * Centers the app content on larger screens. The area outside the 800px
@@ -436,3 +467,16 @@ ion-button.admin-ctl {
 
 /* Lesson sheets: drag handle sits lower, clear of the top edge. */
 ion-modal.lesson-sheet-modal::part(handle) { top: 14px; }
+
+/* Exit confirm: Cancel is the prominent choice, End stays a quiet text button. */
+.exit-confirm .alert-button-group .alert-button:first-child {
+  font-weight: 800;
+  background: var(--ion-color-primary, #3880ff);
+  color: #fff;
+  border-radius: 12px;
+  margin: 4px 6px;
+}
+.exit-confirm .alert-button-group .alert-button:last-child {
+  font-weight: 500;
+  opacity: 0.75;
+}

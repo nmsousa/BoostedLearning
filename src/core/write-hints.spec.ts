@@ -31,19 +31,25 @@ describe('buildWriteHintStages', () => {
     expect(stages[1]).toEqual({ kind: 'mask', mask: 'Je  ____  __  ________' });
   });
 
-  it('reveals the first letter of every word in a sentence', () => {
- expect(masks('Je joue le football')).toContain('Je  joue  le  footbal_');
+  it('keeps the first word visible once revealed', () => {
+    const shown = masks('Je joue le football');
+    expect(shown[1]).toBe('Je  ____  __  ________');
+    for (const mask of shown.slice(2)) {
+      expect(mask.startsWith('Je  ')).toBe(true);
+    }
   });
 
-  it('reveals the first half of the words before the full answer', () => {
- expect(masks('Je joue le football')).toContain('Je  joue  le  footbal_');
+  it('adds the first letter of every word, keeping the earlier reveal', () => {
+    expect(masks('Je joue le football')).toContain('Je  j___  l_  f_______');
   });
 
-  it('shows all but the last letter before the full answer', () => {
- expect(masks('Je joue le football')).toContain('Je  joue  le  footbal_');
- });
+  it('reveals the first half of the words in full, then all but the last letter', () => {
+    const shown = masks('Je joue le football');
+    expect(shown).toContain('Je  joue  l_  f_______');
+    expect(shown).toContain('Je  joue  le  footbal_');
+  });
 
- it('ends every sentence with the full answer', () => {
+  it('ends every sentence with the full answer', () => {
     expect(masks('Je joue le football').at(-1)).toBe('Je  joue  le  football');
     expect(masks('ne pas').at(-1)).toBe('ne  pas');
   });
@@ -51,7 +57,7 @@ describe('buildWriteHintStages', () => {
   it('does not repeat a sentence mask already shown for a two-word answer', () => {
     const shown = masks('ne pas');
     expect(new Set(shown).size).toBe(shown.length);
- expect(shown).toEqual(['#2', 'ne  ___', 'n_  p__', 'ne  pa_', 'ne  pas']);
+    expect(shown).toEqual(['#2', 'ne  ___', 'ne  p__', 'ne  pa_', 'ne  pas']);
   });
 
   it('keeps a word-stage answer with no letters empty', () => {

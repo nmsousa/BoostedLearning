@@ -39,9 +39,9 @@ describe('AudioService hearings and play signals', () => {
     expect(rates).toEqual([undefined, undefined, undefined, 0.6]);
   });
 
-  it('then starts the cycle over (hearings 5-7 normal, the 8th slower)', async () => {
+  it('then stays slow for every later hearing of the same word', async () => {
     await hear('bonjour', 8);
-    expect(rates).toEqual([undefined, undefined, undefined, 0.6, undefined, undefined, undefined, 0.6]);
+    expect(rates).toEqual([undefined, undefined, undefined, 0.6, 0.6, 0.6, 0.6, 0.6]);
   });
 
   it('counts a page\'s own auto-play as the first hearing', async () => {

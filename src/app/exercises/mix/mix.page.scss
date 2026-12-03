@@ -1,4 +1,4 @@
-.mix-content { --background: linear-gradient(180deg, #1a1346, #0b0a24); }
+.mix-content { --background: var(--app-page-bg); color: var(--app-on-page); }
 .mode-loading { display: grid; place-items: center; min-height: 60vh; }
 
 .mix-play {
@@ -6,16 +6,16 @@
   padding: 20px 18px calc(24px + var(--ion-safe-area-bottom, 0px));
   min-height: 100%;
 }
-.mix-hint { margin: 0; text-align: center; color: #9aa0d4; font-size: 0.9rem; font-weight: 600; }
-.mix-gloss { margin: 0; text-align: center; color: #c9cdff; font-size: 1rem; &.big { font-size: 1.3rem; font-weight: 700; } }
+.mix-hint { margin: 0; text-align: center; color: var(--app-muted); font-size: 0.9rem; font-weight: 600; }
+.mix-gloss { margin: 0; text-align: center; color: var(--app-muted); font-size: 1rem; &.big { font-size: 1.3rem; font-weight: 700; } }
 
 // Quiz / audio prompt. Column so the quiz word and its speaker stack (speaker
 // on its own line below the word, matching the Learn/Flashcards/Quiz cards).
 .mix-prompt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; margin: 14px 0; }
-.mix-word { margin: 0; font-size: 2rem; font-weight: 800; color: #eef1ff; }
+.mix-word { margin: 0; font-size: 2rem; font-weight: 800; color: var(--app-on-page); }
 .mix-audio, .mix-audio-big {
   display: grid; place-items: center; border-radius: 50%; cursor: pointer;
-  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); color: #c9cdff;
+  background: var(--app-glass-strong); border: 1px solid var(--app-line); color: var(--app-muted);
 }
 .mix-audio-row { display: inline-flex; align-items: center; justify-content: center; gap: 12px; }
 .mix-audio { width: 40px; height: 40px; ion-icon { font-size: 20px; } }
@@ -24,14 +24,14 @@
 // While a clip plays: the border sweeps ONCE to the primary colour and back,
 // and the icon gently bounces — the same "comes alive" feedback as Learn.
 .mix-audio.playing, .mix-audio-big.playing {
-  color: #eef1ff;
+  color: var(--app-on-page);
   animation: mix-audio-border 0.9s ease-in-out;
   ion-icon { animation: mix-audio-bounce 0.6s ease-in-out infinite alternate; }
 }
 @keyframes mix-audio-border {
-  0%   { border-color: rgba(255, 255, 255, 0.18); }
+  0%   { border-color: var(--app-line); }
   50%  { border-color: var(--ion-color-primary); }
-  100% { border-color: rgba(255, 255, 255, 0.18); }
+  100% { border-color: var(--app-line); }
 }
 @keyframes mix-audio-bounce { from { transform: scale(0.9); } to { transform: scale(1.1); } }
 :host-context(.reduced-motion) .mix-audio.playing,
@@ -44,20 +44,20 @@
 .mix-options { display: flex; flex-direction: column; gap: 10px; }
 .mix-option {
   padding: 15px 16px; border-radius: 14px; font-size: 1rem; font-weight: 600; cursor: pointer; text-align: center;
-  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #eef1ff;
-  &.correct { background: rgba(45,211,111,0.22); border-color: #2dd36f; color: #baf5d0; }
-  &.wrong { background: rgba(235,68,90,0.22); border-color: #eb445a; color: #ffc4cc; }
+  background: var(--app-glass); border: 1px solid var(--app-line); color: var(--app-on-page);
+  &.correct { background: rgba(var(--ion-color-success-rgb), 0.16); border-color: var(--ion-color-success); color: var(--app-on-page); }
+  &.wrong { background: rgba(var(--ion-color-danger-rgb), 0.16); border-color: var(--ion-color-danger); color: var(--app-on-page); }
   &:disabled { cursor: default; }
 }
 
 // Blank sentence
 .mix-sentence {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 6px 8px;
-  font-size: 1.4rem; font-weight: 700; color: #eef1ff; text-align: center; margin: 10px 0 2px;
+  font-size: 1.4rem; font-weight: 700; color: var(--app-on-page); text-align: center; margin: 10px 0 2px;
   .blank { display: inline-block; min-width: 68px; border-bottom: 3px solid var(--ion-color-primary); transform: translateY(4px); }
   .blank.filled { min-width: 0; padding: 0 6px; border-bottom-width: 3px; transform: none;
-    &.correct { color: #2dd36f; border-bottom-color: #2dd36f; }
-    &.wrong { color: #eb445a; border-bottom-color: #eb445a; } }
+    &.correct { color: var(--ion-color-success); border-bottom-color: var(--ion-color-success); }
+    &.wrong { color: var(--ion-color-danger); border-bottom-color: var(--ion-color-danger); } }
 }
 
 // Match mini-board
@@ -66,8 +66,8 @@
 .mix-col { display: flex; flex-direction: column; gap: 10px; }
 .mix-tile {
   padding: 15px 10px; border-radius: 12px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
-  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #eef1ff;
-  &.selected { border-color: #4fd1e0; box-shadow: 0 0 0 1px rgba(79,209,224,0.4); }
+  background: var(--app-glass); border: 1px solid var(--app-line); color: var(--app-on-page);
+  &.selected { border-color: var(--ion-color-primary); box-shadow: 0 0 0 1px rgba(var(--ion-color-primary-rgb), 0.4); }
   &.matched { opacity: 0.35; }
 }
 @keyframes mix-shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
@@ -75,37 +75,37 @@
 // Builder
 .mix-slots {
   display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; min-height: 48px;
-  padding: 8px; border-radius: 12px; border: 1px dashed rgba(255,255,255,0.14);
-  &.correct { border-color: #2dd36f; } &.wrong { border-color: #eb445a; animation: mix-shake 0.4s ease; }
+  padding: 8px; border-radius: 12px; border: 1px dashed var(--app-line);
+  &.correct { border-color: var(--ion-color-success); } &.wrong { border-color: var(--ion-color-danger); animation: mix-shake 0.4s ease; }
 }
 .mix-slots .slot {
   min-height: 40px; padding: 8px 14px; border-radius: 12px; font-size: 1rem; font-weight: 700;
-  background: var(--ion-color-primary); color: #fff; border: none; cursor: pointer;
-  &.empty { background: transparent; border: 2px dashed var(--ion-color-step-250, #33465c); min-width: 44px; }
+  background: var(--ion-color-primary); color: var(--ion-color-primary-contrast); border: none; cursor: pointer;
+  &.empty { background: transparent; border: 2px dashed var(--app-line); min-width: 44px; }
 }
 .mix-bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .bank-word {
   padding: 10px 16px; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer;
-  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: #eef1ff;
+  background: var(--app-glass-strong); border: 1px solid var(--app-line); color: var(--app-on-page);
 }
 
 // Write
 .mix-write-input {
   width: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 14px; font-size: 1.1rem;
-  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); color: #eef1ff; outline: none;
+  background: var(--app-glass); border: 1px solid var(--app-line); color: var(--app-on-page); outline: none;
   &:focus { border-color: var(--ion-color-primary); }
 }
 .mix-write-result { text-align: center; font-weight: 700; margin: 4px 0 0;
-  &.correct { color: #2dd36f; } &.wrong { color: #eb445a; } }
+  &.correct { color: var(--ion-color-success); } &.wrong { color: var(--ion-color-danger); } }
 
 .mix-check { --border-radius: 14px; margin-top: 4px; }
 
 // Recap
 .mix-done { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 28px; text-align: center; }
 .mix-done .stars-display { display: flex; gap: 8px; }
-.mix-done .star { font-size: 2.4rem; color: #556; &.filled { color: #ffd36a; } }
-.mix-done-title { margin: 0; font-size: 1.6rem; font-weight: 800; color: #eef1ff; }
-.mix-done-sub { margin: 0 0 10px; color: #c9cdff; }
+.mix-done .star { font-size: 2.4rem; color: var(--app-line); &.filled { color: var(--ion-color-warning); } }
+.mix-done-title { margin: 0; font-size: 1.6rem; font-weight: 800; color: var(--app-on-page); }
+.mix-done-sub { margin: 0 0 10px; color: var(--app-muted); }
 .mix-done-btn { width: 100%; max-width: 360px; --border-radius: 14px; }
 
 :host-context(.reduced-motion) .mix-match.shake, :host-context(.reduced-motion) .mix-slots.wrong { animation: none; }

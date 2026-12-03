@@ -14,6 +14,11 @@ import type { LevelProgressEntity } from '../../../persistence/database';
 /** Activity types of a chapter, in play order. */
 export type JourneyNodeType = 'flip' | 'quiz' | 'write' | 'match' | 'match-audio' | 'builder' | 'blanks';
 
+/** i18n key of a node type's label (`match-audio` → `journey.node.matchAudio`). */
+export function journeyNodeKey(type: JourneyNodeType): string {
+  return 'journey.node.' + type.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
+}
+
 /** One node (activity) within a chapter. */
 export interface JourneyNode {
   type: JourneyNodeType;

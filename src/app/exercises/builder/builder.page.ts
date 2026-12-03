@@ -214,7 +214,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
  /** The last Check found a different word (not just a different order). */
  wrongWord = false;
  /** Per-slot feedback: 'order' = orange (swap), 'word' = yellow (replace). */
- slotError: Array<'order' | 'word' | null> = [];
+ slotError: Array<'order' | 'word' | 'fail' | null> = [];
  /** Words still missing from the phrase (shown as yellow ghost slots). */
  missingCount = 0;
   /** Short-lived: drives the shake animation (re-armed on each wrong attempt)
@@ -536,50 +536,57 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     }
 
     this.journeyRun?.markWrong();
+    // A miss keeps the user's own arrangement on screen (red) so they can compare
+    // it with the correct phrase revealed below.
+    const fail = (): void => {
+      this.slotError = chosen.map(() => 'fail');
+      this.missingCount = 0;
+      this.wrongOrder = false;
+      this.wrongWord = false;
+      this.stage = { ...stage, done: true, revealed: true };
+      this.cdr.detectChanges();
+    };
     if (this.journeyRun?.isReview) {
       // Re-asked exercise: one attempt only, so reveal the answer and move on.
-      this.slotError = [];
-      this.missingCount = 0;
-      this.stage = { ...stage, chosen: [...target], done: true, revealed: true };
-      this.cdr.detectChanges();
+      fail();
       return;
     }
 
-    // Work out WHICH kind of mistake it is before showing feedback:
-    // - same words, different order  -> orange pair (order problem)
-    // - a word missing / extra / wrong -> yellow block(s)
-    // - too many mistakes -> reveal the answer and let the user move on.
+    // Only near misses get guidance (orange/yellow); anything else is a full miss:
+    // - same words, exactly two swapped          -> orange pair (order problem)
+    // - one word missing                         -> yellow ghost slot
+    // - one extra word                           -> yellow block on the extra word
     const sameWords = this.sameMultiset(target, chosen);
     const marks: Array<'order' | 'word' | null> = chosen.map(() => null);
-    let bad = 0;
+    let missing = 0;
+    let order = false;
+    let extra = false;
     if (sameWords) {
-      for (let i = 0; i < chosen.length; i++) {
-        if (chosen[i] !== target[i]) { marks[i] = 'order'; bad++; }
+      const wrong: number[] = [];
+      for (let i = 0; i < chosen.length; i++) if (chosen[i] !== target[i]) wrong.push(i);
+      if (wrong.length === 2) {
+        wrong.forEach(i => (marks[i] = 'order'));
+        order = true;
       }
-      this.wrongOrder = bad > 0;
-      this.wrongWord = false;
-    } else {
-      for (let i = 0; i < Math.max(chosen.length, target.length); i++) {
-        if (chosen[i] !== target[i]) {
-          if (i < chosen.length) { marks[i] = 'word'; bad++; }
+    } else if (chosen.length === target.length - 1) {
+      missing = target.some((_, k) =>
+        this.sameSequence(target.filter((_, j) => j !== k), chosen)) ? 1 : 0;
+    } else if (chosen.length === target.length + 1) {
+      for (let k = 0; k < chosen.length; k++) {
+        if (this.sameSequence(chosen.filter((_, j) => j !== k), target)) {
+          marks[k] = 'word';
+          extra = true;
+          break;
         }
       }
-      // A single absent word has no block to paint: show one ghost slot.
-      this.wrongOrder = false;
-      this.wrongWord = true;
     }
-    this.missingCount = Math.max(0, target.length - chosen.length);
-    const tooMany = bad > 2;
-    if (tooMany) {
-      // Too far off to guide word-by-word: mark it wrong and show the answer.
-      this.slotError = [];
-      this.missingCount = 0;
-      this.wrongOrder = false;
-      this.wrongWord = false;
-      this.stage = { ...stage, chosen: [...target], done: true, revealed: true };
-      this.cdr.detectChanges();
+    if (!order && !missing && !extra) {
+      fail();
       return;
     }
+    this.wrongOrder = order;
+    this.wrongWord = !order;
+    this.missingCount = missing;
     this.slotError = marks;
     this.shaking = true;
     if (this.wrongTimer) clearTimeout(this.wrongTimer);
@@ -589,6 +596,16 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
       this.cdr.detectChanges();
     }, 450);
     this.cdr.detectChanges();
+  }
+
+  /** True when both lists hold exactly the same words in the same order. */
+  private sameSequence(a: readonly string[], b: readonly string[]): boolean {
+    return a.length === b.length && a.every((w, i) => w === b[i]);
+  }
+
+  /** Block text: every block starts lowercase so the first one doesn't stand out. */
+  label(w: string): string {
+    return w.charAt(0).toLocaleLowerCase() + w.slice(1);
   }
 
   /** True when both lists hold the same words (in any order). */
@@ -660,6 +677,8 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
   private beginDrag(source: 'slot' | 'bank', index: number, ev: PointerEvent): void {
     if (this.stage.kind !== 'phrase' || this.stage.done) return;
     if (ev.button !== undefined && ev.button !== 0) return; // left/primary only
+    // A new press must never inherit the stale post-drag click guard.
+    this.justDragged = false;
     this.dragSource = source;
     this.dragIndex = source === 'slot' ? index : null;
     this.bankDragIndex = source === 'bank' ? index : null;
@@ -727,6 +746,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     const source = this.dragSource;
     const bankIndex = this.bankDragIndex;
     const drop = this.dropIndex;
+    const slotAt = this.dragIndex;
     this.dragIndex = null;
     this.bankDragIndex = null;
     this.dragSource = null;
@@ -754,6 +774,11 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
         chosen.splice(Math.min(drop, chosen.length), 0, word);
         this.stage = { ...this.stage, chosen, done: false };
       }
+    } else if (source === 'slot' && drop === null && slotAt !== null) {
+      // Dragged off the word row: remove that block (it returns to the bank).
+      const chosen = [...this.stage.chosen];
+      chosen.splice(slotAt, 1);
+      this.stage = { ...this.stage, chosen, done: false };
     }
     this.cdr.detectChanges();
   }

@@ -52,7 +52,7 @@ export class PracticePage implements OnInit, ViewWillEnter {
     { id: 'quiz', labelKey: 'journey.node.quiz', icon: 'help', route: '/practice/quiz' },
     { id: 'write', labelKey: 'journey.node.write', icon: 'create-outline', route: '/practice/write' },
     { id: 'match', labelKey: 'journey.node.match', icon: 'git-compare-outline', route: '/practice/match' },
-    { id: 'match-audio', labelKey: 'journey.node.match', icon: 'audio-outline', route: '/practice/match' },
+    { id: 'match-audio', labelKey: 'journey.node.matchAudio', icon: 'volume-high-outline', route: '/practice/match' },
     { id: 'flip', labelKey: 'journey.node.flip', icon: 'albums-outline', route: '/practice/flip' },
   ];
 

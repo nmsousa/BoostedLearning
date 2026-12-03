@@ -1,5 +1,5 @@
 .learn-content {
-  --background: linear-gradient(180deg, #1a1346, #0b0a24);
+  --background: var(--app-page-bg); color: var(--app-on-page);
 }
 .mode-loading { display: grid; place-items: center; min-height: 60vh; }
 
@@ -14,8 +14,8 @@
   // Fixed height so cards with a 0-, 1- or 3-line note don't resize the card
   // (the note area reserves space; content is vertically centred within it).
   min-height: 300px;
-  background: linear-gradient(180deg, rgba(36, 44, 110, 0.9), rgba(18, 22, 60, 0.95));
-  border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 22px;
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-line); border-radius: 22px;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
   padding: 28px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
   // Quick fade/slide while advancing, so a fast double-tap can't skip a card.
@@ -36,7 +36,7 @@
   width: 100%; padding: 0 8px; box-sizing: border-box;
 }
 .learn-fr {
-  margin: 0; font-size: 2.2rem; font-weight: 800; color: #eef1ff; text-align: center;
+  margin: 0; font-size: 2.2rem; font-weight: 800; color: var(--app-on-page); text-align: center;
   width: 100%; overflow-wrap: break-word;
 }
 .learn-audio-row { display: inline-flex; align-items: center; justify-content: center; gap: 12px; }
@@ -44,8 +44,8 @@
   position: relative;
   flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%;
   display: grid; place-items: center;
-  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #c9cdff; cursor: pointer;
+  background: var(--app-glass-strong); border: 1px solid var(--app-line);
+  color: var(--app-muted); cursor: pointer;
   font-size: 22px;                       // base size for the slow (gauge) icon
   ion-icon { font-size: 20px; }          // the speaker icon fits the circle
 
@@ -58,25 +58,25 @@
   }
 }
 @keyframes learn-audio-border {
-  0%   { border-color: rgba(255, 255, 255, 0.16); }
-  50%  { border-color: var(--ion-color-primary, #6a5cff); }
-  100% { border-color: rgba(255, 255, 255, 0.16); }
+  0%   { border-color: var(--app-line); }
+  50%  { border-color: var(--ion-color-primary); }
+  100% { border-color: var(--app-line); }
 }
 @keyframes learn-audio-bounce { from { transform: scale(0.9); } to { transform: scale(1.1); } }
 :host-context(.reduced-motion) .learn-audio.playing {
   animation: none;
   ion-icon { animation: none; }
 }
-.learn-en { margin: 0; font-size: 1.2rem; font-weight: 600; color: #c9cdff; }
+.learn-en { margin: 0; font-size: 1.2rem; font-weight: 600; color: var(--app-muted); }
 .learn-register { margin-top: 6px; }
 .learn-gender + .learn-register { margin-left: 6px; margin-top: 0; }
 .learn-note {
   display: flex; gap: 8px; text-align: left; margin-top: 6px;
-  background: rgba(255, 196, 0, 0.1); border: 1px solid rgba(255, 196, 0, 0.22);
-  border-radius: 12px; padding: 10px 12px; color: #ffe9a8; font-size: 0.9rem; line-height: 1.35;
+  background: rgba(var(--ion-color-warning-rgb), 0.1); border: 1px solid rgba(var(--ion-color-warning-rgb), 0.3);
+  border-radius: 12px; padding: 10px 12px; color: var(--app-on-page); font-size: 0.9rem; line-height: 1.35;
   ion-icon { flex: 0 0 auto; font-size: 18px; margin-top: 1px; }
 }
-.learn-count { color: #9aa0d4; font-size: 0.8rem; font-weight: 600; margin: 0; }
+.learn-count { color: var(--app-muted); font-size: 0.8rem; font-weight: 600; margin: 0; }
 
 .learn-footer { --background: transparent; }
 .footer-inner {
@@ -93,14 +93,14 @@
 }
 .recap-head { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .recap-spark { font-size: 2.6rem; color: #ffd36a; }
-.recap-title { margin: 0; font-size: 1.5rem; font-weight: 800; color: #eef1ff; }
-.recap-sub { margin: 0; color: #c9cdff; font-size: 0.95rem; }
+.recap-title { margin: 0; font-size: 1.5rem; font-weight: 800; color: var(--app-on-page); }
+.recap-sub { margin: 0; color: var(--app-muted); font-size: 0.95rem; }
 .recap-list {
   width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 8px;
 }
 .recap-row {
   display: flex; align-items: center; gap: 12px;
-  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--app-glass); border: 1px solid var(--app-line);
   border-radius: 14px; padding: 10px 14px;
 }
 // Fixed-size, centred emoji box so differing glyph widths never shift the
@@ -111,5 +111,5 @@
   font-size: 1.5rem; line-height: 1;
 }
 .recap-text { display: flex; flex-direction: column; gap: 2px; }
-.recap-fr { font-weight: 700; color: #eef1ff; font-size: 1.05rem; }
-.recap-en { color: #9aa0d4; font-size: 0.85rem; }
+.recap-fr { font-weight: 700; color: var(--app-on-page); font-size: 1.05rem; }
+.recap-en { color: var(--app-muted); font-size: 0.85rem; }

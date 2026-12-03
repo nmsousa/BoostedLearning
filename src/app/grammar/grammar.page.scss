@@ -2,15 +2,15 @@
 // quiet paper cards, a numbered spine per CEFR band, and the band hue used
 // only as a thin accent (never as a loud gradient).
 :host {
-  --gr-text: #eef1ff;
-  --gr-muted: #a7aede;
-  --gr-card: rgba(255, 255, 255, 0.055);
-  --gr-line: rgba(255, 255, 255, 0.09);
+  --gr-text: var(--ion-text-color);
+  --gr-muted: var(--ion-color-medium);
+  --gr-card: var(--app-glass);
+  --gr-line: var(--app-line);
   --hue: 262;
 }
 
 .gr-header ion-toolbar {
-  --background: #1a1346;
+  --background: var(--ion-toolbar-background);
   --border-width: 0;
   --min-height: 52px;
    --color: var(--gr-text);
@@ -19,7 +19,7 @@
 .gr-back { --color: var(--gr-text); }
 
 .gr-content {
-  --background: linear-gradient(180deg, #1a1346 0%, #14103a 45%, #0b0a24 100%);
+  --background: var(--app-page-bg);
   --padding-bottom: calc(40px + var(--ion-safe-area-bottom, 0px));
   color: var(--gr-text);
 }
@@ -41,7 +41,7 @@
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #8f97d6;
+  color: var(--gr-muted);
 }
 .gr-title {
   margin: 0;
@@ -49,7 +49,7 @@
   line-height: 1.15;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: var(--gr-text);
 }
 .gr-sub { margin: 8px 0 0; font-size: 0.84rem; color: var(--gr-muted); }
 
@@ -61,11 +61,11 @@
   height: 46px;
   padding: 0 12px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--app-glass);
   border: 1px solid var(--gr-line);
   margin-bottom: 18px;
 
-  ion-icon { font-size: 18px; color: #8f97d6; flex: 0 0 auto; }
+  ion-icon { font-size: 18px; color: var(--gr-muted); flex: 0 0 auto; }
   input {
     flex: 1 1 auto;
     min-width: 0;
@@ -75,7 +75,7 @@
     color: var(--gr-text);
     font-size: 0.95rem;
     outline: none;
-    &::placeholder { color: #7c83b8; }
+    &::placeholder { color: var(--gr-muted); }
     &::-webkit-search-cancel-button { display: none; }
   }
 }
@@ -83,7 +83,7 @@
   flex: 0 0 auto;
   border: 0;
   background: transparent;
-  color: #8f97d6;
+  color: var(--gr-muted);
   font-size: 20px;
   padding: 0;
   display: grid;
@@ -99,20 +99,20 @@
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #8f97d6;
+  color: var(--gr-muted);
 }
 .gr-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .gr-chip {
   padding: 9px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(150, 160, 255, 0.28);
-  background: rgba(120, 110, 255, 0.14);
-  color: #dfe2ff;
+  border: 1px solid rgba(var(--ion-color-primary-rgb), 0.32);
+  background: rgba(var(--ion-color-primary-rgb), 0.14);
+  color: var(--gr-text);
   font-size: 0.83rem;
   font-weight: 650;
   line-height: 1.2;
   cursor: pointer;
-  &:active { background: rgba(120, 110, 255, 0.26); }
+  &:active { background: rgba(var(--ion-color-primary-rgb), 0.24); }
 }
 
 // ── Band jump ───────────────────────────────────────────────────────────
@@ -131,7 +131,7 @@
   padding: 7px 12px;
   border-radius: 10px;
   border: 1px solid var(--gr-line);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--app-glass);
   color: var(--gr-muted);
   font-size: 0.78rem;
   font-weight: 800;
@@ -155,17 +155,17 @@
   letter-spacing: 0.08em;
   padding: 3px 8px;
   border-radius: 7px;
-  color: hsl(var(--hue), 70%, 84%);
+  color: var(--gr-text);
   background: hsla(var(--hue), 70%, 60%, 0.18);
   border: 1px solid hsla(var(--hue), 70%, 70%, 0.3);
 }
-.gr-band-name { font-size: 0.95rem; font-weight: 750; color: #fff; }
+.gr-band-name { font-size: 0.95rem; font-weight: 750; color: var(--gr-text); }
 .gr-band-rule {
   flex: 1 1 auto;
   height: 1px;
   background: linear-gradient(90deg, hsla(var(--hue), 70%, 70%, 0.4), transparent);
 }
-.gr-band-count { font-size: 0.78rem; font-weight: 700; color: #8f97d6; }
+.gr-band-count { font-size: 0.78rem; font-weight: 700; color: var(--gr-muted); }
 
 // ── Cards ───────────────────────────────────────────────────────────────
 .gr-card {
@@ -192,7 +192,7 @@
   }
 
   &.open {
-    background: rgba(255, 255, 255, 0.085);
+    background: var(--app-glass-strong);
     border-color: hsla(var(--hue), 70%, 70%, 0.32);
     &::before { background: hsl(var(--hue), 70%, 68%); }
   }
@@ -204,17 +204,17 @@
   font-size: 1rem;
   font-weight: 750;
   line-height: 1.3;
-  color: #fff;
+  color: var(--gr-text);
   overflow-wrap: anywhere;
 }
-.gr-card-chev { flex: 0 0 auto; font-size: 17px; color: #8f97d6; margin-top: 2px; }
-.gr-card-meta { margin: 4px 0 0; font-size: 0.74rem; font-weight: 600; color: #8f97d6; }
+.gr-card-chev { flex: 0 0 auto; font-size: 17px; color: var(--gr-muted); margin-top: 2px; }
+.gr-card-meta { margin: 4px 0 0; font-size: 0.74rem; font-weight: 600; color: var(--gr-muted); }
 
 .gr-card-peek {
   margin: 9px 0 0;
   font-size: 0.85rem;
   line-height: 1.45;
-  color: #c2c7f0;
+  color: var(--gr-muted);
   font-style: italic;
   overflow-wrap: anywhere;
 }
@@ -224,7 +224,7 @@
   margin: 0;
   font-size: 0.92rem;
   line-height: 1.65;
-  color: #dcdefa;
+  color: var(--gr-text);
 }
 .gr-examples {
   list-style: none;
@@ -239,8 +239,8 @@
     border-radius: 10px;
     font-size: 0.9rem;
     line-height: 1.45;
-    color: #eef1ff;
-    background: rgba(0, 0, 0, 0.22);
+    color: var(--gr-text);
+    background: var(--app-glass);
     border-left: 2px solid hsla(var(--hue), 70%, 70%, 0.5);
     overflow-wrap: anywhere;
   }

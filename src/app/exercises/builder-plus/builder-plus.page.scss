@@ -181,7 +181,7 @@ $bp-line-gap: 12px;
 .recap-list { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 8px; }
 .recap-row {
   display: flex; align-items: center; gap: 12px;
-  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--app-glass); border: 1px solid var(--app-line);
   border-radius: 14px; padding: 10px 14px;
 }
 .recap-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }

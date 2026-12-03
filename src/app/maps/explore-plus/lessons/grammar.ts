@@ -271,6 +271,166 @@ const definitions: Record<string, Omit<GrammarPoint, 'lessonId' | 'band'>> = {
     explanation: 'Learn the four seasons with their articles. Use en with seasons in common time expressions.',
     examples: ['au printemps', 'en été', 'en automne', 'en hiver'], prerequisites: [],
   },
+  'aller-and-transport': {
+    id: 'aller-and-transport', title: 'Aller and transport',
+    explanation: 'Aller (to go) is irregular: je vais, tu vas, il va, nous allons, vous allez, ils vont. À + le becomes au and à + les becomes aux. Use en with transport you sit in (en train, en voiture) and à with transport you ride or walk (à pied, à vélo).',
+    examples: ['Je vais à la gare.', 'Il va au travail à vélo.', 'Nous allons en train.'], prerequisites: ['subject-pronouns-je-tu-vous'],
+  },
+  'near-future-aller-infinitive': {
+    id: 'near-future-aller-infinitive', title: 'Near future: aller + infinitive',
+    explanation: 'To talk about a near future plan, conjugate aller in the present and add an infinitive: je vais manger. Use it for plans and intentions close to now.',
+    examples: ['Je vais manger à midi.', 'Tu vas partir demain ?', 'Nous allons voyager cet été.'], prerequisites: ['aller-and-transport'],
+  },
+  'passe-compose-avoir': {
+    id: 'passe-compose-avoir', title: 'Passé composé with avoir',
+    explanation: 'The passé composé describes a completed past action. Form it with avoir in the present and the past participle: j’ai mangé, tu as vu, il a fait. In the negative, ne…pas surrounds the auxiliary: je n’ai pas mangé.',
+    examples: ['J’ai mangé une pizza.', 'Tu as vu le film ?', 'Il n’a pas fait ses devoirs.'], prerequisites: ['avoir-present-singular'],
+  },
+  'passe-compose-etre': {
+    id: 'passe-compose-etre', title: 'Passé composé with être',
+    explanation: 'Some movement verbs such as aller, partir, arriver and rester take être in the passé composé. The past participle agrees with the subject: il est allé, elle est partie, ils sont arrivés.',
+    examples: ['Je suis allé au cinéma.', 'Elle est partie à huit heures.', 'Nous sommes restés à la maison.'], prerequisites: ['passe-compose-avoir'],
+  },
+  'reflexive-verbs-present': {
+    id: 'reflexive-verbs-present', title: 'Reflexive verbs in the present',
+    explanation: 'A reflexive verb uses a reflexive pronoun before the conjugated verb: je me lève, tu te lèves, il se lève, nous nous levons, vous vous levez. Before a vowel, me, te and se become m’, t’ and s’.',
+    examples: ['Je me lève à sept heures.', 'Tu t’appelles comment ?', 'Elle s’habille vite.'], prerequisites: ['present-regular-er-verbs'],
+  },
+  'avoir-mal-a': {
+    id: 'avoir-mal-a', title: 'Avoir mal à and symptoms',
+    explanation: 'Use avoir mal à + the article + body part: à la tête, au ventre (à + le = au), aux dents (à + les = aux). For symptoms and conditions, use avoir: j’ai de la fièvre, j’ai mal à la gorge.',
+    examples: ['J’ai mal à la tête.', 'Il a mal au ventre.', 'Elle a mal aux dents.'], prerequisites: ['definite-articles-le-la-les'],
+  },
+  'comparatives-plus-moins-aussi': {
+    id: 'comparatives-plus-moins-aussi', title: 'Comparisons: plus, moins, aussi',
+    explanation: 'Compare with plus + adjective + que (more … than), moins + adjective + que (less … than) and aussi + adjective + que (as … as). The adjective agrees with the noun it describes.',
+    examples: ['Cette veste est plus chère que celle-là.', 'Le train est moins cher que la voiture.', 'Il est aussi grand que son père.'], prerequisites: ['adjective-gender-number-agreement'],
+  },
+  'depuis-present-since': {
+    id: 'depuis-present-since', title: 'Depuis with the present',
+    explanation: 'Use depuis + a time expression with the present tense for something that started in the past and is still happening: je travaille ici depuis deux ans.',
+    examples: ['Je travaille ici depuis trois ans.', 'Elle habite à Lyon depuis 2020.', 'Il apprend le français depuis septembre.'], prerequisites: ['present-regular-er-verbs'],
+  },
+  'giving-opinions': {
+    id: 'giving-opinions', title: 'Giving opinions',
+    explanation: 'Introduce an opinion with je pense que, à mon avis or je trouve que, and give a reason with parce que. Use c’est + adjective to react briefly.',
+    examples: ['Je pense que c’est une bonne idée.', 'À mon avis, il fait trop chaud.', 'C’est génial, parce que j’aime la musique.'], prerequisites: ['question-words'],
+  },
+  'imparfait-habits-descriptions': {
+    id: 'imparfait-habits-descriptions', title: 'Imparfait: habits and descriptions',
+    explanation: 'The imparfait describes habits, background and descriptions in the past. Endings: -ais, -ais, -ait, -ions, -iez, -aient. Être gives j’étais and c’était; avoir gives j’avais.',
+    examples: ['J’étais petit.', 'Je jouais au foot le samedi.', 'C’était une belle journée.'], prerequisites: ['passe-compose-avoir'],
+  },
+  'imperative-and-il-faut': {
+    id: 'imperative-and-il-faut', title: 'Imperative and il faut',
+    explanation: 'Use the imperative without the subject to give instructions: attendez, appelez-moi. Use il faut + infinitive for necessity and pouvez-vous + infinitive for a polite request.',
+    examples: ['Attendez ici, s’il vous plaît.', 'Appelez-moi demain.', 'Il faut prendre un médicament.'], prerequisites: ['present-regular-er-verbs'],
+  },
+  'object-pronouns-le-la-lui': {
+    id: 'object-pronouns-le-la-lui', title: 'Object pronouns le, la, les, lui',
+    explanation: 'Direct object pronouns le, la, les and the indirect pronoun lui go before the conjugated verb: je le vois, je la connais, je lui parle. With an infinitive, the pronoun goes before the infinitive: je vais le voir.',
+    examples: ['Je le vois demain.', 'Tu la connais ?', 'Je lui parle souvent.'], prerequisites: ['definite-articles-le-la-les'],
+  },
+  'imparfait-vs-passe-compose': {
+    id: 'imparfait-vs-passe-compose', title: 'Imparfait or passé composé',
+    explanation: 'Use the imparfait for background, descriptions and ongoing or repeated past actions. Use the passé composé for completed events that move the story forward. Together: il faisait beau quand je suis sorti.',
+    examples: ['Il faisait froid quand j’ai appelé.', 'Soudain, j’ai vu un chien.', 'Je marchais quand il a commencé à pleuvoir.'], prerequisites: ['imparfait-habits-descriptions', 'passe-compose-avoir'],
+  },
+  'futur-simple': {
+    id: 'futur-simple', title: 'Futur simple',
+    explanation: 'For most -er and -ir verbs, add -ai, -as, -a, -ons, -ez, -ont to the infinitive: je parlerai, je finirai. For -re verbs, drop the final -e: je prendrai. Some verbs have irregular stems: être → ser-, avoir → aur-, aller → ir-.',
+    examples: ['Je parlerai demain.', 'Nous irons au cinéma.', 'Tu seras là ?'], prerequisites: ['present-regular-er-verbs'],
+  },
+  'conditionnel-present': {
+    id: 'conditionnel-present', title: 'Conditionnel présent',
+    explanation: 'The conditionnel présent uses the future stem with the imparfait endings: -ais, -ais, -ait, -ions, -iez, -aient. Use it for polite requests, advice and hypothetical situations: je pourrais, tu devrais, ce serait.',
+    examples: ['Je voudrais un café.', 'Tu devrais dormir.', 'Ce serait une bonne idée.'], prerequisites: ['futur-simple'],
+  },
+  'si-clauses': {
+    id: 'si-clauses', title: 'Si clauses',
+    explanation: 'For a real or possible condition use si + présent with a présent or futur: si tu viens, on ira. For an unlikely situation use si + imparfait with conditionnel présent: si j’avais le temps, je voyagerais.',
+    examples: ['Si tu viens, on ira au parc.', 'Si j’avais de l’argent, j’achèterais une voiture.'], prerequisites: ['conditionnel-present'],
+  },
+  'relative-pronouns': {
+    id: 'relative-pronouns', title: 'Relative pronouns qui, que, où, dont',
+    explanation: 'Qui is the subject of the relative clause, que is the direct object, où refers to a place or time, and dont replaces de + noun: le livre qui est là, le livre que je lis, la ville où je vis, le livre dont je parle.',
+    examples: ['Le garçon qui parle est mon frère.', 'La musique que j’écoute est calme.', 'Le restaurant où nous mangeons est près d’ici.'], prerequisites: ['question-words'],
+  },
+  'pronouns-y-en': {
+    id: 'pronouns-y-en', title: 'Pronouns y and en',
+    explanation: 'Y replaces a place introduced by à, dans or chez: je vais à Paris → j’y vais. En replaces de + noun or a quantity: j’en ai deux. Both usually go before the conjugated verb.',
+    examples: ['J’y vais demain.', 'Tu en veux ?', 'Il en a trois.'], prerequisites: ['avoir-present-singular'],
+  },
+  'time-expressions-depuis-il-y-a': {
+    id: 'time-expressions-depuis-il-y-a', title: 'Depuis, il y a and pendant',
+    explanation: 'Depuis + present means for a period still continuing. Il y a + past tense means ago. Pendant + period means for a finished period, often with the passé composé.',
+    examples: ['J’habite ici depuis deux ans.', 'Je suis arrivé il y a une heure.', 'J’ai travaillé pendant trois heures.'], prerequisites: ['depuis-present-since'],
+  },
+  'faire-infinitive-negatives': {
+    id: 'faire-infinitive-negatives', title: 'Faire + infinitive and ne…plus, jamais, rien',
+    explanation: 'Faire + infinitive means to have something done: je fais réparer la machine. Ne…plus means no longer, ne…jamais means never and ne…rien means nothing.',
+    examples: ['Je fais réparer ma voiture.', 'Il ne travaille plus ici.', 'Je ne mange jamais de viande.', 'Elle ne dit rien.'], prerequisites: ['negation-ne-pas'],
+  },
+  'subjunctive-introduction': {
+    id: 'subjunctive-introduction', title: 'Introducing the subjunctive',
+    explanation: 'After il faut que, je ne pense pas que, je suis content que and j’ai peur que, use the subjunctive: que je sois, que tu viennes, que nous fassions. Je crois que takes the indicative.',
+    examples: ['Il faut que tu viennes.', 'Je suis content que tu sois là.', 'Je crois que c’est vrai.'], prerequisites: ['present-regular-er-verbs'],
+  },
+  'reported-speech': {
+    id: 'reported-speech', title: 'Reported speech',
+    explanation: 'After a past reporting verb, the futur often becomes the conditionnel and the présent often becomes the imparfait: il a dit : « Je viendrai » → il a dit qu’il viendrait. Use que to introduce the reported clause.',
+    examples: ['Elle a dit qu’elle était fatiguée.', 'Il a dit qu’il viendrait.'], prerequisites: ['imparfait-vs-passe-compose'],
+  },
+  'concession-and-contrast': {
+    id: 'concession-and-contrast', title: 'Concession and contrast',
+    explanation: 'Bien que and quoique are followed by the subjunctive; même si is followed by the indicative; malgré takes a noun. Pourtant, cependant, néanmoins and en revanche contrast two ideas.',
+    examples: ['Bien qu’il soit fatigué, il travaille.', 'Malgré la pluie, nous sortons.', 'Il est riche ; pourtant, il est triste.'], prerequisites: ['subjunctive-introduction'],
+  },
+  'cause-and-consequence': {
+    id: 'cause-and-consequence', title: 'Cause and consequence',
+    explanation: 'Causes: parce que, puisque, comme, grâce à, à cause de. Consequences: donc, par conséquent, si bien que, c’est pourquoi. Puisque and comme introduce an obvious reason.',
+    examples: ['Il pleut, donc nous restons.', 'Grâce à toi, j’ai réussi.', 'Il est tombé malade ; par conséquent, il ne vient pas.'], prerequisites: ['concession-and-contrast'],
+  },
+  'purpose-pour-afin': {
+    id: 'purpose-pour-afin', title: 'Purpose: pour, afin de, afin que',
+    explanation: 'With the same subject, use pour or afin de + infinitive. With different subjects, use pour que or afin que + subjunctive: je t’aide pour que tu réussisses.',
+    examples: ['Je travaille pour réussir.', 'Je te téléphone afin de te dire bonjour.', 'Je t’explique afin que tu comprennes.'], prerequisites: ['subjunctive-introduction'],
+  },
+  'conditionnel-passe': {
+    id: 'conditionnel-passe', title: 'Conditionnel passé',
+    explanation: 'Form the conditionnel passé with avoir or être in the conditionnel présent + past participle: j’aurais dû, je serais venu. Use it for regrets and unreal past situations; si + plus-que-parfait leads to it.',
+    examples: ['J’aurais dû partir plus tôt.', 'Si j’avais su, je serais venu.', 'Elle serait partie sans toi.'], prerequisites: ['conditionnel-present', 'passe-compose-avoir'],
+  },
+  'passive-voice': {
+    id: 'passive-voice', title: 'The passive voice',
+    explanation: 'The passive is être + past participle, and the participle agrees with the subject: la loi a été votée. Use par to name the agent. On or se faire + infinitive are common alternatives.',
+    examples: ['Le livre a été écrit par un auteur célèbre.', 'La maison est construite en 2020.', 'Il s’est fait opérer.'], prerequisites: ['passe-compose-etre'],
+  },
+  'lequel-prepositional-relatives': {
+    id: 'lequel-prepositional-relatives', title: 'Lequel and prepositional relative pronouns',
+    explanation: 'After a preposition, lequel agrees with the noun: avec lequel, avec laquelle, avec lesquels, avec lesquelles. With à: auquel, à laquelle; with de: duquel, de laquelle.',
+    examples: ['Le projet auquel je pense est difficile.', 'La maison dans laquelle j’habite est ancienne.', 'Les amis avec lesquels je sors sont gentils.'], prerequisites: ['relative-pronouns'],
+  },
+  'nominalisation': {
+    id: 'nominalisation', title: 'Nominalisation',
+    explanation: 'Formal French often turns verbs into nouns: réduire → la réduction, augmenter → l’augmentation, protéger → la protection. The noun form is typical of reports and essays.',
+    examples: ['La réduction des coûts est nécessaire.', 'L’augmentation des prix inquiète les familles.'], prerequisites: ['passe-compose-avoir'],
+  },
+  'gerondif': {
+    id: 'gerondif', title: 'Gérondif',
+    explanation: 'The gérondif is en + present participle. It shows simultaneous action or means: en travaillant, en étudiant. The present participle is formed from the nous form: nous parlons → parlant.',
+    examples: ['J’écoute la radio en cuisinant.', 'On apprend en pratiquant.'], prerequisites: ['present-regular-er-verbs'],
+  },
+  'formal-register-writing': {
+    id: 'formal-register-writing', title: 'Formal register in writing',
+    explanation: 'Formal letters use vous and set phrases: veuillez + infinitive, je vous prie de…, je me permets de…. Use fixed openings and closings such as Madame, Monsieur and Je vous prie d’agréer mes salutations distinguées.',
+    examples: ['Veuillez trouver ci-joint mon dossier.', 'Je vous prie de bien vouloir m’excuser.', 'Je me permets de vous contacter.'], prerequisites: ['subject-pronouns-je-tu-vous'],
+  },
+  'subjunctive-possibility-doubt': {
+    id: 'subjunctive-possibility-doubt', title: 'Subjunctive with possibility and doubt',
+    explanation: 'Il est possible que, il se peut que and je doute que take the subjunctive. Il est probable que usually takes the indicative, but the subjunctive is possible when the speaker emphasises uncertainty.',
+    examples: ['Il est possible que nous venions.', 'Je doute qu’il soit à l’heure.', 'Il est probable qu’elle viendra.'], prerequisites: ['subjunctive-introduction'],
+  },
 };
 
 export const GRAMMAR_POINTS: readonly GrammarPoint[] = LESSONS.flatMap(lesson =>

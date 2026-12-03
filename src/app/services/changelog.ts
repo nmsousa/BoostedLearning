@@ -27,6 +27,23 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.7.0',
+    date: '2026-12-03T03:41:06Z',
+    notes: [
+      'Write: the hint button is now yellow. The first press shows how many words the answer has and asks you to try again; the second shows the first word; the third keeps that word and adds the first letter of every word.',
+      'Write: when auto-play is on, the word is spoken after a wrong answer too.',
+      'Write: a word you hear slowly stays slow after the fourth hearing instead of switching back.',
+      'Builder: a wrong attempt turns your words red and shows the correct sentence. Near misses get a specific hint: two swapped words turn orange, and one missing or extra word turns yellow.',
+      'Builder: dragging a word off the answer row returns it to the word bank, and tapping right after a drag no longer selects a word by mistake.',
+      'Match: every board shows at least four pairs.',
+      'The exit dialog highlights Cancel as the main button.',
+      'Journey and Practice: the match audio activity has a proper name and icon.',
+      'The lesson header matches the Explore+ header, with the same back button and a clear lesson label such as A1 · Lesson 3.',
+      'Explore+: returning from a lesson brings you back to the lesson you opened.',
+      'Grammar: A2, B1 and B2 now have their own grammar points, linked to each lesson. Pre-A1 and A1 are shown together as A1.',
+    ],
+  },
+  {
     version: '1.6.3',
     date: '2026-12-03T01:08:26Z',
     notes: [

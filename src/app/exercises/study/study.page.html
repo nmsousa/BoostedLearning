@@ -57,6 +57,7 @@
         <p *ngIf="hintText && phase === 'question'" class="hint-display">
           💡 {{ hintText }}
         </p>
+        <p *ngIf="hintNudge && phase === 'question'" class="hint-nudge">{{ 'mode.hintAgain' | translate }}</p>
       </div>
     </div>
 
@@ -227,8 +228,8 @@
       <ion-button expand="block" (click)="submitAnswer()" [disabled]="!userAnswer.trim()" class="submit-button">
         {{ 'mode.check' | translate }}
       </ion-button>
-      <ion-button fill="outline" color="medium" (click)="showHint()" class="hint-button"
-        [disabled]="hintExhausted" [attr.aria-label]="'mode.showHint' | translate">
+      <ion-button fill="outline" color="warning" (click)="showHint()" class="hint-button"
+        [class.hint-nudge-blink]="hintNudge" [disabled]="hintExhausted" [attr.aria-label]="'mode.showHint' | translate">
         <ion-icon slot="icon-only" name="bulb-outline"></ion-icon>
       </ion-button>
     </div>
@@ -253,8 +254,8 @@
         <ion-button expand="block" color="warning" (click)="tryAgain()" class="submit-button">
           {{ 'mode.tryAgain' | translate }}
         </ion-button>
-        <ion-button fill="outline" color="medium" (click)="showHintInAlmost()" class="hint-button"
-          [disabled]="hintExhausted" [attr.aria-label]="'mode.showHint' | translate">
+        <ion-button fill="outline" color="warning" (click)="showHintInAlmost()" class="hint-button"
+          [class.hint-nudge-blink]="hintNudge" [disabled]="hintExhausted" [attr.aria-label]="'mode.showHint' | translate">
           <ion-icon slot="icon-only" name="bulb-outline"></ion-icon>
         </ion-button>
       </div>

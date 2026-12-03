@@ -29,8 +29,7 @@ import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { BackInterceptorService } from '../../services/back-interceptor.service';
 import {
-  buildJourneyChapters, type JourneyChapter, type JourneyNode, type JourneyNodeType,
-} from '../journey/journey-model';
+  buildJourneyChapters, type JourneyChapter, type JourneyNode, type JourneyNodeType, journeyNodeKey } from '../journey/journey-model';
 import { JOURNEY_PLUS_FROM } from '../journey/journey-back';
 
 /** Visual state of a node on the map. */
@@ -268,7 +267,7 @@ export class JourneyPlusPage implements OnInit, AfterViewInit, OnDestroy {
     this.stops = ch.nodes.map((node, i) => {
       const state: StopState = node.unlocked && node.passed ? 'done' : i === activeIdx ? 'active' : 'locked';
       const xPct = JourneyPlusPage.X_PATTERN[i % JourneyPlusPage.X_PATTERN.length];
-      const label = this.t(`journey.node.${node.type}`);
+      const label = this.t(journeyNodeKey(node.type));
       return {
         node,
         index: i,
@@ -313,7 +312,7 @@ export class JourneyPlusPage implements OnInit, AfterViewInit, OnDestroy {
     if (!ch.unlocked && i === 0) return this.t('journeyPlus.unlocksChapter', { n: ch.number - 1 });
     const prev = ch.nodes[i - 1];
     return prev
-      ? this.t('journeyPlus.unlocksAfter', { name: this.t(`journey.node.${prev.type}`) })
+      ? this.t('journeyPlus.unlocksAfter', { name: this.t(journeyNodeKey(prev.type)) })
       : this.t('journeyPlus.locked');
   }
 

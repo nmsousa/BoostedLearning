@@ -744,6 +744,11 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
       : stage.mask;
   }
 
+  /** True after the first hint press (word count shown), so the user is nudged to press again. */
+  get hintNudge(): boolean {
+    return this.hintStep === 1 && !this.hintExhausted;
+  }
+
   /** True when the hint button should be disabled (no hint stage left). */
   get hintExhausted(): boolean {
     return this.hintStep >= this.hintStages.length;
@@ -888,6 +893,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
     this.phase = 'feedback';
     // Keep focus (keyboard stays up; typing blocked) until the user continues.
     this.focusInput();
+    if (this.settings.autoPlayAudio()) this.playWord();
     this.markFailedAndRequeue();
   }
 

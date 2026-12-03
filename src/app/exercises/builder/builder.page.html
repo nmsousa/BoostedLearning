@@ -110,10 +110,11 @@
         [class.dragging]="dragIndex === i"
         [class.order-error]="slotError[i] === 'order'"
         [class.word-error]="slotError[i] === 'word'"
+        [class.fail]="slotError[i] === 'fail'"
         [class.drop-target]="dropIndex === i && dragIndex !== i"
         [style.transform]="dragIndex === i ? dragTransform : null"
         (pointerdown)="onPointerDown(i, $event)"
-        (click)="unpick(i)">{{ w }}</button>
+        (click)="unpick(i)">{{ label(w) }}</button>
       <!-- Dashed "drop here" placeholder — shown ONLY before the first word is
            placed (an empty row). As soon as any word is in the row we hide it,
            so it never looks like "one more word is still required" (which was
@@ -134,13 +135,14 @@
         [class.used]="isUsed(i)" [disabled]="isUsed(i)"
         [class.dragging]="dragSource === 'bank' && bankDragIndex === i"
         [style.transform]="dragSource === 'bank' && bankDragIndex === i ? bankDragTransform : null"
-        (pointerdown)="onBankPointerDown(i, $event)" (click)="pick(w)">{{ w }}</button>
+        (pointerdown)="onBankPointerDown(i, $event)" (click)="pick(w)">{{ label(w) }}</button>
     </div>
 
-    <div class="phrase-result" *ngIf="stage.done">
+    <div class="phrase-result" [class.is-fail]="stage.revealed" *ngIf="stage.done">
       <!-- Just a success check: the built phrase is already shown in the chips
            above and the English prompt at the top, so neither is repeated. -->
       <ion-icon *ngIf="!stage.revealed" name="checkmark-circle" color="success"></ion-icon>
+      <ion-icon *ngIf="stage.revealed" name="close-circle" color="danger"></ion-icon>
       <span class="phrase-correct" *ngIf="!stage.revealed">{{ 'mode.correctLabel' | translate }}</span>
       <span class="phrase-correct" *ngIf="stage.revealed">{{ 'builder.answerWas' | translate }}</span>
       <span class="result-nl" *ngIf="stage.revealed">{{ stage.phrase.reverse ? stage.phrase.en : stage.phrase.target }}</span>
@@ -159,7 +161,7 @@
       {{ 'builder.check' | translate }}
     </ion-button>
     <!-- Journey node: advance through the generated phrases; standalone: back to map. -->
-    <ion-button *ngIf="stage.done && journeyMode" expand="block" color="success" (click)="journeyNext()">{{ 'mode.continue' | translate }}</ion-button>
-    <ion-button *ngIf="stage.done && !journeyMode" expand="block" color="success" (click)="backToMap()">{{ 'builder.done' | translate }}</ion-button>
+    <ion-button *ngIf="stage.done && journeyMode" expand="block" [color]="stage.revealed ? 'danger' : 'success'" (click)="journeyNext()">{{ 'mode.continue' | translate }}</ion-button>
+    <ion-button *ngIf="stage.done && !journeyMode" expand="block" [color]="stage.revealed ? 'danger' : 'success'" (click)="backToMap()">{{ 'builder.done' | translate }}</ion-button>
   </div>
 </ion-footer>

@@ -98,6 +98,8 @@ export class ExplorePlusPage implements OnInit, OnDestroy {
   focused = 0;
 
   private leftToDetail = false;
+  /** Card the user opened last: returning from its lesson keeps them there. */
+  private openedIndex = -1;
 
   get adminMode(): boolean { return this.engine.adminMode; }
   get available(): boolean { return this.engine.available; }
@@ -126,7 +128,8 @@ export class ExplorePlusPage implements OnInit, OnDestroy {
     if (this.engine.deckId && this.leftToDetail) {
       this.leftToDetail = false;
       await this.load(false);
-      this.scrollToCard(this.engine.currentIndex(), true);
+      // Back where the user was (not the last unlocked lesson), unless nothing was opened.
+      this.scrollToCard(this.openedIndex >= 0 ? this.openedIndex : this.engine.currentIndex(), true);
     }
   }
 
@@ -247,6 +250,7 @@ export class ExplorePlusPage implements OnInit, OnDestroy {
       return;
     }
     this.leftToDetail = true;
+    this.openedIndex = c.index;
     void this.navCtrl.navigateForward(['/practice/tier', c.lesson.id, 1], {
       queryParams: { origin: JOURNEY_EXPLORE_PLUS_FROM },
     });

@@ -77,22 +77,32 @@ function singleWordStages(chars: string[]): WriteHintStage[] {
 function sentenceStages(words: string[][]): WriteHintStage[] {
   const halfWordCount = Math.ceil(words.length / 2);
   const firstLetterIndex = (chars: string[]) => chars.findIndex((ch) => LETTER_OR_DIGIT.test(ch));
+  const lastWord = words.length - 1;
 
-  const masks = [
-    // First word fully shown.
-    renderMask(words, (wi) => wi === 0),
+  // Each stage ADDS to what the earlier stages revealed, so a letter that was
+  // shown never disappears again.
+  const stepReveals: Array<(wi: number, ci: number) => boolean> = [
+    // First word.
+    (wi) => wi === 0,
     // First letter of every word.
-    renderMask(words, (wi, ci) => ci === firstLetterIndex(words[wi])),
+    (wi, ci) => ci === firstLetterIndex(words[wi]),
     // First half of the words.
-    renderMask(words, (wi) => wi < halfWordCount),
+    (wi) => wi < halfWordCount,
     // Everything except the last letter of the last word.
-    renderMask(words, (wi, ci) => wi < words.length - 1 || ci < words[words.length - 1].length - 1),
+    (wi, ci) => wi < lastWord || ci < words[lastWord].length - 1,
     // Full answer.
-    renderMask(words, () => true),
+    () => true,
   ];
 
-  const stages = masks.map((mask) => ({ kind: 'mask', mask }) as WriteHintStage);
-  return [{ kind: 'wordCount', count: words.length }, ...dropRepeatedMasks(stages)];
+  const masks: WriteHintStage[] = [];
+  const earlier: Array<(wi: number, ci: number) => boolean> = [];
+  for (const step of stepReveals) {
+    earlier.push(step);
+    const shown = [...earlier];
+    masks.push({ kind: 'mask', mask: renderMask(words, (wi, ci) => shown.some((reveal) => reveal(wi, ci))) });
+  }
+
+  return [{ kind: 'wordCount', count: words.length }, ...dropRepeatedMasks(masks)];
 }
 
 /**
