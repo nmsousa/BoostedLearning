@@ -147,7 +147,11 @@ export class ExplorePlusPage implements OnInit, OnDestroy {
       .filter(band => !seen.has(band.cefr) && seen.add(band.cefr))
       .map(band => {
         const own = this.cards.filter(c => c.band.cefr === band.cefr);
-        return { band, first: own[0]?.index ?? -1, done: own.filter(c => c.state === 'done').length, total: own.length };
+        // Land on the lesson to do: the current one if it is in this level, else the
+        // first unfinished lesson of the level (the first lesson only when all are done).
+        const current = this.engine.currentIndex();
+        const target = own.find(c => c.index === current) ?? own.find(c => c.state !== 'done') ?? own[0];
+        return { band, first: target?.index ?? -1, done: own.filter(c => c.state === 'done').length, total: own.length };
       })
       .filter(c => c.total > 0);
     this.isLoading = false;

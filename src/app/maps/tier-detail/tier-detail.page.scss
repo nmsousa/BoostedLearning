@@ -113,7 +113,8 @@
     ion-icon { font-size: 20px; }
   }
   .td-mode-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-  .td-mode-label { font-size: 0.96rem; line-height: 1.25; }
+  .td-mode-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+  .td-mode-label { font-size: 0.96rem; line-height: 1.25; min-width: 0; }
   .td-mode-desc { font-size: 0.84rem; font-weight: 500; line-height: 1.35; color: var(--td-muted); }
   .td-mode-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; margin-top: 1px; }
   .td-mode-state { font-size: 0.72rem; font-weight: 800; line-height: 1.3; text-transform: uppercase; letter-spacing: 0.04em; color: var(--td-muted); white-space: nowrap; }
@@ -122,8 +123,9 @@
   .td-mode-go { flex: 0 0 auto; font-size: 20px; color: var(--ion-color-primary); }
   .td-mode-lock { flex: 0 0 auto; font-size: 16px; color: var(--td-muted); }
   .td-tag {
-    flex: 0 0 auto; padding: 1px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 700;
-    color: var(--td-muted); border: 1px solid var(--td-glass-line);
+    flex: 0 0 auto; padding: 1px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; white-space: nowrap;
+    color: var(--ion-color-primary); border: 1px solid var(--ion-color-primary);
+    background: rgba(var(--ion-color-primary-rgb), 0.14);
   }
   &.state-done .td-mode-ic { color: var(--td-green); background: rgba(var(--ion-color-success-rgb), 0.14); }
   &.state-done .td-mode-state { color: var(--td-green); }

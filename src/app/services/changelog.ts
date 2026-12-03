@@ -27,6 +27,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.7.5',
+    date: '2026-12-03T19:50:08Z',
+    notes: [
+      'Level pages: the Optional tag now sits on the same line as the game name, with a clearer outline.',
+      'Explore+: tapping a level jumps to your current lesson in that level, not its first lesson.',
+      'Finished lessons: after reviewing a game, Back returns to the level page once, so you can pick another game.',
+    ],
+  },
+  {
     version: '1.7.4',
     date: '2026-12-03T19:24:00Z',
     notes: [

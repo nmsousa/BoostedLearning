@@ -143,6 +143,9 @@ export class TierDetailPage implements OnInit, OnDestroy {
   /** True once we've launched an exercise from here, so on coming back we know
    *  to bounce a now-finished level back to the list. */
   private launched = false;
+  /** Whether the level was already finished when the exercise was launched. A
+   *  finished level is replayed without bouncing back (one back press = one step). */
+  private completeAtLaunch = false;
 
   private readonly onHardwareBack: () => boolean = () => { this.back(); return true; };
 
@@ -232,7 +235,7 @@ export class TierDetailPage implements OnInit, OnDestroy {
     await this.load();
     // Coming back from an exercise: if that finished the level, go back to the
     // list so the next thing to do is highlighted there.
-    if (this.launched && this.complete) {
+    if (this.launched && this.complete && !this.completeAtLaunch) {
       this.launched = false;
       setTimeout(() => this.back(), 500);
     }
@@ -305,6 +308,7 @@ export class TierDetailPage implements OnInit, OnDestroy {
 
   private launch(m: TreeModeView): void {
     this.launched = true;
+    this.completeAtLaunch = this.complete;
     this.engine.launchMode(this.nodeId, this.tier, m.modeIndex);
   }
 
