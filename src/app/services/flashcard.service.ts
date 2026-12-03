@@ -2005,10 +2005,10 @@ export class FlashcardService {
    * screen. Returns per-word stats sorted by miss rate (worst first) so early
    * levels (seen more often) don't dominate by absolute counts.
    */
-  getStudiedWords(languageCode?: string): StudiedWord[] {
-    const decks = languageCode
-      ? this.getAllDecks().filter(d => d.languageCode === languageCode)
-      : this.getAllDecks();
+  getStudiedWords(languageCode?: string, options?: { explorePlusOnly?: boolean }): StudiedWord[] {
+    const decks = this.getAllDecks()
+      .filter(d => !languageCode || d.languageCode === languageCode)
+      .filter(d => !options?.explorePlusOnly || this.isLessonDeckId(d.id));
 
     const rows: StudiedWord[] = [];
 

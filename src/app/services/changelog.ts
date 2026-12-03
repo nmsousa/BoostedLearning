@@ -27,6 +27,13 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.7.7',
+    date: '2026-12-03T21:47:34Z',
+    notes: [
+      'Words: the list now shows only words from Explore+ lessons. Duolingo and Explore words, and words you added yourself, are no longer listed.',
+    ],
+  },
+  {
     version: '1.7.6',
     date: '2026-12-03T21:31:31Z',
     notes: [

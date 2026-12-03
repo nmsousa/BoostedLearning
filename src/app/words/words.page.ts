@@ -122,7 +122,7 @@ export class WordsPage implements OnInit, ViewWillEnter {
   private dataVersion = 0;
 
   private reload(): void {
-    this.allWords = this.flashcards.getStudiedWords(this.settings.learningLanguage());
+    this.allWords = this.flashcards.getStudiedWords(this.settings.learningLanguage(), { explorePlusOnly: true });
     this.dataVersion++;
     this.isLoading = false;
     this.cdr.detectChanges();
