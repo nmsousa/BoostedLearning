@@ -17,7 +17,7 @@
 import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy, ViewChild, ElementRef } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ActionSheetController, NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
+import { ActionSheetController, NavController, ToastController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
 import { firstValueFrom } from 'rxjs';
 import { I18nAngularService } from '../../services/i18n.service';
 import { AudioService } from '../../services/audio.service';
@@ -76,6 +76,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
   private addWordService = inject(AddWordService);
   private flashcards = inject(FlashcardService);
   private actionSheet = inject(ActionSheetController);
+  private toast = inject(ToastController);
   private cdr = inject(ChangeDetectorRef);
 
   ngOnDestroy(): void { this.exitSession(); }
@@ -185,10 +186,37 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
             });
           },
         },
+        ...(this.settings.adminMode() ? [{
+          text: this.journeyMode ? 'Admin: completar nível' : 'Admin: completar tudo',
+          icon: 'construct-outline',
+          handler: () => {
+            if (this.journeyMode) {
+              void this.addWordService.promptAdminComplete(stars => { void this.adminCompleteJourney(stars); });
+            } else {
+              this.adminCompleteAll();
+            }
+          },
+        }] : []),
         { text: this.i18n.t('common.cancel'), icon: 'close-outline', role: 'cancel' },
       ],
     });
     await sheet.present();
+  }
+
+  /** DEV/admin: pass the Journey node with a star count, then return to the map. */
+  private async adminCompleteJourney(stars: 0 | 1 | 2 | 3): Promise<void> {
+    await this.flashcards.adminForceComplete(this.journeyDeckId, 'journey-builder', this.journeyLevel, stars);
+    this.leaving = true;
+    this.navCtrl.navigateBack(this.journeyBack);
+  }
+
+  /** DEV/admin: mark every group and phrase of the standalone Builder done. */
+  private adminCompleteAll(): void {
+    for (const g of this.data?.groups ?? []) this.completed.add(g.id);
+    for (const p of this.data?.phrases ?? []) this.completed.add(p.id);
+    this.saveProgress();
+    this.stage = { kind: 'map' };
+    this.cdr.detectChanges();
   }
 
   data: BuilderData | null = null;
@@ -463,6 +491,21 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
 
   playWord(text: string): void {
     void this.audio.playWord(text, undefined, this.langCode);
+  }
+
+  /** Replay the learning-language sentence of the current phrase. */
+  playTarget(): void {
+    if (this.stage.kind === 'phrase') this.playWord(this.stage.phrase.target);
+  }
+
+  /** Admin: compare the two slow versions of the current learning-language sentence. */
+  async compareSlow(mode: 'app' | 'api'): Promise<void> {
+    if (this.stage.kind !== 'phrase') return;
+    const res = await this.audio.playSlowCompare(this.stage.phrase.target, this.settings.learningLanguage(), mode);
+    if (!res.ok && res.reason) {
+      const t = await this.toast.create({ message: res.reason, duration: 2500, position: 'bottom' });
+      await t.present();
+    }
   }
 
   // ── Phrase building (tap words in order) ────────────────────────────────────

@@ -140,7 +140,7 @@
 }
 
 // ── Bands ───────────────────────────────────────────────────────────────
-.gr-band { margin-bottom: 26px; scroll-margin-top: 8px; }
+.gr-band { margin-bottom: 26px; scroll-margin-top: calc(64px + env(safe-area-inset-top, 0px)); }
 .gr-band-head {
   display: flex;
   align-items: center;
@@ -169,6 +169,7 @@
 
 // ── Cards ───────────────────────────────────────────────────────────────
 .gr-card {
+  scroll-margin-top: calc(64px + env(safe-area-inset-top, 0px));
   position: relative;
   padding: 13px 14px 13px 15px;
   margin-bottom: 8px;

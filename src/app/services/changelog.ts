@@ -27,6 +27,18 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.7.2',
+    date: '2026-12-03T16:51:56Z',
+    notes: [
+      'Builder: a word already in the answer can be dragged, and a gap shows where it will land.',
+      'Builder: a replay button lets you hear the sentence again.',
+      'Grammar: "Start here" suggests grammar from the lessons you have just passed.',
+      "Grammar: each level's button scrolls to its section without hiding it under the header.",
+      'Exit dialogs: the Cancel button is wider, with a clear gap from the other button.',
+      'Admin: Complete buttons in Builder, Builder+, Learn and Mix, and slow-audio comparison buttons in Builder and Learn.',
+    ],
+  },
+  {
     version: '1.7.1',
     date: '2026-12-03T04:05:27Z',
     notes: [

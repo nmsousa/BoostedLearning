@@ -5,6 +5,12 @@
         <ion-icon slot="icon-only" name="close-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
+    <ion-buttons slot="end">
+      <!-- ADMIN: complete this node with a chosen star count. -->
+      <ion-button *ngIf="adminMode" class="admin-ctl" (click)="adminComplete()" aria-label="Admin: completar">
+        <ion-icon slot="icon-only" name="construct-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
     <ion-title>
       <ng-container *ngIf="levelTitle">{{ levelTitle }}</ng-container>
       <ng-container *ngIf="!levelTitle">{{ 'mode.titleLearn' | translate }}</ng-container>
@@ -33,6 +39,10 @@
           (click)="playWord()" [attr.aria-label]="'mode.playPronunciation' | translate">
           <app-audio-play-icon tone="inherit" [active]="!!playKind()" [playToken]="playSeq()"></app-audio-play-icon>
         </button>
+      </span>
+      <span class="admin-compare" *ngIf="adminMode">
+        <button type="button" (click)="compareSlow('app')">Slow · app</button>
+        <button type="button" (click)="compareSlow('api')">Slow · Google</button>
       </span>
 
       <p class="learn-en">{{ card.en }}</p>

@@ -438,6 +438,14 @@ ion-button.admin-ctl {
   --border-radius: 999px;
 }
 .admin-alert .alert-wrapper { border: 1px solid rgba(var(--admin-rgb), 0.55); }
+
+/* Admin: side-by-side slow-audio comparison (Learn, Builder). */
+.admin-compare { display: flex; gap: 6px; justify-content: center; margin: 6px 0; }
+.admin-compare button {
+  font: inherit; font-size: 0.75rem; padding: 4px 10px; cursor: pointer;
+  color: var(--admin); background: rgba(var(--admin-rgb), 0.14);
+  border: 1px solid rgba(var(--admin-rgb), 0.55); border-radius: 999px;
+}
 .admin-alert .alert-title { color: var(--admin); }
 /* Rules text is pre-formatted (one rule per line). */
 .rules-alert .alert-message { white-space: pre-line; text-align: left; font-size: 0.9rem; line-height: 1.45; }
@@ -469,12 +477,17 @@ ion-button.admin-ctl {
 ion-modal.lesson-sheet-modal::part(handle) { top: 14px; }
 
 /* Exit confirm: Cancel is the prominent choice, End stays a quiet text button. */
+.exit-confirm .alert-button-group {
+  gap: 8px;
+}
 .exit-confirm .alert-button-group .alert-button:first-child {
+  flex: 0 0 auto;
+  width: auto;
   font-weight: 800;
   background: var(--ion-color-primary, #3880ff);
   color: #fff;
   border-radius: 12px;
-  margin: 4px 6px;
+  margin: 4px 0 4px 6px;
 }
 .exit-confirm .alert-button-group .alert-button:last-child {
   font-weight: 500;

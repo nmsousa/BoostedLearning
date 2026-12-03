@@ -99,6 +99,14 @@
   <div *ngIf="stage.kind === 'phrase'" class="builder-phrase">
     <span class="phrase-target" *ngIf="!stage.phrase.reverse; else learningPrompt"><app-tap-text [text]="stage.phrase.en" dir="native" [context]="stage.phrase.tokens"></app-tap-text></span>
     <ng-template #learningPrompt><span class="phrase-target"><app-tap-text [text]="stage.phrase.target" dir="learning"></app-tap-text></span></ng-template>
+    <!-- Replay the learning-language sentence at any point. -->
+    <button type="button" class="word-audio phrase-replay" (click)="playTarget()" aria-label="Play">
+      <app-audio-play-icon tone="inherit" size="24px" [active]="!!playKind()" [playToken]="playSeq()"></app-audio-play-icon>
+    </button>
+    <span class="admin-compare" *ngIf="adminMode">
+      <button type="button" (click)="compareSlow('app')">Slow · app</button>
+      <button type="button" (click)="compareSlow('api')">Slow · Google</button>
+    </span>
 
     <!-- Chosen words. Tap one to remove it (back to the bank), or DRAG one onto
          another to reorder. When the phrase is full but out of order the slots
@@ -111,6 +119,7 @@
         [class.word-error]="slotError[i] === 'word'"
         [class.fail]="slotError[i] === 'fail'"
         [class.drop-target]="dropIndex === i && dragIndex !== i"
+        [class.gap-before]="dragIndex !== null && dropIndex === i && dropIndex !== dragIndex && dropIndex !== dragIndex + 1"
         [style.transform]="dragIndex === i ? dragTransform : null"
         (pointerdown)="onPointerDown(i, $event)"
         (click)="unpick(i)">{{ label(w) }}</button>
@@ -118,6 +127,8 @@
            placed (an empty row). As soon as any word is in the row we hide it,
            so it never looks like "one more word is still required" (which was
            confusing even right after placing the last word). -->
+      <!-- While dragging a chip, open a gap (and a marker) where it will land. -->
+      <span class="drop-end" *ngIf="dragIndex !== null && dropIndex === stage.chosen.length && dropIndex !== dragIndex && dropIndex !== dragIndex + 1"></span>
       <span class="slot empty" *ngIf="!stage.done && stage.chosen.length === 0"
         [class.drop-target]="dropIndex === 0"></span>
       <!-- A missing word has no block of its own: show a yellow ghost slot. -->

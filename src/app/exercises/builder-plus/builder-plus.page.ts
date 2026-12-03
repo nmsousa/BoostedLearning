@@ -183,10 +183,37 @@ export class BuilderPlusPage extends ExerciseSessionBase implements OnInit, OnDe
             });
           },
         },
+        ...(this.adminMode ? [{
+          text: this.journeyMode ? 'Admin: completar nível' : 'Admin: completar tudo',
+          icon: 'construct-outline',
+          handler: () => {
+            if (this.journeyMode) {
+              void this.addWordService.promptAdminComplete(stars => { void this.adminCompleteJourney(stars); });
+            } else {
+              this.adminCompleteAll();
+            }
+          },
+        }] : []),
         { text: this.i18n.t('common.cancel'), icon: 'close-outline', role: 'cancel' },
       ],
     });
     await sheet.present();
+  }
+
+  /** DEV/admin: pass the Journey node with a star count, then show the recap. */
+  private async adminCompleteJourney(stars: 0 | 1 | 2 | 3): Promise<void> {
+    await this.flashcards.adminForceComplete(this.journeyDeckId, 'journey-builder-plus', this.journeyLevel, stars);
+    this.leaving = true;
+    this.navCtrl.navigateBack(this.journeyBack);
+  }
+
+  /** DEV/admin: mark every group and phrase of the standalone Builder+ done. */
+  private adminCompleteAll(): void {
+    for (const g of this.data?.groups ?? []) this.completed.add(g.id);
+    for (const p of this.data?.phrases ?? []) this.completed.add(p.id);
+    this.saveProgress();
+    this.stage = { kind: 'map' };
+    this.cdr.detectChanges();
   }
 
   data: BuilderData | null = null;

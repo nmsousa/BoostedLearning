@@ -83,6 +83,10 @@ const REPLACE_DUOLINGO = args.has('--replace-duolingo');
 const MIX_VOICES = args.has('--mix-voices');
 /** Voice only the Explore+ placement-test listening items. */
 const PLACEMENT = args.has('--placement');
+/** Also make a SLOW version of every clip through the API (speakingRate below),
+ *  stored as manifest `slow`, so the app can compare it with client-side slowing. */
+const SLOW = args.has('--slow');
+const SLOW_RATE = 0.6;
 const PLACEMENT_BANK = path.join(ROOT, 'src/app/maps/explore-plus/lessons/placement-bank.ts');
 
 // ── Text helpers ─────────────────────────────────────────────────────────────
@@ -93,14 +97,14 @@ function norm(s) {
 }
 
 /** Stable, filesystem-safe filename for a piece of text. */
-function fileKey(text) {
+function fileKey(text, suffix = '') {
   const slug = norm(text)
     .replace(/'/g, '-')
     .replace(/[^a-z0-9\u00c0-\u017f]+/gi, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 40);
   const hash = crypto.createHash('sha1').update(norm(text)).digest('hex').slice(0, 8);
-  return `${slug || 'x'}-${hash}.mp3`;
+  return `${slug || 'x'}-${hash}${suffix}.mp3`;
 }
 
 // ── Collect the text to voice ────────────────────────────────────────────────
@@ -229,7 +233,7 @@ async function download(url) {
 /** The placeholder shipped in .env.example / .env — not a usable key. */
 const DUMMY_KEY = 'ABCDEF';
 
-async function synthesize(text, voice) {
+async function synthesize(text, voice, rate = 0.95) {
   if (!API_KEY) throw new Error('GOOGLE_TTS_API_KEY not set');
   if (API_KEY === DUMMY_KEY) throw new Error('GOOGLE_TTS_API_KEY is the dummy placeholder — put your real key in .env');
   const res = await fetch(
@@ -240,7 +244,7 @@ async function synthesize(text, voice) {
       body: JSON.stringify({
         input: { text },
         voice: { languageCode: LANG, name: voice },
-        audioConfig: { audioEncoding: 'MP3', speakingRate: 0.95 },
+        audioConfig: { audioEncoding: 'MP3', speakingRate: rate },
       }),
     },
   );
@@ -281,7 +285,7 @@ async function main() {
   const all = [...words, ...sentences];
 
   const keyState = !API_KEY ? 'MISSING' : API_KEY === DUMMY_KEY ? 'DUMMY (edit .env)' : 'set';
-  const stats = { total: all.length, recorded: 0, tts: 0, replaced: 0, skipped: 0, failed: 0, ttsChars: 0 };
+  const stats = { total: all.length, recorded: 0, tts: 0, replaced: 0, skipped: 0, failed: 0, ttsChars: 0, slow: 0, slowSkipped: 0 };
   console.log(`Items: ${all.length} (words ${words.length}, sentences ${sentences.length})`);
   console.log(`Recording index: ${recordings.size} clips.  Voice: ${VOICE}  Key: ${keyState}`);
   if (!DRY_RUN && API_KEY === DUMMY_KEY) {
@@ -332,6 +336,37 @@ async function main() {
     }
     // Be gentle with both endpoints.
     await new Promise(r => setTimeout(r, 120));
+  }
+
+  // Slow pass (--slow): a second clip per item, spoken at SLOW_RATE by the API.
+  // The voice matches the normal clip where there is one, so the two slow
+  // versions (API vs client-side) are comparable.
+  if (SLOW) {
+    for (const text of all) {
+      const key = norm(text);
+      const entry = manifest[key];
+      if (!entry) continue;
+      const slowFile = fileKey(text, '-slow');
+      const dest = path.join(OUT_DIR, slowFile);
+      if (fs.existsSync(dest) && fs.statSync(dest).size > 0) {
+        entry.slow = slowFile;
+        stats.slowSkipped++;
+        continue;
+      }
+      if (DRY_RUN) { stats.slow++; continue; }
+      try {
+        const voice = entry.voice ?? pickVoice();
+        fs.writeFileSync(dest, await synthesize(text, voice, SLOW_RATE));
+        entry.slow = slowFile;
+        stats.slow++;
+        process.stdout.write(`🐢 ${text}
+`);
+      } catch (err) {
+        stats.failed++;
+        console.warn(`✗ slow ${text} — ${err.message}`);
+      }
+      await new Promise(r => setTimeout(r, 120));
+    }
   }
 
   // Backfill clip durations (ms) into the manifest so the app can run the

@@ -13,9 +13,14 @@ import {
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { I18nAngularService } from '../services/i18n.service';
+import { FlashcardService } from '../services/flashcard.service';
+import { SettingsService } from '../services/settings.service';
+import { LessonEngine } from '../maps/explore-plus/lesson-engine';
+import { LESSONS, lessonDeckGroups, levelOfLesson } from '../maps/explore-plus/lessons/lessons';
+import { isModePassed, tierProgress } from '../maps/tree/tree-modes';
 import { stripGlossNotes } from '../shared/gloss-text';
 import {
-  START_HERE, buildGrammarSections, type GrammarSection,
+  START_HERE, buildGrammarSections, recentGrammarIds, type GrammarSection,
 } from './grammar-index';
 
 @Component({
@@ -29,14 +34,20 @@ export class GrammarPage implements OnInit {
   private route = inject(ActivatedRoute);
   private i18n = inject(I18nAngularService);
   private cdr = inject(ChangeDetectorRef);
+  private flashcards = inject(FlashcardService);
+  private settings = inject(SettingsService);
 
   query = '';
   private readonly opened = new Set<string>();
 
-  readonly startHere: string[] = [...START_HERE];
+  /** Shortcut ids: the recently learned rules once lessons are passed, else the defaults. */
+  startHere: string[] = [...START_HERE];
+  /** Label of the shortcut row. */
+  startLabelKey = 'grammar.startHere';
   readonly sections: GrammarSection[] = buildGrammarSections();
 
   ngOnInit(): void {
+    void this.loadRecent();
     const point = this.route.snapshot.queryParamMap.get('point');
     if (point && this.hasPoint(point)) {
       this.opened.add(point);
@@ -53,6 +64,25 @@ export class GrammarPage implements OnInit {
  clean(text: string): string {
  return stripGlossNotes(text);
  }
+
+  /** Shows the rules of the lessons the learner has passed most recently. */
+  private async loadRecent(): Promise<void> {
+    const lang = this.settings.learningLanguage();
+    if (!LessonEngine.LANGS.includes(lang)) return;
+    const deckId = this.flashcards.registerTreeDeck(lang, lessonDeckGroups(), LessonEngine.DECK_PREFIX);
+    const progress = await this.flashcards.getDeckLevelProgressMap(deckId);
+    const completed = new Set<string>();
+    for (const lesson of LESSONS) {
+      const level = levelOfLesson(lesson.id);
+      const done = tierProgress(m => isModePassed(progress.get(`${m.mode}-${level}`)));
+      if (done.complete) completed.add(lesson.id);
+    }
+    const recent = recentGrammarIds(completed);
+    if (recent.length === 0) return;
+    this.startHere = recent;
+    this.startLabelKey = 'grammar.recent';
+    this.cdr.markForCheck();
+  }
 
   /** Sections that still have a match for the current search. */
   get visibleSections(): GrammarSection[] {

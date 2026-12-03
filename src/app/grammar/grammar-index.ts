@@ -37,6 +37,21 @@ export const START_HERE: readonly string[] = [
   'noun-gender',
 ];
 
+/**
+ * Grammar ids of the most recently learned lessons, newest first. `completed`
+ * holds the ids of passed lessons; only their points are considered, in
+ * curriculum order, and the last `limit` are returned. Empty when none passed.
+ */
+export function recentGrammarIds(completed: ReadonlySet<string>, limit = 4): string[] {
+  const order = new Map(LESSONS.map((l, i) => [l.id, i]));
+  return GRAMMAR_POINTS
+    .filter(p => completed.has(p.lessonId))
+    .sort((a, b) => (order.get(a.lessonId) ?? 0) - (order.get(b.lessonId) ?? 0))
+    .slice(-limit)
+    .map(p => p.id)
+    .reverse();
+}
+
 /** Group the grammar points by band, bands and points in curriculum order. */
 export function buildGrammarSections(): GrammarSection[] {
   const lessonsById = new Map(LESSONS.map(l => [l.id, l]));

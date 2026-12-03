@@ -39,8 +39,8 @@
 
     <!-- Beginner shortcuts: the four rules that explain the rest. -->
     @if (!searching) {
-      <nav class="gr-start" [attr.aria-label]="t('grammar.startHere')">
-        <p class="gr-start-label">{{ t('grammar.startHere') }}</p>
+      <nav class="gr-start" [attr.aria-label]="t(startLabelKey)">
+        <p class="gr-start-label">{{ t(startLabelKey) }}</p>
         <div class="gr-chips">
           @for (id of startHere; track id) {
             @if (hasPoint(id)) {

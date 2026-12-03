@@ -15,6 +15,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
 import { FlashcardService, FlashcardDeck, Flashcard } from '../../services/flashcard.service';
 import { SettingsService } from '../../services/settings.service';
+import { AddWordService } from '../../services/add-word.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { AudioService } from '../../services/audio.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
@@ -43,6 +44,7 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
   private navCtrl = inject(NavController);
   private flashcards = inject(FlashcardService);
   private settings = inject(SettingsService);
+  private addWordService = inject(AddWordService);
   private rules = inject(GameRulesService);
   /** Admin mode: shows the star-rules button. */
   get adminMode(): boolean { return this.settings.adminMode(); }
@@ -348,6 +350,18 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
     }
     this.mix.clear();
     this.cdr.detectChanges();
+  }
+
+  /** ADMIN: pick a star count, record it for the Mix node, then leave. */
+  adminComplete(): void {
+    void this.addWordService.promptAdminComplete(stars => { void this.adminFinish(stars); });
+  }
+
+  private async adminFinish(stars: 0 | 1 | 2 | 3): Promise<void> {
+    if (this.deck && this.level > 0) {
+      await this.flashcards.adminForceComplete(this.deck.id, 'journey-mix', this.level, stars);
+    }
+    this.leave();
   }
 
   finish(): void { this.leave(); }

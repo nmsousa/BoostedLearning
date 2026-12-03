@@ -26,6 +26,7 @@ import { NavController, ToastController, ViewWillEnter, ViewWillLeave } from '@i
 import { FlashcardService, Flashcard, FlashcardDeck } from '../../services/flashcard.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { SettingsService } from '../../services/settings.service';
+import { AddWordService } from '../../services/add-word.service';
 import { AudioService } from '../../services/audio.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
@@ -62,6 +63,7 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   private flashcards = inject(FlashcardService);
   private i18n = inject(I18nAngularService);
   private settings = inject(SettingsService);
+  private addWordService = inject(AddWordService);
   private audio = inject(AudioService);
   private toast = inject(ToastController);
   private cdr = inject(ChangeDetectorRef);
@@ -185,6 +187,17 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
     }
   }
 
+  /** Admin: compare the two slow versions of the current word. */
+  async compareSlow(mode: 'app' | 'api'): Promise<void> {
+    const c = this.card;
+    if (!c) return;
+    const res = await this.audio.playSlowCompare(c.fr, this.settings.learningLanguage(), mode);
+    if (!res.ok && res.reason) {
+      const t = await this.toast.create({ message: res.reason, duration: 2500, position: 'bottom' });
+      await t.present();
+    }
+  }
+
   prev(): void {
     if (this.transitioning || this.index === 0) return;
     // Back replays the card's audio too (same as Continue): landing on a card
@@ -211,6 +224,20 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
       this.cdr.detectChanges();
       if (play) this.playWord(true);   // auto-play: normal speed
     }, LearnPage.TRANSITION_MS);
+  }
+
+  get adminMode(): boolean { return this.settings.adminMode(); }
+
+  /** ADMIN: pick a star count, record it for the Learn node, then leave. */
+  adminComplete(): void {
+    void this.addWordService.promptAdminComplete(stars => { void this.adminFinish(stars); });
+  }
+
+  private async adminFinish(stars: 0 | 1 | 2 | 3): Promise<void> {
+    if (this.isJourneyNode && this.deck && this.levelNumber > 0) {
+      await this.flashcards.adminForceComplete(this.deck.id, 'journey-learn', this.levelNumber, stars);
+    }
+    this.leave();
   }
 
   /** Finish from the recap screen: mark the node passed and return to the map. */

@@ -141,7 +141,7 @@ export class AddWordService {
   }
 
   /** DEV-only: pick a star rating, then run the callback. */
-  private async promptAdminComplete(
+  async promptAdminComplete(
     cb: (stars: 0 | 1 | 2 | 3) => void,
     header = 'Admin · completar nível com…',
   ): Promise<void> {
