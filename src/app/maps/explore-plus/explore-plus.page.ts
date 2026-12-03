@@ -220,6 +220,21 @@ export class ExplorePlusPage implements OnInit, OnDestroy {
     if (chip.first >= 0) this.scrollToCard(chip.first, true);
   }
 
+  /** Admin: double-tap a level chip to complete every lesson in that level. */
+  onChipTap(chip: BandChip): void {
+    if (this.adminMode) {
+      this.handleAdminDoubleTap(`band:${chip.band.id}`, () => this.jumpToBand(chip), () => void this.adminCompleteBand(chip));
+      return;
+    }
+    this.jumpToBand(chip);
+  }
+
+  private async adminCompleteBand(chip: BandChip): Promise<void> {
+    await this.engine.adminCompleteBand(chip.band.cefr);
+    await this.load(false);
+    this.scrollToCard(this.engine.currentIndex(), true);
+  }
+
   /** A locked lesson in a band above the current one can be unlocked by a test. */
   testBandFor(c: LessonCard): LessonBand | null { return this.engine.testOfferFor(c.index); }
 

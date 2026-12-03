@@ -220,6 +220,8 @@
   text-overflow: ellipsis;
   text-align: center;
   &.is-hidden { visibility: hidden; }
+  // Soft warning (first Check on a one-word error): orange with an alert icon.
+  &.is-warn { color: #ff9f43; font-weight: 600; ion-icon { vertical-align: -3px; margin-right: 4px; } }
 }
 
 .phrase-bank { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }

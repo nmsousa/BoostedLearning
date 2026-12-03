@@ -439,13 +439,6 @@ ion-button.admin-ctl {
 }
 .admin-alert .alert-wrapper { border: 1px solid rgba(var(--admin-rgb), 0.55); }
 
-/* Admin: side-by-side slow-audio comparison (Learn, Builder). */
-.admin-compare { display: flex; gap: 6px; justify-content: center; margin: 6px 0; }
-.admin-compare button {
-  font: inherit; font-size: 0.75rem; padding: 4px 10px; cursor: pointer;
-  color: var(--admin); background: rgba(var(--admin-rgb), 0.14);
-  border: 1px solid rgba(var(--admin-rgb), 0.55); border-radius: 999px;
-}
 .admin-alert .alert-title { color: var(--admin); }
 /* Rules text is pre-formatted (one rule per line). */
 .rules-alert .alert-message { white-space: pre-line; text-align: left; font-size: 0.9rem; line-height: 1.45; }
@@ -476,20 +469,53 @@ ion-button.admin-ctl {
 /* Lesson sheets: drag handle sits lower, clear of the top edge. */
 ion-modal.lesson-sheet-modal::part(handle) { top: 14px; }
 
-/* Exit confirm: Cancel is the prominent choice, End stays a quiet text button. */
-.exit-confirm .alert-button-group {
-  gap: 8px;
+/* Exit confirm (shared by every exercise mode, incl. Write's study-end-confirm):
+   both buttons are centred and compact. Cancel is filled; End is outlined.
+   The alert wrapper takes focus when opened; hide its browser focus ring. */
+.exit-confirm, .study-end-confirm,
+.exit-confirm .alert-wrapper, .study-end-confirm .alert-wrapper {
+  outline: none !important;
 }
-.exit-confirm .alert-button-group .alert-button:first-child {
+.exit-confirm .alert-button-group,
+.study-end-confirm .alert-button-group {
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 16px 16px;
+}
+@media (min-width: 600px) {
+  .exit-confirm .alert-wrapper, .study-end-confirm .alert-wrapper { max-width: 280px; }
+}
+.exit-confirm .alert-button-group .alert-button,
+.study-end-confirm .alert-button-group .alert-button {
   flex: 0 0 auto;
-  width: auto;
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  height: 40px;
+  margin: 0;
+  padding: 0 24px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.exit-confirm .alert-button-group .alert-button .alert-button-inner,
+.study-end-confirm .alert-button-group .alert-button .alert-button-inner {
+  justify-content: center;
+}
+.exit-confirm .alert-button-group .alert-button:first-child,
+.study-end-confirm .alert-button-group .alert-button:first-child {
   font-weight: 800;
   background: var(--ion-color-primary, #3880ff);
   color: #fff;
-  border-radius: 12px;
-  margin: 4px 0 4px 6px;
+  border: 1.5px solid transparent;
 }
-.exit-confirm .alert-button-group .alert-button:last-child {
-  font-weight: 500;
-  opacity: 0.75;
+.exit-confirm .alert-button-group .alert-button:last-child,
+.study-end-confirm .alert-button-group .alert-button:last-child {
+  font-weight: 700;
+  background: transparent;
+  color: var(--ion-text-color, #fff);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  opacity: 1;
 }

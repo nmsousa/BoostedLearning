@@ -42,6 +42,10 @@ export class ExitConfirmService {
   /** After the confirm closes, back is swallowed until this, so trailing ticks
    *  of the same swipe don't immediately re-open it. */
   private suppressedUntil = 0;
+  /** Called when the confirm is dismissed without committing (Cancel). */
+  private onStay: (() => void) | null = null;
+  /** True once End / a second back has committed to leaving. */
+  private committed = false;
 
   /** True while the confirm is on screen (pages can suspend focus/keyboard). */
   get isOpen(): boolean { return this.open; }
@@ -52,14 +56,16 @@ export class ExitConfirmService {
    * @param hasProgress whether there is unsaved progress worth confirming.
    * @param onLeave     navigates away (the page's close()). Called immediately
    *                    when there's nothing to lose, or on the SECOND back.
+   * @param onStay      optional: runs when the confirm is cancelled (page stays).
    * @returns true when the press was handled (caller must NOT also navigate).
    */
-  async request(hasProgress: boolean, onLeave: () => void): Promise<boolean> {
+  async request(hasProgress: boolean, onLeave: () => void, onStay?: () => void): Promise<boolean> {
     // Confirm already up → "yes, leave": close it and run onLeave. Ignore the
     // trailing ticks of the swipe that just opened it (same gesture).
     if (this.open) {
       if (Date.now() < this.interactableAt) return true;
       this.suppressedUntil = Date.now() + 700;
+      this.committed = true;
       await this.dismiss();
       onLeave();
       return true;
@@ -69,14 +75,16 @@ export class ExitConfirmService {
     // Nothing to lose → leave straight away.
     if (!hasProgress) { onLeave(); return true; }
     // Otherwise present the confirm and claim the press.
-    await this.present(onLeave);
+    await this.present(onLeave, onStay);
     return true;
   }
 
   /** Present the confirm. Cancel stays; End leaves (runs onLeave). */
-  private async present(onLeave: () => void): Promise<void> {
+  private async present(onLeave: () => void, onStay?: () => void): Promise<void> {
     if (this.open) return;
     this.open = true;
+    this.committed = false;
+    this.onStay = onStay ?? null;
     this.interactableAt = Date.now() + 500;
 
     const alert = await this.alertController.create({
@@ -89,7 +97,7 @@ export class ExitConfirmService {
         {
           text: this.i18n.t('mode.end'),
           role: 'confirm',
-          handler: () => { this.cleanup(); onLeave(); },
+          handler: () => { this.committed = true; this.cleanup(); onLeave(); },
         },
       ],
     });
@@ -98,6 +106,9 @@ export class ExitConfirmService {
       this.suppressedUntil = Date.now() + 700;
       this.open = false;
       this.alert = null;
+      const stay = this.onStay;
+      this.onStay = null;
+      if (!this.committed) stay?.();
     });
     await alert.present();
   }
@@ -119,5 +130,7 @@ export class ExitConfirmService {
     this.cleanup();
     this.interactableAt = 0;
     this.suppressedUntil = 0;
+    this.onStay = null;
+    this.committed = false;
   }
 }

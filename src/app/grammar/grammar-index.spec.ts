@@ -26,11 +26,13 @@ describe('Grammar hub index', () => {
 
 
 
-  it('groups points by band, in curriculum order', () => {
+  it('shows one section per CEFR level, in curriculum order', () => {
 
-    const order = ['pre-a1', 'a1', 'a2', 'b1', 'b2'];
+    const order = ['A1', 'A2', 'B1', 'B2'];
 
     const bands = sections.map(s => s.id);
+
+    expect(bands).toEqual(order);
 
     expect(bands).toEqual([...bands].sort((a, b) => order.indexOf(a) - order.indexOf(b)));
 
@@ -56,11 +58,13 @@ describe('Grammar hub index', () => {
 
         const level = levelOfLesson(point.lessonId);
 
-        const numberInBand = ((level - 1) % BAND_SLOTS) + 1;
+        const firstSlot = (level - 1) - ((level - 1) % BAND_SLOTS);
+
+        const numberInLevel = level - (s.cefr === 'A1' ? 0 : firstSlot);
 
         const lesson = LESSONS.find(l => l.id === point.lessonId)!;
 
-        expect(card.lessonLabel).toContain(`Lesson ${numberInBand}`);
+        expect(card.lessonLabel).toContain(`Lesson ${numberInLevel}`);
 
         expect(card.lessonLabel).toContain(lesson.title);
 

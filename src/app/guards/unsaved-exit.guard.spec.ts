@@ -5,7 +5,6 @@ import { ExitConfirmService } from '../services/exit-confirm.service';
 
 class MockStudyPage {
   hasNothingToLose = false;
-  endStudyAlertOpen = false;
   leaving = false;
   endStudy = vi.fn();
 }
@@ -36,7 +35,7 @@ describe('UnsavedExitGuard', () => {
   });
 
   it('should block navigation when the confirm is already open', () => {
-    page.endStudyAlertOpen = true;
+    (guard as unknown as { exitConfirm: { isOpen: boolean } }).exitConfirm.isOpen = true;
     const result = guard.canDeactivate(page as any);
     expect(result).toBe(false);
     expect(page.endStudy).not.toHaveBeenCalled();

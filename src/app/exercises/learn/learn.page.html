@@ -40,10 +40,6 @@
           <app-audio-play-icon tone="inherit" [active]="!!playKind()" [playToken]="playSeq()"></app-audio-play-icon>
         </button>
       </span>
-      <span class="admin-compare" *ngIf="adminMode">
-        <button type="button" (click)="compareSlow('app')">Slow · app</button>
-        <button type="button" (click)="compareSlow('api')">Slow · Google</button>
-      </span>
 
       <p class="learn-en">{{ card.en }}</p>
       <app-gender-badge *ngIf="card.gender" class="learn-gender" [gender]="card.gender"></app-gender-badge>

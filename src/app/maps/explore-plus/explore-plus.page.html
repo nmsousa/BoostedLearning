@@ -78,7 +78,8 @@
     <h3 class="xp-section">{{ 'xp.bands' | translate }}</h3>
     <div class="xp-chips">
       <button type="button" class="xp-chip" *ngFor="let ch of chips; trackBy: trackChip"
-        [class.active]="focusedCard?.band?.cefr === ch.band.cefr" [style.--hue]="ch.band.hue" (click)="jumpToBand(ch)">
+        [class.active]="focusedCard?.band?.cefr === ch.band.cefr" [style.--hue]="ch.band.hue" (click)="onChipTap(ch)">
+        <ion-icon *ngIf="ch.total > 0 && ch.done === ch.total" class="xp-chip-done" name="checkmark-circle" aria-hidden="true"></ion-icon>
         <span class="xp-chip-cefr">{{ ch.band.cefr }}</span>
         <span class="xp-chip-name">{{ ch.band.nameKey | translate }}</span>
         <span class="xp-chip-count">{{ ch.done }}/{{ ch.total }}</span>

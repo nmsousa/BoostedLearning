@@ -187,17 +187,6 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
     }
   }
 
-  /** Admin: compare the two slow versions of the current word. */
-  async compareSlow(mode: 'app' | 'api'): Promise<void> {
-    const c = this.card;
-    if (!c) return;
-    const res = await this.audio.playSlowCompare(c.fr, this.settings.learningLanguage(), mode);
-    if (!res.ok && res.reason) {
-      const t = await this.toast.create({ message: res.reason, duration: 2500, position: 'bottom' });
-      await t.present();
-    }
-  }
-
   prev(): void {
     if (this.transitioning || this.index === 0) return;
     // Back replays the card's audio too (same as Continue): landing on a card

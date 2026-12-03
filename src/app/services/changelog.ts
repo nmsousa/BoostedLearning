@@ -27,6 +27,19 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.7.3',
+    date: '2026-12-03T18:57:17Z',
+    notes: [
+      'Learn and Builder: one audio button. Words slow down automatically after a few listens.',
+      'Audio: every word uses the standard recording; the separate slow recordings are gone.',
+      'Translation: "excuse-moi" and "excusez-moi" are accepted for "sorry" and show when tapping a word.',
+      'Explore+: the level check appears only when every lesson in that level is done.',
+      'Explore+: level colours are back on cards, chips and the listen button.',
+      'Write: the End Study dialog matches the other exit dialogs.',
+      'Builder: a gap shows where a dragged word will land; one missing word gets a warning before it counts as wrong.',
+    ],
+  },
+  {
     version: '1.7.2',
     date: '2026-12-03T16:51:56Z',
     notes: [

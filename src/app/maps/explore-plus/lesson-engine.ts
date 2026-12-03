@@ -260,6 +260,14 @@ grammarExamples: lesson.grammarExamples,
     for (const m of TREE_MODES) await this.passMode(this.levelAt(index), m.mode);
   }
 
+  /** Admin: complete every lesson in one CEFR level (e.g. all of A2). */
+  async adminCompleteBand(cefr: string): Promise<void> {
+    if (!this.adminMode || !this.deckId) return;
+    for (let i = 0; i < LESSONS.length; i++) {
+      if (bandOf(LESSONS[i].band).cefr === cefr) await this.adminCompleteLesson(i);
+    }
+  }
+
   /** Admin: wipe all Explore+ progress and the placement start. */
   async adminResetProgress(): Promise<void> {
     if (!this.adminMode || !this.deckId) return;

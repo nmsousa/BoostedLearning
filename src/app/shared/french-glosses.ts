@@ -277,6 +277,7 @@ const RAW: ReadonlyArray<readonly [string, string]> = [
   ['protège', 'protects'], ['privée', 'private (f.)'],
   ['soirées', 'evenings'], ['scroller', 'to scroll'],
   ['excuser', 'to excuse'], ['absence', 'absence (f.)'],
+  ['excusez-moi', 'sorry'], ['excuse-moi', 'sorry'],
   ['facture', 'invoice (f.)'], ['confirme', 'confirm'],
   ['date', 'date (f.)'], ['meilleurs', 'best'],
   ['relancer', 'to follow up'], ['julie', '(a name)'],

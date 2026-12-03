@@ -104,7 +104,10 @@ export const LESSONS_PRE_A1: Lesson[] = [
       ['tu es', 'you are (informal)', 'Present tense of être.', '👤'],
       ['vous êtes', 'you are (polite)', 'Present tense of être.', '👥'],
       ['je ne comprends pas', 'I don’t understand', 'A useful complete expression.', '🤔'],
-      ['pardon', 'sorry / pardon?', '', '🙇'],
+      ['pardon', 'sorry / pardon?', '', '🙇', [
+        { fr: 'excusez-moi', note: 'Also correct for “sorry” when you apologise or interrupt politely.', register: 'formal' },
+        { fr: 'excuse-moi', note: 'Also correct for “sorry” when you apologise or interrupt; informal.', register: 'informal' },
+      ]],
       ['répétez', 'repeat (polite command)', 'Often used with s’il vous plaît.', '🔁'],
       ['excusez-moi', 'excuse me', 'Polite expression.', '✋'],
       ['comment ça s’écrit', 'how do you spell it?', 'Literally “how is it written?”.', '✏️'],

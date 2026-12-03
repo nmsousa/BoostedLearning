@@ -17,7 +17,7 @@
 import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy, ViewChild, ElementRef } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ActionSheetController, NavController, ToastController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
+import { ActionSheetController, NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
 import { firstValueFrom } from 'rxjs';
 import { I18nAngularService } from '../../services/i18n.service';
 import { AudioService } from '../../services/audio.service';
@@ -76,7 +76,6 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
   private addWordService = inject(AddWordService);
   private flashcards = inject(FlashcardService);
   private actionSheet = inject(ActionSheetController);
-  private toast = inject(ToastController);
   private cdr = inject(ChangeDetectorRef);
 
   ngOnDestroy(): void { this.exitSession(); }
@@ -243,8 +242,10 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
  wrongWord = false;
  /** Per-slot feedback: 'order' = orange (swap), 'word' = yellow (replace). */
  slotError: Array<'order' | 'word' | 'fail' | null> = [];
- /** Words still missing from the phrase (shown as yellow ghost slots). */
- missingCount = 0;
+ /** Index of the slot where one word is missing (yellow "?" ghost), or null. */
+ missingAt: number | null = null;
+ /** First Check on a one-word error: shown as a warning; the next Check = Continue (wrong). */
+ warning = false;
   /** Short-lived: drives the shake animation (re-armed on each wrong attempt)
    *  without clearing the persistent `wrongOrder` red state. */
   shaking = false;
@@ -498,16 +499,6 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     if (this.stage.kind === 'phrase') this.playWord(this.stage.phrase.target);
   }
 
-  /** Admin: compare the two slow versions of the current learning-language sentence. */
-  async compareSlow(mode: 'app' | 'api'): Promise<void> {
-    if (this.stage.kind !== 'phrase') return;
-    const res = await this.audio.playSlowCompare(this.stage.phrase.target, this.settings.learningLanguage(), mode);
-    if (!res.ok && res.reason) {
-      const t = await this.toast.create({ message: res.reason, duration: 2500, position: 'bottom' });
-      await t.present();
-    }
-  }
-
   // ── Phrase building (tap words in order) ────────────────────────────────────
   openPhrase(phrase: BuilderPhrase): void {
     if (!this.isPhraseUnlocked(phrase)) return;
@@ -580,17 +571,23 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
       return;
     }
 
-    this.journeyRun?.markWrong();
     // A miss keeps the user's own arrangement on screen (red) so they can compare
     // it with the correct phrase revealed below.
     const fail = (): void => {
       this.slotError = chosen.map(() => 'fail');
-      this.missingCount = 0;
+      this.missingAt = null;
+      this.warning = false;
       this.wrongOrder = false;
       this.wrongWord = false;
       this.stage = { ...stage, done: true, revealed: true };
       this.cdr.detectChanges();
     };
+    // Second press on a warned attempt ("Continue"): it is now a full miss.
+    if (this.warning) {
+      fail();
+      return;
+    }
+    this.journeyRun?.markWrong();
     if (this.journeyRun?.isReview) {
       // Re-asked exercise: one attempt only, so reveal the answer and move on.
       fail();
@@ -603,7 +600,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     // - one extra word                           -> yellow block on the extra word
     const sameWords = this.sameMultiset(target, chosen);
     const marks: Array<'order' | 'word' | null> = chosen.map(() => null);
-    let missing = 0;
+    let missing: number | null = null;
     let order = false;
     let extra = false;
     if (sameWords) {
@@ -614,8 +611,13 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
         order = true;
       }
     } else if (chosen.length === target.length - 1) {
-      missing = target.some((_, k) =>
-        this.sameSequence(target.filter((_, j) => j !== k), chosen)) ? 1 : 0;
+      for (let k = 0; k < target.length; k++) {
+        if (this.sameSequence(target.filter((_, j) => j !== k), chosen)) {
+          // The ghost goes where the missing word belongs (after the chosen words before it).
+          missing = k;
+          break;
+        }
+      }
     } else if (chosen.length === target.length + 1) {
       for (let k = 0; k < chosen.length; k++) {
         if (this.sameSequence(chosen.filter((_, j) => j !== k), target)) {
@@ -625,13 +627,14 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
         }
       }
     }
-    if (!order && !missing && !extra) {
+    if (!order && missing === null && !extra) {
       fail();
       return;
     }
+    this.warning = true;
     this.wrongOrder = order;
-    this.wrongWord = !order;
-    this.missingCount = missing;
+    this.wrongWord = !order && missing === null;
+    this.missingAt = missing;
     this.slotError = marks;
     this.shaking = true;
     if (this.wrongTimer) clearTimeout(this.wrongTimer);
@@ -820,6 +823,23 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     this.cdr.detectChanges();
   }
 
+  /** True when a drop gap should open before slot `i` (chip reorder or bank word). */
+  gapBefore(i: number): boolean {
+    if (this.dropIndex === null) return false;
+    if (this.dragSource === 'bank') return this.dropIndex === i;
+    if (this.dragSource === 'slot' && this.dragIndex !== null) return this.dropIndex === i && i !== this.dragIndex && i !== this.dragIndex + 1;
+    return false;
+  }
+
+  /** True when the gap is at the end of the row (after the last chip). */
+  gapAtEnd(): boolean {
+    if (this.dropIndex === null || this.stage.kind !== 'phrase') return false;
+    const end = this.stage.chosen.length;
+    if (this.dropIndex !== end) return false;
+    if (this.dragSource === 'bank') return true;
+    return this.dragSource === 'slot' && this.dragIndex !== end - 1;
+  }
+
   /**
    * The gap the pointer is over in the slots row, ignoring the chip being
    * dragged. Returns 0..n (an index into the remaining chips), or null when
@@ -848,7 +868,8 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     if (this.wrongTimer) { clearTimeout(this.wrongTimer); this.wrongTimer = null; }
  this.wrongWord = false;
  this.slotError = [];
- this.missingCount = 0;
+ this.missingAt = null;
+    this.warning = false;
     this.wrongOrder = false;
     this.shaking = false;
   }

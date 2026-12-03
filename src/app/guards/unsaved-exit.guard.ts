@@ -10,7 +10,6 @@ interface GuardablePage {
   // Write (StudyPage) contract.
   endStudy?: () => void;
   hasNothingToLose?: boolean;
-  endStudyAlertOpen?: boolean;
   // Shared contract (all modes): committed to leaving.
   leaving?: boolean;
   // Non-Write contract: mid-session progress worth confirming.
@@ -43,7 +42,7 @@ export class UnsavedExitGuard implements CanDeactivate<StudyPage> {
       }
 
       // Prevent multiple confirmations by checking an open flag.
-      if (study['endStudyAlertOpen']) {
+      if (this.exitConfirm.isOpen) {
         return false;
       }
 

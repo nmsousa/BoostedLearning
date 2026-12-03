@@ -5,7 +5,6 @@
  * @module app/grammar
  */
 import { BANDS } from '../maps/explore-plus/lessons/lesson-types';
-import type { LessonBand } from '../maps/explore-plus/lessons/lesson-types';
 import { GRAMMAR_POINTS } from '../maps/explore-plus/lessons/grammar';
 import { LESSONS, levelOfLesson } from '../maps/explore-plus/lessons/lessons';
 import { BAND_SLOTS } from '../maps/explore-plus/lessons/lessons';
@@ -22,7 +21,8 @@ export interface GrammarCard {
 }
 
 export interface GrammarSection {
-  id: LessonBand;
+  /** The CEFR level, used as the section id ("A1"). */
+  id: string;
   cefr: string;
   nameKey: string;
   hue: number;
@@ -52,33 +52,40 @@ export function recentGrammarIds(completed: ReadonlySet<string>, limit = 4): str
     .reverse();
 }
 
-/** Group the grammar points by band, bands and points in curriculum order. */
+/**
+ * Group the grammar points by CEFR level (Pre-A1 is shown inside A1), levels
+ * and points in curriculum order. Lesson numbers run continuously across the
+ * level's bands, so A1 reads Lesson 1–80 rather than restarting at Lesson 1.
+ */
 export function buildGrammarSections(): GrammarSection[] {
   const lessonsById = new Map(LESSONS.map(l => [l.id, l]));
-  return BANDS.map(band => {
+  const cefrLevels = [...new Set(BANDS.map(b => b.cefr))];
+  return cefrLevels.map(cefr => {
+    const bands = BANDS.filter(b => b.cefr === cefr);
+    const firstSlot = BANDS.findIndex(b => b.cefr === cefr) * BAND_SLOTS;
     const points: GrammarCard[] = GRAMMAR_POINTS
-      .filter(p => p.band === band.id)
+      .filter(p => bands.some(b => b.id === p.band))
       .map(p => {
         const lesson = lessonsById.get(p.lessonId);
         const level = levelOfLesson(p.lessonId);
-        const numberInBand = level > 0 ? ((level - 1) % BAND_SLOTS) + 1 : 0;
+        const numberInLevel = level > 0 ? level - firstSlot : 0;
         const card: GrammarCard = {
           id: p.id,
           title: p.title,
           explanation: p.explanation,
           examples: p.examples,
-          lessonLabel: numberInBand > 0
-            ? `${band.cefr} · Lesson ${numberInBand} — ${lesson?.title ?? ''}`.trim()
-            : band.cefr,
+          lessonLabel: numberInLevel > 0
+            ? `${cefr} · Lesson ${numberInLevel} — ${lesson?.title ?? ''}`.trim()
+            : cefr,
           haystack: [p.title, p.explanation, ...p.examples].join(' ').toLowerCase(),
         };
         return card;
       });
     return {
-      id: band.id,
-      cefr: band.cefr,
-      nameKey: band.nameKey,
-      hue: band.hue,
+      id: cefr,
+      cefr,
+      nameKey: bands[0].nameKey,
+      hue: bands[0].hue,
       points,
     };
   }).filter(s => s.points.length > 0);
