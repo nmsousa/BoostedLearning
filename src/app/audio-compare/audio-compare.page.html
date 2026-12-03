@@ -1,0 +1,63 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Audio lab</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="ac-body">
+    <section class="ac-panel">
+      <p class="ac-status">{{ status }}</p>
+      <button type="button" class="ac-download" (click)="downloadModel()" [disabled]="loadingModel">
+        Download Supertonic-3 model (~360 MB)
+      </button>
+      <label class="ac-field">
+        <span>…or pick a local model folder</span>
+        <input type="file" webkitdirectory multiple (change)="onModelPicked($event)" [disabled]="loadingModel" />
+      </label>
+      <div class="ac-controls">
+        <label class="ac-field">
+          <span>Voice</span>
+          <select [value]="voiceName" (change)="selectVoice($any($event.target).value)" [disabled]="!voiceNames.length">
+            @for (v of voiceNames; track v) {
+              <option [value]="v">{{ v }}</option>
+            }
+          </select>
+        </label>
+        <label class="ac-field">
+          <span>Speed</span>
+          <select [value]="speed" (change)="onSpeedChange($any($event.target).value)">
+            @for (s of speeds; track s) {
+              <option [value]="s">{{ s }}</option>
+            }
+          </select>
+        </label>
+      </div>
+    </section>
+
+    @for (group of groups; track group.band.id) {
+      <h2 class="ac-band">{{ group.band.id }}</h2>
+      @for (lg of group.lessons; track lg.lesson.id) {
+        <h3 class="ac-lesson">{{ lg.lesson.title }}</h3>
+        @for (row of lg.rows; track row.key) {
+          <div class="ac-row">
+            <div class="ac-text">
+              <strong>{{ row.text }}</strong>
+              <span>{{ row.en }}</span>
+              @if (!row.recordedUrl) {
+                <em>no recording</em>
+              }
+            </div>
+            <button type="button" [disabled]="!row.recordedUrl" (click)="playRecorded(row)">Recorded</button>
+            <button type="button" [disabled]="!tts || busyKey !== null" (click)="playSupertonic(row)">
+              {{ busyKey === row.key ? '…' : 'Supertonic' }}
+            </button>
+          </div>
+        }
+      }
+    }
+  </div>
+</ion-content>

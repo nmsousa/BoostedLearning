@@ -566,7 +566,9 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
       this.stage = { ...stage, done: true };
       this.completed.add(stage.phrase.id);
       this.saveProgress();
-      void this.audio.playWord(stage.phrase.target, undefined, this.langCode);
+      // Reverse phrases already played the learning-language target on appear;
+      // replaying it on a correct answer is the duplicate we must avoid.
+      if (!stage.phrase.reverse) void this.audio.playWord(stage.phrase.target, undefined, this.langCode);
       this.cdr.detectChanges();
       return;
     }

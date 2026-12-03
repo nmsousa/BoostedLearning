@@ -27,6 +27,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.7.6',
+    date: '2026-12-03T21:31:31Z',
+    notes: [
+      'Audio lab (experimental, from the home page): compare the recorded French clips with Supertonic-3 generated speech. The model downloads once (~360 MB) or can be picked from a folder.',
+      'Settings: tap the Version row to open What\'s New. The separate entry has been removed.',
+      'Builder: a correct answer no longer replays the sentence you already heard when it appeared.',
+      'The app is locked to portrait. This takes effect in the next Android app update.',
+    ],
+  },
+  {
     version: '1.7.5',
     date: '2026-12-03T19:50:08Z',
     notes: [

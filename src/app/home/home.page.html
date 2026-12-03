@@ -88,6 +88,13 @@
           <span class="mode-desc">{{ 'home.mode.grammar.desc' | translate }}</span>
         </button>
 
+        <!-- Experimental audio lab (Supertonic-3 vs recorded clips). -->
+        <button type="button" class="mode-card audiolab" (click)="navigateToAudioLab()">
+          <ion-icon name="volume-high-outline"></ion-icon>
+          <span class="mode-name">Audio lab</span>
+          <span class="mode-desc">Recorded vs on-device TTS</span>
+        </button>
+
         <!-- Learn sits right before Mix: both are ways into a session. -->
         <button type="button" class="mode-card learn" (click)="startMode('learn')">
           <ion-icon name="school-outline"></ion-icon>

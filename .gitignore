@@ -89,3 +89,6 @@ src/build-info.ts
 
 # Git worktrees used for parallel branches
 /.worktrees/
+
+# Local TTS model weights (not committed)
+local-models/

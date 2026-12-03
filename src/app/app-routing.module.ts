@@ -45,6 +45,11 @@ const routes: Routes = [
     loadChildren: () => import('./grammar/grammar.module').then( m => m.GrammarPageModule)
   },
   {
+    // Experimental: compares recorded audio with on-device Supertonic-3 audio.
+    path: 'audio-lab',
+    loadChildren: () => import('./audio-compare/audio-compare.module').then( m => m.AudioComparePageModule)
+  },
+  {
     // Dev/testing "how it works" page (reached from Settings → Admin).
     path: 'admin',
     loadChildren: () => import('./admin/admin.module').then( m => m.AdminPageModule)

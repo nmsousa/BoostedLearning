@@ -310,6 +310,10 @@ export class HomePage implements OnInit {
     void this.router.navigate(['/grammar']);
   }
 
+  navigateToAudioLab(): void {
+    void this.router.navigate(['/audio-lab']);
+  }
+
   /** Open the "report a problem" feedback form from the home page. */
   reportProblem(): void {
     void this.addWordService.reportProblem({
