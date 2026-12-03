@@ -35,10 +35,10 @@ export const CHANGELOG: ChangelogEntry[] = [
       'Builder and Builder+: the language flag was removed, and the tap-or-drag hint now stays visible until the phrase is finished.',
       'Blanks: the blank keeps one fixed width and its underline now lines up with the dashed translation underline.',
       'Explore+: the admin reset now says it resets Explore+ progress, not Tree progress.',
-      'Learner text no longer shows authoring notes such as "(tu)", and phrases like "in the" are underlined as one block.',
+      'Learner text no longer shows parenthetical authoring notes like (tu), and phrases such as in the are underlined as one block.',
       'Write hints now reveal all but the last letter before showing the full answer.',
       'The Android status bar now matches the app colour, with no empty gap above the header.',
-      'French "gare" is translated as "train station".',
+      'French gare is translated as train station.',
     ],
   },
   {
