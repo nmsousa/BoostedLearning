@@ -25,23 +25,6 @@
       <ion-button *ngIf="adminMode" class="admin-ctl" (click)="showRules()" [attr.aria-label]="'admin.rulesTitle' | translate">
         <ion-icon slot="icon-only" name="shield-checkmark-outline"></ion-icon>
       </ion-button>
-      <button type="button" class="lang-trigger" id="builder-lang-trigger"
-        aria-label="Change learning language">
-        <img class="flag" [src]="currentLanguage.flagUrl" [alt]="currentLanguage.name" />
-        <ion-icon name="chevron-down" class="lang-caret"></ion-icon>
-      </button>
-      <ion-popover trigger="builder-lang-trigger" [dismissOnSelect]="true" side="bottom" alignment="end">
-        <ng-template>
-          <ion-list class="lang-list">
-            <ion-item *ngFor="let lang of availableLanguages" button detail="false" lines="none"
-              [class.active]="lang.code === learningLanguage" (click)="selectLanguage(lang.code)">
-              <img class="flag" slot="start" [src]="lang.flagUrl" [alt]="lang.name" />
-              <ion-label>{{ lang.name }}</ion-label>
-              <ion-icon *ngIf="lang.code === learningLanguage" name="checkmark" slot="end" color="primary"></ion-icon>
-            </ion-item>
-          </ion-list>
-        </ng-template>
-      </ion-popover>
       <ion-button (click)="openMenu()" [attr.aria-label]="'practice.menu' | translate">
         <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
       </ion-button>
@@ -121,10 +104,12 @@
     <!-- Chosen words. Tap one to remove it (back to the bank), or DRAG one onto
          another to reorder. When the phrase is full but out of order the slots
          stay red (with the hint) until you edit; `shaking` replays the shake. -->
-    <div class="phrase-slots" [class.wrong]="wrongOrder" [class.shaking]="shaking" #slotsRow>
+    <div class="phrase-slots" [class.shaking]="shaking" #slotsRow>
       <button type="button" class="slot" *ngFor="let w of stage.chosen; let i = index"
         [disabled]="stage.done"
         [class.dragging]="dragIndex === i"
+        [class.order-error]="slotError[i] === 'order'"
+        [class.word-error]="slotError[i] === 'word'"
         [class.drop-target]="dropIndex === i && dragIndex !== i"
         [style.transform]="dragIndex === i ? dragTransform : null"
         (pointerdown)="onPointerDown(i, $event)"
@@ -133,17 +118,23 @@
            placed (an empty row). As soon as any word is in the row we hide it,
            so it never looks like "one more word is still required" (which was
            confusing even right after placing the last word). -->
-      <span class="slot empty" *ngIf="!stage.done && stage.chosen.length === 0"></span>
+      <span class="slot empty" *ngIf="!stage.done && stage.chosen.length === 0"
+        [class.drop-target]="dropIndex === 0"></span>
+      <!-- A missing word has no block of its own: show a yellow ghost slot. -->
+      <span class="slot missing" *ngIf="!stage.done && missingCount > 0" aria-hidden="true">?</span>
     </div>
     <!-- Always in the layout (just invisible when empty) so showing/hiding the
          hint doesn't change the block height and shift the dashed line. -->
-    <span class="phrase-hint" [class.is-hidden]="stage.done || !stage.chosen.length">
-      {{ (wrongOrder ? 'builder.wrongOrder' : 'builder.tapToRemove') | translate }}
+    <span class="phrase-hint" [class.is-hidden]="stage.done">
+      {{ (wrongOrder ? 'builder.wrongOrder' : (wrongWord ? 'builder.wrongWords' : 'builder.tapToRemove')) | translate }}
     </span>
 
     <div class="phrase-bank" *ngIf="!stage.done">
       <button type="button" class="bank-word" *ngFor="let w of bank; let i = index"
-        [class.used]="isUsed(i)" [disabled]="isUsed(i)" (click)="pick(w)">{{ w }}</button>
+        [class.used]="isUsed(i)" [disabled]="isUsed(i)"
+        [class.dragging]="dragSource === 'bank' && bankDragIndex === i"
+        [style.transform]="dragSource === 'bank' && bankDragIndex === i ? bankDragTransform : null"
+        (pointerdown)="onBankPointerDown(i, $event)" (click)="pick(w)">{{ w }}</button>
     </div>
 
     <div class="phrase-result" *ngIf="stage.done">

@@ -13,8 +13,7 @@
   --background: #1a1346;
   --border-width: 0;
   --min-height: 52px;
-  padding-top: env(safe-area-inset-top);
-  --color: var(--gr-text);
+   --color: var(--gr-text);
 }
 .gr-header ion-title { font-size: 1rem; font-weight: 750; letter-spacing: 0.01em; }
 .gr-back { --color: var(--gr-text); }

@@ -104,21 +104,27 @@ export class AppComponent {
       // Defer a tick so the CSS variables for the new theme are in place.
       setTimeout(() => {
         const styles = getComputedStyle(document.documentElement);
-        // Match the APP BACKGROUND (the content area that fills most screens),
-        // so the status bar blends with the page rather than standing out as a
-        // slightly different toolbar shade.
+        // The status bar sits directly above the header, so it must use the
+        // TOOLBAR colour (the page gradient starts there too); using the content
+        // background left a visibly darker strip on Xiaomi/MIUI devices.
         const bar =
-          styles.getPropertyValue('--ion-background-color').trim() ||
-          styles.getPropertyValue('--ion-toolbar-background').trim() ||
-          (isDark ? '#0e1113' : '#ffffff');
+        styles.getPropertyValue('--ion-toolbar-background').trim() ||
+        styles.getPropertyValue('--ion-background-color').trim() ||
+        (isDark ? '#16191c' : '#ffffff');
 
-        void StatusBar.setOverlaysWebView({ overlay: false });
-        void StatusBar.setBackgroundColor({ color: bar });
+        void (async () => {
+        await StatusBar.setOverlaysWebView({ overlay: false });
+        // With the status bar OUT of overlay mode the web view already starts
+        // below it. Ionic still adds the device top inset to the first
+        // toolbar, which produced a tall empty band under the status bar.
+        document.documentElement.style.setProperty('--ion-safe-area-top', '0px');
+        await StatusBar.setBackgroundColor({ color: bar });
         // NOTE: the plugin's Style names are counter-intuitive:
-        //   Style.Dark  = LIGHT text (for a dark background)
-        //   Style.Light = DARK text  (for a light background)
+        // Style.Dark = LIGHT text (for a dark background)
+        // Style.Light = DARK text (for a light background)
         // So a dark theme needs Style.Dark to get readable light text.
-        void StatusBar.setStyle({ style: isDark ? Style.Dark : Style.Light });
+        await StatusBar.setStyle({ style: isDark ? Style.Dark : Style.Light });
+        })();
       });
     });
   }

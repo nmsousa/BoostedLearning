@@ -24,6 +24,7 @@ import { I18nAngularService } from '../../services/i18n.service';
 import { AddWordService } from '../../services/add-word.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
+import { stripGlossNotes } from '../../shared/gloss-text';
 import { GameRulesService } from '../../services/game-rules.service';
 import { accuracyRulesText, tooManyMistakes } from '../../shared/star-rules';
 import { lessonPhrases } from '../../maps/explore-plus/lessons/lessons';
@@ -248,7 +249,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
         before: '',
         after: '',
         full: answer,
-        gloss: card.translations[0] ?? answer,
+        gloss: stripGlossNotes(card.translations[0] ?? answer),
         answer,
         options: labels.map(label => ({
           label,
@@ -326,7 +327,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
       before,
       after,
       full: p.target,
-      gloss: p.en,
+      gloss: stripGlossNotes(p.en),
       answer,
       options: labels.map(label => ({
         label,
@@ -365,6 +366,14 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
 
   get current(): BlankQuestion | null {
     return this.questions[this.currentIndex] ?? null;
+  }
+
+  /** Reserved width (ch) for the blank: the longest option, so filling the
+   * blank never changes the sentence width or the number of lines. */
+  get blankWidthCh(): number {
+   const labels = (this.current?.options ?? []).map(o => o.label);
+   const longest = labels.reduce((n, l) => Math.max(n, l.length), 0);
+   return Math.max(longest, this.chosenLabel.length) + 2;
   }
 
   get progress(): number {

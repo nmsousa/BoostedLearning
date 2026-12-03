@@ -366,7 +366,7 @@ export class Glossary {
    * Words nothing claims fall back to the reverse dictionary.
    */
   alignNative(text: string, frTokens: readonly string[] = []): GlossSegment[] {
-    const words = splitSentence(text);
+       const words = splitSentence(text);
     // "(tu)" / "(vous)" notes in a prompt are not words to translate.
     const norm = words.map(w => (/^\(.*\)$/.test(w.token) ? '' : normEn(w.token)));
     const n = words.length;
@@ -454,6 +454,31 @@ export class Glossary {
         done = true;
       }
       if (!done) { out.push({ text: words[i].text, lines: [] }); i++; }
+    }
+    // A leftover FUNCTION word ("in" in "in the morning") has no French of
+    // its own. Join it to the neighbouring block instead of leaving it plain:
+    // the learner sees one continuous underline for "in the", which is also
+    // how the French ("le matin") expresses it.
+    const FUNCTION_WORDS = new Set(['in', 'on', 'at', 'of', 'to', 'for', 'with', 'from', 'by',
+      'and', 'or', 'but', 'the', 'a', 'an', 'some', 'any', 'my', 'your', 'his', 'her', 'its',
+      'our', 'their', 'this', 'that', 'these', 'those', 'not']);
+    const bare = (t: string): string => t.toLowerCase().replace(/[^a-z']/g, '');
+    for (let i = 0; i < out.length; i++) {
+      const seg = out[i];
+      if (seg.lines.length || !FUNCTION_WORDS.has(bare(seg.text))) continue;
+      const next = out[i + 1];
+      if (next?.lines.length) {
+        out[i + 1] = { text: seg.text + ' ' + next.text, lines: next.lines };
+        out.splice(i, 1);
+        i--;
+        continue;
+      }
+      const prev = out[i - 1];
+      if (prev?.lines.length) {
+        out[i - 1] = { text: prev.text + ' ' + seg.text, lines: prev.lines };
+        out.splice(i, 1);
+        i--;
+      }
     }
     return out;
   }

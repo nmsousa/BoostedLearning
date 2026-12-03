@@ -31,6 +31,10 @@ describe('splitSentences', () => {
     expect(splitSentences('   ')).toEqual([]);
   });
 
+ it('splits a semicolon-joined list into separate lines', () => {
+ expect(splitSentences('parce que…; c’est génial')).toEqual(['parce que…', 'c’est génial']);
+ });
+
   it('splits questions and exclamations too', () => {
     expect(splitSentences('Are you ready? Yes! Let us go.')).toEqual([
       'Are you ready?',

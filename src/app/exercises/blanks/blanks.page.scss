@@ -31,7 +31,7 @@
   justify-content: center;
   gap: 6px 8px;
   padding: 0 12px;
-  margin: 0 0 10px;
+  margin: 0 0 14px;
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.4;
@@ -40,22 +40,23 @@
 
   // A single underline for the missing word (no literal underscores).
   .blank {
-    display: inline-block;
-    min-width: 72px;
-    border-bottom: 3px solid var(--ion-color-primary);
-    // Sit the underline a touch BELOW the baseline so it reads as a writing
-    // line under the words beside it (was nudged too high before).
-    transform: translateY(4px);
+   display: inline-block;
+   box-sizing: border-box;
+   padding: 0 6px;
+   // Fixed to the longest available word, so choosing a word never changes
+   // the sentence width or wraps it onto another line.
+   min-width: var(--blank-ch, 7ch);
+   line-height: 1;
+   vertical-align: baseline;
+   border-bottom: 3px solid var(--ion-color-primary);
   }
 
   // Once answered, the blank is FILLED with the chosen word, coloured by
   // correctness so the completed sentence is readable before moving on.
   .blank.filled {
-    min-width: 0;
-    padding: 0 6px;
+    min-width: var(--blank-ch, 7ch);
     border-bottom-width: 3px;
     font-weight: 800;
-    transform: none;
     &.correct { color: var(--ion-color-success); border-bottom-color: var(--ion-color-success); }
     &.wrong { color: var(--ion-color-danger); border-bottom-color: var(--ion-color-danger); }
   }
@@ -67,6 +68,9 @@
   font-size: 0.95rem;
   font-style: italic;
   margin: 0 0 24px;
+ text-decoration: underline dashed;
+ text-underline-offset: 3px;
+ text-decoration-thickness: 1px;
 }
 
 .blanks-options {

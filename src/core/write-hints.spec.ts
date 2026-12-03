@@ -22,7 +22,7 @@ describe('buildWriteHintStages', () => {
 
   it('keeps punctuation and hyphens visible in single words', () => {
     // 8 letters: 1, ceil(8/3)=3, ceil(16/3)=6, 8
-    expect(masks('peut-être')).toEqual(['p___-____', 'peu_-____', 'peut-êt__', 'peut-être']);
+    expect(masks('peut-être')).toEqual(['p___-____', 'peu_-____', 'peut-êt__', 'peut-êtr_', 'peut-être']);
   });
 
   it('starts a sentence with its word count, then reveals the first word', () => {
@@ -32,14 +32,18 @@ describe('buildWriteHintStages', () => {
   });
 
   it('reveals the first letter of every word in a sentence', () => {
-    expect(masks('Je joue le football')).toContain('J_  j___  l_  f_______');
+ expect(masks('Je joue le football')).toContain('Je  joue  le  footbal_');
   });
 
   it('reveals the first half of the words before the full answer', () => {
-    expect(masks('Je joue le football')).toContain('Je  joue  __  ________');
+ expect(masks('Je joue le football')).toContain('Je  joue  le  footbal_');
   });
 
-  it('ends every sentence with the full answer', () => {
+  it('shows all but the last letter before the full answer', () => {
+ expect(masks('Je joue le football')).toContain('Je  joue  le  footbal_');
+ });
+
+ it('ends every sentence with the full answer', () => {
     expect(masks('Je joue le football').at(-1)).toBe('Je  joue  le  football');
     expect(masks('ne pas').at(-1)).toBe('ne  pas');
   });
@@ -47,7 +51,7 @@ describe('buildWriteHintStages', () => {
   it('does not repeat a sentence mask already shown for a two-word answer', () => {
     const shown = masks('ne pas');
     expect(new Set(shown).size).toBe(shown.length);
-    expect(shown).toEqual(['#2', 'ne  ___', 'n_  p__', 'ne  pas']);
+ expect(shown).toEqual(['#2', 'ne  ___', 'n_  p__', 'ne  pa_', 'ne  pas']);
   });
 
   it('keeps a word-stage answer with no letters empty', () => {

@@ -14,6 +14,7 @@ import { GenderBadgeComponent } from '../../shared/gender-badge.component';
 import { RegisterBadgeComponent } from '../../shared/register-badge.component';
 import type { Register } from '../../shared/register';
 import { splitSentences } from '../../shared/sentence-lines';
+import { stripGlossNotes } from '../../shared/gloss-text';
 
 export type LessonSheetKind = 'words' | 'grammar';
 
@@ -72,7 +73,7 @@ export interface SheetWord {
                 <ion-icon name="bulb-outline" aria-hidden="true"></ion-icon>
                 {{ t('tier.grammarTip') }}
               </span>
-              <p class="ls-rule">{{ grammar }}</p>
+              <p class="ls-rule">{{ clean(grammar) }}</p>
             </section>
           }
 
@@ -92,7 +93,7 @@ export interface SheetWord {
               <h2 class="ls-block-title">{{ t('tier.grammarExamples') }}</h2>
               <ul class="ls-examples">
                 @for (ex of grammarExamples; track ex) {
-                  <li class="ls-example">{{ ex }}</li>
+                  <li class="ls-example">{{ clean(ex) }}</li>
                 }
               </ul>
             </section>
@@ -210,9 +211,11 @@ export interface SheetWord {
  * daytime greeting. Bonsoir is used in the evening. …"); split it into
  * sentences so the sheet reads as separate lines, not one block.
  */
- get explanationLines(): string[] { return splitSentences(this.grammarExplanation); }
+ get explanationLines(): string[] { return splitSentences(stripGlossNotes(this.grammarExplanation)); }
 
     t(key: string): string { return this.i18n.t(key); }
+
+ clean(text: string): string { return stripGlossNotes(text); }
 
     async close(): Promise<void> { await this.modalCtrl.dismiss(); }
 

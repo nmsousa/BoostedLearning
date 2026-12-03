@@ -22,6 +22,7 @@ import { GlossaryService } from './glossary.service';
 import type { GlossSegment } from './glossary';
 import { TAP_SEGMENT_CLASS, TapPopupService, type AnchorRect } from './tap-popup.service';
 import { SettingsService } from '../services/settings.service';
+import { stripGlossNotes } from './gloss-text';
 
 @Component({
   selector: 'app-tap-text',
@@ -70,7 +71,7 @@ export class TapTextComponent implements OnChanges, OnDestroy {
     this.closeMine();
     const lang = this.lang ?? this.settings.learningLanguage();
     this.segs = this.dir === 'native'
-      ? this.glossary.native(lang, this.text, this.context)
+      ? this.glossary.native(lang, stripGlossNotes(this.text), this.context)
       : this.glossary.learning(lang, this.text);
   }
 

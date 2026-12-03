@@ -78,17 +78,17 @@
 
             @if (isOpen(p.id)) {
               <div class="gr-card-more">
-                <p class="gr-card-body">{{ p.explanation }}</p>
+                <p class="gr-card-body">{{ clean(p.explanation) }}</p>
                 @if (p.examples.length) {
                   <ul class="gr-examples">
                     @for (ex of p.examples; track ex) {
-                      <li>{{ ex }}</li>
+                      <li>{{ clean(ex) }}</li>
                     }
                   </ul>
                 }
               </div>
             } @else if (p.examples.length) {
-              <p class="gr-card-peek">{{ p.examples[0] }}</p>
+              <p class="gr-card-peek">{{ clean(p.examples[0]) }}</p>
             }
           </article>
         }

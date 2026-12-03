@@ -42,6 +42,7 @@
 - Preserve the lesson schema and validation rules. Run the relevant tests after curriculum changes.
 - Read `docs/LEVEL-ALGORITHM.md` before changing level progression, rounds, scoring, stars, unlocking or word selection.
 - Do not assume generated content, lesson content and runtime-generated phrases are interchangeable.
+- Learner-facing prose must not include parenthetical authoring notes such as `(tu)`, `(formal)` or `(masculine)`. Put person, register and gender in metadata badges; keep translations natural.
 
 ## Engineering rules
 - Preserve existing user progress and backward compatibility, especially IndexedDB schemas, migrations, stored IDs, level positions and progress keys.

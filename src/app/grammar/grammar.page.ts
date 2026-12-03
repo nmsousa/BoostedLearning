@@ -13,6 +13,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { I18nAngularService } from '../services/i18n.service';
+import { stripGlossNotes } from '../shared/gloss-text';
 import {
   START_HERE, buildGrammarSections, type GrammarSection,
 } from './grammar-index';
@@ -47,6 +48,11 @@ export class GrammarPage implements OnInit {
   t(key: string, params?: Record<string, string | number>): string {
     return this.i18n.t(key, params);
   }
+
+ /** Hide authoring notes like "(tu)" from learner-facing grammar text. */
+ clean(text: string): string {
+ return stripGlossNotes(text);
+ }
 
   /** Sections that still have a match for the current search. */
   get visibleSections(): GrammarSection[] {

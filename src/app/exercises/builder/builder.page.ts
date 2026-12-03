@@ -211,6 +211,12 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
    * or Reset and try again. Cleared on a timer / on any edit.
    */
   wrongOrder = false;
+ /** The last Check found a different word (not just a different order). */
+ wrongWord = false;
+ /** Per-slot feedback: 'order' = orange (swap), 'word' = yellow (replace). */
+ slotError: Array<'order' | 'word' | null> = [];
+ /** Words still missing from the phrase (shown as yellow ghost slots). */
+ missingCount = 0;
   /** Short-lived: drives the shake animation (re-armed on each wrong attempt)
    *  without clearing the persistent `wrongOrder` red state. */
   shaking = false;
@@ -471,6 +477,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
   }
 
   pick(token: string): void {
+   if (this.justDragged) { this.justDragged = false; return; }
     if (this.stage.kind !== 'phrase' || this.stage.done) return;
     this.progressMade = true;
 
@@ -515,34 +522,86 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
   check(): void {
     const stage = this.stage;
     if (stage.kind !== 'phrase' || stage.done || stage.chosen.length === 0) return;
-    // Correct only when the full phrase is present AND in the right order; an
-    // incomplete attempt counts as wrong (shows the red/shake nudge).
-    const correct =
-      stage.chosen.length === stage.phrase.tokens.length &&
-      stage.phrase.tokens.every((t, i) => t === stage.chosen[i]);
+    const target = stage.phrase.tokens;
+    const chosen = stage.chosen;
+    const correct = chosen.length === target.length && target.every((t, i) => t === chosen[i]);
     if (correct) {
+      this.clearWrong();
       this.stage = { ...stage, done: true };
       this.completed.add(stage.phrase.id);
       this.saveProgress();
       void this.audio.playWord(stage.phrase.target, undefined, this.langCode);
-    } else {
-      this.journeyRun?.markWrong();
-      if (this.journeyRun?.isReview) {
-        // Re-asked exercise: one attempt only, so reveal the answer and move on.
-        this.stage = { ...stage, chosen: [...stage.phrase.tokens], done: true, revealed: true };
-        this.cdr.detectChanges();
-        return;
-      }
-      this.wrongOrder = true;
-      this.shaking = true;
-      if (this.wrongTimer) clearTimeout(this.wrongTimer);
-      this.wrongTimer = setTimeout(() => {
-        this.shaking = false;
-        this.wrongTimer = null;
-        this.cdr.detectChanges();
-      }, 450);
+      this.cdr.detectChanges();
+      return;
     }
+
+    this.journeyRun?.markWrong();
+    if (this.journeyRun?.isReview) {
+      // Re-asked exercise: one attempt only, so reveal the answer and move on.
+      this.slotError = [];
+      this.missingCount = 0;
+      this.stage = { ...stage, chosen: [...target], done: true, revealed: true };
+      this.cdr.detectChanges();
+      return;
+    }
+
+    // Work out WHICH kind of mistake it is before showing feedback:
+    // - same words, different order  -> orange pair (order problem)
+    // - a word missing / extra / wrong -> yellow block(s)
+    // - too many mistakes -> reveal the answer and let the user move on.
+    const sameWords = this.sameMultiset(target, chosen);
+    const marks: Array<'order' | 'word' | null> = chosen.map(() => null);
+    let bad = 0;
+    if (sameWords) {
+      for (let i = 0; i < chosen.length; i++) {
+        if (chosen[i] !== target[i]) { marks[i] = 'order'; bad++; }
+      }
+      this.wrongOrder = bad > 0;
+      this.wrongWord = false;
+    } else {
+      for (let i = 0; i < Math.max(chosen.length, target.length); i++) {
+        if (chosen[i] !== target[i]) {
+          if (i < chosen.length) { marks[i] = 'word'; bad++; }
+        }
+      }
+      // A single absent word has no block to paint: show one ghost slot.
+      this.wrongOrder = false;
+      this.wrongWord = true;
+    }
+    this.missingCount = Math.max(0, target.length - chosen.length);
+    const tooMany = bad > 2;
+    if (tooMany) {
+      // Too far off to guide word-by-word: mark it wrong and show the answer.
+      this.slotError = [];
+      this.missingCount = 0;
+      this.wrongOrder = false;
+      this.wrongWord = false;
+      this.stage = { ...stage, chosen: [...target], done: true, revealed: true };
+      this.cdr.detectChanges();
+      return;
+    }
+    this.slotError = marks;
+    this.shaking = true;
+    if (this.wrongTimer) clearTimeout(this.wrongTimer);
+    this.wrongTimer = setTimeout(() => {
+      this.shaking = false;
+      this.wrongTimer = null;
+      this.cdr.detectChanges();
+    }, 450);
     this.cdr.detectChanges();
+  }
+
+  /** True when both lists hold the same words (in any order). */
+  private sameMultiset(a: readonly string[], b: readonly string[]): boolean {
+    if (a.length !== b.length) return false;
+    const counts = new Map<string, number>();
+    for (const w of a) counts.set(w, (counts.get(w) ?? 0) + 1);
+    for (const w of b) {
+      const n = counts.get(w) ?? 0;
+      if (!n) return false;
+      counts.set(w, n - 1);
+    }
+    return true;
   }
 
   /** Remove a chosen word (tap-to-undo) and return it to the bank. */
@@ -559,34 +618,57 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     this.cdr.detectChanges();
   }
 
-  // ── Pointer-based drag-to-reorder (touch-friendly, with a live-moving chip) ──
+  // ── Pointer-based drag (reorder chips AND drag words up from the bank) ─────
   // HTML5 drag events show no moving "ghost" on touch, so we track the pointer
-  // ourselves: the dragged chip follows the finger (CSS transform), and we
-  // reorder as it crosses another chip's centre.
-  /** Index of the chip being dragged, or null. Drives the `.dragging` style. */
+  // ourselves: the dragged item follows the finger and the drop position is the
+  // gap between blocks (not just "swap with the chip under the finger").
+  /** Index of the chosen chip being dragged, or null. */
   dragIndex: number | null = null;
-  /** Slot index the dragged chip would land in — drives a drop-target marker. */
+  /** Index in the bank of the word being dragged up into the phrase. */
+  bankDragIndex: number | null = null;
+  /** Where the drag started — a chosen chip or the word bank. */
+  dragSource: 'slot' | 'bank' | null = null;
+  /** Insertion index the drag would land in — drives the drop-target marker. */
   dropIndex: number | null = null;
   /** Live transform applied to the dragged chip so it follows the finger. */
   dragTransform: string | null = null;
-  /** True briefly after a drag so the trailing click doesn't also unpick. */
+  /** Live transform for a bank word being pulled up into the phrase. */
+  bankDragTransform: string | null = null;
+  /** True briefly after a drag so the trailing click doesn't also unpick/pick. */
   private justDragged = false;
+
+  /** Clears the post-drag click guard even when no click follows. */
+  private justDraggedTimer: ReturnType<typeof setTimeout> | null = null;
 
   private dragStartX = 0;
   private dragStartY = 0;
-  private dragActive = false;        // movement passed the start threshold
+  private dragActive = false; // movement passed the start threshold
   private readonly DRAG_THRESHOLD = 6; // px before a press becomes a drag
   private moveHandler?: (e: PointerEvent) => void;
   private upHandler?: (e: PointerEvent) => void;
 
   onPointerDown(index: number, ev: PointerEvent): void {
+    this.beginDrag('slot', index, ev);
+  }
+
+  /** Pressing a bank word starts a drag too: pull it up into any gap. */
+  onBankPointerDown(index: number, ev: PointerEvent): void {
+    if (this.isUsed(index)) return;
+    this.beginDrag('bank', index, ev);
+  }
+
+  private beginDrag(source: 'slot' | 'bank', index: number, ev: PointerEvent): void {
     if (this.stage.kind !== 'phrase' || this.stage.done) return;
     if (ev.button !== undefined && ev.button !== 0) return; // left/primary only
-    this.dragIndex = index;
+    this.dragSource = source;
+    this.dragIndex = source === 'slot' ? index : null;
+    this.bankDragIndex = source === 'bank' ? index : null;
     this.dragActive = false;
+    this.dropIndex = null;
     this.dragStartX = ev.clientX;
     this.dragStartY = ev.clientY;
     this.dragTransform = null;
+    this.bankDragTransform = null;
 
     this.moveHandler = (e: PointerEvent) => this.onPointerMove(e);
     this.upHandler = (e: PointerEvent) => this.onPointerUp(e);
@@ -596,7 +678,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
   }
 
   private onPointerMove(ev: PointerEvent): void {
-    if (this.dragIndex === null || this.stage.kind !== 'phrase') return;
+    if (!this.dragSource || this.stage.kind !== 'phrase') return;
     const dx = ev.clientX - this.dragStartX;
     const dy = ev.clientY - this.dragStartY;
 
@@ -605,16 +687,24 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
       this.dragActive = true;
     }
     ev.preventDefault();
-    // The chip follows the finger smoothly (no transition during drag).
-    this.dragTransform = `translate(${dx}px, ${dy}px) scale(1.06)`;
 
-    // Reorder when the pointer crosses another chip's centre (works in BOTH
-    // directions). Track the landing slot so the template can show a marker.
-    const target = this.chipIndexAtPoint(ev.clientX, ev.clientY);
-    this.dropIndex = target;
-    if (target !== null && target !== this.dragIndex) {
+    if (this.dragSource === 'bank') {
+      this.bankDragTransform = `translate(${dx}px, ${dy}px) scale(1.06)`;
+      this.dropIndex = this.insertionIndexAtPoint(ev.clientX, ev.clientY, null);
+      this.cdr.detectChanges();
+      return;
+    }
+
+    // Chosen chip: follows the finger smoothly (no transition during drag).
+    this.dragTransform = `translate(${dx}px, ${dy}px) scale(1.06)`;
+    const from = this.dragIndex;
+    if (from === null) return;
+    const target = this.insertionIndexAtPoint(ev.clientX, ev.clientY, from);
+    this.dropIndex = target === null ? null : target + (target >= from ? 1 : 0);
+    if (target !== null) {
+      // The insertion index excludes the dragged chip; splice it into that gap.
       const chosen = [...this.stage.chosen];
-      const [moved] = chosen.splice(this.dragIndex, 1);
+      const [moved] = chosen.splice(from, 1);
       chosen.splice(target, 0, moved);
       this.stage = { ...this.stage, chosen, done: false };
       this.dragIndex = target;
@@ -634,49 +724,69 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     this.upHandler = undefined;
 
     const wasDrag = this.dragActive;
+    const source = this.dragSource;
+    const bankIndex = this.bankDragIndex;
+    const drop = this.dropIndex;
     this.dragIndex = null;
+    this.bankDragIndex = null;
+    this.dragSource = null;
     this.dropIndex = null;
     this.dragActive = false;
     this.dragTransform = null;
+    this.bankDragTransform = null;
 
     if (!wasDrag || this.stage.kind !== 'phrase') { this.cdr.detectChanges(); return; }
 
-    // A real drag happened: suppress the trailing click (unpick). Do NOT
-    // validate here — the user presses Check when they're ready (clearing any
-    // previous red state since the order changed).
+    // A real drag happened: suppress the trailing click (pick/unpick).
     this.justDragged = true;
+ if (this.justDraggedTimer) clearTimeout(this.justDraggedTimer);
+ this.justDraggedTimer = setTimeout(() => {
+  this.justDragged = false;
+  this.justDraggedTimer = null;
+ }, 350);
     this.clearWrong();
+
+    if (source === 'bank' && bankIndex !== null && drop !== null) {
+      const word = this.bank[bankIndex];
+      if (word !== undefined) {
+        this.progressMade = true;
+        const chosen = [...this.stage.chosen];
+        chosen.splice(Math.min(drop, chosen.length), 0, word);
+        this.stage = { ...this.stage, chosen, done: false };
+      }
+    }
     this.cdr.detectChanges();
   }
 
   /**
-   * The drop index for the pointer among the chosen chips. First try a direct
-   * hit (pointer inside a chip). Otherwise fall back to the NEAREST chip by
-   * centre distance so dragging into the gaps — or past the last chip toward
-   * the empty placeholder — still reorders (previously this returned null, so
-   * you could never drag a word to a LATER position / to the end).
+   * The gap the pointer is over in the slots row, ignoring the chip being
+   * dragged. Returns 0..n (an index into the remaining chips), or null when
+   * the pointer is outside the row. Using gaps (not chip centres) lets a word
+   * be dropped BETWEEN any two blocks, including at the very start/end.
    */
-  private chipIndexAtPoint(x: number, y: number): number | null {
+  private insertionIndexAtPoint(x: number, y: number, ignore: number | null): number | null {
     const row = this.slotsRow?.nativeElement;
     if (!row) return null;
-    const chips = Array.from(row.querySelectorAll<HTMLElement>('.slot:not(.empty)'));
-    if (!chips.length) return null;
-    // The dragged chip follows the pointer, so it always sits under it: ignore
-    // it, otherwise dragging toward higher indexes just "hits" itself.
-    const drag = this.dragIndex;
+    const rowRect = row.getBoundingClientRect();
+    if (x < rowRect.left - 8 || x > rowRect.right + 8) return null;
+    if (y < rowRect.top - 28 || y > rowRect.bottom + 28) return null;
+
+    const all = Array.from(row.querySelectorAll<HTMLElement>('.slot:not(.empty):not(.missing)'));
+    const chips = all.filter((_, i) => i !== ignore);
+    let target = chips.length;
     for (let i = 0; i < chips.length; i++) {
-      if (i === drag) continue;
       const r = chips[i].getBoundingClientRect();
-      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return i;
+      // Above this chip's row, or on its row and left of its centre: insert before it.
+      if (y < r.top || (y <= r.bottom && x < r.left + r.width / 2)) { target = i; break; }
     }
-    // Past the end (right of the last chip on its row, or below it): last slot.
-    const last = chips[chips.length - 1].getBoundingClientRect();
-    if (drag !== chips.length - 1 && (y > last.bottom || (y >= last.top && x > last.right))) return chips.length - 1;
-    return null;
+    return target;
   }
 
   private clearWrong(): void {
     if (this.wrongTimer) { clearTimeout(this.wrongTimer); this.wrongTimer = null; }
+ this.wrongWord = false;
+ this.slotError = [];
+ this.missingCount = 0;
     this.wrongOrder = false;
     this.shaking = false;
   }

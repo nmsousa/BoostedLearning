@@ -37,6 +37,7 @@ import { lookupLessonWord } from '../explore-plus/lessons/lessons';
 import { grammarForLesson } from '../explore-plus/lessons/grammar';
 import { LessonSheetComponent, type SheetWord } from './lesson-sheet.component';
 import { registerOf, withoutRegister } from '../../shared/register';
+import { stripGlossNotes } from '../../shared/gloss-text';
 import { genderOf } from '../../shared/articles';
 
 @Component({
@@ -119,7 +120,7 @@ export class TierDetailPage implements OnInit, OnDestroy {
       const meta = this.flashcards.isLessonDeckId(this.engine.deckId) ? lookupLessonWord(w.fr) : undefined;
       return {
         fr: w.fr,
-        en: withoutRegister(meta?.en ?? w.en),
+        en: stripGlossNotes(withoutRegister(meta?.en ?? w.en)),
         gender: genderOf(w.fr, meta?.en ?? w.en),
         register: registerOf(meta?.en ?? w.en),
       };

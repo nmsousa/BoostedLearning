@@ -27,6 +27,21 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.6.2',
+    date: '2026-12-03T00:16:23Z',
+    notes: [
+      'Explore and Explore+ now use your chosen theme colour across cards, buttons, progress and lesson screens, with stronger text contrast.',
+      'Builder: drag words from the word bank into any position, and get orange feedback for a wrong order or yellow feedback for wrong or missing words. Too many mistakes reveal the answer.',
+      'Builder and Builder+: the language flag was removed, and the tap-or-drag hint now stays visible until the phrase is finished.',
+      'Blanks: the blank keeps one fixed width and its underline now lines up with the dashed translation underline.',
+      'Explore+: the admin reset now says it resets Explore+ progress, not Tree progress.',
+      'Learner text no longer shows authoring notes such as "(tu)", and phrases like "in the" are underlined as one block.',
+      'Write hints now reveal all but the last letter before showing the full answer.',
+      'The Android status bar now matches the app colour, with no empty gap above the header.',
+      'French "gare" is translated as "train station".',
+    ],
+  },
+  {
     version: '1.6.1',
     date: '2026-12-02T22:10:00Z',
     notes: [

@@ -77,11 +77,11 @@ ion-header ion-toolbar {
   --opacity: 1;
 }
 
-// NOTE: we do NOT override --ion-safe-area-top. An earlier attempt zeroed it on
-// native to remove a tall empty band seen on some phones (MIUI), but that made
-// the header sit UNDER the status bar on other phones (mixed/overlapping). The
-// safe-area inset is device-correct as Ionic reports it, so leave it alone; the
-// status bar is kept non-overlay + colour-matched in app.component instead.
+// NOTE: the native status bar is forced OUT of overlay mode in app.component
+// before --ion-safe-area-top is zeroed. In that mode the web view already starts
+// below the status bar, so keeping the inset added a tall empty band on some
+// phones (MIUI). Do not zero the inset while the bar still overlays the web view,
+// or the header will sit under the status bar.
 
 /**
  * Accessibility / comfort settings

@@ -1,16 +1,16 @@
 // NOTE: do not set `display` on :host — it is an `ion-page` (a flex column), and
 // overriding it pushes the pinned footer below the screen.
 :host {
-  --td-text: #eef1ff;
-  --td-muted: #aeb4e6;
-  --td-glass: rgba(255, 255, 255, 0.05);
-  --td-glass-line: rgba(255, 255, 255, 0.1);
-  --td-green: #2dd36f;
+  --td-text: var(--ion-text-color);
+  --td-muted: var(--ion-color-medium);
+  --td-glass: var(--ion-card-background, rgba(255, 255, 255, 0.05));
+  --td-glass-line: var(--ion-border-color, rgba(255, 255, 255, 0.1));
+  --td-green: var(--ion-color-success);
 }
 
 // Solid header (the top colour of the page gradient) so the previous page's
 // header never shows through during the transition.
-.td-header ion-toolbar { --background: #1a1346; --border-width: 0; padding-top: env(safe-area-inset-top); }
+.td-header ion-toolbar { --background: var(--ion-toolbar-background); --border-width: 0; }
 .td-head { display: flex; align-items: center; gap: 8px; padding: 4px 8px; }
 .td-back {
   width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
@@ -25,7 +25,7 @@
   background: var(--td-glass); border: 1px solid var(--td-glass-line); color: var(--td-text); font-size: 20px; cursor: pointer;
   }
 
-.td-content { --background: linear-gradient(180deg, #1a1346, #0b0a24); color: var(--td-text); }
+.td-content { --background: linear-gradient(180deg, var(--ion-toolbar-background), var(--ion-background-color)); color: var(--td-text); }
 .td-loading { display: grid; place-items: center; min-height: 60vh; }
 .td-body { padding: 8px 14px calc(112px + var(--ion-safe-area-bottom, 0px)); animation: td-slide 0.2s ease; }
 @keyframes td-slide { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
@@ -36,36 +36,38 @@
   display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 18px; margin-bottom: 14px;
   // A plain title card: it is not clickable, so no outline (outlines mean "tap me" / "next").
   background: var(--td-glass);
-  &.core { background: linear-gradient(145deg, #6a4fd0, #4a2fa0); }
+  &.core { background: linear-gradient(145deg, var(--ion-color-primary), var(--ion-color-primary-shade, var(--ion-color-primary))); color: var(--ion-color-primary-contrast); }
 }
 .td-hero-emoji {
   flex: 0 0 auto; width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center;
   font-size: 27px; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.3);
 }
 .td-hero.core .td-hero-emoji { border-radius: 50%; }
+.td-hero.core .td-hero-title { color: var(--ion-color-primary-contrast); }
+.td-hero.core .td-hero-sub { color: var(--ion-color-primary-contrast); background: rgba(var(--ion-color-primary-contrast-rgb), 0.16); }
 .td-hero-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-.td-hero-title { font-size: 1.25rem; font-weight: 800; line-height: 1.25; color: #fff; overflow-wrap: anywhere; }
+.td-hero-title { font-size: 1.25rem; font-weight: 800; line-height: 1.25; color: var(--td-text); overflow-wrap: anywhere; }
 .td-hero-sub {
-  font-size: 0.78rem; color: rgba(255, 255, 255, 0.92); font-weight: 700;
-  padding: 2px 9px; border-radius: 999px; background: rgba(0, 0, 0, 0.22);
+  font-size: 0.78rem; color: var(--td-muted); font-weight: 700;
+  padding: 2px 9px; border-radius: 999px; background: var(--ion-color-step-100, rgba(0, 0, 0, 0.12));
 }
-.td-hero-check { flex: 0 0 auto; font-size: 26px; color: #8cf0bb; }
+.td-hero-check { flex: 0 0 auto; font-size: 26px; color: var(--td-green); }
 
 // Objective ("You'll be able to…") + chips previewing the target words.
 .td-goal { margin: 0 2px 12px; }
-.td-objective { margin: 0; font-size: 0.95rem; line-height: 1.4; color: #eef1ff; }
-.td-objective-label { display: block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: #b9c0ff; margin-bottom: 3px; }
+.td-objective { margin: 0; font-size: 0.95rem; line-height: 1.4; color: var(--td-text); }
+.td-objective-label { display: block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--td-muted); margin-bottom: 3px; }
 .td-objective-text { font-weight: 600; }
 
 // Grammar: a second header action, next to the word list.
-.td-grammar-head { color: #ffd76a; font-size: 19px; }
+.td-grammar-head { color: var(--ion-color-warning); font-size: 19px; }
 
 // ── Level switcher ───────────────────────────────────────────────────────────
 .td-tiers { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
 .td-tier {
   min-width: 44px; min-height: 34px; padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 0.82rem; font-weight: 700;
   background: var(--td-glass); border: 1px solid var(--td-glass-line); color: var(--td-muted);
-  &.active { color: #fff; border-color: #8ea2ff; background: rgba(106, 92, 255, 0.28); }
+  &.active { color: var(--td-text); border-color: var(--ion-color-primary); background: rgba(var(--ion-color-primary-rgb), 0.2); }
 }
 
 // ── Sections ─────────────────────────────────────────────────────────────────
@@ -80,15 +82,15 @@
 // "4 / 6" required-games counter, on the heading row and clear of the bar.
 .td-count {
  flex: 0 0 auto; padding: 3px 10px; border-radius: 999px;
- font-size: 0.8rem; font-weight: 800; color: #dfe3ff;
- background: rgba(255, 255, 255, 0.08); border: 1px solid var(--td-glass-line);
+ font-size: 0.8rem; font-weight: 800; color: var(--td-text);
+ background: var(--ion-color-step-100, rgba(255, 255, 255, 0.08)); border: 1px solid var(--td-glass-line);
  &.full { color: #0b2a1a; background: var(--td-green); border-color: var(--td-green); }
 }
-.td-hint { margin: 0 2px 10px; font-size: 0.84rem; color: #b9bfe8; line-height: 1.4; }
-.td-bar { height: 5px; border-radius: 5px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin: 0 2px 10px;
+.td-hint { margin: 0 2px 10px; font-size: 0.84rem; color: var(--td-muted); line-height: 1.4; }
+.td-bar { height: 5px; border-radius: 5px; background: var(--ion-color-step-150, rgba(255, 255, 255, 0.08)); overflow: hidden; margin: 0 2px 10px;
   span { display: block; height: 100%; border-radius: 5px; background: var(--td-green); transition: width 0.3s ease; } }
 .td-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 18px 2px 8px; }
-.td-group { margin: 0; font-size: 0.8rem; font-weight: 800; color: #dfe3ff; }
+.td-group { margin: 0; font-size: 0.8rem; font-weight: 800; color: var(--td-text); }
 .td-group-meta { flex: 0 0 auto; font-size: 0.72rem; font-weight: 700; color: var(--td-muted); }
 
 // ── Activity rows ────────────────────────────────────────────────────────────
@@ -100,30 +102,30 @@
   background: var(--td-glass); border: 1px solid transparent; font-weight: 600;
   .td-mode-ic {
     flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-    background: rgba(255, 255, 255, 0.07); color: #d5d9ff;
+    background: var(--ion-color-step-100, rgba(255, 255, 255, 0.07)); color: var(--td-text);
     ion-icon { font-size: 20px; }
   }
   .td-mode-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
   .td-mode-label { font-size: 0.96rem; line-height: 1.25; }
-  .td-mode-desc { font-size: 0.84rem; font-weight: 500; line-height: 1.35; color: #c6cbf0; }
+  .td-mode-desc { font-size: 0.84rem; font-weight: 500; line-height: 1.35; color: var(--td-muted); }
   .td-mode-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; margin-top: 1px; }
-  .td-mode-state { font-size: 0.72rem; font-weight: 800; line-height: 1.3; text-transform: uppercase; letter-spacing: 0.04em; color: #b9bfe8; white-space: nowrap; }
-  .td-mode-time { font-size: 0.72rem; font-weight: 600; color: #a9b0e0; }
+  .td-mode-state { font-size: 0.72rem; font-weight: 800; line-height: 1.3; text-transform: uppercase; letter-spacing: 0.04em; color: var(--td-muted); white-space: nowrap; }
+  .td-mode-time { font-size: 0.72rem; font-weight: 600; color: var(--td-muted); }
   .td-mode-tick { flex: 0 0 auto; font-size: 22px; color: var(--td-green); }
-  .td-mode-go { flex: 0 0 auto; font-size: 20px; color: #8ea2ff; }
+  .td-mode-go { flex: 0 0 auto; font-size: 20px; color: var(--ion-color-primary); }
   .td-mode-lock { flex: 0 0 auto; font-size: 16px; color: var(--td-muted); }
   .td-tag {
     flex: 0 0 auto; padding: 1px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 700;
     color: var(--td-muted); border: 1px solid var(--td-glass-line);
   }
-  &.state-done .td-mode-ic { color: var(--td-green); background: rgba(45, 211, 111, 0.14); }
-  &.state-done .td-mode-state { color: #8cf0bb; }
+  &.state-done .td-mode-ic { color: var(--td-green); background: rgba(var(--ion-color-success-rgb), 0.14); }
+  &.state-done .td-mode-state { color: var(--td-green); }
   // Every unlocked, not-yet-passed activity is playable; only the NEXT one
   // (what Continue plays) gets the outline + "Recommended" label.
   &.state-active.next {
-    border-color: var(--next-hl, #a9b6ff); box-shadow: 0 0 0 1px var(--next-hl, #a9b6ff);
-    background: rgba(142, 162, 255, 0.12);
-    .td-mode-state { color: #cfd7ff; }
+    border-color: var(--next-hl, var(--ion-color-primary)); box-shadow: 0 0 0 1px var(--next-hl, var(--ion-color-primary));
+    background: rgba(var(--ion-color-primary-rgb), 0.12);
+    .td-mode-state { color: var(--td-text); }
   }
   &.state-locked { opacity: 0.5; cursor: default; }
   &:active:not([disabled]) { transform: scale(0.995); }
@@ -151,7 +153,7 @@
 .td-footer-spacer { height: 104px; }
 
 // Keep the scroll track unobtrusive.
-.td-content::part(scroll) { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.15) transparent; }
+.td-content::part(scroll) { scrollbar-width: thin; scrollbar-color: var(--ion-color-step-300, rgba(255, 255, 255, 0.15)) transparent; }
 
 // Short viewports: tighten the hero so the games list stays reachable.
 @media (max-height: 680px) {

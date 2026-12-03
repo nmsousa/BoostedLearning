@@ -415,11 +415,11 @@ export class ExplorePlusPage implements OnInit, OnDestroy {
   async resetProgress(): Promise<void> {
     if (!this.adminMode) return;
     const alert = await this.alertCtrl.create({
-      header: this.t('treePlus.resetConfirmTitle'),
-      message: this.t('treePlus.resetConfirmBody'),
+      header: this.t('explorePlus.resetConfirmTitle'),
+      message: this.t('explorePlus.resetConfirmBody'),
       buttons: [
         { text: this.t('common.cancel'), role: 'cancel' },
-        { text: this.t('treePlus.resetConfirmYes'), role: 'destructive', handler: () => { void this.doReset(); } },
+        { text: this.t('explorePlus.resetConfirmYes'), role: 'destructive', handler: () => { void this.doReset(); } },
       ],
     });
     await alert.present();
@@ -429,7 +429,7 @@ export class ExplorePlusPage implements OnInit, OnDestroy {
     await this.engine.adminResetProgress();
     await this.load(false);
     this.scrollToCard(0, false);
-    const toast = await this.toastCtrl.create({ message: this.t('treePlus.resetDone'), duration: 2000, position: 'bottom' });
+    const toast = await this.toastCtrl.create({ message: this.t('explorePlus.resetDone'), duration: 2000, position: 'bottom' });
     await toast.present();
   }
 

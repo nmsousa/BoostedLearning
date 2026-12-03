@@ -6,7 +6,7 @@
       </button>
       <h1 class="xp-title">{{ view === 'map' ? ('explorePlus.title' | translate) : testTitle }}</h1>
       <button *ngIf="adminMode && view === 'map'; else xpSpacer" type="button" class="xp-admin-reset"
-        (click)="resetProgress()" [attr.aria-label]="'treePlus.resetProgress' | translate" [title]="'treePlus.resetProgress' | translate">
+        (click)="resetProgress()" [attr.aria-label]="'explorePlus.resetProgress' | translate" [title]="'explorePlus.resetProgress' | translate">
         <ion-icon name="trash-outline" aria-hidden="true"></ion-icon>
       </button>
       <ng-template #xpSpacer><span class="xp-head-spacer" aria-hidden="true"></span></ng-template>

@@ -1,16 +1,16 @@
 // NOTE: do not set `display` on :host. It is an `ion-page` (a flex column);
 // overriding it to `block` pushed the pinned Continue footer below the screen.
 :host {
-  --tp-bg-top: #1a1346;
-  --tp-bg-bot: #0b0a24;
-  --tp-glass: rgba(24, 30, 84, 0.72);
-  --tp-glass-line: rgba(255, 255, 255, 0.10);
-  --tp-muted: #9aa0d4;
-  --tp-text: #eef1ff;
-  --tp-green: #5ad19b;
-  --tp-next: var(--next-hl, #a9b6ff);
-  --tp-next-rgb: var(--next-hl-rgb, 169, 182, 255);
-  --tp-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --tp-bg-top: var(--ion-toolbar-background);
+  --tp-bg-bot: var(--ion-background-color);
+  --tp-glass: var(--ion-card-background, rgba(255, 255, 255, 0.06));
+  --tp-glass-line: var(--ion-border-color, rgba(255, 255, 255, 0.12));
+  --tp-muted: var(--ion-color-medium);
+  --tp-text: var(--ion-text-color);
+  --tp-green: var(--ion-color-success);
+  --tp-next: var(--next-hl, var(--ion-color-primary));
+  --tp-next-rgb: var(--next-hl-rgb, var(--ion-color-primary-rgb));
+  --tp-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
 }
 
 // SOLID header (the top colour of the page gradient), not transparent. With a
@@ -25,7 +25,7 @@
 }
 .tp-back, .tp-lang {
   flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
-  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--tp-glass-line);
+  background: var(--ion-color-step-100, rgba(255, 255, 255, 0.06)); border: 1px solid var(--tp-glass-line);
   color: var(--tp-text); border-radius: 999px; cursor: pointer;
 }
 .tp-back { width: 38px; height: 38px; justify-content: center; font-size: 20px; }
@@ -45,23 +45,23 @@
 
 .tp-admin-tip {
   display: flex; align-items: center; gap: 8px; margin: 2px 0 10px;
-  padding: 8px 12px; border-radius: 12px; font-size: 0.8rem; color: #ffe9a8;
+  padding: 8px 12px; border-radius: 12px; font-size: 0.8rem; color: var(--ion-color-warning-shade, #8a5a00);
   background: rgba(255, 196, 0, 0.1); border: 1px solid rgba(255, 196, 0, 0.25);
 }
 .tp-admin-reset {
   margin-left: auto; display: inline-flex; align-items: center; gap: 5px;
   padding: 5px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 600;
-  color: #ffb4b4; background: rgba(255, 70, 70, 0.12);
-  border: 1px solid rgba(255, 70, 70, 0.35); cursor: pointer;
+  color: var(--ion-color-danger); background: rgba(var(--ion-color-danger-rgb), 0.12);
+  border: 1px solid rgba(var(--ion-color-danger-rgb), 0.35); cursor: pointer;
   ion-icon { font-size: 18px; }
-  &:active { background: rgba(255, 70, 70, 0.22); }
+  &:active { background: rgba(var(--ion-color-danger-rgb), 0.22); }
 }
 .tp-tagline-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 0 14px; }
-.tp-tagline { margin: 0; color: #c9cdff; font-weight: 600; font-size: 0.9rem; }
+.tp-tagline { margin: 0; color: var(--tp-muted); font-weight: 600; font-size: 0.9rem; }
 // The level, said once for the whole page.
 .tp-level-pill {
   flex: 0 0 auto; font-size: 0.74rem; font-weight: 800; padding: 3px 11px; border-radius: 999px;
-  color: #dfe3ff; background: rgba(255, 255, 255, 0.1); border: 1px solid var(--tp-glass-line);
+  color: var(--tp-text); background: var(--ion-color-step-100, rgba(255, 255, 255, 0.1)); border: 1px solid var(--tp-glass-line);
 }
 
 // ── "This is next" highlight (Core and topic cards) ──────────────────────────
@@ -88,10 +88,10 @@
 // ── Hero Core card ───────────────────────────────────────────────────────────
 .tp-core {
   display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
-  padding: 16px; border-radius: 20px; cursor: pointer; color: var(--tp-text);
-  background: linear-gradient(135deg, #5b3fb8, #7a4fd0);
+  padding: 16px; border-radius: 20px; cursor: pointer; color: var(--ion-color-primary-contrast);
+  background: linear-gradient(135deg, var(--ion-color-primary), var(--ion-color-primary-shade, var(--ion-color-primary)));
   border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: var(--tp-shadow);
-  &.done { background: linear-gradient(135deg, #2f8f66, #3fae7e); }
+  &.done { background: linear-gradient(135deg, var(--ion-color-success-shade, var(--ion-color-success)), var(--ion-color-success)); color: var(--ion-color-success-contrast); }
 
   // The Core is what the learner should do NOW.
   &.current { @include tp-current; }
@@ -123,11 +123,17 @@
 }
 .tp-core-text { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .tp-core-title { font-size: 1.2rem; font-weight: 800; }
-.tp-core-sub { font-size: 0.76rem; color: rgba(255, 255, 255, 0.82); }
+.tp-core-sub { font-size: 0.76rem; color: rgba(var(--ion-color-primary-contrast-rgb), 0.82); }
 .tp-core-caret { flex: 0 0 auto; font-size: 22px; opacity: 0.9; }
 .tp-core-progress { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-.tp-core-progress .tp-progress-track { background: rgba(255, 255, 255, 0.22); }
-.tp-core-progress .tp-progress-pct { color: #fff; }
+.tp-core-progress .tp-progress-track { background: rgba(var(--ion-color-primary-contrast-rgb), 0.28); }
+.tp-core-progress .tp-progress-pct { color: var(--ion-color-primary-contrast); }
+
+// Finished Core uses the success gradient, so its text must use the success
+// contrast colour rather than the primary one.
+.tp-core.done .tp-core-sub { color: rgba(var(--ion-color-success-contrast-rgb), 0.82); }
+.tp-core.done .tp-core-progress .tp-progress-track { background: rgba(var(--ion-color-success-contrast-rgb), 0.28); }
+.tp-core.done .tp-core-progress .tp-progress-pct { color: var(--ion-color-success-contrast); }
 
 // ── Choose topic divider ─────────────────────────────────────────────────────
 .tp-choose {
@@ -167,8 +173,8 @@
 .tp-topic-emoji {
   position: relative; flex: 0 0 auto;
   width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
-  font-size: 23px; background: hsla(var(--hue, 265), 70%, 55%, 0.28);
-  border: 1px solid hsla(var(--hue, 265), 80%, 70%, 0.5);
+  font-size: 23px; background: rgba(var(--ion-color-primary-rgb), 0.18);
+  border: 1px solid rgba(var(--ion-color-primary-rgb), 0.45);
 }
 // Status badge overlaid on the icon's top-right corner.
 .tp-topic-badge {
@@ -190,21 +196,21 @@
 .tp-progress-track {
   display: block;
   flex: 1 1 auto; height: 6px; border-radius: 999px; min-width: 0;
-  background: rgba(255, 255, 255, 0.1); overflow: hidden;
+  background: var(--ion-color-step-150, rgba(255, 255, 255, 0.1)); overflow: hidden;
 }
 .tp-progress-fill {
   // Must be block: width/height are ignored on an inline <span>, so the fill
   // would never grow with the bound percent. This is what makes the bar fill.
   display: block;
   height: 100%; border-radius: 999px;
-  background: linear-gradient(90deg, var(--tp-green), #4fd1e0);
+  background: linear-gradient(90deg, var(--tp-green), var(--ion-color-primary));
   transition: width 0.3s ease;
 }
 // Fixed width wide enough for "100%" so the track doesn't shrink when the
 // number gains a digit (e.g. 86% -> 100%). Right-aligned so it doesn't jump.
 .tp-progress-pct {
   flex: 0 0 auto; min-width: 2.6em; text-align: right;
-  font-size: 0.72rem; font-weight: 800; color: #c9cdff;
+  font-size: 0.72rem; font-weight: 800; color: var(--tp-muted);
 }
 
 // ── Pinned Continue footer (same look as Explore+) ───────────────────────────

@@ -156,7 +156,14 @@ describe('glossary: the English prompt', () => {
     // rather than showing a French word the exercise would mark wrong
     // (tap-to-translate: the first translation must be an accepted one).
     expect(enOk / en).toBeGreaterThan(0.88);
+
   });
+
+ it('underlines a function word together with the block it helps', () => {
+ // "in" alone has no French of its own; "in the" is one continuous underline.
+ const segs = align('I read in the morning', 'Je lis le matin');
+ expect(segs.find(s => s.text === 'in the')?.lines.length).toBeGreaterThan(0);
+ });
 });
 
 describe('tap-to-translate: one popup', () => {

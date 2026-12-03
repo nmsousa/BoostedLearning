@@ -62,8 +62,8 @@ function singleWordStages(chars: string[]): WriteHintStage[] {
   const total = letterPositions.length;
   if (total === 0) return [];
 
-  // Number of letters revealed at each stage: first letter, ~1/3, ~2/3, all.
-  const revealCounts = [1, Math.ceil(total / 3), Math.ceil((2 * total) / 3), total];
+  // Number of letters revealed at each stage: first letter, ~1/3, ~2/3, all but the last letter, then all.
+ const revealCounts = [1, Math.ceil(total / 3), Math.ceil((2 * total) / 3), Math.max(1, total - 1), total];
   const uniqueCounts = [...new Set(revealCounts)];
 
   return dropRepeatedMasks(
@@ -85,6 +85,8 @@ function sentenceStages(words: string[][]): WriteHintStage[] {
     renderMask(words, (wi, ci) => ci === firstLetterIndex(words[wi])),
     // First half of the words.
     renderMask(words, (wi) => wi < halfWordCount),
+    // Everything except the last letter of the last word.
+    renderMask(words, (wi, ci) => wi < words.length - 1 || ci < words[words.length - 1].length - 1),
     // Full answer.
     renderMask(words, () => true),
   ];

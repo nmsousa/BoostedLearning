@@ -27,6 +27,11 @@ export function splitSentences(text: string): string[] {
   let from = 0;
   for (let i = 0; i < clean.length - 2; i++) {
     const ch = clean[i];
+    if (ch === ';' && clean[i + 1] === ' ') {
+     out.push(clean.slice(from, i).trim());
+     from = i + 1;
+     continue;
+    }
     if (ch !== '.' && ch !== '!' && ch !== '?' && ch !== '…') continue;
     if (clean[i + 1] !== ' ') continue;
     if (!/[A-ZÀ-Þ\u201c]/.test(clean[i + 2])) continue;
