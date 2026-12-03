@@ -114,10 +114,9 @@ export class AppComponent {
 
         void (async () => {
         await StatusBar.setOverlaysWebView({ overlay: false });
-        // With the status bar OUT of overlay mode the web view already starts
-        // below it. Ionic still adds the device top inset to the first
-        // toolbar, which produced a tall empty band under the status bar.
-        document.documentElement.style.setProperty('--ion-safe-area-top', '0px');
+ // The web view already starts below the status bar in non-overlay
+ // mode, so keep the device-provided safe-area inset. Zeroing it
+ // pushed the header under the status bar on some phones.
         await StatusBar.setBackgroundColor({ color: bar });
         // NOTE: the plugin's Style names are counter-intuitive:
         // Style.Dark = LIGHT text (for a dark background)

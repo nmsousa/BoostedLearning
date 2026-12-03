@@ -99,7 +99,7 @@ export const LESSONS_PRE_A1: Lesson[] = [
       ['comment', 'how / what', 'Used in questions.', '❓'],
       ['le prénom', 'first name', '', '🔤'],
       ['le nom de famille', 'family name / surname', '', '📛'],
-      ['enchanté', 'nice to meet you (masculine)', 'A woman writes enchantée; the final e is not pronounced.', '🤝'],
+      ['enchanté', 'nice to meet you', 'Feminine form: enchantée; the final e is not pronounced.', '🤝'],
       ['je suis', 'I am', 'Present tense of être.', '🙋'],
       ['tu es', 'you are (informal)', 'Present tense of être.', '👤'],
       ['vous êtes', 'you are (polite)', 'Present tense of être.', '👥'],

@@ -77,11 +77,10 @@ ion-header ion-toolbar {
   --opacity: 1;
 }
 
-// NOTE: the native status bar is forced OUT of overlay mode in app.component
-// before --ion-safe-area-top is zeroed. In that mode the web view already starts
-// below the status bar, so keeping the inset added a tall empty band on some
-// phones (MIUI). Do not zero the inset while the bar still overlays the web view,
-// or the header will sit under the status bar.
+// NOTE: we do NOT override --ion-safe-area-top. The native status bar is taken
+// out of overlay mode in app.component, so the web view already starts below it.
+// Zeroing the inset pushed the header under the status bar on some phones; the
+// device-correct inset is what keeps the header clear.
 
 /**
  * Accessibility / comfort settings

@@ -27,6 +27,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.6.3',
+    date: '2026-12-03T01:08:26Z',
+    notes: [
+      'The status bar and header no longer overlap: the header now starts below the status bar again on phones where it had moved up.',
+      'French agreement tips now use inclusive wording, such as Feminine form: je suis allée, and the grammar shows both masculine and feminine forms.',
+      'The nice to meet you translation no longer includes a stray masculine label.',
+    ],
+  },
+  {
     version: '1.6.2',
     date: '2026-12-03T00:16:23Z',
     notes: [
