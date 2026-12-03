@@ -2055,7 +2055,7 @@ export class FlashcardService {
     );
   }
 
-  getKnowledgeBreakdown(languageCode?: string): KnowledgeBreakdown {
+  getKnowledgeBreakdown(languageCode?: string, options?: { explorePlusOnly?: boolean }): KnowledgeBreakdown {
     const breakdown: KnowledgeBreakdown = {
       learning: 0,
       familiar: 0,
@@ -2066,9 +2066,10 @@ export class FlashcardService {
 
     // Scope to the given language (e.g. the one selected on the home screen)
     // so switching languages shows that language's progress, not all decks.
-    const decks = languageCode
-      ? this.getAllDecks().filter(d => d.languageCode === languageCode)
-      : this.getAllDecks();
+    // `explorePlusOnly` matches the Words list so both show the same counts.
+    const decks = this.getAllDecks()
+      .filter(d => !languageCode || d.languageCode === languageCode)
+      .filter(d => !options?.explorePlusOnly || this.isLessonDeckId(d.id));
 
     for (const deck of decks) {
       for (const card of this.getDedupedCards(deck.id)) {

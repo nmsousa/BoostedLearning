@@ -27,6 +27,13 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.7.8',
+    date: '2026-12-03T21:58:28Z',
+    notes: [
+      'Your vocabulary on the home page now counts the same Explore+ words as the Words list.',
+    ],
+  },
+  {
     version: '1.7.7',
     date: '2026-12-03T21:47:34Z',
     notes: [

@@ -144,7 +144,7 @@ export class HomePage implements OnInit {
   selectLanguage(code: string): void {
     this.settings.updateSetting('learningLanguage', code);
     // Refresh the breakdown so it reflects the newly-selected language.
-    this.knowledge = this.flashcards.getKnowledgeBreakdown(code);
+    this.knowledge = this.flashcards.getKnowledgeBreakdown(code, { explorePlusOnly: true });
     this.cdr.detectChanges();
   }
 
@@ -161,7 +161,7 @@ export class HomePage implements OnInit {
       // Depend on the decks signal + the learning-language signal.
       const decks = this.flashcards.decks();
       const lang = this.settings.learningLanguage();
-      this.knowledge = this.flashcards.getKnowledgeBreakdown(lang);
+      this.knowledge = this.flashcards.getKnowledgeBreakdown(lang, { explorePlusOnly: true });
       // Only mark ready once the decks are actually loaded. Flipping wordsReady
       // true on the constructor's first effect run (before initialize() loads
       // any deck) skipped the skeleton and showed an empty card that then
@@ -226,7 +226,7 @@ export class HomePage implements OnInit {
       console.error('[HomePage] flashcard init failed:', e);
     }
     this.refreshLanguages();
-    this.knowledge = this.flashcards.getKnowledgeBreakdown(this.settings.learningLanguage());
+    this.knowledge = this.flashcards.getKnowledgeBreakdown(this.settings.learningLanguage(), { explorePlusOnly: true });
     this.wordsReady = true;
     this.cdr.detectChanges();
   }
@@ -237,7 +237,7 @@ export class HomePage implements OnInit {
    * even if the DB init resolved just after the initial change detection.
    */
   ionViewDidEnter(): void {
-    this.knowledge = this.flashcards.getKnowledgeBreakdown(this.settings.learningLanguage());
+    this.knowledge = this.flashcards.getKnowledgeBreakdown(this.settings.learningLanguage(), { explorePlusOnly: true });
     this.cdr.detectChanges();
   }
 
@@ -249,7 +249,7 @@ export class HomePage implements OnInit {
     }));
 
     // Knowledge breakdown (Learning / Familiar / Known) for the selected language.
-    this.knowledge = this.flashcards.getKnowledgeBreakdown(this.settings.learningLanguage());
+    this.knowledge = this.flashcards.getKnowledgeBreakdown(this.settings.learningLanguage(), { explorePlusOnly: true });
 
     // Build quick actions
     this.quickActions = this.buildQuickActions();
