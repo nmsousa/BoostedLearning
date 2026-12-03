@@ -835,7 +835,8 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
   gapAtEnd(): boolean {
     if (this.dropIndex === null || this.stage.kind !== 'phrase') return false;
     const end = this.stage.chosen.length;
-    if (this.dropIndex !== end) return false;
+    // An empty row has no chips to sit beside; the dashed square already shows the target.
+    if (end === 0 || this.dropIndex !== end) return false;
     if (this.dragSource === 'bank') return true;
     return this.dragSource === 'slot' && this.dragIndex !== end - 1;
   }

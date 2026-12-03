@@ -27,6 +27,14 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.7.4',
+    date: '2026-12-03T19:24:00Z',
+    notes: [
+      'Builder: dragging the first word into an empty answer row shows only the dashed square, with no drop bar.',
+      'Explore+: English sentences no longer show notes such as (tu), (vous), (formal) or (masculine).',
+    ],
+  },
+  {
     version: '1.7.3',
     date: '2026-12-03T18:57:17Z',
     notes: [

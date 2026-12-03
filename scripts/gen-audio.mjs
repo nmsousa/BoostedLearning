@@ -56,8 +56,8 @@ const MANIFEST = path.join(OUT_DIR, 'manifest.json');
 const LANG = 'fr-FR';
 // Neural2-A (female). Chosen over Chirp3-HD because Chirp3-HD swallows very
 // short isolated words (le/un/je/à/y → near-silent), which this app has a lot
-// of. Neural2 is reliable on 1–2 letter words and supports SSML (for a future
-// "slow" version). Override via GOOGLE_TTS_VOICE if ever needed.
+// of. Neural2 is reliable on 1–2 letter words. Override via GOOGLE_TTS_VOICE
+// if ever needed.
 // Clips get a random voice from this pool so the app is not always one gender.
 // Set GOOGLE_TTS_VOICE to force a single voice.
 const VOICES_FEMALE = ['fr-FR-Neural2-A', 'fr-FR-Neural2-C', 'fr-FR-Neural2-E'];
