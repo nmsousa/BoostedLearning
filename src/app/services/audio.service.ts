@@ -242,10 +242,9 @@ export class AudioService {
     await load;
   }
 
-  /** The bundled local asset path for a piece of text, if one exists. */
-  private localAudioFor(langCode: string, text: string, slow = false): string | undefined {
-    const clip = this.localAudio.get(langCode)?.get(this.audioKey(text));
-    return slow ? (clip?.slowPath ?? clip?.path) : clip?.path;
+  /** The bundled clip for a piece of text, if one exists. */
+  private localClipFor(langCode: string, text: string): LocalClip | undefined {
+    return this.localAudio.get(langCode)?.get(this.audioKey(text));
   }
 
   /** Shows a short toast when the media volume is off or very low (Android only). */
@@ -314,8 +313,8 @@ export class AudioService {
     this.hearing.count++;
     // With the Normal setting, the 4th+ hearing uses the Google slow clip (no playback
     // multiplier); with Slow, every hearing already plays at the setting's rate.
-    const slow = this.hearing.count > AudioService.NORMAL_HEARINGS;
-    const useSlowClip = slow && this.settings.audioSpeed() === 1;
+    // Settings "Slow" plays the slow clip on every hearing.
+    const slow = this.settings.audioSpeed() < 1 || this.hearing.count > AudioService.NORMAL_HEARINGS;
     // Publish which speed is starting, and bump the play counter so the audio icon
     // replays its sound-wave animation (also when it is a repeat).
     this.playKind.set(slow ? 'slow' : 'normal');
@@ -327,9 +326,13 @@ export class AudioService {
     //    pass a URL. If the passed audioUrl already points at a local asset
     //    (Tree cards do), this is a cheap no-op lookup that finds the same file.
     await this.ensureLocalAudio(langCode);
-    const local = this.localAudioFor(langCode, text, useSlowClip);
+    // A bundled slow clip plays at 1x (it was generated slow). Only when no slow
+    // clip exists is the normal clip slowed down with the playback rate.
+    const clip = this.localClipFor(langCode, text);
+    const slowFile = slow ? clip?.slowPath : undefined;
+    const local = slowFile ?? clip?.path;
     if (local) {
-      const played = await this.playRecorded(local);
+      const played = await this.playRecorded(local, slow && !slowFile ? 0.75 : 1);
       if (played) return { ok: true };
     }
 

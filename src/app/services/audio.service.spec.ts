@@ -142,6 +142,47 @@ describe('AudioService slow clip', () => {
       'assets/audio/fr/bonjour.mp3',
       'assets/audio/fr/slow/bonjour.mp3',
     ]);
-    expect(calls.every(c => c.rate === undefined)).toBe(true);
+    expect(calls.every(c => c.rate === 1)).toBe(true);
+  });
+
+  it('plays the slow clip on every hearing when Settings is Slow, at 1x', async () => {
+    const manifest = { bonjour: { file: 'bonjour.mp3', source: 'tts', slow: true } };
+    TestBed.configureTestingModule({
+      providers: [
+        AudioService,
+        { provide: HttpClient, useValue: { get: () => of(manifest) } },
+        { provide: SettingsService, useValue: { audioSpeed: () => 0.75 } },
+      ],
+    });
+    const audio = TestBed.inject(AudioService);
+    const calls: Array<{ url: string | null | undefined; rate: number | undefined }> = [];
+    vi.spyOn(audio, 'playRecorded').mockImplementation(async (url, rate) => {
+      calls.push({ url, rate });
+      return true;
+    });
+    for (let i = 0; i < 2; i++) await audio.playWord('bonjour', null, 'fr');
+    expect(calls).toEqual([
+      { url: 'assets/audio/fr/slow/bonjour.mp3', rate: 1 },
+      { url: 'assets/audio/fr/slow/bonjour.mp3', rate: 1 },
+    ]);
+  });
+
+  it('slows the normal clip with the Slow rate only when no slow clip exists', async () => {
+    const manifest = { bonjour: { file: 'bonjour.mp3', source: 'tts' } };
+    TestBed.configureTestingModule({
+      providers: [
+        AudioService,
+        { provide: HttpClient, useValue: { get: () => of(manifest) } },
+        { provide: SettingsService, useValue: { audioSpeed: () => 0.75 } },
+      ],
+    });
+    const audio = TestBed.inject(AudioService);
+    const calls: Array<{ url: string | null | undefined; rate: number | undefined }> = [];
+    vi.spyOn(audio, 'playRecorded').mockImplementation(async (url, rate) => {
+      calls.push({ url, rate });
+      return true;
+    });
+    await audio.playWord('bonjour', null, 'fr');
+    expect(calls).toEqual([{ url: 'assets/audio/fr/bonjour.mp3', rate: 0.75 }]);
   });
 });

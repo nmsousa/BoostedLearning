@@ -27,6 +27,13 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.7.10',
+    date: '2026-12-04T03:40:00Z',
+    notes: [
+      'Settings Slow now plays the slow recording on every hearing, so it sounds more natural than a slowed-down clip.',
+    ],
+  },
+  {
     version: '1.7.9',
     date: '2026-12-04T02:58:00Z',
     notes: [
