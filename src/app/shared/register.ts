@@ -7,13 +7,13 @@
 export type Register = 'formal' | 'informal';
 
 /** "(formal)", "(informal)" and "(familiar)" suffixes, if the gloss still has one. */
-const NOTE_RE = /\s*\((formal|informal|familiar)\)/i;
+const NOTE_RE = /\s*\((formal|informal|familiar|polite)\)/i;
 
 /** The register a gloss declares, if any. */
 export function registerOf(en: string): Register | null {
   const m = NOTE_RE.exec(en);
   if (!m) return null;
-  return m[1].toLowerCase() === 'formal' ? 'formal' : 'informal';
+  return m[1].toLowerCase() === 'informal' || m[1].toLowerCase() === 'familiar' ? 'informal' : 'formal';
 }
 
 /**
@@ -22,7 +22,7 @@ export function registerOf(en: string): Register | null {
  */
 export function withoutRegister(en: string): string {
   return en
-    .replace(/\s*\((?:formal|informal|familiar)\)/gi, '')
+    .replace(/\s*\((?:formal|informal|familiar|polite)\)/gi, '')
     .replace(/\s{2,}/g, ' ')
     .trim();
 }

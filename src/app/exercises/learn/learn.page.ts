@@ -33,6 +33,7 @@ import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { lookupCoreWord } from '../../maps/tree/tree-curriculum';
 import { lookupLessonWord } from '../../maps/explore-plus/lessons/lessons';
 import { registerOf } from '../../shared/register';
+import { stripGlossNotes } from '../../shared/gloss-text';
 
 interface LearnCard {
   /** The word exactly as authored ("le thé") — matches the audio clip. */
@@ -145,7 +146,7 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
           // clip and the other modes (Flashcards/Write). Consistency of text
           // and audio is required.
           fr: c.text,
-          en: this.flashcards.bestTranslation(c),
+          en: stripGlossNotes(this.flashcards.bestTranslation(c)),
           gender: c.gender,
         register: c.register ?? registerOf(meta?.en ?? '') ?? undefined,
           audioUrl: c.audioUrl ?? null,

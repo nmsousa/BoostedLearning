@@ -23,6 +23,7 @@ import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { GameRulesService } from '../../services/game-rules.service';
 import { accuracyRulesText, tooManyMistakes } from '../../shared/star-rules';
+import { stripGlossNotes } from '../../shared/gloss-text';
 import { topicLevelsUpTo } from '../../maps/tree/tree-curriculum';
 
 type QuizPhase = 'play' | 'complete';
@@ -333,7 +334,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
 
     const labels = this.shuffle([correctLabel, ...distractors]);
     this.options = labels.map(label => ({
-      label,
+      label: stripGlossNotes(label),
       correct: label === correctLabel,
       revealed: false,
       chosen: false,
@@ -403,7 +404,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
 
     // More than half wrong: stop with an encouraging message (nothing saved).
     if (!option.correct && tooManyMistakes(this.mistakes, this.cards.length)) {
-      setTimeout(() => void this.rules.stopEarly(() => this.leave()), 1100);
+      setTimeout(() => void this.rules.stopEarly(() => this.leave()), 1700);
       return;
     }
 
@@ -416,7 +417,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
         this.loadQuestion();
       }
       this.cdr.detectChanges();
-    }, option.correct ? 650 : 1100);
+    }, option.correct ? 1100 : 1700);
   }
 
   private shuffle<T>(arr: T[]): T[] {

@@ -53,7 +53,7 @@ export function recentGrammarIds(completed: ReadonlySet<string>, limit = 4): str
 }
 
 /**
- * Group the grammar points by CEFR level (Pre-A1 is shown inside A1), levels
+ * Group the grammar points by CEFR level (Starter is shown inside A1), levels
  * and points in curriculum order. Lesson numbers run continuously across the
  * level's bands, so A1 reads Lesson 1–80 rather than restarting at Lesson 1.
  */

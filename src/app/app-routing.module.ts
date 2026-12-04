@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+import { sessionActiveGuard } from './guards/session-active.guard';
 
 const routes: Routes = [
   {
@@ -13,7 +14,8 @@ const routes: Routes = [
   },
   {
     path: 'session',
-    loadChildren: () => import('./session/session.module').then( m => m.SessionPageModule)
+    loadChildren: () => import('./session/session.module').then( m => m.SessionPageModule),
+    canActivate: [sessionActiveGuard]
   },
   {
     path: 'settings',

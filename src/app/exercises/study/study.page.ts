@@ -29,6 +29,7 @@ import { synonymsOf } from '../../shared/synonyms';
 import { generateWritePhraseCards } from '../../../core/phrase-builder/phrase-builder';
 import { buildWriteHintStages } from '../../../core/write-hints';
 import { lessonWriteItems } from '../../maps/explore-plus/lessons/lessons';
+import { stripGlossNotes } from '../../shared/gloss-text';
 
 type StudyPhase = 'question' | 'feedback' | 'complete';
 type FeedbackResult = 'correct' | 'almost' | 'incorrect';
@@ -213,6 +214,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
     }
     
     if (!deckId) {
+      this.isLoading = false;
       this.router.navigateByUrl(this.backUrl);
       return;
     }
@@ -393,6 +395,8 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
     this.leaving = true;
     this.backInterceptor.clear(this.onHardwareBack);
     this.exitConfirm.reset();
+    // Close the soft keyboard so it can't stay open over the next page's layout.
+    if (Capacitor.isNativePlatform()) void Keyboard.hide().catch(() => { /* ignore */ });
   }
 
   /**
@@ -442,7 +446,8 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
     void input.setFocus()
       .then(() => {
         // Focus actually landed → now it's safe to ensure the keyboard is up.
-        if (keepUp()) this.forceKeyboard();
+        // Re-check: the page may have started leaving while focus was pending.
+        if (keepUp() && !this.leaving && !this.exitConfirm.isOpen) this.forceKeyboard();
       })
       .catch(() => {
         if (attempt < 10) setTimeout(() => this.focusInput(attempt + 1), 50);
@@ -604,7 +609,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
   get promptText(): string {
     if (!this.currentCard) return '';
     return this.currentDirection === 'en-to-target'
-      ? (englishAlternatives(this.currentCard.translations[0] ?? '')[0] ?? '')  // Show English (one option only)
+      ? stripGlossNotes(englishAlternatives(this.currentCard.translations[0] ?? '')[0] ?? '')  // Show English (one option only)
       : this.currentCard.text;             // Show Dutch
   }
 
@@ -626,7 +631,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
   /** The base-language (English) word for the result card. */
   get englishWord(): string {
     return this.currentCard
-      ? this.flashcardService.bestTranslation(this.currentCard)
+      ? stripGlossNotes(this.flashcardService.bestTranslation(this.currentCard))
       : '';
   }
 

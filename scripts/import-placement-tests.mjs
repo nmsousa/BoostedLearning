@@ -18,7 +18,7 @@ const src = process.argv[2]
   ?? join(root, '..', 'CEFR - Test', 'Long version', 'boostionary-french-placement-tests-v1.json');
 const data = JSON.parse(readFileSync(src, 'utf8'));
 
-const BAND = { 'Pre-A1': 'pre-a1', A1: 'a1', A2: 'a2', B1: 'b1', B2: 'b2', C1: 'c1', C2: 'c2' };
+const BAND = { 'Pre-A1': 'starter', A1: 'a1', A2: 'a2', B1: 'b1', B2: 'b2', C1: 'c1', C2: 'c2' };
 const errors = [];
 const toItem = (it) => {
   const band = BAND[it.cefr];

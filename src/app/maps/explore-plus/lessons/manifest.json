@@ -2,7 +2,7 @@
   "target_directory": "src/app/maps/explore-plus/lessons/",
   "replacements": [
     "lesson-types.ts",
-    "lessons-pre-a1.ts",
+    "lessons-starter.ts",
     "lessons-a1.ts"
   ],
   "new_files": [
@@ -12,10 +12,10 @@
     "README-INTEGRATION.md"
   ],
   "preserved_lesson_ids": [
-    "pa1-01",
-    "pa1-02",
-    "pa1-03",
-    "pa1-04",
+    "st-01",
+    "st-02",
+    "st-03",
+    "st-04",
     "a1-01",
     "a1-02",
     "a1-03",

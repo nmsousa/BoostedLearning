@@ -9,7 +9,7 @@ import type { GeneratedPhrase } from '../../../../core/phrase-builder/phrase-bui
 import { stripNotes } from '../../../../core/phrase-builder/blocks';
 import type { BuildStage } from '../../../../core/phrase-builder/build-run';
 import { BANDS, type BandDef, type Lesson, type LessonBand, type LessonSentence, type LessonWord } from './lesson-types';
-import { LESSONS_PRE_A1 } from './lessons-pre-a1';
+import { LESSONS_STARTER } from './lessons-starter';
 import { LESSONS_A1 } from './lessons-a1';
 import { LESSONS_A2 } from './lessons-a2';
 import { LESSONS_B1 } from './lessons-b1';
@@ -18,10 +18,10 @@ import { LESSONS_B2 } from './lessons-b2';
 export * from './lesson-types';
 
 /** Every lesson in learning order (band by band). */
-export const LESSONS: readonly Lesson[] = [...LESSONS_PRE_A1, ...LESSONS_A1, ...LESSONS_A2, ...LESSONS_B1, ...LESSONS_B2];
+export const LESSONS: readonly Lesson[] = [...LESSONS_STARTER, ...LESSONS_A1, ...LESSONS_A2, ...LESSONS_B1, ...LESSONS_B2];
 
 /**
- * Fixed deck layout: each band owns BAND_SLOTS levels (Pre-A1 → 1–40, A1 →
+ * Fixed deck layout: each band owns BAND_SLOTS levels (Starter → 1–40, A1 →
  * 41–80, A2 → 81–120…), so adding a lesson at the end of a band never shifts
  * the saved progress of the next bands. Unused slots are "—" placeholders.
  */
@@ -145,14 +145,14 @@ export function lessonPhrases(level: number, max = 12): GeneratedPhrase[] {
 }
 
 /**
- * How the Build games present a lesson's sentences: pre-A1 and the first half
+ * How the Build games present a lesson's sentences: starter and the first half
  * of A1 use the easier direction only; the second half of A1 mixes both; A2+
  * mixes both and sometimes starts with the harder direction.
  */
 export function lessonBuildStage(level: number): BuildStage {
   const lesson = lessonAtLevel(level);
   if (!lesson) return 'hard';
-  if (lesson.band === 'pre-a1') return 'easy';
+  if (lesson.band === 'starter') return 'easy';
   if (lesson.band === 'a1') {
     const numberInBand = ((level - 1) % BAND_SLOTS) + 1;
     return numberInBand <= Math.ceil(lessonsOfBand('a1').length / 2) ? 'easy' : 'mixed';
@@ -169,7 +169,7 @@ export function lessonMatchEnglishLeft(level: number, random: () => number = Mat
 /**
  * Match: how many pairs are on the board at once.
  *
- * Beginners should not meet five pairs in their first lesson: Pre-A1 opens on
+ * Beginners should not meet five pairs in their first lesson: Starter opens on
  * three, A1 grows from three to four halfway through the band, and only A2 and
  * above use the full board of five.
  */
@@ -177,7 +177,7 @@ export function lessonMatchPairs(level: number): number {
   if (!Number.isFinite(level) || level < 1) return 5;
   const band = BANDS[Math.floor((level - 1) / BAND_SLOTS)];
   if (!band) return 5;
-  if (band.id === 'pre-a1') return 3;
+  if (band.id === 'starter') return 3;
   if (band.id === 'a1') {
     const inBand = ((level - 1) % BAND_SLOTS) + 1;
     return inBand <= Math.ceil(lessonsOfBand('a1').length / 2) ? 3 : 4;

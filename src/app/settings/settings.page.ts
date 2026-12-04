@@ -195,10 +195,8 @@ export class SettingsPage {
   ];
 
   audioSpeedOptions: { value: AudioSpeed; label: string }[] = [
-    { value: 0.5, label: '0.5x (Slow)' },
-    { value: 0.75, label: '0.75x' },
-    { value: 1.0, label: '1.0x (Normal)' },
-    { value: 1.25, label: '1.25x (Fast)' },
+    { value: 0.75, label: 'Slow' },
+    { value: 1.0, label: 'Normal' },
   ];
 
   /** Base/origin languages the learner can translate FROM. These are the UI

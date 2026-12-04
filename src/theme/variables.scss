@@ -95,6 +95,23 @@
   --ion-color-light-contrast-rgb: 26, 31, 36;
   --ion-color-light-shade: #d4d6d8;
   --ion-color-light-tint: #f2f5f7;
+
+  // WCAG contrast (light only). The light primaries are bright — teal #00b4db
+  // and green #2dd36f — so white on-colours only reach ~2.5:1 and ~2.0:1.
+  // A dark ink clears 4.5:1 on both. Dark mode re-declares primary-contrast;
+  // the success ink is bright enough to work on the dark surface too.
+  --ion-color-primary-contrast: #00171c;
+  --ion-color-primary-contrast-rgb: 0, 23, 28;
+  --ion-color-success-contrast: #00171c;
+  --ion-color-success-contrast-rgb: 0, 23, 28;
+
+  // Muted text (mode descriptions, Explore+ intros, grammar metadata, progress
+  // labels): #8a8d99 is only ~3:1 on the light surface. A darker slate clears
+  // 4.5:1 while staying visually secondary. --app-muted aliases this token.
+  --ion-color-medium: #5f6673;
+  --ion-color-medium-rgb: 95, 102, 115;
+  --ion-color-medium-shade: #545a65;
+  --ion-color-medium-tint: #6f7581;
 }
 
 // ============================================================================

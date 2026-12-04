@@ -17,8 +17,10 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
+import { ToastController } from '@ionic/angular';
 import { SettingsService } from './settings.service';
 import { createTTSService, TTSService } from '../../services/tts';
+import { readDeviceVolume } from '../../services/device-volume';
 
 /** Map an app language code to a BCP 47 tag for TTS voice selection. */
 const LANG_TO_BCP47: Record<string, string> = {
@@ -33,6 +35,8 @@ const LANG_TO_BCP47: Record<string, string> = {
 interface LocalClip {
   path: string;
   source: ManifestEntry['source'];
+  /** The slower clip (slow/<file>), when one was generated. */
+  slowPath?: string;
 }
 
 /** Languages that ship a bundled offline-audio manifest (assets/audio/<lang>). */
@@ -46,6 +50,8 @@ interface ManifestEntry {
   source: 'duolingo' | 'tts' | 'unknown';
   /** TTS voice name, when source === 'tts'. */
   voice?: string;
+  /** True when slow/<file> holds a slower Google clip of the same sentence. */
+  slow?: boolean;
 }
 
 @Injectable({
@@ -54,14 +60,20 @@ interface ManifestEntry {
 export class AudioService {
   private settings = inject(SettingsService);
   private http = inject(HttpClient);
+  private toastCtrl = inject(ToastController);
   private tts: TTSService = createTTSService();
   private audioEl: HTMLAudioElement | null = null;
   /** The playback rate the current clip SHOULD use, re-asserted after the new
    *  src loads (some engines reset playbackRate to 1 on load). */
   private pendingRate: number | null = null;
 
-  /** The slower speed the 4th hearing of a word plays at. */
-  private readonly SLOW_RATE = 0.6;
+  /** Below this media-volume level (0–1) the app warns that audio may be inaudible. */
+  private static readonly QUIET_LEVEL = 0.15;
+
+  /** Minimum gap between two volume warnings. */
+  private static readonly QUIET_TOAST_GAP_MS = 15000;
+
+  private lastQuietWarning = 0;
 
   /** How many hearings of the same word play at the normal speed before the
    *  slow speed takes over. Once slow, a word stays slow. */
@@ -215,7 +227,8 @@ export class AudioService {
               const file = typeof entry === 'string' ? entry : entry?.file;
               const source = typeof entry === 'string' ? 'unknown' : (entry?.source ?? 'unknown');
               if (file) {
-                map.set(this.audioKey(text), { path: `assets/audio/${langCode}/${file}`, source });
+                const slowPath = typeof entry === 'object' && entry?.slow ? `assets/audio/${langCode}/slow/${file}` : undefined;
+                map.set(this.audioKey(text), { path: `assets/audio/${langCode}/${file}`, source, slowPath });
               }
             }
           }
@@ -230,8 +243,24 @@ export class AudioService {
   }
 
   /** The bundled local asset path for a piece of text, if one exists. */
-  private localAudioFor(langCode: string, text: string): string | undefined {
-    return this.localAudio.get(langCode)?.get(this.audioKey(text))?.path;
+  private localAudioFor(langCode: string, text: string, slow = false): string | undefined {
+    const clip = this.localAudio.get(langCode)?.get(this.audioKey(text));
+    return slow ? (clip?.slowPath ?? clip?.path) : clip?.path;
+  }
+
+  /** Shows a short toast when the media volume is off or very low (Android only). */
+  private async warnIfQuiet(): Promise<void> {
+    const volume = await readDeviceVolume();
+    if (!volume || (!volume.muted && volume.level >= AudioService.QUIET_LEVEL)) return;
+    const now = Date.now();
+    if (now - this.lastQuietWarning < AudioService.QUIET_TOAST_GAP_MS) return;
+    this.lastQuietWarning = now;
+    const toast = await this.toastCtrl.create({
+      message: 'Turn up the volume to hear the audio.',
+      duration: 2500,
+      position: 'top',
+    });
+    await toast.present();
   }
 
   /**
@@ -283,27 +312,30 @@ export class AudioService {
     const key = this.audioKey(text);
     if (this.hearing.key !== key) this.hearing = { key, count: 0 };
     this.hearing.count++;
+    // With the Normal setting, the 4th+ hearing uses the Google slow clip (no playback
+    // multiplier); with Slow, every hearing already plays at the setting's rate.
     const slow = this.hearing.count > AudioService.NORMAL_HEARINGS;
-    const rate = slow ? this.SLOW_RATE : undefined;
+    const useSlowClip = slow && this.settings.audioSpeed() === 1;
     // Publish which speed is starting, and bump the play counter so the audio icon
     // replays its sound-wave animation (also when it is a repeat).
     this.playKind.set(slow ? 'slow' : 'normal');
     this.playSeq.update(n => n + 1);
+    void this.warnIfQuiet();
 
     // 1. Bundled LOCAL file first — works offline, no device voice needed.
     //    Covers Tree words AND example sentences, without each caller having to
     //    pass a URL. If the passed audioUrl already points at a local asset
     //    (Tree cards do), this is a cheap no-op lookup that finds the same file.
     await this.ensureLocalAudio(langCode);
-    const local = this.localAudioFor(langCode, text);
+    const local = this.localAudioFor(langCode, text, useSlowClip);
     if (local) {
-      const played = await this.playRecorded(local, rate);
+      const played = await this.playRecorded(local);
       if (played) return { ok: true };
     }
 
     // 2. The passed-in clip (e.g. the streamed course recording).
     if (audioUrl) {
-      const played = await this.playRecorded(audioUrl, rate);
+      const played = await this.playRecorded(audioUrl);
       if (played) return { ok: true };
       // Recorded failed (network/expired URL) — fall through to TTS.
     }
@@ -311,7 +343,7 @@ export class AudioService {
     // 3. Device TTS as a last resort. With no clip AND no device voice there is
     //    nothing to say: fail silently (no reason → no toast) so a word that has
     //    no generated audio yet doesn't show a confusing device-speech message.
-    const tts = await this.playTts(text, langCode, rate);
+    const tts = await this.playTts(text, langCode);
     if (!tts.ok && (!this.tts.isSupported() || !this.tts.hasVoiceFor(LANG_TO_BCP47[langCode] ?? langCode))) {
       console.warn(`AudioService: no audio for "${text}" (${langCode})`);
       return { ok: false };

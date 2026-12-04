@@ -9,20 +9,32 @@
 
 <ion-content [fullscreen]="true">
   <div class="ac-body">
+    <nav class="ac-jump" aria-label="Levels">
+      @for (group of groups; track group.band.id) {
+        <button type="button" class="ac-jump-btn" (click)="jumpTo(group.band.id)">{{ group.band.cefr }}</button>
+      }
+    </nav>
+
+    @for (e of engines; track e.id) {
+      <section class="ac-panel">
+        <h3 class="ac-engine">{{ e.label }}</h3>
+        <p class="ac-status">{{ e.status }}</p>
+        <button type="button" class="ac-download" (click)="downloadEngine(e)" [disabled]="e.loading">
+          Download {{ e.id === 'supertone' ? '(~360 MB)' : '(~105 MB)' }}
+        </button>
+        <label class="ac-field">
+          <span>…or pick a local folder</span>
+          <input type="file" webkitdirectory multiple (change)="onModelPicked(e, $event)" [disabled]="e.loading" />
+        </label>
+      </section>
+    }
+
     <section class="ac-panel">
-      <p class="ac-status">{{ status }}</p>
-      <button type="button" class="ac-download" (click)="downloadModel()" [disabled]="loadingModel">
-        Download Supertonic-3 model (~360 MB)
-      </button>
-      <label class="ac-field">
-        <span>…or pick a local model folder</span>
-        <input type="file" webkitdirectory multiple (change)="onModelPicked($event)" [disabled]="loadingModel" />
-      </label>
       <div class="ac-controls">
         <label class="ac-field">
           <span>Voice</span>
-          <select [value]="voiceName" (change)="selectVoice($any($event.target).value)" [disabled]="!voiceNames.length">
-            @for (v of voiceNames; track v) {
+          <select [value]="voiceName" (change)="selectVoice($any($event.target).value)" [disabled]="!voiceOptions.length">
+            @for (v of voiceOptions; track v) {
               <option [value]="v">{{ v }}</option>
             }
           </select>
@@ -30,8 +42,8 @@
         <label class="ac-field">
           <span>Speed</span>
           <select [value]="speed" (change)="onSpeedChange($any($event.target).value)">
-            @for (s of speeds; track s) {
-              <option [value]="s">{{ s }}</option>
+            @for (s of speeds; track s.value) {
+              <option [value]="s.value">{{ s.label }}</option>
             }
           </select>
         </label>
@@ -39,7 +51,7 @@
     </section>
 
     @for (group of groups; track group.band.id) {
-      <h2 class="ac-band">{{ group.band.id }}</h2>
+      <h2 class="ac-band" [id]="'band-' + group.band.id">{{ group.band.cefr }}</h2>
       @for (lg of group.lessons; track lg.lesson.id) {
         <h3 class="ac-lesson">{{ lg.lesson.title }}</h3>
         @for (row of lg.rows; track row.key) {
@@ -52,9 +64,11 @@
               }
             </div>
             <button type="button" [disabled]="!row.recordedUrl" (click)="playRecorded(row)">Recorded</button>
-            <button type="button" [disabled]="!tts || busyKey !== null" (click)="playSupertonic(row)">
-              {{ busyKey === row.key ? '…' : 'Supertonic' }}
-            </button>
+            @for (e of engines; track e.id) {
+              <button type="button" [disabled]="!e.tts || busyKey !== null" (click)="playEngine(e, row)">
+                {{ busyKey === (e.id + '|' + row.key) ? '…' : (e.id === 'supertone' ? 'Supertonic' : 'int8') }}
+              </button>
+            }
           </div>
         }
       }

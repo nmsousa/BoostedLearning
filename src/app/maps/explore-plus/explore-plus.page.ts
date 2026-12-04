@@ -1,5 +1,5 @@
 /**
- * Explore+ Page — lessons grouped by CEFR band (Pre-A1 → B2).
+ * Explore+ Page — lessons grouped by CEFR band (Starter → B2).
  *
  * One big lesson card at a time in a horizontal, snapping carousel: the
  * previous and next cards peek at the edges, finished lessons are greyed out
@@ -141,7 +141,7 @@ export class ExplorePlusPage implements OnInit, OnDestroy {
   private async load(initialScroll: boolean): Promise<void> {
     await this.engine.load();
     this.cards = this.engine.cards();
-    // One chip per CEFR label (Pre-A1 is folded into A1).
+    // One chip per CEFR label (Starter is folded into A1).
     const seen = new Set<string>();
     this.chips = BANDS
       .filter(band => !seen.has(band.cefr) && seen.add(band.cefr))

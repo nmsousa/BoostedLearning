@@ -3,20 +3,20 @@
  * authored question bank (placement-bank.ts, imported from "CEFR - Test"):
  *
  * 1. INITIAL PLACEMENT (once, at the start): adaptive, 10–12 questions.
- *    Starts with an easy Pre-A1 question; a right answer moves one band up, a
+ *    Starts with an easy Starter question; a right answer moves one band up, a
  *    wrong one moves one band down. It stops after 10 questions once the
  *    estimate is stable (unchanged over the last 2 answers), at most 12.
  *    Estimated level = the highest band with ≥ 2 right AND ≥ 60% right there.
  *    The learner starts at the NEXT band (that's what they need to learn).
  *
  * 2. LEVEL-UNLOCK TEST (later, for ONE band): only that band's questions,
- *    8 for Pre-A1–B1, 10 for B2+, drawn at random from the band's pool. ≥ 75% unlocks the band (all of it); 100%
+ *    8 for Starter–B1, 10 for B2+, drawn at random from the band's pool. ≥ 75% unlocks the band (all of it); 100%
  *    (or ≥ 90%) is a strong pass, otherwise it's a provisional pass with a
  *    revision tip; below 75% the band stays locked ("not yet").
  *
  * Listening questions only appear from A2: a total beginner can't be judged on
- * understanding spoken French at Pre-A1/A1. A learner who fails almost
- * everything at Pre-A1 is placed there after 4 questions, not 10–12.
+ * understanding spoken French at Starter/A1. A learner who fails almost
+ * everything at Starter is placed there after 4 questions, not 10–12.
  *
  * Answers are never revealed during or after a test (so a retake isn't a
  * memory game), and each test draws randomly from the band's pool.
@@ -106,7 +106,7 @@ export class AdaptivePlacement {
     return estimateLevel(this.answers, this.bands) === estimateLevel(this.answers.slice(0, n - 2), this.bands);
   }
 
-  /** Estimated level (-1 = below Pre-A1) and the band to start in. */
+  /** Estimated level (-1 = below Starter) and the band to start in. */
   result(): { level: number; start: number } {
     const level = estimateLevel(this.answers, this.bands);
     return { level, start: Math.min(this.bands.length - 1, level + 1) };

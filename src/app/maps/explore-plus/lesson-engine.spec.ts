@@ -67,7 +67,7 @@ describe('LessonEngine', () => {
     expect(engine.unlocked(lastOf('a2'))).toBe(true);
     expect(engine.currentIndex()).toBe(first('b1'));
     // A lower result later (or a failed test) changes nothing.
-    engine.applyResult({ openBand: 'pre-a1', start: LESSONS[0].id });
+    engine.applyResult({ openBand: 'starter', start: LESSONS[0].id });
     await engine.load();
     expect(engine.unlocked(lastOf('b1'))).toBe(true);
     expect(engine.currentIndex()).toBe(first('b1'));

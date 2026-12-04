@@ -34,6 +34,7 @@ import {
 import { lessonPhrases, lessonBuildStage, lessonEnglishPool, englishTokens } from '../../maps/explore-plus/lessons/lessons';
 import { BuildRun, planBuildItems, type BuildItem } from '../../../core/phrase-builder/build-run';
 import { blockTokens } from '../../../core/phrase-builder/blocks';
+import { stripGlossNotes } from '../../shared/gloss-text';
 
 interface BuilderWord { text: string; translations: string[]; article?: string; lemma?: string; }
 interface BuilderGroup { id: string; category: string; name: string; order: number; words: BuilderWord[]; }
@@ -457,6 +458,9 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
   isDone(id: string): boolean { return this.completed.has(id); }
 
   /** A phrase unlocks once all its prerequisite groups are done. */
+  /** Learner-facing English: register/plural notes stripped; the answer key is unchanged. */
+  plainEn = stripGlossNotes;
+
   isPhraseUnlocked(p: BuilderPhrase): boolean {
     return p.unlockAfter.every(g => this.completed.has(g));
   }

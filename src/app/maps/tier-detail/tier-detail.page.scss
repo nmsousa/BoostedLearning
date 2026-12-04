@@ -136,7 +136,8 @@
     background: rgba(var(--ion-color-primary-rgb), 0.12);
     .td-mode-state { color: var(--td-text); }
   }
-  &.state-locked { opacity: 0.5; cursor: default; }
+  // Dim only the lock icon and card edge, so the title and copy stay readable.
+  &.state-locked { cursor: default; border-color: rgba(var(--ion-text-color-rgb, 0, 0, 0), 0.15); .td-mode-ic { opacity: 0.5; } }
   &:active:not([disabled]) { transform: scale(0.995); }
 }
 

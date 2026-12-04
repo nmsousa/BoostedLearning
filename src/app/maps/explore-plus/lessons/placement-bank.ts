@@ -11,7 +11,7 @@ import type { PlacementItem, PlacementBand } from './placement-types';
 export const GLOBAL_ITEMS: PlacementItem[] = [
   {
     "id": "g.pre.01",
-    "band": "pre-a1",
+    "band": "starter",
     "skill": "languageUse",
     "prompt": "You meet someone in the morning. What is the most appropriate greeting?",
     "options": [
@@ -25,7 +25,7 @@ export const GLOBAL_ITEMS: PlacementItem[] = [
   },
   {
     "id": "g.pre.02",
-    "band": "pre-a1",
+    "band": "starter",
     "skill": "reading",
     "prompt": "Read the message: « Salut Emma ! À demain. — Paul » What does Paul mean?",
     "options": [
@@ -39,7 +39,7 @@ export const GLOBAL_ITEMS: PlacementItem[] = [
   },
   {
     "id": "g.pre.03",
-    "band": "pre-a1",
+    "band": "starter",
     "skill": "listening",
     "prompt": "Listen and choose the number you hear.",
     "options": [
@@ -54,7 +54,7 @@ export const GLOBAL_ITEMS: PlacementItem[] = [
   },
   {
     "id": "g.pre.04",
-    "band": "pre-a1",
+    "band": "starter",
     "skill": "languageUse",
     "prompt": "Complete: « Je ___ Alex. »",
     "options": [
@@ -411,10 +411,10 @@ export const GLOBAL_ITEMS: PlacementItem[] = [
 ];
 
 export const LEVEL_ITEMS: Partial<Record<PlacementBand, PlacementItem[]>> = {
-  "pre-a1": [
+  "starter": [
     {
       "id": "p.pre.01",
-      "band": "pre-a1",
+      "band": "starter",
       "skill": "languageUse",
       "prompt": "What does « je » mean?",
       "options": [
@@ -428,7 +428,7 @@ export const LEVEL_ITEMS: Partial<Record<PlacementBand, PlacementItem[]>> = {
     },
     {
       "id": "p.pre.02",
-      "band": "pre-a1",
+      "band": "starter",
       "skill": "languageUse",
       "prompt": "Complete: « Tu ___ Paul ? »",
       "options": [
@@ -442,7 +442,7 @@ export const LEVEL_ITEMS: Partial<Record<PlacementBand, PlacementItem[]>> = {
     },
     {
       "id": "p.pre.03",
-      "band": "pre-a1",
+      "band": "starter",
       "skill": "reading",
       "prompt": "A door has the sign « SORTIE ». What does it indicate?",
       "options": [
@@ -456,7 +456,7 @@ export const LEVEL_ITEMS: Partial<Record<PlacementBand, PlacementItem[]>> = {
     },
     {
       "id": "p.pre.04",
-      "band": "pre-a1",
+      "band": "starter",
       "skill": "reading",
       "prompt": "Read: « Café ouvert. » What does the sign tell you?",
       "options": [
@@ -470,7 +470,7 @@ export const LEVEL_ITEMS: Partial<Record<PlacementBand, PlacementItem[]>> = {
     },
     {
       "id": "p.pre.05",
-      "band": "pre-a1",
+      "band": "starter",
       "skill": "listening",
       "prompt": "Listen. Which word do you hear?",
       "options": [
@@ -485,7 +485,7 @@ export const LEVEL_ITEMS: Partial<Record<PlacementBand, PlacementItem[]>> = {
     },
     {
       "id": "p.pre.06",
-      "band": "pre-a1",
+      "band": "starter",
       "skill": "listening",
       "prompt": "How many tickets does the speaker want?",
       "options": [
@@ -500,7 +500,7 @@ export const LEVEL_ITEMS: Partial<Record<PlacementBand, PlacementItem[]>> = {
     },
     {
       "id": "p.pre.07",
-      "band": "pre-a1",
+      "band": "starter",
       "skill": "vocabulary",
       "prompt": "Which expression means « Good evening »?",
       "options": [
@@ -514,7 +514,7 @@ export const LEVEL_ITEMS: Partial<Record<PlacementBand, PlacementItem[]>> = {
     },
     {
       "id": "p.pre.08",
-      "band": "pre-a1",
+      "band": "starter",
       "skill": "vocabulary",
       "prompt": "Which word means « book »?",
       "options": [

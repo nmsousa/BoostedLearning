@@ -293,6 +293,14 @@ const RAW: ReadonlyArray<readonly [string, string]> = [
   // ── Names (people and places) ──
   ['léa', '(a name)'], ['paul', '(a name)'], ['marie', '(a name)'], ['tom', '(a name)'], ['alex', '(a name)'], ['emma', '(a name)'], ['martin', '(a name)'], ['dupont', '(a surname)'],
   ['paris', 'Paris'], ['londres', 'London'], ['bruxelles', 'Brussels'], ['lyon', 'Lyon'], ['canada', 'Canada'], ['france', 'France'],
+  // ── Lesson vocabulary added with the A1 grammar lessons ──
+  ['regardent', 'watch (they)'], ['marchons', 'walk (we)'], ['allemand', 'German'], ['dansez', 'dance (you)'], ['sud', 'south'], ['chocolat', 'chocolate'],
+  ['carafe', 'carafe / jug'], ['noir', 'black'], ['bière', 'beer'], ['voudrions', 'would like (we)'], ['beurre', 'butter'], ['gazeuse', 'sparkling (f.)'],
+  ['vin', 'wine'], ['rouge', 'red'], ['blonde', 'blonde (f.)'], ['brun', 'brown-haired (m.)'], ['habites-tu', 'do you live?'], ['fais-tu', 'do you do / make?'],
+  ['vas-tu', 'are you going?'], ['ris', 'I laugh / you laugh'], ['parles-tu', 'do you speak?'], ['rit', 'he laughs / she laughs'], ['demi', 'half'], ['dînons', 'have dinner (we)'],
+  ['boit', 'he drinks / she drinks'], ['achetons', 'buy (we)'], ['litre', 'litre'], ['buvons', 'drink (we)'], ['natation', 'swimming'], ['adorez', 'adore (you)'],
+  ['ski', 'skiing'], ['jouent', 'play (they)'], ['échecs', 'chess'], ['guitare', 'guitar'], ['préfèrent', 'prefer (they)'], ['basket', 'basketball'],
+  ['juillet', 'July'], ['gèle', 'it freezes'], ['ciel', 'sky'], ['nage', 'swims / I swim'],
 ];
 
 export const COMMON_FRENCH: readonly GlossEntry[] = RAW.map(([fr, en]) => ({ fr, en }));

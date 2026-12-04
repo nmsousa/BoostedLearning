@@ -10,6 +10,7 @@
  */
 
 import { englishAlternatives } from '../../shared/articles';
+import { stripGlossNotes } from '../../shared/gloss-text';
 import { sameMeaning } from '../../shared/synonyms';
 import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -137,7 +138,7 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   // How many pairs are visible on the board at once. As each correct match is
   // made, the cleared pair is immediately replaced with a fresh one (if any
   // remain in the queue), so the board stays filled instead of draining.
-  // Explore+ lessons start smaller (3 in Pre-A1, then 4 in A1) and only use
+  // Explore+ lessons start smaller (3 in Starter, then 4 in A1) and only use
   // the full board of five from A2 onwards.
   private visiblePairs = 5;
 
@@ -305,7 +306,7 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
     if (this.englishLeft) {
       const english = this.flashcardService.bestTranslation(card);
       return {
-        left: { id: card.id, label: english, side: 'left', matched: false, wrong: false },
+        left: { id: card.id, label: stripGlossNotes(english), side: 'left', matched: false, wrong: false },
         right: { id: card.id, label: card.text, side: 'right', matched: false, wrong: false },
       };
     }
@@ -315,7 +316,7 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
         audioText: card.text, audioUrl: card.audioUrl,
         meanings: [this.flashcardService.bestTranslation(card), ...card.translations.flatMap(x => englishAlternatives(x))],
       },
-      right: { id: card.id, label: this.flashcardService.bestTranslation(card), side: 'right', matched: false, wrong: false },
+      right: { id: card.id, label: stripGlossNotes(this.flashcardService.bestTranslation(card)), side: 'right', matched: false, wrong: false },
     };
   }
 

@@ -7,9 +7,9 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 - Sentence **Focus** is the word blanked in Blanks; **Wrong** are its 3 wrong options (also extra Builder tiles).
 - **Also accepted** are other correct answers for Write.
 
-## Pre-A1
+## Starter
 
-### Pre-A1 · Lesson 1 — 👋 Hello and goodbye (`pa1-01`)
+### Starter · Lesson 1 — 👋 Hello and goodbye (`st-01`)
 
 **Goal:** Greet people, say thank you and say goodbye.
 
@@ -42,7 +42,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Ça va, merci. | I’m fine, thank you. | merci | bonsoir, salut, non |  |
 | À bientôt ! | See you soon! | bientôt | bonjour, merci, oui |  |
 
-### Pre-A1 · Lesson 2 — 🏷️ My name is… (`pa1-02`)
+### Starter · Lesson 2 — 🏷️ My name is… (`st-02`)
 
 **Goal:** Say your name, ask someone’s name and say you don’t understand.
 
@@ -75,7 +75,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Répétez, s’il vous plaît. | Please repeat. | Répétez | Merci, Bonjour, Salut |  |
 | Excusez-moi, madame. | Excuse me, madam. | Excusez-moi | Merci, Salut, Enchanté |  |
 
-### Pre-A1 · Lesson 3 — 🧑‍🤝‍🧑 People and things (`pa1-03`)
+### Starter · Lesson 3 — 🧑‍🤝‍🧑 People and things (`st-03`)
 
 **Goal:** Name people and things with un, une, le, la and c’est.
 
@@ -109,7 +109,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Voici une chaise. | Here is a chair. | chaise | livre, téléphone, garçon |  |
 | C’est un homme. | It’s a man. | homme | femme, fille, maison |  |
 
-### Pre-A1 · Lesson 4 — 🎂 Numbers and age (`pa1-04`)
+### Starter · Lesson 4 — 🎂 Numbers and age (`st-04`)
 
 **Goal:** Use small numbers and say how old you are.
 

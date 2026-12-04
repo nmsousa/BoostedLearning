@@ -1,12 +1,13 @@
 .ac-body { max-width: 760px; margin: 0 auto; padding: 16px; }
 .ac-panel { display: grid; gap: 12px; margin-bottom: 20px; }
+.ac-engine { margin: 4px 0 0; font-size: 0.95rem; }
 .ac-status { margin: 0; color: var(--ion-color-medium); font-size: 0.9rem; }
 .ac-field { display: grid; gap: 4px; font-size: 0.85rem; }
 .ac-controls { display: flex; gap: 16px; }
 .ac-band { margin: 24px 0 4px; font-size: 1.1rem; }
 .ac-lesson { margin: 14px 0 6px; font-size: 0.95rem; color: var(--ion-color-medium); }
 .ac-row {
-  display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center;
+  display: grid; grid-template-columns: 1fr auto auto auto; gap: 8px; align-items: center;
   padding: 6px 0; border-bottom: 1px solid var(--ion-color-light-shade);
 }
 .ac-text { display: grid; }
@@ -17,3 +18,11 @@
   border: 1px solid var(--ion-color-medium); background: transparent; color: var(--ion-text-color);
 }
 .ac-row button:disabled { opacity: 0.4; }
+
+.ac-jump { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; margin-bottom: 8px; }
+.ac-jump-btn {
+  flex: 0 0 auto; min-width: 46px; padding: 7px 12px; border-radius: 10px;
+  border: 1px solid var(--ion-color-medium); background: transparent;
+  color: var(--ion-color-medium); font-size: 0.78rem; font-weight: 800; cursor: pointer;
+}
+.ac-band { scroll-margin-top: calc(64px + env(safe-area-inset-top, 0px)); }

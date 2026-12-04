@@ -25,6 +25,7 @@ import type { SourceCard } from '../../../core/phrase-builder/phrase-builder';
 import { lessonPhrases } from '../../maps/explore-plus/lessons/lessons';
 import { GameRulesService } from '../../services/game-rules.service';
 import { accuracyRulesText, tooManyMistakes } from '../../shared/star-rules';
+import { stripGlossNotes } from '../../shared/gloss-text';
 import {
   MixSessionService, type MixItem, type MixChoice,
   type MixMatchItem, type MixBuilderItem,
@@ -219,7 +220,7 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
    *  original order, so reshuffle until it differs (unless every pair is
    *  identical, which can't happen here). */
   private shuffleRights(pairs: { id: string; en: string }[]): { id: string; en: string }[] {
-    const rights = pairs.map(p => ({ id: p.id, en: p.en }));
+    const rights = pairs.map(p => ({ id: p.id, en: stripGlossNotes(p.en) }));
     if (rights.length < 2) return rights;
     for (let attempt = 0; attempt < 8; attempt++) {
       for (let i = rights.length - 1; i > 0; i--) {

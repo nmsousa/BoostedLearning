@@ -38,6 +38,7 @@ import { JOURNEY_TREE_FROM } from '../journey/journey-back';
 import {
   CORE_TIERS, THEME_DEFS, TREE_CONFIG, TREE_LAYOUT, coreLevelOf, themeLevelOf, type CoreWord,
 } from './tree-curriculum';
+import { stripGlossNotes } from '../../shared/gloss-text';
 import { TREE_MODES, tierProgress, modeStates, isModePassed } from './tree-modes';
 import {
   computeProgression, coreMilestoneId, themeMilestoneId, type ProgressionState,
@@ -485,7 +486,7 @@ export class TreePage implements OnInit, OnDestroy {
       previews.push({
         tier: t, level: lvl,
         label: this.expandedIsCore ? this.t('tree.coreLevel', { n: t }) : this.t('tree.levelShort', { n: t }),
-        words: this.ownWords(t),
+        words: this.ownWords(t).map(w => ({ ...w, en: stripGlossNotes(w.en) })),
         active: t === tier,
         done: this.tierComplete(lvl),
       });

@@ -19,6 +19,7 @@ import { I18nAngularService } from '../../services/i18n.service';
 import { AddWordService } from '../../services/add-word.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
+import { stripGlossNotes } from '../../shared/gloss-text';
 
 type FlipPhase = 'card' | 'complete';
 
@@ -229,8 +230,8 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     const c = this.currentCard;
     if (!c) return '';
     // Authored (Explore / Explore+) cards show ONE meaning; the others live in the tap popup.
-    if (this.flashcardService.isTreeDeckId(this.deck?.id)) return this.flashcardService.bestTranslation(c);
-    return this.flashcardService.displayTranslations(c, 4).join(', ');
+    if (this.flashcardService.isTreeDeckId(this.deck?.id)) return stripGlossNotes(this.flashcardService.bestTranslation(c));
+    return this.flashcardService.displayTranslations(c, 4).map(stripGlossNotes).join(', ');
   }
 
   /** Localized display name of the learning language (front-of-card tag). */

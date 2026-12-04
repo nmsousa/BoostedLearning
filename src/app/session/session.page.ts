@@ -397,7 +397,8 @@ export class SessionPage implements OnInit, OnDestroy, AfterViewInit {
   playAudio(slow: boolean = false): void {
     if (!this.audioText) return;
     
-    const rate = slow ? 0.7 : this.settings.audioSpeed();
+    const speed = this.settings.audioSpeed();
+    const rate = slow && speed === 1 ? 0.7 : speed;
     this.ttsService.speak(this.audioText, {
       lang: this.targetLanguage,
       rate,

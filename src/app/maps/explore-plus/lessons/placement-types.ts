@@ -1,7 +1,7 @@
 /** Placement-test item contract (see placement-bank.ts, generated). */
 
 /** CEFR bands the tests cover (wider than the lessons, which stop at B2). */
-export type PlacementBand = 'pre-a1' | 'a1' | 'a2' | 'b1' | 'b2' | 'c1' | 'c2';
+export type PlacementBand = 'starter' | 'a1' | 'a2' | 'b1' | 'b2' | 'c1' | 'c2';
 
 /** languageUse = grammar in context. */
 export type PlacementSkill = 'languageUse' | 'reading' | 'listening' | 'vocabulary';

@@ -312,6 +312,7 @@ const PT_MESSAGES: MessageCatalog = {
   'mode.correctOfTotal': '{correct} / {total} certas',
   // Match specifics
   'mode.comboX': 'x combo',
+  'mode.untimed': 'Sem tempo',
   'mode.tapWordThenTranslation': 'Toca numa palavra e depois na tradução.',
   'mode.tapAudioThenTranslation': 'Toca para ouvir, depois na tradução.',
   'mode.flawless': 'Impecável - sem erros!',
@@ -421,7 +422,6 @@ const PT_MESSAGES: MessageCatalog = {
   'treePlus.coreDoneBody': 'Os temas estão agora abertos no Nível {n}. Escolhe um para continuar.',
   'explorePlus.title': 'Explorar+',
 
-  'xp.band.preA1': 'Iniciante absoluto',
 
   'xp.band.a1': 'Iniciante',
 
@@ -681,7 +681,7 @@ const PT_MESSAGES: MessageCatalog = {
   'grammar.title': 'Gramática',
   'grammar.eyebrow': 'Referência',
   'grammar.hero': 'A gramática toda, num só lugar',
-  'grammar.sub': 'regras do percurso Explorar+',
+  'grammar.sub': 'do percurso Explorar+',
   'grammar.points': 'regras',
   'grammar.results': 'resultados para',
   'grammar.search': 'Procurar uma regra…',
@@ -1054,6 +1054,7 @@ const FR_MESSAGES: MessageCatalog = {
   'mode.correctOfTotal': '{correct} / {total} correctes',
   // Match specifics
   'mode.comboX': 'x combo',
+  'mode.untimed': 'Sans chrono',
   'mode.tapWordThenTranslation': 'Touche un mot, puis sa traduction.',
   'mode.tapAudioThenTranslation': 'Touche pour écouter, puis la traduction.',
   'mode.flawless': 'Parfait - aucune erreur !',
@@ -1163,7 +1164,6 @@ const FR_MESSAGES: MessageCatalog = {
   'treePlus.coreDoneBody': 'Les thèmes sont maintenant ouverts au Niveau {n}. Choisissez-en un pour continuer.',
   'explorePlus.title': 'Explorer+',
 
-  'xp.band.preA1': 'Grand débutant',
 
   'xp.band.a1': 'Débutant',
 
@@ -1421,7 +1421,7 @@ const FR_MESSAGES: MessageCatalog = {
   'grammar.title': 'Grammaire',
   'grammar.eyebrow': 'Référence',
   'grammar.hero': 'Toute la grammaire, au même endroit',
-  'grammar.sub': 'règles du parcours Explorer+',
+  'grammar.sub': 'du parcours Explorer+',
   'grammar.points': 'règles',
   'grammar.results': 'résultats pour',
   'grammar.search': 'Chercher une règle…',
@@ -1796,6 +1796,7 @@ const EN_MESSAGES: MessageCatalog = {
   'mode.correctOfTotal': '{correct} / {total} correct',
   // Match specifics
   'mode.comboX': 'x combo',
+  'mode.untimed': 'Untimed',
   'mode.tapWordThenTranslation': 'Tap a word, then its translation.',
   'mode.tapAudioThenTranslation': 'Tap to listen, then its translation.',
   'mode.flawless': 'Flawless - no mistakes!',
@@ -1905,7 +1906,6 @@ const EN_MESSAGES: MessageCatalog = {
   'treePlus.coreDoneBody': 'Topics are now open at Level {n}. Pick one to carry on.',
   'explorePlus.title': 'Explore+',
 
-  'xp.band.preA1': 'Absolute beginner',
 
   'xp.band.a1': 'Beginner',
 
@@ -2163,7 +2163,7 @@ const EN_MESSAGES: MessageCatalog = {
   'grammar.title': 'Grammar',
   'grammar.eyebrow': 'Reference',
   'grammar.hero': 'All the grammar in one place',
-  'grammar.sub': 'rules from the Explore+ path',
+  'grammar.sub': 'from the Explore+ path',
   'grammar.points': 'rules',
   'grammar.results': 'results for',
   'grammar.search': 'Search a rule…',
@@ -2508,6 +2508,7 @@ const ES_MESSAGES: MessageCatalog = {
   'mode.correctOfTotal': '{correct} / {total} correctas',
   // Match specifics
   'mode.comboX': 'x combo',
+  'mode.untimed': 'Sin tiempo',
   'mode.tapWordThenTranslation': 'Toca una palabra y luego su traducción.',
   'mode.tapAudioThenTranslation': 'Toca para escuchar, luego la traducción.',
   'mode.flawless': '¡Impecable, sin errores!',
@@ -2617,7 +2618,6 @@ const ES_MESSAGES: MessageCatalog = {
   'treePlus.coreDoneBody': 'Los temas ya están abiertos en el Nivel {n}. Elige uno para continuar.',
   'explorePlus.title': 'Explorar+',
 
-  'xp.band.preA1': 'Principiante absoluto',
 
   'xp.band.a1': 'Principiante',
 
@@ -2875,7 +2875,7 @@ const ES_MESSAGES: MessageCatalog = {
   'grammar.title': 'Gramática',
   'grammar.eyebrow': 'Referencia',
   'grammar.hero': 'Toda la gramática en un solo lugar',
-  'grammar.sub': 'reglas del recorrido Explore+',
+  'grammar.sub': 'del recorrido Explore+',
   'grammar.points': 'reglas',
   'grammar.results': 'resultados para',
   'grammar.search': 'Buscar una regla…',

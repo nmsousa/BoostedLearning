@@ -7,7 +7,7 @@ import { SettingsService } from './settings.service';
 
 /**
  * ONE audio button per word: the first 3 hearings play at the normal speed, the
- * 4th is slower, then the cycle starts over. The icon replays its wave animation
+ * 4th plays the slow clip, then the cycle starts over. The icon replays its wave animation
  * on every play via `playSeq`, and `playKind` says which speed is sounding.
  */
 describe('AudioService hearings and play signals', () => {
@@ -34,21 +34,32 @@ describe('AudioService hearings and play signals', () => {
 
   const hear = async (text: string, times: number) => { for (let i = 0; i < times; i++) await audio.playWord(text, null, 'fr'); };
 
-  it('plays the first 3 hearings of a word at the normal speed and the 4th slower', async () => {
-    await hear('bonjour', 4);
-    expect(rates).toEqual([undefined, undefined, undefined, 0.6]);
+  it('uses the Slow setting for every hearing and never the extra slowdown', async () => {
+    const slowSettings = { audioSpeed: () => 0.75 };
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [{ provide: SettingsService, useValue: slowSettings }] });
+    const slowAudio = TestBed.inject(AudioService);
+    const slowRates: (number | undefined)[] = [];
+    vi.spyOn(slowAudio, 'playTts').mockImplementation(async (_t: string, _l: string, rate?: number) => { slowRates.push(rate); return { ok: true }; });
+    for (let i = 0; i < 4; i++) await slowAudio.playWord('bonjour', null, 'fr');
+    expect(slowRates).toEqual([undefined, undefined, undefined, undefined]);
   });
 
-  it('then stays slow for every later hearing of the same word', async () => {
+  it('plays every hearing at the normal rate (the 4th uses the slow clip, not a multiplier)', async () => {
+    await hear('bonjour', 4);
+    expect(rates).toEqual([undefined, undefined, undefined, undefined]);
+  });
+
+  it('keeps the normal rate for every later hearing of the same word', async () => {
     await hear('bonjour', 8);
-    expect(rates).toEqual([undefined, undefined, undefined, 0.6, 0.6, 0.6, 0.6, 0.6]);
+    expect(rates).toEqual([undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined]);
   });
 
   it('counts a page\'s own auto-play as the first hearing', async () => {
     await audio.playWord('merci', null, 'fr');            // auto-play on arrival
     await hear('merci', 2);                                // two taps
     await audio.playWord('merci', null, 'fr');            // the 4th hearing
-    expect(rates).toEqual([undefined, undefined, undefined, 0.6]);
+    expect(rates).toEqual([undefined, undefined, undefined, undefined]);
   });
 
   it('starts over for a different word, and ignores case / spacing / apostrophe style', async () => {
@@ -60,7 +71,7 @@ describe('AudioService hearings and play signals', () => {
     await audio.playWord("  l'EAU ", null, 'fr');         // same word, written differently
     await audio.playWord("l'eau", null, 'fr');
     await audio.playWord("l'eau", null, 'fr');
-    expect(rates).toEqual([undefined, undefined, undefined, 0.6]);
+    expect(rates).toEqual([undefined, undefined, undefined, undefined]);
   });
 
   it('bumps playSeq on EVERY play, including repeats of the same word', async () => {
@@ -105,5 +116,32 @@ describe('AudioService when nothing can play', () => {
     const res = await audio.playWord('inconnu', null, 'fr');
     expect(res.ok).toBe(false);
     expect(res.reason).toBeUndefined();
+  });
+});
+
+describe('AudioService slow clip', () => {
+  it('plays the bundled slow clip from the 4th hearing, with no playback-rate change', async () => {
+    const manifest = { bonjour: { file: 'bonjour.mp3', source: 'tts', slow: true } };
+    TestBed.configureTestingModule({
+      providers: [
+        AudioService,
+        { provide: HttpClient, useValue: { get: () => of(manifest) } },
+        { provide: SettingsService, useValue: { audioSpeed: () => 1 } },
+      ],
+    });
+    const audio = TestBed.inject(AudioService);
+    const calls: Array<{ url: string | null | undefined; rate: number | undefined }> = [];
+    vi.spyOn(audio, 'playRecorded').mockImplementation(async (url, rate) => {
+      calls.push({ url, rate });
+      return true;
+    });
+    for (let i = 0; i < 4; i++) await audio.playWord('bonjour', null, 'fr');
+    expect(calls.map(c => c.url)).toEqual([
+      'assets/audio/fr/bonjour.mp3',
+      'assets/audio/fr/bonjour.mp3',
+      'assets/audio/fr/bonjour.mp3',
+      'assets/audio/fr/slow/bonjour.mp3',
+    ]);
+    expect(calls.every(c => c.rate === undefined)).toBe(true);
   });
 });

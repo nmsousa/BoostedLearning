@@ -59,7 +59,7 @@
         [disabled]="!isPhraseUnlocked(p)" (click)="openPhrase(p)">
         <ion-icon *ngIf="!isPhraseUnlocked(p)" name="lock-closed" class="phrase-lock"></ion-icon>
         <ion-icon *ngIf="isDone(p.id)" name="checkmark-circle" class="phrase-check"></ion-icon>
-        <span class="phrase-en">{{ isPhraseUnlocked(p) ? p.en : ('builder.phraseLocked' | translate) }}</span>
+        <span class="phrase-en">{{ isPhraseUnlocked(p) ? plainEn(p.en) : ('builder.phraseLocked' | translate) }}</span>
       </button>
     </div>
   </div>
@@ -135,7 +135,7 @@
       <div class="recap-row" *ngFor="let r of recapPhrases">
         <div class="recap-text">
           <span class="recap-fr">{{ r.target }}</span>
-          <span class="recap-en">{{ r.en }}</span>
+          <span class="recap-en">{{ plainEn(r.en) }}</span>
         </div>
       </div>
     </div>

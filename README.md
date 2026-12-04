@@ -149,7 +149,7 @@ Explore+ has its OWN content, separate from Explore: lessons grouped by CEFR
 band, each with its words AND its authored sentences (nothing is generated).
 
 - **Source (edit this):** `src/app/maps/explore-plus/lessons/`
-  - `lessons-pre-a1.ts`, `lessons-a1.ts`, `lessons-a2.ts` — one file per band;
+  - `lessons-starter.ts`, `lessons-a1.ts`, `lessons-a2.ts` — one file per band;
   - `lesson-types.ts` — the format and the authoring rules;
   - `lessons.ts` — the order of the bands (add a new band file here).
 - **Readable export (generated):** `docs/EXPLORE-PLUS-LESSONS.md`.
@@ -184,7 +184,7 @@ one-word wrong options; say "(tu)" or "(vous)" in the English when both fit.
 
 **Add new lessons at the END of their band file; never reorder, remove or
 insert lessons in the middle.** Progress is saved by position: each band owns
-40 fixed slots (Pre-A1 = levels 1–40, A1 = 41–80, A2 = 81–120), so a new
+40 fixed slots (Starter = levels 1–40, A1 = 41–80, A2 = 81–120), so a new
 lesson at the end of A1 doesn't touch A2's progress. A new band (B1) goes at
 the end of `BANDS` in `lesson-types.ts` and of `LESSONS` in `lessons.ts`.
 

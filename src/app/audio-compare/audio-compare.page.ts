@@ -2,8 +2,10 @@
  * Audio lab (experiment) — compares the bundled recorded/Google clips with
  * Supertonic-3 audio generated on-device from the same French text.
  *
- * The model is not bundled: the learner picks the local `supertonic-3` folder
- * once per session. Nothing here changes lesson content or the audio service.
+ * Two Supertonic-3 builds can be compared: the official model and the
+ * askurios8 int8 quantisation. Both are downloaded on demand or picked from a
+ * local folder; nothing is bundled and nothing here changes lesson content or
+ * the audio service.
  *
  * @module app/audio-compare
  */
@@ -30,14 +32,34 @@ interface Row {
 interface LessonGroup { lesson: Lesson; rows: Row[] }
 interface BandGroup { band: BandDef; lessons: LessonGroup[] }
 
-const SPEEDS = [0.9, 1, 1.05] as const;
+/** One on-device TTS build the lab can compare against the recorded clips. */
+interface Engine {
+  id: 'supertone' | 'askurios';
+  label: string;
+  /** Pinned Hugging Face base URL. */
+  baseUrl: string;
+  /** Files the download button fetches (relative to baseUrl). */
+  files: string[];
+  blobs: Map<string, Blob>;
+  tts: SupertonicTts | null;
+  voices: Map<string, SupertonicVoice>;
+  voiceNames: string[];
+  status: string;
+  loading: boolean;
+}
+
+const SPEEDS = [
+  { value: 0.75, label: 'Slow' },
+  { value: 1, label: 'Normal' },
+] as const; // Matches the app settings: Normal = 1x
 const WASM_DIR = 'assets/ort/';
 /** Pinned Supertone/supertonic-3 revision (see local-models notes). */
-const MODEL_BASE_URL = 'https://huggingface.co/Supertone/supertonic-3/resolve/3cadd1ee6394adea1bd021217a0e650ede09a323/';
-const MODEL_FILES = [
+const SUPERTONE_URL = 'https://huggingface.co/Supertone/supertonic-3/resolve/3cadd1ee6394adea1bd021217a0e650ede09a323/';
+/** Pinned askurios8/supertonic-3-int8 revision: weight-only int8 `onnx/` set (card lists Korean and English). */
+const ASKURIOS_URL = 'https://huggingface.co/askurios8/supertonic-3-int8/resolve/95618f5d61cef4923c3b802a332fd603723718f7/';
+const ONNX_FILES = [
   'onnx/duration_predictor.onnx', 'onnx/text_encoder.onnx', 'onnx/tts.json',
   'onnx/unicode_indexer.json', 'onnx/vector_estimator.onnx', 'onnx/vocoder.onnx',
-  'voice_styles/F1.json', 'voice_styles/F2.json', 'voice_styles/M1.json', 'voice_styles/M2.json',
 ];
 
 @Component({
@@ -54,20 +76,31 @@ export class AudioComparePage implements OnInit, OnDestroy {
   readonly speeds = SPEEDS;
   groups: BandGroup[] = [];
 
+  readonly engines: Engine[] = [
+    {
+      id: 'supertone', label: 'Supertonic-3 (official)', baseUrl: SUPERTONE_URL,
+      files: [...ONNX_FILES, 'voice_styles/F1.json', 'voice_styles/F2.json', 'voice_styles/M1.json', 'voice_styles/M2.json'],
+      blobs: new Map(), tts: null, voices: new Map(), voiceNames: [], status: 'Not loaded.', loading: false,
+    },
+    {
+      id: 'askurios', label: 'Supertonic-3 int8 (askurios8)', baseUrl: ASKURIOS_URL,
+      files: [...ONNX_FILES, 'voice_styles/F1.json', 'voice_styles/M1.json'],
+      blobs: new Map(), tts: null, voices: new Map(), voiceNames: [], status: 'Not loaded.', loading: false,
+    },
+  ];
+
   private manifest: Record<string, ManifestEntry> = {};
-  private files = new Map<string, Blob>();
-  tts: SupertonicTts | null = null;
-  private voices = new Map<string, SupertonicVoice>();
-  voiceNames: string[] = [];
+  /** Voice shared by both engines (falls back to each engine's first voice). */
   voiceName = 'F1';
   speed: number = 1;
-  /** Generated WAV object URLs, keyed by speed + text. */
+  /** Generated WAV object URLs, keyed by engine, speed, voice and text. */
   private clips = new Map<string, string>();
   private audio: HTMLAudioElement | null = null;
-
-  status = 'Download or pick the Supertonic-3 model to enable Supertonic clips.';
-  loadingModel = false;
   busyKey: string | null = null;
+
+  jumpTo(id: string): void {
+    document.getElementById('band-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   async ngOnInit(): Promise<void> {
     this.manifest = await firstValueFrom(
@@ -110,79 +143,108 @@ export class AudioComparePage implements OnInit, OnDestroy {
     return s.normalize('NFC').replace(/[’‘]/g, "'").toLowerCase().replace(/\s+/g, ' ').trim();
   }
 
-  /** Reads the chosen folder (webkitdirectory) and loads the four ONNX sessions. */
-  async onModelPicked(event: Event): Promise<void> {
+  /** Reads a chosen folder (webkitdirectory) into the engine and loads it. */
+  async onModelPicked(engine: Engine, event: Event): Promise<void> {
     const input = event.target as HTMLInputElement;
-    const picked = Array.from(input.files ?? []);
-    this.files = new Map();
-    for (const file of picked) {
+    engine.blobs = new Map();
+    for (const file of Array.from(input.files ?? [])) {
       const rel = (file as File & { webkitRelativePath: string }).webkitRelativePath;
       const name = rel.split('/').slice(1).join('/');
-      if (name.startsWith('onnx/') || name.startsWith('voice_styles/')) this.files.set(name, file);
+      if (name.startsWith('onnx/') || name.startsWith('voice_styles/')) engine.blobs.set(name, file);
     }
-    await this.loadFromFiles();
+    await this.loadEngine(engine);
   }
 
-  /** Downloads the pinned Supertonic-3 files from Hugging Face (~360 MB). */
-  async downloadModel(): Promise<void> {
-    this.loadingModel = true;
-    this.files = new Map();
+  /** Downloads the engine's pinned files from Hugging Face. Already-fetched files are kept. */
+  async downloadEngine(engine: Engine): Promise<void> {
+    engine.loading = true;
+    const attempts = 3;
     try {
-      for (const [i, name] of MODEL_FILES.entries()) {
-        this.status = `Downloading ${name} (${i + 1}/${MODEL_FILES.length})…`;
+      for (const [i, name] of engine.files.entries()) {
+        if (engine.blobs.has(name)) continue;
+        engine.status = `Downloading ${name} (${i + 1}/${engine.files.length})…`;
         this.cdr.markForCheck();
-        const res = await fetch(MODEL_BASE_URL + name);
-        if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
-        this.files.set(name, await res.blob());
+        let lastError: unknown;
+        for (let attempt = 1; attempt <= attempts; attempt++) {
+          try {
+            const res = await fetch(engine.baseUrl + name);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            engine.blobs.set(name, await res.blob());
+            lastError = undefined;
+            break;
+          } catch (err) {
+            lastError = err;
+            engine.status = `Retrying ${name} (${attempt}/${attempts})…`;
+            this.cdr.markForCheck();
+            await new Promise(r => setTimeout(r, 2000 * attempt));
+          }
+        }
+        if (lastError) throw lastError;
       }
     } catch (err) {
-      this.loadingModel = false;
-      this.status = `Download failed: ${(err as Error).message}`;
+      engine.loading = false;
+      engine.status = `Download failed (${(err as Error).message}). Press the button again to resume.`;
       this.cdr.markForCheck();
       return;
     }
-    await this.loadFromFiles();
+    await this.loadEngine(engine);
   }
 
-  /** Loads the ONNX sessions from `this.files` (picked or downloaded). */
-  private async loadFromFiles(): Promise<void> {
+  /** Loads the ONNX sessions for one engine from its blobs. */
+  private async loadEngine(engine: Engine): Promise<void> {
     const readFile = async (name: string): Promise<ArrayBuffer> => {
-      const file = this.files.get(name);
-      if (!file) throw new Error(`Missing ${name} in the selected folder`);
+      const file = engine.blobs.get(name);
+      if (!file) throw new Error(`Missing ${name}`);
       return file.arrayBuffer();
     };
-    this.loadingModel = true;
-    this.status = 'Loading Supertonic-3 sessions… (first load can take a while)';
+    engine.loading = true;
+    engine.status = 'Loading sessions… (first load can take a while)';
     this.cdr.markForCheck();
     try {
-      this.tts = await SupertonicTts.load(readFile, {
-        wasmPaths: new URL(WASM_DIR, document.baseURI).href,
-      });
-      this.voiceNames = [...this.files.keys()]
+      engine.tts = await SupertonicTts.load(readFile, { wasmPaths: new URL(WASM_DIR, document.baseURI).href });
+      engine.voices = new Map();
+      engine.voiceNames = [...engine.blobs.keys()]
         .filter(n => n.startsWith('voice_styles/') && n.endsWith('.json'))
         .map(n => n.replace('voice_styles/', '').replace('.json', ''))
         .sort();
-      await this.selectVoice(this.voiceNames.includes('F1') ? 'F1' : this.voiceNames[0]);
+      await this.parseVoice(engine, this.voiceFor(engine));
       this.clips.forEach(url => URL.revokeObjectURL(url));
       this.clips.clear();
-      this.status = `Supertonic-3 ready (${this.voiceNames.length} voices).`;
+      engine.status = `Ready (${engine.voiceNames.length} voices).`;
     } catch (err) {
-      this.tts = null;
-      this.status = `Could not load model: ${(err as Error).message}`;
+      engine.tts = null;
+      engine.status = `Could not load: ${(err as Error).message}`;
     } finally {
-      this.loadingModel = false;
+      engine.loading = false;
       this.cdr.markForCheck();
     }
+  }
+
+  /** The shared voice if this engine has it, otherwise its first voice. */
+  voiceFor(engine: Engine): string {
+    return engine.voiceNames.includes(this.voiceName) ? this.voiceName : (engine.voiceNames[0] ?? '');
+  }
+
+  private async parseVoice(engine: Engine, name: string): Promise<void> {
+    if (!name || engine.voices.has(name)) return;
+    const file = engine.blobs.get(`voice_styles/${name}.json`);
+    if (!file) return;
+    engine.voices.set(name, SupertonicTts.parseVoice(await file.arrayBuffer()));
   }
 
   async selectVoice(name: string): Promise<void> {
     this.voiceName = name;
-    if (!this.voices.has(name)) {
-      const file = this.files.get(`voice_styles/${name}.json`);
-      if (!file || !this.tts) return;
-      this.voices.set(name, SupertonicTts.parseVoice(await file.arrayBuffer()));
+    for (const engine of this.engines) {
+      if (engine.tts) await this.parseVoice(engine, this.voiceFor(engine));
     }
     this.cdr.markForCheck();
+  }
+
+  /** Voices offered in the picker: the union of voices across engines. */
+  get voiceOptions(): string[] {
+    const names = new Set<string>();
+    for (const e of this.engines) e.voiceNames.forEach(n => names.add(n));
+    return [...names].sort();
   }
 
   onSpeedChange(value: string): void {
@@ -195,21 +257,22 @@ export class AudioComparePage implements OnInit, OnDestroy {
     if (row.recordedUrl) this.play(row.recordedUrl);
   }
 
-  /** Generates (once per speed and text) and plays the Supertonic clip. */
-  async playSupertonic(row: Row): Promise<void> {
-    const voice = this.voices.get(this.voiceName);
-    if (!this.tts || !voice) return;
-    const cacheKey = `${this.speed}|${row.text}`;
+  /** Generates (once per engine, speed, voice and text) and plays the clip. */
+  async playEngine(engine: Engine, row: Row): Promise<void> {
+    const voiceName = this.voiceFor(engine);
+    const voice = engine.voices.get(voiceName);
+    if (!engine.tts || !voice) return;
+    const cacheKey = `${engine.id}|${this.speed}|${voiceName}|${row.text}`;
     let url = this.clips.get(cacheKey);
     if (!url) {
-      this.busyKey = row.key;
+      this.busyKey = `${engine.id}|${row.key}`;
       this.cdr.markForCheck();
       try {
-        const samples = await this.tts.synthesize(row.text, 'fr', voice, { steps: 5, speed: this.speed });
-        url = URL.createObjectURL(new Blob([encodeWav(samples, this.tts.sampleRate)], { type: 'audio/wav' }));
+        const samples = await engine.tts.synthesize(row.text, 'fr', voice, { steps: 5, speed: this.speed });
+        url = URL.createObjectURL(new Blob([encodeWav(samples, engine.tts.sampleRate)], { type: 'audio/wav' }));
         this.clips.set(cacheKey, url);
       } catch (err) {
-        this.status = `Generation failed: ${(err as Error).message}`;
+        engine.status = `Generation failed: ${(err as Error).message}`;
         return;
       } finally {
         this.busyKey = null;

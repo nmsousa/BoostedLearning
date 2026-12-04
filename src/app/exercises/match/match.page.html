@@ -39,6 +39,7 @@
           <ion-icon name="time-outline"></ion-icon>
           <span>{{ formattedTime }}</span>
         </div>
+        <span class="stat untimed-pill" *ngIf="isAudio">{{ 'mode.untimed' | translate }}</span>
         <div class="stat combo" [class.active]="combo >= 2">
           <ion-icon name="flame"></ion-icon>
           <span>{{ combo }}<span class="combo-x" *ngIf="combo >= 2">{{ 'mode.comboX' | translate }}</span></span>

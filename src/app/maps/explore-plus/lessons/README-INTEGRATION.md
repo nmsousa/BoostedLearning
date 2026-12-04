@@ -3,17 +3,17 @@
 ## Included files
 
 - `lesson-types.ts` — additive optional curriculum metadata and vocabulary typing.
-- `lessons-pre-a1.ts` — revised four Pre-A1 lessons.
+- `lessons-starter.ts` — revised four Starter lessons.
 - `lessons-a1.ts` — revised twelve A1 lessons.
 - `vocabulary.ts` — central vocabulary registry built from all five bands.
-- `grammar.ts` — reusable grammar reference for the revised Pre-A1/A1 curriculum.
+- `grammar.ts` — reusable grammar reference for the revised Starter/A1 curriculum.
 - `curriculum.ts` — lesson sequence metadata and prerequisite validation.
 
 ## Integration
 
 Copy these files into `src/app/maps/explore-plus/lessons/`, replacing the matching files.
 
-The existing `lessons.ts` imports `LESSONS_PRE_A1` and `LESSONS_A1` and therefore does not need to change. The new registries import `LESSONS` from `./lessons`; import them directly where needed:
+The existing `lessons.ts` imports `LESSONS_STARTER` and `LESSONS_A1` and therefore does not need to change. The new registries import `LESSONS` from `./lessons`; import them directly where needed:
 
 ```ts
 import { VOCABULARY, getNewVocabularyForLesson, getVocabularyItem } from './vocabulary';
@@ -68,7 +68,7 @@ The registry canonicalises articles and regular plural forms, so `un livre` / `l
 
 ## Prerequisites and unlocks
 
-`prerequisites` are stable lesson IDs. The revised Pre-A1/A1 lessons use a simple sequential chain. The existing deck layout and lesson IDs are unchanged.
+`prerequisites` are stable lesson IDs. The revised Starter/A1 lessons use a simple sequential chain. The existing deck layout and lesson IDs are unchanged.
 
 `validateCurriculum()` checks that prerequisites exist and appear earlier in the course. Run `validateCurriculum()`, `validateLessonContent()` and `validateGrammarLinks()` in a unit test or content-validation script. The deeper content validator checks lesson minimums, duplicate entries/sentences, focus keys and distractor shape.
 

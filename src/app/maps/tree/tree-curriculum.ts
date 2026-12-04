@@ -50,7 +50,7 @@ export interface CoreWord {
 export interface CoreTierDef {
   tier: number;                 // 1..N
   id: string;                   // "fr-core-1"
-  cefr: string;                 // "Pre-A1"
+  cefr: string;                 // "A1"
   /** i18n-free short English title (the UI can wrap/translate the label). */
   title: string;
   /** The "sentence evolution" outcome for this tier. */
@@ -79,7 +79,7 @@ export interface ThemeDef2 {
 
 export const CORE_TIERS: CoreTierDef[] = [
   {
-    tier: 1, id: 'fr-core-1', cefr: 'Pre-A1',
+    tier: 1, id: 'fr-core-1', cefr: 'A1',
     title: 'Name things',
     outcome: 'Name people and things, and join them with “and” / “or”.',
     example: 'Un professeur et un élève. / C’est une école. / J’ai un livre.',
@@ -102,7 +102,7 @@ export const CORE_TIERS: CoreTierDef[] = [
     ],
   },
   {
-    tier: 2, id: 'fr-core-2', cefr: 'Pre-A1',
+    tier: 2, id: 'fr-core-2', cefr: 'A1',
     title: 'Be & have',
     outcome: 'Say who is where and who has what.',
     example: 'Je suis ici. / Tu as un livre, mais il a une question.',

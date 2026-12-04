@@ -27,6 +27,25 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.7.9',
+    date: '2026-12-04T02:58:00Z',
+    notes: [
+      'Explore+ A1 is re-sequenced: each grammar lesson now comes before the practice lessons that use it. A1 progress in Explore+ restarts.',
+      'The starter lessons are now part of A1.',
+      'On the fourth hearing of a word, the app plays a slower recording (Normal speed setting only).',
+      'Settings: speed is now Normal or Slow.',
+      'English translations no longer show notes such as (masculine) or (polite).',
+      'Builder: fixes for reverse phrases.',
+      'Light mode is easier to read: stronger contrast on borders, buttons and success labels.',
+      'Quiz answers stay on screen a little longer before moving on.',
+      'Write: the keyboard closes when you leave the exercise.',
+      'Match Audio shows an "Untimed" label in place of the timer.',
+      'Locked levels on the map are clearer, and the Explore+ grammar subtitle is shorter.',
+      'Opening a session with no active session now sends you back to Home with a message.',
+      'If the device volume is off or very low, the app shows a reminder to turn it up. This arrives with the next Android app update.',
+    ],
+  },
+  {
     version: '1.7.8',
     date: '2026-12-03T21:58:28Z',
     notes: [

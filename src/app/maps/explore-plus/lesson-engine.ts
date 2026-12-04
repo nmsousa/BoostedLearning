@@ -101,7 +101,7 @@ export class LessonEngine implements LevelEngine {
 
   bandIndex(band: LessonBand): number { return BANDS.findIndex(b => b.id === band); }
   /** Band index of the lesson to do now. */
-  currentBandIndex(): number { return this.bandIndex(LESSONS[this.currentIndex()]?.band ?? 'pre-a1'); }
+  currentBandIndex(): number { return this.bandIndex(LESSONS[this.currentIndex()]?.band ?? 'starter'); }
 
   /**
    * Tapping a locked lesson of a band above the current one offers that band's

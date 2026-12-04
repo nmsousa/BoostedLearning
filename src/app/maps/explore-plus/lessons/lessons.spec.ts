@@ -12,8 +12,8 @@ import { instructionLang, localizePrompt } from './placement-i18n';
 import { englishWithArticle } from '../../../shared/articles';
 
 describe('Explore+ lessons content', () => {
-  it('has complete Pre-A1 to B2 bands', () => {
-    for (const band of ['pre-a1', 'a1', 'a2', 'b1', 'b2']) {
+  it('has complete Starter to B2 bands', () => {
+    for (const band of ['starter', 'a1', 'a2', 'b1', 'b2']) {
       expect(LESSONS.filter(l => l.band === band).length).toBeGreaterThanOrEqual(4);
     }
     // Bands come in order, never mixed.
@@ -23,15 +23,15 @@ describe('Explore+ lessons content', () => {
   });
 
   it('gives each band fixed deck slots so a new lesson never shifts the next band', () => {
-    expect(levelOfLesson('pa1-01')).toBe(1);
+    expect(levelOfLesson('st-01')).toBe(1);
     expect(levelOfLesson('a1-01')).toBe(BAND_SLOTS + 1);
     expect(levelOfLesson('a2-01')).toBe(2 * BAND_SLOTS + 1);
     expect(lessonAtLevel(BAND_SLOTS + 1)?.id).toBe('a1-01');
-    expect(lessonAtLevel(LESSONS.filter(l => l.band === 'pre-a1').length + 1)).toBeUndefined();
+    expect(lessonAtLevel(LESSONS.filter(l => l.band === 'starter').length + 1)).toBeUndefined();
     const groups = lessonDeckGroups();
     expect(groups.length).toBe(BANDS.length * BAND_SLOTS);
     for (const l of LESSONS) expect(groups[levelOfLesson(l.id) - 1].skill).toBe(l.title);
-    for (const band of ['pre-a1', 'a1', 'a2', 'b1', 'b2']) {
+    for (const band of ['starter', 'a1', 'a2', 'b1', 'b2']) {
       expect(LESSONS.filter(l => l.band === band).length).toBeLessThanOrEqual(BAND_SLOTS);
     }
   });
@@ -103,13 +103,26 @@ describe('Explore+ lessons content', () => {
     }
   });
 
-  it('keeps the full 40-sentence family bank in My family (a1-02)', () => {
-    const family = LESSONS.find(l => l.id === 'a1-02');
+  it('introduces each A1 grammar point before a practice lesson uses it', () => {
+    const a1 = LESSONS.filter(l => l.band === 'a1');
+    const introduced = new Set<string>();
+    for (const lesson of a1) {
+      const points = lesson.grammarPoints ?? [];
+      if (lesson.kind !== 'grammar') {
+        const missing = points.filter(p => !introduced.has(p));
+        expect(missing, `${lesson.id} uses grammar before it is introduced`).toEqual([]);
+      }
+      if (lesson.kind === 'grammar') points.forEach(p => introduced.add(p));
+    }
+  });
+
+  it('keeps the full 40-sentence family bank in My family (a1-05)', () => {
+    const family = LESSONS.find(l => l.id === 'a1-05');
     expect(family?.sentences.length).toBeGreaterThanOrEqual(40);
   });
 
   it('carries accepted French alternatives and their context notes into the deck', () => {
-    const helloLevel = levelOfLesson('pa1-01');
+    const helloLevel = levelOfLesson('st-01');
     const hello = lessonDeckGroups()[helloLevel - 1].words.find(w => w.fr === 'bonjour');
     // "hello" accepts the taught form plus the informal/familiar greetings.
     expect(hello?.accepted).toEqual(expect.arrayContaining(['salut', 'coucou']));
@@ -153,13 +166,14 @@ describe('Explore+ matching direction', () => {
   const always = () => 0;   // below 0.5: English on the left
   const never = () => 0.99;
 
-  it('never puts English on the left in the easy stage (pre-A1 and first half of A1)', () => {
+  it('never puts English on the left in the easy stage (starter and first half of A1)', () => {
     expect(lessonMatchEnglishLeft(1, always)).toBe(false);
     expect(lessonMatchEnglishLeft(BAND_SLOTS + 1, always)).toBe(false);
   });
 
   it('can put English on the left from mid-A1 onwards, and only sometimes', () => {
-    const midA1 = BAND_SLOTS + 7;
+    // First mixed-direction slot: the band's first half is easy (see lessonBuildStage).
+    const midA1 = BAND_SLOTS + Math.ceil(LESSONS.filter(l => l.band === 'a1').length / 2) + 1;
     expect(lessonMatchEnglishLeft(midA1, always)).toBe(true);
     expect(lessonMatchEnglishLeft(midA1, never)).toBe(false);
     expect(lessonMatchEnglishLeft(2 * BAND_SLOTS + 1, always)).toBe(true);
@@ -167,7 +181,7 @@ describe('Explore+ matching direction', () => {
 });
 
 describe('Explore+ matching board size', () => {
-  it('uses three pairs throughout Pre-A1', () => {
+  it('uses three pairs throughout Starter', () => {
     for (let level = 1; level <= BAND_SLOTS; level++) {
       expect(lessonMatchPairs(level)).toBe(3);
     }
@@ -196,7 +210,7 @@ describe('Explore+ matching board size', () => {
     expect(lessonMatchPairs(4 * BAND_SLOTS + 1)).toBe(5);
   });
 
-  it('never asks a Pre-A1 lesson for more pairs than it has words', () => {
+  it('never asks a Starter lesson for more pairs than it has words', () => {
     for (let level = 1; level <= BAND_SLOTS; level++) {
       const lesson = lessonAtLevel(level);
       if (!lesson) continue;
@@ -239,7 +253,7 @@ describe('Explore+ placement tests', () => {
       // The transcript is never shown in the prompt.
       if (q.audio) expect(q.prompt.includes(q.audio), q.id).toBe(false);
     }
-    expect(courseBands()).toEqual(['pre-a1', 'a1', 'a2', 'b1', 'b2']);
+    expect(courseBands()).toEqual(['starter', 'a1', 'a2', 'b1', 'b2']);
   });
 
   /** Runs the adaptive test with an answerer that knows bands up to `knows`. */
@@ -251,7 +265,7 @@ describe('Explore+ placement tests', () => {
 
   it('starts easy, adapts, and stops after 10–12 questions', () => {
     const t = new AdaptivePlacement();
-    expect(t.next()!.band).toBe('pre-a1');
+    expect(t.next()!.band).toBe('starter');
     for (const knows of [0, 1, 2, 3, 4]) {
       const r = run(knows);
       expect(r.answers.length).toBeGreaterThanOrEqual(GLOBAL_MIN);
@@ -263,12 +277,12 @@ describe('Explore+ placement tests', () => {
   it('places a clear beginner after a few questions, not 10–12', () => {
     const r = run(-1); // gets everything wrong
     expect(r.answers.length).toBe(BEGINNER_QUESTIONS);
-    expect(r.answers.every(a => a.item.band === 'pre-a1')).toBe(true);
+    expect(r.answers.every(a => a.item.band === 'starter')).toBe(true);
     expect(r.result()).toEqual({ level: -1, start: 0 });
   });
 
   it('never asks listening questions below A2', () => {
-    for (const band of ['pre-a1', 'a1'] as const) {
+    for (const band of ['starter', 'a1'] as const) {
       expect(listeningAllowed(band)).toBe(false);
       expect(bandPool(band).some(q => q.skill === 'listening')).toBe(false);
       expect(levelTestQuestions(band).some(q => q.skill === 'listening')).toBe(false);
@@ -279,12 +293,12 @@ describe('Explore+ placement tests', () => {
     }
     for (let i = 0; i < 20; i++) {
       const t = run(0);
-      expect(t.answers.filter(a => a.item.band === 'pre-a1' || a.item.band === 'a1').some(a => a.item.skill === 'listening')).toBe(false);
+      expect(t.answers.filter(a => a.item.band === 'starter' || a.item.band === 'a1').some(a => a.item.skill === 'listening')).toBe(false);
     }
   });
 
   it('estimates the level the learner really has and starts at the next band', () => {
-    expect(run(-1).result()).toEqual({ level: -1, start: 0 });   // total beginner → Pre-A1
+    expect(run(-1).result()).toEqual({ level: -1, start: 0 });   // total beginner → Starter
     expect(run(1).result()).toEqual({ level: 1, start: 2 });     // knows A1 → start A2
     expect(run(2).result()).toEqual({ level: 2, start: 3 });     // knows A2 → start B1
     expect(run(4).result()).toEqual({ level: 4, start: 4 });     // knows B2 → stay at B2 (top)
@@ -298,7 +312,7 @@ describe('Explore+ placement tests', () => {
   });
 
   it('builds a level test from that band only: 8 questions, 10 from B2', () => {
-    for (const band of ['pre-a1', 'a1', 'a2', 'b1'] as const) {
+    for (const band of ['starter', 'a1', 'a2', 'b1'] as const) {
       const qs = levelTestQuestions(band);
       expect(qs.length).toBe(8);
       expect(qs.every(q => q.band === band)).toBe(true);

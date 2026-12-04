@@ -15,7 +15,7 @@ export type Theme = 'light' | 'dark' | 'system';
 /** Named colour palettes (applied via data-theme on <html>). */
 export type ColorTheme = 'default' | 'ocean' | 'slate' | 'forest' | 'light';
 export type TextSize = 'small' | 'medium' | 'large';
-export type AudioSpeed = 0.5 | 0.75 | 1.0 | 1.25;
+export type AudioSpeed = 0.75 | 1.0; // Slow | Normal
 
 /**
  * Flashcard typing direction:
@@ -278,6 +278,8 @@ export class SettingsService {
           ...parsed,
           appLanguage: 'en' as AppLanguage,
           explanationLanguage: 'en' as ExplanationLanguage,
+          // Only Slow (0.75) and Normal (1.0) exist now; map older saved values.
+          audioSpeed: (parsed.audioSpeed === 0.5 || parsed.audioSpeed === 0.75 ? 0.75 : 1.0) as AudioSpeed,
         };
       }
     } catch {
