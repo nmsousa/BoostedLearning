@@ -183,7 +183,7 @@ const greetingItems: {
       id: 'vocab-hallo',
       learningItemId: 'item-hallo',
       targetText: 'hallo',
-      acceptedAnswers: ['hallo', 'hello'],
+      acceptedAnswers: ['hallo'],
       alternativeTranslations: ['hi', 'hey'],
       updatedAt: NOW,
     },
@@ -285,7 +285,7 @@ const greetingItems: {
       id: 'vocab-totziens',
       learningItemId: 'item-totziens',
       targetText: 'tot ziens',
-      acceptedAnswers: ['tot ziens', 'totziens'],
+      acceptedAnswers: ['tot ziens'],
       alternativeTranslations: ['see you', 'bye'],
       updatedAt: NOW,
     },
@@ -691,27 +691,546 @@ const verbItems: {
 
 // --- Numbers 1-10 ---
 
-const numberItems: {
+// --- Lesson 2: Introductions (introduction phrases) ---
+
+const introItems: {
   item: LearningItemEntity;
   vocabulary: VocabularyEntity;
   examples: ExampleEntity[];
   exercises: ExerciseEntity[];
 }[] = [
-  { word: 'een', meaning: 'one', num: 1 },
-  { word: 'twee', meaning: 'two', num: 2 },
-  { word: 'drie', meaning: 'three', num: 3 },
-  { word: 'vier', meaning: 'four', num: 4 },
-  { word: 'vijf', meaning: 'five', num: 5 },
-  { word: 'zes', meaning: 'six', num: 6 },
-  { word: 'zeven', meaning: 'seven', num: 7 },
-  { word: 'acht', meaning: 'eight', num: 8 },
-  { word: 'negen', meaning: 'nine', num: 9 },
-  { word: 'tien', meaning: 'ten', num: 10 },
-].map(({ word, meaning, num }) => ({
+  {
+    item: {
+      id: 'item-hoe-heet-je',
+      languageId: dutchLanguage.id,
+      lessonId: 'les-dutch-002',
+      kind: 'vocabulary',
+      prompt: 'what is your name?',
+      skillDimensions: ['meaning', 'spelling', 'productive-recall'],
+      contentState: 'available',
+      updatedAt: NOW,
+    },
+    vocabulary: {
+      id: 'vocab-hoe-heet-je',
+      learningItemId: 'item-hoe-heet-je',
+      targetText: 'hoe heet je',
+      acceptedAnswers: ['hoe heet je', 'hoe heet jij'],
+      alternativeTranslations: ['what is your name', 'what’s your name'],
+      updatedAt: NOW,
+    },
+    examples: [
+      {
+        id: 'ex-hoe-heet-je-1',
+        learningItemId: 'item-hoe-heet-je',
+        sentenceTarget: 'Hallo, hoe heet je?',
+        sentenceExplanation: 'Hello, what is your name?',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+    ],
+    exercises: [
+      {
+        id: 'exer-hoe-heet-je-1',
+        learningItemId: 'item-hoe-heet-je',
+        type: 'flashcard',
+        config: {},
+        objective: 'Ask someone’s name in Dutch',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+      {
+        id: 'exer-hoe-heet-je-2',
+        learningItemId: 'item-hoe-heet-je',
+        type: 'typed-translation',
+        config: {},
+        objective: 'Write “what is your name?” in Dutch',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+    ],
+  },
+  {
+    item: {
+      id: 'item-ik-heet',
+      languageId: dutchLanguage.id,
+      lessonId: 'les-dutch-002',
+      kind: 'vocabulary',
+      prompt: 'my name is',
+      skillDimensions: ['meaning', 'spelling', 'productive-recall'],
+      contentState: 'available',
+      updatedAt: NOW,
+    },
+    vocabulary: {
+      id: 'vocab-ik-heet',
+      learningItemId: 'item-ik-heet',
+      targetText: 'ik heet',
+      acceptedAnswers: ['ik heet'],
+      alternativeTranslations: ['I am called', 'my name’s'],
+      updatedAt: NOW,
+    },
+    examples: [
+      {
+        id: 'ex-ik-heet-1',
+        learningItemId: 'item-ik-heet',
+        sentenceTarget: 'Ik heet Anna. Aangenaam!',
+        sentenceExplanation: 'My name is Anna. Nice to meet you!',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+    ],
+    exercises: [
+      {
+        id: 'exer-ik-heet-1',
+        learningItemId: 'item-ik-heet',
+        type: 'flashcard',
+        config: {},
+        objective: 'Say your name in Dutch',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+      {
+        id: 'exer-ik-heet-2',
+        learningItemId: 'item-ik-heet',
+        type: 'typed-translation',
+        config: {},
+        objective: 'Write “my name is” in Dutch',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+    ],
+  },
+  {
+    item: {
+      id: 'item-aangenaam',
+      languageId: dutchLanguage.id,
+      lessonId: 'les-dutch-002',
+      kind: 'vocabulary',
+      prompt: 'nice to meet you',
+      skillDimensions: ['meaning', 'spelling', 'listening-recognition'],
+      contentState: 'available',
+      updatedAt: NOW,
+    },
+    vocabulary: {
+      id: 'vocab-aangenaam',
+      learningItemId: 'item-aangenaam',
+      targetText: 'aangenaam',
+      acceptedAnswers: ['aangenaam'],
+      alternativeTranslations: ['pleased to meet you'],
+      updatedAt: NOW,
+    },
+    examples: [
+      {
+        id: 'ex-aangenaam-1',
+        learningItemId: 'item-aangenaam',
+        sentenceTarget: 'Aangenaam, ik ben Tom.',
+        sentenceExplanation: 'Nice to meet you, I am Tom.',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+    ],
+    exercises: [
+      {
+        id: 'exer-aangenaam-1',
+        learningItemId: 'item-aangenaam',
+        type: 'flashcard',
+        config: {},
+        objective: 'Greet someone you have just met',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+      {
+        id: 'exer-aangenaam-2',
+        learningItemId: 'item-aangenaam',
+        type: 'listening',
+        config: {},
+        objective: 'Recognise “aangenaam” when spoken',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+    ],
+  },
+];
+
+// --- Lesson 6: Extended Family (nouns with de/het) ---
+
+const extendedFamilyItems: {
+  item: LearningItemEntity;
+  vocabulary: VocabularyEntity;
+  grammarInfo: GrammarInfoEntity;
+  examples: ExampleEntity[];
+  exercises: ExerciseEntity[];
+}[] = [
+  {
+    item: {
+      id: 'item-grootvader',
+      languageId: dutchLanguage.id,
+      lessonId: 'les-dutch-006',
+      kind: 'vocabulary',
+      prompt: 'grandfather',
+      skillDimensions: ['meaning', 'spelling', 'productive-recall'],
+      contentState: 'available',
+      updatedAt: NOW,
+    },
+    vocabulary: {
+      id: 'vocab-grootvader',
+      learningItemId: 'item-grootvader',
+      targetText: 'grootvader',
+      acceptedAnswers: ['grootvader', 'de grootvader', 'opa'],
+      alternativeTranslations: ['grandpa', 'grandad'],
+      updatedAt: NOW,
+    },
+    grammarInfo: {
+      id: 'gram-grootvader',
+      learningItemId: 'item-grootvader',
+      partOfSpeech: 'noun',
+      dutchArticle: 'de',
+      pluralForm: 'grootvaders',
+      presentTenseConjugation: null,
+      updatedAt: NOW,
+    },
+    examples: [
+      {
+        id: 'ex-grootvader-1',
+        learningItemId: 'item-grootvader',
+        sentenceTarget: 'Mijn grootvader woont in Utrecht.',
+        sentenceExplanation: 'My grandfather lives in Utrecht.',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+    ],
+    exercises: [
+      {
+        id: 'exer-grootvader-1',
+        learningItemId: 'item-grootvader',
+        type: 'flashcard',
+        config: {},
+        objective: 'Learn the Dutch word for “grandfather”',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+      {
+        id: 'exer-grootvader-2',
+        learningItemId: 'item-grootvader',
+        type: 'article-selection',
+        config: { testArticle: true, testPlural: true },
+        objective: 'Practise the article and plural of “grootvader”',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+    ],
+  },
+  {
+    item: {
+      id: 'item-grootmoeder',
+      languageId: dutchLanguage.id,
+      lessonId: 'les-dutch-006',
+      kind: 'vocabulary',
+      prompt: 'grandmother',
+      skillDimensions: ['meaning', 'spelling', 'productive-recall'],
+      contentState: 'available',
+      updatedAt: NOW,
+    },
+    vocabulary: {
+      id: 'vocab-grootmoeder',
+      learningItemId: 'item-grootmoeder',
+      targetText: 'grootmoeder',
+      acceptedAnswers: ['grootmoeder', 'de grootmoeder', 'oma'],
+      alternativeTranslations: ['grandma', 'granny'],
+      updatedAt: NOW,
+    },
+    grammarInfo: {
+      id: 'gram-grootmoeder',
+      learningItemId: 'item-grootmoeder',
+      partOfSpeech: 'noun',
+      dutchArticle: 'de',
+      pluralForm: 'grootmoeders',
+      presentTenseConjugation: null,
+      updatedAt: NOW,
+    },
+    examples: [
+      {
+        id: 'ex-grootmoeder-1',
+        learningItemId: 'item-grootmoeder',
+        sentenceTarget: 'Mijn grootmoeder bakt elke zondag een cake.',
+        sentenceExplanation: 'My grandmother bakes a cake every Sunday.',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+    ],
+    exercises: [
+      {
+        id: 'exer-grootmoeder-1',
+        learningItemId: 'item-grootmoeder',
+        type: 'flashcard',
+        config: {},
+        objective: 'Learn the Dutch word for “grandmother”',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+      {
+        id: 'exer-grootmoeder-2',
+        learningItemId: 'item-grootmoeder',
+        type: 'article-selection',
+        config: { testArticle: true, testPlural: true },
+        objective: 'Practise the article and plural of “grootmoeder”',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+    ],
+  },
+  {
+    item: {
+      id: 'item-oom',
+      languageId: dutchLanguage.id,
+      lessonId: 'les-dutch-006',
+      kind: 'vocabulary',
+      prompt: 'uncle',
+      skillDimensions: ['meaning', 'spelling', 'productive-recall'],
+      contentState: 'available',
+      updatedAt: NOW,
+    },
+    vocabulary: {
+      id: 'vocab-oom',
+      learningItemId: 'item-oom',
+      targetText: 'oom',
+      acceptedAnswers: ['oom', 'de oom'],
+      alternativeTranslations: ['uncle'],
+      updatedAt: NOW,
+    },
+    grammarInfo: {
+      id: 'gram-oom',
+      learningItemId: 'item-oom',
+      partOfSpeech: 'noun',
+      dutchArticle: 'de',
+      pluralForm: 'ooms',
+      presentTenseConjugation: null,
+      updatedAt: NOW,
+    },
+    examples: [
+      {
+        id: 'ex-oom-1',
+        learningItemId: 'item-oom',
+        sentenceTarget: 'Mijn oom komt uit België.',
+        sentenceExplanation: 'My uncle comes from Belgium.',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+    ],
+    exercises: [
+      {
+        id: 'exer-oom-1',
+        learningItemId: 'item-oom',
+        type: 'flashcard',
+        config: {},
+        objective: 'Learn the Dutch word for “uncle”',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+      {
+        id: 'exer-oom-2',
+        learningItemId: 'item-oom',
+        type: 'article-selection',
+        config: { testArticle: true, testPlural: true },
+        objective: 'Practise the article and plural of “oom”',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+    ],
+  },
+  {
+    item: {
+      id: 'item-tante',
+      languageId: dutchLanguage.id,
+      lessonId: 'les-dutch-006',
+      kind: 'vocabulary',
+      prompt: 'aunt',
+      skillDimensions: ['meaning', 'spelling', 'productive-recall'],
+      contentState: 'available',
+      updatedAt: NOW,
+    },
+    vocabulary: {
+      id: 'vocab-tante',
+      learningItemId: 'item-tante',
+      targetText: 'tante',
+      acceptedAnswers: ['tante', 'de tante'],
+      alternativeTranslations: ['auntie'],
+      updatedAt: NOW,
+    },
+    grammarInfo: {
+      id: 'gram-tante',
+      learningItemId: 'item-tante',
+      partOfSpeech: 'noun',
+      dutchArticle: 'de',
+      pluralForm: 'tantes',
+      presentTenseConjugation: null,
+      updatedAt: NOW,
+    },
+    examples: [
+      {
+        id: 'ex-tante-1',
+        learningItemId: 'item-tante',
+        sentenceTarget: 'Mijn tante woont in Den Haag.',
+        sentenceExplanation: 'My aunt lives in The Hague.',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+    ],
+    exercises: [
+      {
+        id: 'exer-tante-1',
+        learningItemId: 'item-tante',
+        type: 'flashcard',
+        config: {},
+        objective: 'Learn the Dutch word for “aunt”',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+      {
+        id: 'exer-tante-2',
+        learningItemId: 'item-tante',
+        type: 'article-selection',
+        config: { testArticle: true, testPlural: true },
+        objective: 'Practise the article and plural of “tante”',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+    ],
+  },
+  {
+    item: {
+      id: 'item-neef',
+      languageId: dutchLanguage.id,
+      lessonId: 'les-dutch-006',
+      kind: 'vocabulary',
+      prompt: 'nephew',
+      skillDimensions: ['meaning', 'spelling', 'productive-recall'],
+      contentState: 'available',
+      updatedAt: NOW,
+    },
+    vocabulary: {
+      id: 'vocab-neef',
+      learningItemId: 'item-neef',
+      targetText: 'neef',
+      acceptedAnswers: ['neef', 'de neef'],
+      alternativeTranslations: ['male cousin'],
+      updatedAt: NOW,
+    },
+    grammarInfo: {
+      id: 'gram-neef',
+      learningItemId: 'item-neef',
+      partOfSpeech: 'noun',
+      dutchArticle: 'de',
+      pluralForm: 'neven',
+      presentTenseConjugation: null,
+      updatedAt: NOW,
+    },
+    examples: [
+      {
+        id: 'ex-neef-1',
+        learningItemId: 'item-neef',
+        sentenceTarget: 'Mijn neef is twaalf jaar.',
+        sentenceExplanation: 'My nephew is twelve years old.',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+    ],
+    exercises: [
+      {
+        id: 'exer-neef-1',
+        learningItemId: 'item-neef',
+        type: 'flashcard',
+        config: {},
+        objective: 'Learn the Dutch word for “nephew”',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+      {
+        id: 'exer-neef-2',
+        learningItemId: 'item-neef',
+        type: 'article-selection',
+        config: { testArticle: true, testPlural: true },
+        objective: 'Practise the article and plural of “neef”',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+    ],
+  },
+  {
+    item: {
+      id: 'item-nicht',
+      languageId: dutchLanguage.id,
+      lessonId: 'les-dutch-006',
+      kind: 'vocabulary',
+      prompt: 'niece',
+      skillDimensions: ['meaning', 'spelling', 'productive-recall'],
+      contentState: 'available',
+      updatedAt: NOW,
+    },
+    vocabulary: {
+      id: 'vocab-nicht',
+      learningItemId: 'item-nicht',
+      targetText: 'nicht',
+      acceptedAnswers: ['nicht', 'de nicht'],
+      alternativeTranslations: ['female cousin'],
+      updatedAt: NOW,
+    },
+    grammarInfo: {
+      id: 'gram-nicht',
+      learningItemId: 'item-nicht',
+      partOfSpeech: 'noun',
+      dutchArticle: 'de',
+      pluralForm: 'nichten',
+      presentTenseConjugation: null,
+      updatedAt: NOW,
+    },
+    examples: [
+      {
+        id: 'ex-nicht-1',
+        learningItemId: 'item-nicht',
+        sentenceTarget: 'Mijn nicht studeert in Groningen.',
+        sentenceExplanation: 'My niece studies in Groningen.',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+    ],
+    exercises: [
+      {
+        id: 'exer-nicht-1',
+        learningItemId: 'item-nicht',
+        type: 'flashcard',
+        config: {},
+        objective: 'Learn the Dutch word for “niece”',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+      {
+        id: 'exer-nicht-2',
+        learningItemId: 'item-nicht',
+        type: 'article-selection',
+        config: { testArticle: true, testPlural: true },
+        objective: 'Practise the article and plural of “nicht”',
+        contentState: 'available',
+        updatedAt: NOW,
+      },
+    ],
+  },
+];
+
+type NumberRow = { word: string; meaning: string; num: number };
+
+const makeNumberItems = (
+  rows: NumberRow[],
+  lessonId: string,
+): {
+  item: LearningItemEntity;
+  vocabulary: VocabularyEntity;
+  examples: ExampleEntity[];
+  exercises: ExerciseEntity[];
+}[] => rows.map(({ word, meaning, num }) => ({
   item: {
     id: `item-num-${word}`,
     languageId: dutchLanguage.id,
-    lessonId: 'les-dutch-003',
+    lessonId,
     kind: 'vocabulary' as const,
     prompt: meaning,
     skillDimensions: ['meaning', 'spelling', 'listening-recognition'] as const,
@@ -722,7 +1241,9 @@ const numberItems: {
     id: `vocab-num-${word}`,
     learningItemId: `item-num-${word}`,
     targetText: word,
-    acceptedAnswers: [word, String(num)],
+    // Spelling tasks accept the Dutch word only: digits belong to a separate
+    // meaning-recognition item, not to a spelling exercise.
+    acceptedAnswers: [word],
     alternativeTranslations: [],
     updatedAt: NOW,
   },
@@ -730,8 +1251,8 @@ const numberItems: {
     {
       id: `ex-num-${word}-1`,
       learningItemId: `item-num-${word}`,
-      sentenceTarget: `Ik heb ${word} ${num === 1 ? 'kind' : 'kinderen'}.`,
-      sentenceExplanation: `I have ${meaning} ${num === 1 ? 'child' : 'children'}.`,
+      sentenceTarget: `Er zijn ${word} mensen.`,
+      sentenceExplanation: `There are ${meaning} people.`,
       contentState: 'available' as const,
       updatedAt: NOW,
     },
@@ -758,41 +1279,80 @@ const numberItems: {
   ],
 }));
 
+const numberItems = makeNumberItems([
+  { word: 'een', meaning: 'one', num: 1 },
+  { word: 'twee', meaning: 'two', num: 2 },
+  { word: 'drie', meaning: 'three', num: 3 },
+  { word: 'vier', meaning: 'four', num: 4 },
+  { word: 'vijf', meaning: 'five', num: 5 },
+  { word: 'zes', meaning: 'six', num: 6 },
+  { word: 'zeven', meaning: 'seven', num: 7 },
+  { word: 'acht', meaning: 'eight', num: 8 },
+  { word: 'negen', meaning: 'nine', num: 9 },
+  { word: 'tien', meaning: 'ten', num: 10 },
+], 'les-dutch-003');
+
+const teenNumberItems = makeNumberItems([
+  { word: 'elf', meaning: 'eleven', num: 11 },
+  { word: 'twaalf', meaning: 'twelve', num: 12 },
+  { word: 'dertien', meaning: 'thirteen', num: 13 },
+  { word: 'veertien', meaning: 'fourteen', num: 14 },
+  { word: 'vijftien', meaning: 'fifteen', num: 15 },
+  { word: 'zestien', meaning: 'sixteen', num: 16 },
+  { word: 'zeventien', meaning: 'seventeen', num: 17 },
+  { word: 'achttien', meaning: 'eighteen', num: 18 },
+  { word: 'negentien', meaning: 'nineteen', num: 19 },
+  { word: 'twintig', meaning: 'twenty', num: 20 },
+], 'les-dutch-004');
+
 // ============================================================================
 // Export all content
 // ============================================================================
 
 export const dutchLearningItems: LearningItemEntity[] = [
   ...greetingItems.map(i => i.item),
+  ...introItems.map(i => i.item),
   ...familyItems.map(i => i.item),
+  ...extendedFamilyItems.map(i => i.item),
   ...verbItems.map(i => i.item),
   ...numberItems.map(i => i.item),
+  ...teenNumberItems.map(i => i.item),
 ];
 
 export const dutchVocabulary: VocabularyEntity[] = [
   ...greetingItems.map(i => i.vocabulary),
+  ...introItems.map(i => i.vocabulary),
   ...familyItems.map(i => i.vocabulary),
+  ...extendedFamilyItems.map(i => i.vocabulary),
   ...verbItems.map(i => i.vocabulary),
   ...numberItems.map(i => i.vocabulary),
+  ...teenNumberItems.map(i => i.vocabulary),
 ];
 
 export const dutchGrammarInfo: GrammarInfoEntity[] = [
   ...familyItems.map(i => i.grammarInfo),
+  ...extendedFamilyItems.map(i => i.grammarInfo),
   ...verbItems.map(i => i.grammarInfo),
 ];
 
 export const dutchExamples: ExampleEntity[] = [
   ...greetingItems.flatMap(i => i.examples),
+  ...introItems.flatMap(i => i.examples),
   ...familyItems.flatMap(i => i.examples),
+  ...extendedFamilyItems.flatMap(i => i.examples),
   ...verbItems.flatMap(i => i.examples),
   ...numberItems.flatMap(i => i.examples),
+  ...teenNumberItems.flatMap(i => i.examples),
 ];
 
 export const dutchExercises: ExerciseEntity[] = [
   ...greetingItems.flatMap(i => i.exercises),
+  ...introItems.flatMap(i => i.exercises),
   ...familyItems.flatMap(i => i.exercises),
+  ...extendedFamilyItems.flatMap(i => i.exercises),
   ...verbItems.flatMap(i => i.exercises),
   ...numberItems.flatMap(i => i.exercises),
+  ...teenNumberItems.flatMap(i => i.exercises),
 ];
 
 /**

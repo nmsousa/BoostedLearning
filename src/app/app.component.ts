@@ -7,9 +7,11 @@ import { StatusBar, Style } from '@capacitor/status-bar';
 import { SettingsService } from './services/settings.service';
 import { AppUpdateService } from './services/app-update.service';
 import { FeedbackService } from './services/feedback.service';
+import { ErrorReporterService } from './services/error-reporter.service';
 import { FlashcardService } from './services/flashcard.service';
 import { BackInterceptorService } from './services/back-interceptor.service';
-import { isRestorableRoute, readRememberedRoute, rememberRoute } from './services/last-route';
+import { isHomeRoute, readRememberedRoute, rememberRoute, routeToRestoreOnLaunch } from './services/last-route';
+import { wasActivityRecreated } from './services/session-state';
 
 @Component({
   selector: 'app-root',
@@ -26,15 +28,24 @@ export class AppComponent {
   private flashcards = inject(FlashcardService);
   private backInterceptor = inject(BackInterceptorService);
   private router = inject(Router);
+  private errorReporter = inject(ErrorReporterService);
   constructor() {
     // Mark the current OTA bundle as healthy and enable live updates.
     void this.appUpdate.init();
+
+    // Report uncaught JS errors to the developer (deduplicated, no user action).
+    this.errorReporter.install();
 
     // Start loading decks NOW (app boot), so the heavy one-time DB/JSON work
     // overlaps the splash/startup instead of stalling the first mode the user
     // opens. initialize() is idempotent + shares one in-flight promise, so the
     // pages that also await it just join this same load.
     void this.flashcards.initialize();
+
+    // Ask the browser/WebView to keep this app's IndexedDB and localStorage
+    // (learner progress and words) rather than evict them under storage
+    // pressure. Best effort: a denied or unsupported request is harmless.
+    void navigator.storage?.persist?.();
 
     this.registerIcons();
     this.registerHardwareBackButton();
@@ -44,9 +55,11 @@ export class AppComponent {
 
   /**
    * Android can throw the WebView away while the app is in the background
-   * (screenshots, app switching, memory pressure). The app then cold-starts at
-   * "/" and would show home. Remember the current screen and, on native start,
-   * return to it once the first navigation (the home redirect) has finished.
+   * (screenshots, app switching, memory pressure) and recreates the activity
+   * from its saved state; the app then boots at "/" and would show home.
+   * Remember the current screen and return to it after that kind of launch.
+   * A fresh launch — the learner closed the app — starts at home instead, so
+   * the saved screen is dropped rather than reopened days later.
    * Only native is affected, so browser tabs keep their normal behaviour.
    */
   private trackAndRestoreRoute(): void {
@@ -59,8 +72,18 @@ export class AppComponent {
         if (firstNavigation) {
           firstNavigation = false;
           const saved = readRememberedRoute(localStorage);
-          if (saved && isRestorableRoute(saved) && url.split(/[?#]/)[0] === '/home') {
-            void this.router.navigateByUrl(saved);
+          if (saved && isHomeRoute(url)) {
+            void wasActivityRecreated().then(recreated => {
+              const target = routeToRestoreOnLaunch(saved, recreated);
+              if (!target) {
+                // Fresh launch: forget the old screen and stay home.
+                rememberRoute(localStorage, this.router.url);
+                return;
+              }
+              // The learner may have picked something while we asked the
+              // native side; never override that with an older screen.
+              if (isHomeRoute(this.router.url)) void this.router.navigateByUrl(target);
+            });
             return;
           }
         }
@@ -163,8 +186,8 @@ export class AppComponent {
       try {
         // 1) An open overlay (modal/popover/action-sheet/alert) closes first.
         //    The exercise exit-confirm overlays are deliberately skipped: back
-        //    on them must flow to the active page (close + leave), not just
-        //    close the dialog and stay.
+        //    on them must flow to the active page, which closes the sheet and
+        //    keeps the exercise open (only Leave navigates away).
         if (await this.dismissTopOverlay()) return;
 
         // 2) The active page intercepts back to do what its own X does (e.g. the
@@ -229,10 +252,9 @@ export class AppComponent {
     const open = Array.from(document.querySelectorAll<HTMLElement>(selector))
       .filter(el => !el.classList.contains('overlay-hidden'))
       // The "lose progress?" exit confirm is owned by the active page's back
-      // handler: back on it should close AND leave, not just close here. Skip
-      // it so the press flows to backInterceptor.runActive(). Write uses its
-      // own marker (study-end-confirm); Quiz/Match/Builder use the shared
-      // ExitConfirmService marker (exit-confirm).
+      // handler: back on it closes the sheet and keeps the exercise open. Skip
+      // it here so the press flows to backInterceptor.runActive() and can run
+      // the page's onStay/focus handling.
       .filter(el => !el.classList.contains('exit-confirm') && !el.classList.contains('study-end-confirm'));
     if (open.length === 0) return false;
 

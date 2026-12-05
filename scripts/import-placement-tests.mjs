@@ -18,7 +18,8 @@ const src = process.argv[2]
   ?? join(root, '..', 'CEFR - Test', 'Long version', 'boostionary-french-placement-tests-v1.json');
 const data = JSON.parse(readFileSync(src, 'utf8'));
 
-const BAND = { 'Pre-A1': 'starter', A1: 'a1', A2: 'a2', B1: 'b1', B2: 'b2', C1: 'c1', C2: 'c2' };
+// The course has no separate Starter band: its items are the easiest part of A1.
+const BAND = { 'Pre-A1': 'a1', A1: 'a1', A2: 'a2', B1: 'b1', B2: 'b2', C1: 'c1', C2: 'c2' };
 const errors = [];
 const toItem = (it) => {
   const band = BAND[it.cefr];
@@ -38,7 +39,8 @@ const levelItems = {};
 for (const t of data.levelTests) {
   const items = t.items.map(toItem);
   const band = items[0]?.band ?? BAND[t.level];
-  levelItems[band] = items;
+  // Pre-A1 and A1 tests share the A1 band, so merge instead of overwriting.
+  levelItems[band] = [...(levelItems[band] ?? []), ...items];
 }
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 

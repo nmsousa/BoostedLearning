@@ -21,3 +21,18 @@ export function stripGlossNotes(text: string): string {
     .replace(/\s+([,.;:!?])/g, '$1')
     .trim();
 }
+
+/**
+ * Keep one item per visible English label. The Quiz and Match screens show
+ * this stripped gloss, so two cards whose notes differ can collide; offering
+ * the twin would create an impossible choice.
+ */
+export function uniqueByShownGloss<T>(items: T[], gloss: (item: T) => string): T[] {
+  const seen = new Set<string>();
+  return items.filter(item => {
+    const label = stripGlossNotes(gloss(item)).toLowerCase();
+    if (!label || seen.has(label)) return false;
+    seen.add(label);
+    return true;
+  });
+}

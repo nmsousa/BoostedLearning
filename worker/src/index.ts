@@ -52,6 +52,8 @@ interface FeedbackPayload {
   /** Kind of report: 'bug' (default) or 'suggestion'. */
   kind?: string | null;
   diagnostics?: Diagnostics;
+  /** Set when kind === 'error' (automatic exception report). */
+  error?: ErrorInfo;
 }
 
 /** Sanitize a tester name into a short, label-safe token. */
@@ -246,6 +248,87 @@ async function handleOta(request: Request, env: Env): Promise<Response> {
   );
 }
 
+// ===========================================================================
+// Automatic error reports (kind: 'error')
+// ---------------------------------------------------------------------------
+// The app reports uncaught JS errors with a stable fingerprint. The first
+// report with a fingerprint opens an issue; later ones add a comment to that
+// open issue (with the device/version) instead of opening a duplicate.
+// ===========================================================================
+
+interface ErrorInfo {
+  name?: string;
+  message?: string;
+  stack?: string;
+  source?: string;
+  route?: string;
+  fingerprint?: string;
+}
+
+async function handleError(payload: FeedbackPayload, env: Env): Promise<Response> {
+  const err = payload.error ?? {};
+  const fingerprint = clamp(err.fingerprint, 16).replace(/[^a-z0-9]/g, '');
+  const message = clamp(err.message, 300);
+  if (!fingerprint || !message) return json({ ok: false, error: 'Invalid error report' }, 422, env);
+
+  const d = payload.diagnostics ?? {};
+  const tester = cleanTester(payload.testerName);
+  const headers = {
+    Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'boostionary-feedback-worker',
+    'Content-Type': 'application/json',
+  };
+  const gh = `https://api.github.com/repos/${env.GITHUB_REPO}`;
+
+  // Look for an open issue already carrying this fingerprint.
+  const q = encodeURIComponent(`repo:${env.GITHUB_REPO} is:issue is:open label:auto-error "fp:${fingerprint}" in:body`);
+  const search = await fetch(`https://api.github.com/search/issues?q=${q}&per_page=1`, { headers });
+  const found = search.ok ? ((await search.json()) as { items?: { number: number; html_url: string }[] }).items?.[0] : undefined;
+
+  const device = `${clamp(d.manufacturer, 40)} ${clamp(d.model, 60)}`.trim() || 'unknown device';
+  const where = `${clamp(d.appVersion, 40)} on ${clamp(d.platform, 20)} ${clamp(d.osVersion, 20)} (${device})`;
+
+  if (found) {
+    const comment = [`Seen again: ${where}`, `Reporter: ${tester || 'anonymous'}`, `Route: ${clamp(err.route, 120) || '-'}`].join('\n\n');
+    const res = await fetch(`${gh}/issues/${found.number}/comments`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ body: comment }),
+    });
+    if (!res.ok) return json({ ok: false, error: `GitHub error ${res.status}` }, 502, env);
+    return json({ ok: true, issue: found.html_url, duplicate: true }, 200, env);
+  }
+
+  const body = [
+    `**Source:** ${clamp(err.source, 20) || '-'}`,
+    `**Route:** ${clamp(err.route, 120) || '-'}`,
+    `**Reporter:** ${tester || '(anonymous tester)'}`,
+    `**Device:** ${where}`,
+    '',
+    '```',
+    `${clamp(err.name, 60)}: ${message}`,
+    clamp(err.stack, 2000),
+    '```',
+    '',
+    `<!-- fp:${fingerprint} -->`,
+    `fp:${fingerprint}`,
+  ].join('\n');
+
+  const res = await fetch(`${gh}/issues`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({
+      title: `[auto] ${clamp(err.name, 40) || 'Error'}: ${message.slice(0, 120)}`,
+      body,
+      labels: ['auto-error'],
+    }),
+  });
+  if (!res.ok) return json({ ok: false, error: `GitHub error ${res.status}` }, 502, env);
+  const issue = (await res.json()) as { html_url?: string };
+  return json({ ok: true, issue: issue.html_url }, 200, env);
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     if (request.method === 'OPTIONS') {
@@ -276,6 +359,8 @@ export default {
     } catch {
       return json({ ok: false, error: 'Invalid JSON' }, 400, env);
     }
+
+    if (payload.kind === 'error') return handleError(payload, env);
 
     // Minimal validation: must have at least one reason, a note, or a word.
     const hasReason = Array.isArray(payload.reasons) && payload.reasons.length > 0;

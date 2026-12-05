@@ -39,16 +39,16 @@ describe('LessonEngine', () => {
   });
 
   it('opens every lesson up to the placement start and starts there', async () => {
-    const a1 = LESSONS.findIndex(l => l.band === 'a1');
+    const start = LESSONS.findIndex(l => l.id === 'a1-05');
     const { engine } = makeEngine();
     await engine.load();
     expect(engine.startChosen).toBe(false);
-    engine.setStart(LESSONS[a1].id);
+    engine.setStart(LESSONS[start].id);
     await engine.load();
     expect(engine.startChosen).toBe(true);
-    expect(engine.currentIndex()).toBe(a1);
-    expect(engine.unlocked(a1 - 1)).toBe(true);
-    expect(engine.unlocked(a1 + 1)).toBe(false);
+    expect(engine.currentIndex()).toBe(start);
+    expect(engine.unlocked(start - 1)).toBe(true);
+    expect(engine.unlocked(start + 1)).toBe(false);
   });
 
   it('applies a test result at once and never locks anything again', async () => {
@@ -67,7 +67,7 @@ describe('LessonEngine', () => {
     expect(engine.unlocked(lastOf('a2'))).toBe(true);
     expect(engine.currentIndex()).toBe(first('b1'));
     // A lower result later (or a failed test) changes nothing.
-    engine.applyResult({ openBand: 'starter', start: LESSONS[0].id });
+    engine.applyResult({ openBand: 'a1', start: LESSONS[0].id });
     await engine.load();
     expect(engine.unlocked(lastOf('b1'))).toBe(true);
     expect(engine.currentIndex()).toBe(first('b1'));
@@ -82,7 +82,7 @@ describe('LessonEngine', () => {
     expect(engine.testOfferFor(a2)).toBe('a2');
     const b2 = LESSONS.findIndex(l => l.band === 'b2');
     expect(engine.testOfferFor(b2 + 1)).toBe('b2');
-    expect(engine.nextTestBand()).toBe('a1');
+    expect(engine.nextTestBand()).toBe('a2');
   });
 
   it('serves the level page and launches games on the lesson level', async () => {

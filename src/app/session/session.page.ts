@@ -12,6 +12,7 @@ import { Component, OnInit, OnDestroy, inject, HostListener, ViewChild, AfterVie
 import { Router } from '@angular/router';
 import { AlertController, IonInput } from '@ionic/angular';
 import { SessionService } from '../services/session.service';
+import { FeedbackSoundService } from '../services/feedback-sound.service';
 import { ContentService } from '../services/content.service';
 import { ExerciseService } from '../services/exercise.service';
 import { TtsService } from '../services/tts.service';
@@ -36,6 +37,7 @@ export class SessionPage implements OnInit, OnDestroy, AfterViewInit {
   private router = inject(Router);
   private alertController = inject(AlertController);
   private sessionService = inject(SessionService);
+  private feedbackSound = inject(FeedbackSoundService);
   private contentService = inject(ContentService);
   private exerciseService = inject(ExerciseService);
   private ttsService = inject(TtsService);
@@ -197,6 +199,7 @@ export class SessionPage implements OnInit, OnDestroy, AfterViewInit {
     if (isExactMatch) {
       // Correct!
       this.feedbackResult = 'correct';
+      this.feedbackSound.playCorrect();
       const outcome: AttemptOutcomeResult = this.hintUsed ? 'correct-with-hint' : 'correct-unaided';
       this.sessionService.recordResult(true, outcome, this.hintUsed);
       this.correctAnswer = expectedAnswers[0] ?? '';
@@ -218,6 +221,7 @@ export class SessionPage implements OnInit, OnDestroy, AfterViewInit {
     
     // Incorrect
     this.feedbackResult = 'incorrect';
+    this.feedbackSound.playWrong();
     this.sessionService.recordResult(false, 'incorrect', this.hintUsed);
     this.correctAnswer = expectedAnswers[0] ?? '';
     

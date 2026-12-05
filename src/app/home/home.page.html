@@ -51,28 +51,26 @@
          intentionally not shown. Practice modes + Your words are the entry
          points for now. -->
 
-    <!-- Practice modes section -->
-    <section class="practice-section">
+    <!-- Explore is the primary learning path and gets the same full-width
+         emphasis as the vocabulary summary below. -->
+    <section class="explore-section">
+      <button type="button" class="explore-hero" *ngIf="showModeCard(exploreAvailable)"
+        [class.unavailable]="!exploreAvailable" (click)="startExplore()">
+        <span class="na-badge" *ngIf="!exploreAvailable">{{ 'home.mode.naBadge' | translate }}</span>
+        <span class="explore-hero-icon"><ion-icon name="layers-outline"></ion-icon></span>
+        <span class="explore-hero-copy">
+          <span class="explore-hero-title">{{ 'home.mode.explore' | translate }}</span>
+          <span class="explore-hero-desc">{{ 'home.mode.explore.desc' | translate }}</span>
+        </span>
+        <ion-icon class="explore-hero-arrow" name="chevron-forward" aria-hidden="true"></ion-icon>
+      </button>
+    </section>
+
+    <!-- Focused learning tools. -->
+    <section class="mode-group practice-section">
       <h3 class="section-title">{{ 'home.practice' | translate }}</h3>
-      <div class="mode-grid">
+      <div class="mode-grid mode-grid-tools">
 
-        <!-- Explore+: stacked Core 1 / Themes 1 / Core 2 / … vertical list. -->
-        <button type="button" class="mode-card tree" *ngIf="showModeCard(treeAvailable)"
-          [class.unavailable]="!treeAvailable" (click)="startExplorePlus()">
-          <span class="na-badge" *ngIf="!treeAvailable">{{ 'home.mode.naBadge' | translate }}</span>
-          <ion-icon name="layers-outline"></ion-icon>
-          <span class="mode-name">{{ 'home.mode.explorePlus' | translate }}</span>
-          <span class="mode-desc">{{ 'home.mode.explorePlus.desc' | translate }}</span>
-        </button>
-
-        <!-- Journey++: high-fidelity map (kept). -->
-        <button type="button" class="mode-card journey-plus-plus" (click)="startJourneyPlusPlus()">
-          <ion-icon name="sparkles-outline"></ion-icon>
-          <span class="mode-name">{{ 'home.mode.journeyPP' | translate }}</span>
-          <span class="mode-desc">{{ 'home.mode.journeyPP.desc' | translate }}</span>
-        </button>
-
-        <!-- Practice: drill a saved list, your mistakes, or all words. NEW. -->
         <button type="button" class="mode-card practice" (click)="startPractice()">
           <span class="new-badge">{{ 'home.mode.newBadge' | translate }}</span>
           <ion-icon name="barbell-outline"></ion-icon>
@@ -80,7 +78,6 @@
           <span class="mode-desc">{{ 'home.mode.practice.desc' | translate }}</span>
         </button>
 
-        <!-- Grammar hub: the whole Explore+ grammar reference in one page. NEW. -->
         <button type="button" class="mode-card grammar" (click)="navigateToGrammar()">
           <span class="new-badge">{{ 'home.mode.newBadge' | translate }}</span>
           <ion-icon name="book-outline"></ion-icon>
@@ -88,44 +85,85 @@
           <span class="mode-desc">{{ 'home.mode.grammar.desc' | translate }}</span>
         </button>
 
-        <!-- Experimental audio lab (Supertonic-3 vs recorded clips). -->
         <button type="button" class="mode-card audiolab" (click)="navigateToAudioLab()">
           <ion-icon name="volume-high-outline"></ion-icon>
           <span class="mode-name">Audio lab</span>
           <span class="mode-desc">Recorded vs on-device TTS</span>
         </button>
+      </div>
 
-        <!-- Learn sits right before Mix: both are ways into a session. -->
+      <!-- Your words: hero banner showing the knowledge breakdown
+           (gamification: hidden in reduced-distraction mode) -->
+      <div class="knowledge-block gamification">
+        <div class="words-hero" (click)="openWords()" [class.tappable]="knowledge.total > 0">
+          <div class="hero-top">
+            <h3 class="hero-title">{{ 'home.yourWords' | translate }}</h3>
+            <ion-icon *ngIf="knowledge.total > 0" name="chevron-forward" class="hero-chevron"></ion-icon>
+          </div>
+
+          <!-- Studied: big total -->
+          <div class="hero-total" *ngIf="knowledge.total > 0">
+            <span class="hero-count">{{ knowledge.total }}</span>
+            <span class="hero-count-label">{{ 'home.wordsPracticed' | translate }}</span>
+          </div>
+
+          <!-- Proportional bar -->
+          <div class="hero-bar" *ngIf="knowledge.total > 0" aria-hidden="true">
+            <span class="seg learning" *ngIf="knowledge.learning > 0" [style.flex]="knowledge.learning"></span>
+            <span class="seg familiar" *ngIf="knowledge.familiar > 0" [style.flex]="knowledge.familiar"></span>
+            <span class="seg known" *ngIf="knowledge.known > 0" [style.flex]="knowledge.known"></span>
+          </div>
+
+          <!-- Legend with counts -->
+          <div class="hero-legend" *ngIf="knowledge.total > 0">
+            <span class="legend-item">
+              <span class="swatch learning"></span>
+              <span class="legend-count">{{ knowledge.learning }}</span>
+              <span class="legend-label">{{ 'home.level.learning' | translate }}</span>
+            </span>
+            <span class="legend-item">
+              <span class="swatch familiar"></span>
+              <span class="legend-count">{{ knowledge.familiar }}</span>
+              <span class="legend-label">{{ 'home.level.familiar' | translate }}</span>
+            </span>
+            <span class="legend-item">
+              <span class="swatch known"></span>
+              <span class="legend-count">{{ knowledge.known }}</span>
+              <span class="legend-label">{{ 'home.level.known' | translate }}</span>
+            </span>
+          </div>
+
+          <!-- Loading placeholder: shown until the breakdown is computed, so the
+               card doesn't flash "no words" before the colours appear. -->
+          <div class="hero-skeleton" *ngIf="!wordsReady" aria-hidden="true">
+            <div class="sk-bar"></div>
+            <div class="sk-legend">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <!-- Nothing studied yet (only once data has actually loaded) -->
+          <p class="hero-empty" *ngIf="wordsReady && knowledge.total === 0">
+            {{ 'home.wordsEmpty' | translate }}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The games used by each lesson, in lesson order. -->
+    <section class="mode-group games-section">
+      <h3 class="section-title">{{ 'home.groups.games' | translate }}</h3>
+      <div class="mode-grid">
         <button type="button" class="mode-card learn" (click)="startMode('learn')">
           <ion-icon name="school-outline"></ion-icon>
           <span class="mode-name">{{ 'home.mode.learn' | translate }}</span>
           <span class="mode-desc">{{ 'home.mode.learn.desc' | translate }}</span>
         </button>
 
-        <!-- Mix: a session mixing several activity types. NEW. -->
-        <button type="button" class="mode-card mix" (click)="startMode('mix')">
-          <span class="new-badge">{{ 'home.mode.newBadge' | translate }}</span>
-          <ion-icon name="shuffle-outline"></ion-icon>
-          <span class="mode-name">{{ 'home.mode.mix' | translate }}</span>
-          <span class="mode-desc">{{ 'home.mode.mix.desc' | translate }}</span>
-        </button>
-
-        <button type="button" class="mode-card flip" (click)="startMode('flip')">
-          <ion-icon name="albums-outline"></ion-icon>
-          <span class="mode-name">{{ 'home.mode.flashcards' | translate }}</span>
-          <span class="mode-desc">{{ 'home.mode.flashcards.desc' | translate }}</span>
-        </button>
-
         <button type="button" class="mode-card quiz" (click)="startMode('quiz')">
           <ion-icon name="help"></ion-icon>
           <span class="mode-name">{{ 'home.mode.quiz' | translate }}</span>
           <span class="mode-desc">{{ 'home.mode.quiz.desc' | translate }}</span>
-        </button>
-
-        <button type="button" class="mode-card write" (click)="startMode('write')">
-          <ion-icon name="create-outline"></ion-icon>
-          <span class="mode-name">{{ 'home.mode.write' | translate }}</span>
-          <span class="mode-desc">{{ 'home.mode.write.desc' | translate }}</span>
         </button>
 
         <button type="button" class="mode-card match" (click)="startMode('match')">
@@ -140,112 +178,83 @@
           <span class="mode-desc">{{ 'home.mode.matchAudio.desc' | translate }}</span>
         </button>
 
-        <!-- Builder: assemble the sentence. -->
-        <button type="button" class="mode-card builder" (click)="startBuilder()">
+        <button type="button" class="mode-card write" (click)="startMode('write')">
+          <ion-icon name="create-outline"></ion-icon>
+          <span class="mode-name">{{ 'home.mode.write' | translate }}</span>
+          <span class="mode-desc">{{ 'home.mode.write.desc' | translate }}</span>
+        </button>
+
+        <button type="button" class="mode-card builder" (click)="startAudioBuilder()">
+          <span class="new-badge">{{ 'home.mode.newBadge' | translate }}</span>
           <ion-icon name="construct-outline"></ion-icon>
-          <span class="mode-name">{{ 'home.mode.builder' | translate }}</span>
-          <span class="mode-desc">{{ 'home.mode.builder.desc' | translate }}</span>
+          <span class="mode-name">{{ 'home.mode.audioBuilder' | translate }}</span>
+          <span class="mode-desc">{{ 'home.mode.audioBuilder.desc' | translate }}</span>
         </button>
 
-        <button type="button" class="mode-card builder builder-plus to-delete" (click)="startBuilderPlus()">
-          <span class="delete-badge">{{ 'home.mode.deleteBadge' | translate }}</span>
-          <ion-icon name="construct"></ion-icon>
-          <span class="mode-name">{{ 'home.mode.builderPlus' | translate }}</span>
-          <span class="mode-desc">{{ 'home.mode.builderPlus.desc' | translate }}</span>
+        <button type="button" class="mode-card builder-audio" (click)="startMode('quiz-audio')">
+          <span class="new-badge">{{ 'home.mode.newBadge' | translate }}</span>
+          <ion-icon name="headset-outline"></ion-icon>
+          <span class="mode-name">{{ 'home.mode.quizAudio' | translate }}</span>
+          <span class="mode-desc">{{ 'home.mode.quizAudio.desc' | translate }}</span>
         </button>
 
-        <!-- Blanks: fill-in-the-blank. French + Dutch only. -->
         <button type="button" class="mode-card blanks" *ngIf="blanksAvailable" (click)="startBlanks()">
           <ion-icon name="reorder-four-outline"></ion-icon>
           <span class="mode-name">{{ 'home.mode.blanks' | translate }}</span>
           <span class="mode-desc">{{ 'home.mode.blanks.desc' | translate }}</span>
         </button>
 
-        <!-- Being retired: marked with a red "Delete" badge, kept at the end.
-          Also Tree-content gated (hidden for non-Tree languages unless admin). -->
-        <button type="button" class="mode-card tree to-delete" *ngIf="showModeCard(treeAvailable)"
-          [class.unavailable]="!treeAvailable" (click)="startTree()">
-          <span class="delete-badge">{{ 'home.mode.deleteBadge' | translate }}</span>
-          <span class="na-badge" *ngIf="!treeAvailable">{{ 'home.mode.naBadge' | translate }}</span>
-          <ion-icon name="git-network-outline"></ion-icon>
-          <span class="mode-name">{{ 'home.mode.tree' | translate }}</span>
-          <span class="mode-desc">{{ 'home.mode.tree.desc' | translate }}</span>
+        <button type="button" class="mode-card blanks-plus" *ngIf="blanksAvailable" (click)="startBlanks('plus')">
+          <span class="new-badge">{{ 'home.mode.newBadge' | translate }}</span>
+          <ion-icon name="reorder-four-outline"></ion-icon>
+          <span class="mode-name">{{ 'home.mode.blanksPlus' | translate }}</span>
+          <span class="mode-desc">{{ 'home.mode.blanksPlus.desc' | translate }}</span>
         </button>
 
-        <button type="button" class="mode-card journey-plus to-delete" (click)="startJourneyPlus()">
-          <span class="delete-badge">{{ 'home.mode.deleteBadge' | translate }}</span>
+        <button type="button" class="mode-card write-plus" (click)="startBlanks('write')">
+          <span class="new-badge">{{ 'home.mode.newBadge' | translate }}</span>
+          <ion-icon name="create-outline"></ion-icon>
+          <span class="mode-name">{{ 'home.mode.writePlus' | translate }}</span>
+          <span class="mode-desc">{{ 'home.mode.writePlus.desc' | translate }}</span>
+        </button>
+
+        <button type="button" class="mode-card write-plus-plus" *ngIf="blanksAvailable" (click)="startBlanks('typed')">
+          <span class="new-badge">{{ 'home.mode.newBadge' | translate }}</span>
+          <ion-icon name="create-outline"></ion-icon>
+          <span class="mode-name">{{ 'home.mode.writePlusPlus' | translate }}</span>
+          <span class="mode-desc">{{ 'home.mode.writePlusPlus.desc' | translate }}</span>
+        </button>
+
+        <button type="button" class="mode-card mix" (click)="startMode('mix')">
+          <span class="new-badge">{{ 'home.mode.newBadge' | translate }}</span>
+          <ion-icon name="shuffle-outline"></ion-icon>
+          <span class="mode-name">{{ 'home.mode.mix' | translate }}</span>
+          <span class="mode-desc">{{ 'home.mode.mix.desc' | translate }}</span>
+        </button>
+
+        <button type="button" class="mode-card flip" (click)="startMode('flip')">
+          <ion-icon name="albums-outline"></ion-icon>
+          <span class="mode-name">{{ 'home.mode.flashcards' | translate }}</span>
+          <span class="mode-desc">{{ 'home.mode.flashcards.desc' | translate }}</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Journey maps are kept together at the end of the Home page. -->
+    <section class="mode-group journeys-section">
+      <h3 class="section-title">{{ 'home.groups.journeys' | translate }}</h3>
+      <div class="mode-grid mode-grid-journeys">
+        <button type="button" class="mode-card journey-plus-plus" (click)="startJourneyPlusPlus()">
+          <ion-icon name="sparkles-outline"></ion-icon>
+          <span class="mode-name">{{ 'home.mode.journeyPP' | translate }}</span>
+          <span class="mode-desc">{{ 'home.mode.journeyPP.desc' | translate }}</span>
+        </button>
+
+        <button type="button" class="mode-card journey-plus" (click)="startJourneyPlus()">
           <ion-icon name="compass-outline"></ion-icon>
           <span class="mode-name">{{ 'home.mode.journeyPlus' | translate }}</span>
           <span class="mode-desc">{{ 'home.mode.journeyPlus.desc' | translate }}</span>
         </button>
-
-        <!-- Explore (formerly Tree+): the old vertical map, now retired. -->
-        <button type="button" class="mode-card tree to-delete" *ngIf="showModeCard(treeAvailable)"
-          [class.unavailable]="!treeAvailable" (click)="startTreePlus()">
-          <span class="delete-badge">{{ 'home.mode.deleteBadge' | translate }}</span>
-          <span class="na-badge" *ngIf="!treeAvailable">{{ 'home.mode.naBadge' | translate }}</span>
-          <ion-icon name="list-outline"></ion-icon>
-          <span class="mode-name">{{ 'home.mode.explore' | translate }}</span>
-          <span class="mode-desc">{{ 'home.mode.explore.desc' | translate }}</span>
-        </button>
-      </div>
-
-    </section>
-
-    <!-- Your words: hero banner showing the knowledge breakdown
-         (gamification: hidden in reduced-distraction mode) -->
-    <section class="knowledge-section gamification">
-      <div class="words-hero" (click)="openWords()" [class.tappable]="knowledge.total > 0">
-        <div class="hero-top">
-          <h3 class="hero-title">{{ 'home.yourWords' | translate }}</h3>
-          <ion-icon *ngIf="knowledge.total > 0" name="chevron-forward" class="hero-chevron"></ion-icon>
-        </div>
-
-        <!-- Studied: big total -->
-        <div class="hero-total" *ngIf="knowledge.total > 0">
-          <span class="hero-count">{{ knowledge.total }}</span>
-          <span class="hero-count-label">{{ 'home.wordsPracticed' | translate }}</span>
-        </div>
-
-        <!-- Proportional bar -->
-        <div class="hero-bar" *ngIf="knowledge.total > 0" aria-hidden="true">
-          <span class="seg learning" *ngIf="knowledge.learning > 0" [style.flex]="knowledge.learning"></span>
-          <span class="seg familiar" *ngIf="knowledge.familiar > 0" [style.flex]="knowledge.familiar"></span>
-          <span class="seg known" *ngIf="knowledge.known > 0" [style.flex]="knowledge.known"></span>
-        </div>
-
-        <!-- Legend with counts -->
-        <div class="hero-legend" *ngIf="knowledge.total > 0">
-          <span class="legend-item">
-            <span class="swatch learning"></span>
-            <span class="legend-count">{{ knowledge.learning }}</span>
-            <span class="legend-label">{{ 'home.level.learning' | translate }}</span>
-          </span>
-          <span class="legend-item">
-            <span class="swatch familiar"></span>
-            <span class="legend-count">{{ knowledge.familiar }}</span>
-            <span class="legend-label">{{ 'home.level.familiar' | translate }}</span>
-          </span>
-          <span class="legend-item">
-            <span class="swatch known"></span>
-            <span class="legend-count">{{ knowledge.known }}</span>
-            <span class="legend-label">{{ 'home.level.known' | translate }}</span>
-          </span>
-        </div>
-
-        <!-- Loading placeholder: shown until the breakdown is computed, so the
-             card doesn't flash "no words" before the colours appear. -->
-        <div class="hero-skeleton" *ngIf="!wordsReady" aria-hidden="true">
-          <div class="sk-bar"></div>
-          <div class="sk-legend">
-            <span></span><span></span><span></span>
-          </div>
-        </div>
-
-        <!-- Nothing studied yet (only once data has actually loaded) -->
-        <p class="hero-empty" *ngIf="wordsReady && knowledge.total === 0">
-          {{ 'home.wordsEmpty' | translate }}
-        </p>
       </div>
     </section>
 

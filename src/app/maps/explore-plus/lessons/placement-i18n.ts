@@ -4,7 +4,7 @@
  * The question bank is authored in English. The French being tested (inside
  * « » quotes, the options and the audio) never changes; only the instruction
  * around it is translated:
- *  - Starter → A2: the app's language (a beginner shouldn't fail on the instruction);
+ *  - A1 → A2: the app's language (a beginner shouldn't fail on the instruction);
  *  - B1 and up: French, as in DELF/DALF exams.
  *
  * Keys are the English prompt with every « … » replaced by «…». A prompt

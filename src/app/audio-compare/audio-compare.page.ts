@@ -30,6 +30,18 @@ interface Row {
 }
 
 interface LessonGroup { lesson: Lesson; rows: Row[] }
+
+/** Progress and timings of one "Generate lesson" run (one engine, one lesson). */
+interface LessonRun {
+  lessonId: string;
+  engineId: Engine['id'];
+  total: number;
+  done: number;
+  running: boolean;
+  items: { text: string; ms: number; cached: boolean }[];
+  totalMs: number;
+  error?: string;
+}
 interface BandGroup { band: BandDef; lessons: LessonGroup[] }
 
 /** One on-device TTS build the lab can compare against the recorded clips. */
@@ -97,6 +109,23 @@ export class AudioComparePage implements OnInit, OnDestroy {
   private clips = new Map<string, string>();
   private audio: HTMLAudioElement | null = null;
   busyKey: string | null = null;
+  /** The engine tab in view; only its panel and buttons are shown. */
+  activeEngine: Engine['id'] = 'supertone';
+  lessonRun: LessonRun | null = null;
+
+  get engine(): Engine {
+    return this.engines.find(e => e.id === this.activeEngine) ?? this.engines[0];
+  }
+
+  selectEngine(id: Engine['id']): void {
+    this.activeEngine = id;
+    this.cdr.markForCheck();
+  }
+
+  /** Formats milliseconds as seconds for the lab summary. */
+  fmt(ms: number): string {
+    return (ms / 1000).toFixed(2) + ' s';
+  }
 
   jumpTo(id: string): void {
     document.getElementById('band-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -247,6 +276,11 @@ export class AudioComparePage implements OnInit, OnDestroy {
     return [...names].sort();
   }
 
+  /** Speed and voice are locked while a lesson run is generating. */
+  get busy(): boolean {
+    return this.busyKey !== null || !!this.lessonRun?.running;
+  }
+
   onSpeedChange(value: string): void {
     this.speed = Number(value);
     this.clips.forEach(url => URL.revokeObjectURL(url));
@@ -259,27 +293,62 @@ export class AudioComparePage implements OnInit, OnDestroy {
 
   /** Generates (once per engine, speed, voice and text) and plays the clip. */
   async playEngine(engine: Engine, row: Row): Promise<void> {
+    if (!engine.tts || !engine.voices.get(this.voiceFor(engine))) return;
+    this.busyKey = `${engine.id}|${row.key}`;
+    this.cdr.markForCheck();
+    try {
+      const clip = await this.clipFor(engine, row.text);
+      this.play(clip.url);
+    } catch (err) {
+      engine.status = `Generation failed: ${(err as Error).message}`;
+    } finally {
+      this.busyKey = null;
+      this.cdr.markForCheck();
+    }
+  }
+
+  /** Returns the cached clip, or synthesises it and times the synthesis. */
+  private async clipFor(engine: Engine, text: string): Promise<{ url: string; ms: number; cached: boolean }> {
     const voiceName = this.voiceFor(engine);
     const voice = engine.voices.get(voiceName);
-    if (!engine.tts || !voice) return;
-    const cacheKey = `${engine.id}|${this.speed}|${voiceName}|${row.text}`;
-    let url = this.clips.get(cacheKey);
-    if (!url) {
-      this.busyKey = `${engine.id}|${row.key}`;
-      this.cdr.markForCheck();
-      try {
-        const samples = await engine.tts.synthesize(row.text, 'fr', voice, { steps: 5, speed: this.speed });
-        url = URL.createObjectURL(new Blob([encodeWav(samples, engine.tts.sampleRate)], { type: 'audio/wav' }));
-        this.clips.set(cacheKey, url);
-      } catch (err) {
-        engine.status = `Generation failed: ${(err as Error).message}`;
-        return;
-      } finally {
-        this.busyKey = null;
+    if (!engine.tts || !voice) throw new Error('Engine not loaded');
+    const cacheKey = `${engine.id}|${this.speed}|${voiceName}|${text}`;
+    const cached = this.clips.get(cacheKey);
+    if (cached) return { url: cached, ms: 0, cached: true };
+    const t0 = performance.now();
+    const samples = await engine.tts.synthesize(text, 'fr', voice, { steps: 5, speed: this.speed });
+    const ms = performance.now() - t0;
+    const url = URL.createObjectURL(new Blob([encodeWav(samples, engine.tts.sampleRate)], { type: 'audio/wav' }));
+    this.clips.set(cacheKey, url);
+    return { url, ms, cached: false };
+  }
+
+  /** Generates every distinct word and sentence of one lesson with the active engine. */
+  async generateLesson(lg: LessonGroup): Promise<void> {
+    const engine = this.engine;
+    if (!engine.tts || this.lessonRun?.running) return;
+    const texts = [...new Set(lg.rows.map(r => r.text))];
+    const run: LessonRun = {
+      lessonId: lg.lesson.id, engineId: engine.id, total: texts.length, done: 0,
+      running: true, items: [], totalMs: 0,
+    };
+    this.lessonRun = run;
+    const t0 = performance.now();
+    this.cdr.markForCheck();
+    try {
+      for (const text of texts) {
+        const clip = await this.clipFor(engine, text);
+        run.items.push({ text, ms: clip.ms, cached: clip.cached });
+        run.done++;
         this.cdr.markForCheck();
       }
+    } catch (err) {
+      run.error = (err as Error).message;
+    } finally {
+      run.totalMs = performance.now() - t0;
+      run.running = false;
+      this.cdr.markForCheck();
     }
-    this.play(url);
   }
 
   private play(url: string): void {

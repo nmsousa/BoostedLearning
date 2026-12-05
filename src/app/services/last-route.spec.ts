@@ -4,6 +4,7 @@ import {
   isRestorableRoute,
   readRememberedRoute,
   rememberRoute,
+  routeToRestoreOnLaunch,
   type KeyValueStore,
 } from './last-route';
 
@@ -50,6 +51,22 @@ describe('rememberRoute', () => {
     const store = memoryStore({ [LAST_ROUTE_KEY]: '/flashcards/write/7' });
     rememberRoute(store, 'not-a-path');
     expect(store.data[LAST_ROUTE_KEY]).toBe('/flashcards/write/7');
+  });
+});
+
+describe('routeToRestoreOnLaunch', () => {
+  it('reopens the saved screen when the system recreated the activity', () => {
+    expect(routeToRestoreOnLaunch('/flashcards/write/7', true)).toBe('/flashcards/write/7');
+  });
+
+  it('stays home when the learner closed and reopened the app', () => {
+    expect(routeToRestoreOnLaunch('/flashcards/write/7', false)).toBeNull();
+  });
+
+  it('ignores home and missing values even after a background restart', () => {
+    expect(routeToRestoreOnLaunch('/home', true)).toBeNull();
+    expect(routeToRestoreOnLaunch('/', true)).toBeNull();
+    expect(routeToRestoreOnLaunch(null, true)).toBeNull();
   });
 });
 

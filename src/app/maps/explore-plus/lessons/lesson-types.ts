@@ -5,7 +5,7 @@
  * metadata below is additive: existing A2–B2 lessons continue to load unchanged.
  */
 
-export type LessonBand = 'starter' | 'a1' | 'a2' | 'b1' | 'b2';
+export type LessonBand = 'a1' | 'a2' | 'b1' | 'b2';
 export type GrammaticalGender = 'masculine' | 'feminine' | 'common' | 'unknown';
 export type PartOfSpeech =
   | 'noun' | 'verb' | 'adjective' | 'adverb' | 'pronoun' | 'determiner'
@@ -93,9 +93,8 @@ export interface BandDef {
 }
 
 export const BANDS: readonly BandDef[] = [
-  // The starter band is shown as the first part of A1 (same label, hue and numbering);
-  // its id is 'starter'; progress is keyed by lesson id, so renaming resets it.
-  { id: 'starter', cefr: 'A1', nameKey: 'xp.band.a1', hue: 262 },
+  // A1 includes the lessons that were authored as the Starter band (st-01…):
+  // they were merged into one band, easiest lessons first.
   { id: 'a1', cefr: 'A1', nameKey: 'xp.band.a1', hue: 262 },
   { id: 'a2', cefr: 'A2', nameKey: 'xp.band.a2', hue: 22 },
   { id: 'b1', cefr: 'B1', nameKey: 'xp.band.b1', hue: 150 },

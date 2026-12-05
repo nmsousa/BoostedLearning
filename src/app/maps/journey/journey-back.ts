@@ -14,11 +14,11 @@ import type { ParamMap } from '@angular/router';
 export const JOURNEY_PLUS_FROM = 'journey-plus';
 /** `from` value passed by Journey++. */
 export const JOURNEY_PLUS_PLUS_FROM = 'journey-plus-plus';
-/** `from` value passed by the Tree map (radial star). */
+/** `from` value passed by the legacy Tree map (radial star). */
 export const JOURNEY_TREE_FROM = 'tree';
-/** `from` value passed by the Tree+ / "Explore" map (vertical list). */
+/** `from` value passed by the legacy Tree+ / old Explore map. */
 export const JOURNEY_TREE_PLUS_FROM = 'tree-plus';
-/** `from` value passed by the "Explore+" stacked map. */
+/** `from` value passed by the Explore lesson map. */
 export const JOURNEY_EXPLORE_PLUS_FROM = 'explore-plus';
 
 /** `from` value passed by the shared level page (opened from Explore / Explore+). */
@@ -32,7 +32,7 @@ export function tierDetailUrl(nodeId: string, tier: number, origin: string): str
 
 /** The list page a level page returns to (Explore by default). */
 export function tierOriginUrl(origin: string | null | undefined): string {
-  return origin === JOURNEY_EXPLORE_PLUS_FROM ? '/practice/explore-plus' : '/practice/tree-plus';
+  return '/practice/explore';
 }
 
 /** Return route for a Journey node exercise. */
@@ -47,11 +47,13 @@ export function journeyBackUrl(query: ParamMap): string {
         ? tierDetailUrl(node, tier, query.get('tierOrigin') ?? JOURNEY_TREE_PLUS_FROM)
         : tierOriginUrl(query.get('tierOrigin'));
     }
+    // Practice launcher (/practice/custom) starts every exercise with from=practice.
+    case 'practice': return '/practice/custom';
     case JOURNEY_PLUS_FROM: return '/practice/journey-plus';
     case JOURNEY_PLUS_PLUS_FROM: return '/practice/journey-plus-plus';
-    case JOURNEY_TREE_FROM: return '/practice/tree';
-    case JOURNEY_TREE_PLUS_FROM: return '/practice/tree-plus';
-    case JOURNEY_EXPLORE_PLUS_FROM: return '/practice/explore-plus';
+    case JOURNEY_TREE_FROM:
+    case JOURNEY_TREE_PLUS_FROM:
+    case JOURNEY_EXPLORE_PLUS_FROM: return '/practice/explore';
     // Mix orchestrator: it passes `mixReturn=/practice/mix/<deckId>` so each
     // sub-exercise returns to the Mix page, which then advances to the next.
     case 'mix': return query.get('mixReturn') ?? '/practice';

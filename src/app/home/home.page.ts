@@ -17,6 +17,7 @@ import { FlashcardService } from '../services/flashcard.service';
 import { AddWordService } from '../services/add-word.service';
 import { AppUpdateService } from '../services/app-update.service';
 import { ChangelogModalComponent } from '../shared/changelog-modal.component';
+import { LessonEngine } from '../maps/explore-plus/lesson-engine';
 import { KnowledgeBreakdown } from '../../core/knowledge-level';
 
 interface QuickAction {
@@ -99,20 +100,18 @@ export class HomePage implements OnInit {
   }
 
   /** Languages the Blanks sentence generator has vocabulary for. */
-  private static readonly BLANKS_LANGS = new Set(['fr', 'nl']);
-  /** Languages that have an authored Tree curriculum (Explore / Explore+ /
-   *  radial Tree). Only French today. */
-  private static readonly TREE_LANGS = new Set(['fr']);
+  private static readonly BLANKS_LANGS = new Set(['fr']);
+  /** Languages that have authored Explore lessons. Only French today. */
+  private static readonly EXPLORE_LANGS = new Set(['fr']);
 
   /** Whether the Blanks mode card should show for the current language. */
   get blanksAvailable(): boolean {
     return HomePage.BLANKS_LANGS.has(this.learningLanguage);
   }
 
-  /** Whether the Tree-based modes (Explore, Explore+, radial Tree) have content
-   *  for the current learning language. */
-  get treeAvailable(): boolean {
-    return HomePage.TREE_LANGS.has(this.learningLanguage);
+  /** Whether the Explore lesson path has content for the current language. */
+  get exploreAvailable(): boolean {
+    return HomePage.EXPLORE_LANGS.has(this.learningLanguage);
   }
 
   /** Dev/admin tools on? Drives the "Not available" badge for unavailable modes
@@ -182,6 +181,7 @@ export class HomePage implements OnInit {
     } catch (e) {
       console.error('[HomePage] flashcard init failed:', e);
     }
+    LessonEngine.ensureDecks(this.flashcards);
     this.refreshLanguages();
     this.loadDashboardData();
     this.wordsReady = true;
@@ -225,6 +225,7 @@ export class HomePage implements OnInit {
     } catch (e) {
       console.error('[HomePage] flashcard init failed:', e);
     }
+    LessonEngine.ensureDecks(this.flashcards);
     this.refreshLanguages();
     this.knowledge = this.flashcards.getKnowledgeBreakdown(this.settings.learningLanguage(), { explorePlusOnly: true });
     this.wordsReady = true;
@@ -337,13 +338,13 @@ export class HomePage implements OnInit {
    * Open the deck/level list for a chosen practice mode. The flashcards page
    * reads the mode and launches each level directly in that mode.
    */
-  startMode(mode: 'flip' | 'write' | 'match' | 'match-audio' | 'quiz' | 'blanks' | 'learn' | 'mix'): void {
+  startMode(mode: 'flip' | 'write' | 'match' | 'match-audio' | 'quiz' | 'quiz-audio' | 'blanks' | 'learn' | 'mix' | 'audio-builder'): void {
     this.router.navigate(['/practice'], { queryParams: { mode } });
   }
 
   /** Blanks (fill-in-the-blank) — French only; opens its level list. */
-  startBlanks(): void {
-    this.router.navigate(['/practice'], { queryParams: { mode: 'blanks' } });
+  startBlanks(style?: 'plus' | 'write' | 'typed'): void {
+    this.router.navigate(['/practice'], { queryParams: style ? { mode: 'blanks', style } : { mode: 'blanks' } });
   }
 
   /** EXPERIMENTAL modes have their own dedicated pages. */
@@ -355,32 +356,19 @@ export class HomePage implements OnInit {
     this.router.navigate(['/practice/journey-plus-plus']);
   }
 
-  startTree(): void {
-    this.router.navigate(['/practice/tree']);
+  /** Explore — the CEFR lesson path formerly labelled Explore+. */
+  startExplore(): void {
+    this.router.navigate(['/practice/explore']);
   }
 
-  /** Explore (formerly Tree+) — the vertical curriculum map. */
-  startTreePlus(): void {
-    this.router.navigate(['/practice/tree-plus']);
-  }
-
-  /** Explore+ — the stacked Core/Themes vertical list. */
-  startExplorePlus(): void {
-    this.router.navigate(['/practice/explore-plus']);
-  }
-
-  startBuilder(): void {
-    this.router.navigate(['/practice/builder']);
+  /** Open the Audio Builder level list (hear a sentence, build it). */
+  startAudioBuilder(): void {
+    this.router.navigate(['/practice'], { queryParams: { mode: 'audio-builder' } });
   }
 
   /** Practice launcher — pick a word list / mistakes / all + a mode. */
   startPractice(): void {
     this.router.navigate(['/practice/custom']);
-  }
-
-  /** Builder+ — the self-checking Builder variant (correct order only). */
-  startBuilderPlus(): void {
-    this.router.navigate(['/practice/builder-plus']);
   }
 
   t(key: string, params?: Record<string, string | number>): string {

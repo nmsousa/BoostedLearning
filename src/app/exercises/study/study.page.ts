@@ -17,6 +17,7 @@ import { FlashcardService, Flashcard, FlashcardDeck, PracticeMode } from '../../
 import { I18nAngularService } from '../../services/i18n.service';
 import { SettingsService } from '../../services/settings.service';
 import { AudioService } from '../../services/audio.service';
+import { FeedbackSoundService } from '../../services/feedback-sound.service';
 import { AddWordService } from '../../services/add-word.service';
 import { BackInterceptorService } from '../../services/back-interceptor.service';
 import { ExitConfirmService } from '../../services/exit-confirm.service';
@@ -72,6 +73,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
   /** ADMIN: how stars are earned in this round. */
   showRules(): void { void this.rules.showRules(accuracyRulesText('Write', this.totalUnique)); }
   private audio = inject(AudioService);
+  private feedbackSound = inject(FeedbackSoundService);
   private toast = inject(ToastController);
   private cdr = inject(ChangeDetectorRef);
   /** Audio state for the icon: whether audio is sounding, and a counter that bumps
@@ -744,6 +746,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
       this.revealedViaHint = true;
       this.correctAnswer = this.hintAnswer;
       this.feedbackResult = 'incorrect';
+      this.feedbackSound.playWrong();
       this.incorrectCount++;
       this.recordAttempt(false);
       this.phase = 'feedback';
@@ -840,6 +843,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
       this.correctAnswer = matched || validAnswers[0];
       this.alternateNote = this.noteForAcceptedAlternative(this.correctAnswer, validAnswers);
       this.feedbackResult = 'correct';
+      this.feedbackSound.playCorrect();
       // A perfect first-try answer (no hint, no typo/accent slip) earns the
       // "correct" stat; an accepted slip OR a hint counts as a mistake for
       // scoring, but the card still completes so the learner isn't blocked.
@@ -862,6 +866,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
 
     // Incorrect
     this.feedbackResult = 'incorrect';
+    this.feedbackSound.playWrong();
     this.incorrectCount++;
     this.recordAttempt(false);
     this.correctAnswer = validAnswers[0];

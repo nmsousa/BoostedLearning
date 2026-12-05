@@ -44,6 +44,7 @@ export interface AppSettings {
   adminMode: boolean; // dev/test tools (hidden in production builds)
   autoPlayAudio: boolean; // auto-play the word's audio on a correct answer (Write/Quiz)
   testerName: string; // optional name/nick attached to feedback reports
+  autoReportErrors: boolean; // send uncaught app errors to the developer's GitHub (on by default)
 }
 
 const DEFAULT_SETTINGS: AppSettings = {
@@ -67,6 +68,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   adminMode: true,
   autoPlayAudio: true,
   testerName: '',
+  autoReportErrors: true,
 };
 
 const STORAGE_KEY = 'boosted-learning-settings';

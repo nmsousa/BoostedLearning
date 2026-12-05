@@ -563,6 +563,26 @@ describe('Content Module', () => {
         expect(vocab.acceptedAnswers.length).toBeGreaterThan(0);
       }
     });
+
+    it('should give every lesson at least one learning item', () => {
+      for (const lesson of dutchA1Content.lessons) {
+        const items = dutchA1Content.learningItems.filter(i => i.lessonId === lesson.id);
+        expect(items.length, lesson.id).toBeGreaterThan(0);
+      }
+    });
+
+    it('should keep Dutch spelling answers Dutch and keep digits out', () => {
+      for (const vocab of dutchA1Content.vocabulary) {
+        for (const answer of vocab.acceptedAnswers) {
+          expect(/^\d+$/.test(answer), `${vocab.targetText}: ${answer}`).toBe(false);
+        }
+      }
+      const answerFor = (text: string) =>
+        dutchA1Content.vocabulary.find(v => v.targetText === text)?.acceptedAnswers;
+      // An English translation or a missing space is not a Dutch spelling.
+      expect(answerFor('hallo')).toEqual(['hallo']);
+      expect(answerFor('tot ziens')).toEqual(['tot ziens']);
+    });
   });
 
   describe('French B2 Validation Set Quality', () => {

@@ -239,7 +239,10 @@ export class MixSessionService {
     // Fall back to a single-word write from a card.
     if (cards.length) {
       const card = this.pick(cards);
-      return { kind: 'write', gloss: bestTr(card), accepted: [card.text], target: card.text };
+      // Lesson cards carry authored alternatives and the bare noun form
+      // ("chaise" for "une chaise"), so a translation without the article counts.
+      const accepted = card.acceptedForms?.length ? card.acceptedForms : [card.text];
+      return { kind: 'write', gloss: bestTr(card), accepted, target: card.text };
     }
     return null;
   }

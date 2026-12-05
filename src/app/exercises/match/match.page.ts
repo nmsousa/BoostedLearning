@@ -10,7 +10,7 @@
  */
 
 import { englishAlternatives } from '../../shared/articles';
-import { stripGlossNotes } from '../../shared/gloss-text';
+import { stripGlossNotes, uniqueByShownGloss } from '../../shared/gloss-text';
 import { sameMeaning } from '../../shared/synonyms';
 import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -19,6 +19,7 @@ import { FlashcardService, Flashcard, FlashcardDeck, PracticeMode } from '../../
 import { I18nAngularService } from '../../services/i18n.service';
 import { AddWordService } from '../../services/add-word.service';
 import { AudioService } from '../../services/audio.service';
+import { VolumeWarningService } from '../../services/volume-warning.service';
 import { SettingsService } from '../../services/settings.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
@@ -55,6 +56,7 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   private navCtrl = inject(NavController);
   private flashcardService = inject(FlashcardService);
   private cdr = inject(ChangeDetectorRef);
+  private volumeWarning = inject(VolumeWarningService);
   private i18n = inject(I18nAngularService);
   private addWordService = inject(AddWordService);
   private audio = inject(AudioService);
@@ -138,8 +140,8 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   // How many pairs are visible on the board at once. As each correct match is
   // made, the cleared pair is immediately replaced with a fresh one (if any
   // remain in the queue), so the board stays filled instead of draining.
-  // Explore+ lessons start smaller (3 in Starter, then 4 in A1) and only use
-  // the full board of five from A2 onwards.
+  // Explore+ lessons start smaller (3 in A1, then 4 from A2 onwards); other
+  // decks use the full board of five.
   private visiblePairs = 5;
 
   // Words not yet placed on the board.
@@ -205,9 +207,8 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
     const isLessonDeck = this.flashcardService.isLessonDeckId(deckId);
     this.englishLeft = !this.isAudio && this.levelNumber > 0
       && isLessonDeck && lessonMatchEnglishLeft(this.levelNumber);
-    // A board never shows fewer than 4 pairs (lessonMatchPairs can return 3).
     this.visiblePairs = isLessonDeck && this.levelNumber > 0
-      ? Math.max(4, lessonMatchPairs(this.levelNumber))
+      ? lessonMatchPairs(this.levelNumber)
       : 5;
 
     if (!deckId) {
@@ -247,6 +248,10 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
       // they make a trivial/ambiguous match and look like duplicate tiles.
       cards = this.flashcardService.playableCards(cards);
     }
+
+    // Two words whose shown English is identical ("which" for lequel and
+    // lesquels) would be indistinguishable tiles: keep the first of each label.
+    cards = uniqueByShownGloss(cards, c => this.flashcardService.bestTranslation(c));
 
     this.queue = this.shuffle(cards);
     this.totalPairs = this.queue.length;
@@ -324,6 +329,7 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
    *  Auto-plays on select; re-tapping the selected tile replays it. */
   playItem(item: MatchItem): void {
     if (!item.audioText) return;
+    if (this.isAudio) void this.volumeWarning.checkForAudio();
     void this.audio.playWord(item.audioText, item.audioUrl, this.settings.learningLanguage());
   }
 

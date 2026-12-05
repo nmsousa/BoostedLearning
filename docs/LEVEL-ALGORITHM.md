@@ -409,8 +409,8 @@ scoring, the stop-early rule and the admin explanation can never disagree.
 - Accuracy games (Quiz, Write, Mix, Blanks): **3★ = 100%, 2★ ≥ 85%, 1★ ≥ 50%**.
   Getting **at least half right finishes** the game (1★).
 - Match / Match Audio: §5.
-- Builder / Builder+ have **no stars**: you can only place the next correct
-  word, so a phrase can't be wrong. Finishing every phrase completes them.
+- Builder has **no stars**: you can only place the next correct
+  word, so a phrase can't be wrong. Finishing every phrase completes it.
 - Pass thresholds are all 50%: `ROUND_PASS_SCORE`, `UNLOCK_SCORE`,
   `JOURNEY_PASS_SCORE`, `TREE_PASS_SCORE`.
 
@@ -427,11 +427,11 @@ restart: Ionic reuses page instances.)
 
 An activity is **done** once its **best** result reaches 1★
 (`isModePassed`: `bestStars ≥ 1` or, for old records, `bestScore ≥ 50`).
-A later weaker play never undoes it. A level is complete after Learn + **6 of
-the 8 games** (`REQUIRED_GAMES = 6`): Quiz, Write, Match, Match Audio, Builder,
-Builder+, Blanks and Mix. Blanks (pick the missing word) uses the lesson's
-authored sentences in Explore+ and the generated ones in Explore, and follows
-the same stars and stop-early rules.
+A later weaker play never undoes it. A level is complete after Learn + **all 6 required
+games** (`REQUIRED_GAMES = 6`): Quiz, Match, Write, Builder, Blanks and Mix, in any
+order. Match Audio and Quiz Audio are **optional** (they need sound) and never
+gate completion; the newer optional modes behave the same way. Blanks (pick the missing word) uses the lesson's authored
+sentences and follows the same stars and stop-early rules.
 
 ### 11.4 Progressive difficulty (Mix)
 
@@ -479,15 +479,16 @@ Explore+ has its own curriculum, separate from Explore:
 `docs/EXPLORE-PLUS-LESSONS.md`. Explore keeps its Core + topics unchanged.
 
 - **Lessons, not topic levels.** Each lesson is one mission (a subject + the
-  grammar it needs), with its own words (10–13) and its own **authored**
-  sentences (8–9). Bands: Starter (4 lessons), A1 (12), A2 (12). CEFR labels are
-  an approximate map, not a certificate.
-- **Nothing French is generated at runtime.** Builder, Builder+, Write and Mix
+  grammar it needs), with its own words (at least 10) and its own **authored**
+  sentences (at least 20). Bands: A1 (30 lessons: the 6 absolute-beginner lessons first,
+  then the 24 that used to be the rest of A1), A2 (12), B1 (10), B2 (10). CEFR
+  labels are an approximate map, not a certificate.
+- **Nothing French is generated at runtime.** Builder, Write and Mix
   use the lesson's authored sentences; the games only pick and shuffle them.
   Each sentence has a focus word (the Blanks gap) and 3 authored wrong options
   (Blanks choices and extra Builder tiles); Write accepts the sentence plus any
   listed alternatives (e.g. the feminine form), ignoring punctuation and case.
-- **Builder and Builder+** show a progress bar at the top (no "1 / 5"
+- **Builder** shows a progress bar at the top (no "1 / 5"
   counter) and a "Correct" label after each built phrase.
 - **Tap-to-translate** (French): meanings live on the SENTENCE, never on the
   tiles or chips. Words of a sentence have a dotted underline; tap (or click)
@@ -500,24 +501,38 @@ Explore+ has its own curriculum, separate from Explore:
     an English sentence shows the aligned French word/block (+ up to 2
     alternatives). English alignment is heuristic (about 2% of words show
     nothing).
+  - Tapping a word in the **learning language** also **plays its audio** while
+    the meaning opens; English (native) words stay silent.
   - Only one popup at a time. It closes at once on a tap/click anywhere else,
     tapping the same word again, Esc, scroll/resize, or (mouse) leaving the word.
     The popup does not move the layout; it goes below the word in the top half
     of the screen, above otherwise, and stays inside the screen.
-  - Where: Builder and Builder+ prompt, Mix builder prompt, Blanks and Mix-blank
-    visible French parts, Builder+ recap. Not on the Blanks English gloss, Write
-    or Quiz prompts (they would leak the answer). Bank tiles and placed chips are
-    plain.
+  - Where: Builder prompt, Mix builder prompt, Blanks and Mix-blank
+    visible French parts. Not on the Blanks English gloss or
+    Write prompts. Bank tiles and placed chips are plain. (The **A1 Quiz
+    prompt** is tappable too, but it reveals its meaning inline — see the band
+    rules below — and from A2 on it stays plain because the hint would give
+    the answer away.)
   - Meanings come from (`shared/glossary.service.ts`), best first: hand-written
     words (`shared/french-glosses.ts`), Explore+ lesson words and Explore
     Core + topic words, then the course deck as a fallback. A test fails if any
     word of an authored lesson sentence has no meaning: add it to
     `french-glosses.ts`.
-- **Same activities and rules as Explore**: Learn + any 6 of the 8 games
+- **A1 is easier on purpose; A2+ uses the full difficulty.** These band rules
+  live in `lessons.ts` and are the only place they should be changed:
+  - **Match** — the whole of A1 shows **3 pairs**; A2+ shows 4
+    (`lessonMatchPairs`).
+  - **Quiz** — the whole of A1 offers **3 options** (the right answer + 2
+    distractors) and lets the learner **tap the prompt to see its translation**;
+    A2+ uses 4 options and no hint (`lessonQuizOptions`, `lessonQuizPeek`).
+  - **Builder** — A1 builds in the easy direction only; A2+ mixes
+    directions (`lessonBuildStage`).
+- **Same activities and rules as Explore**: Learn + the 6 required games
   complete a lesson (§11.3), with the same stars and stop-early rules (§11.1–2).
   Quiz options come from the lesson's own words.
 - **Unlocking is linear**: a lesson opens when the previous one is complete.
-- **Bands**: Starter (4 lessons), A1 (12), A2 (12), B1 (10), B2 (10).
+- **Bands**: A1 (30 lessons: 6 absolute-beginner lessons, then 24), A2 (12), B1
+  (10), B2 (10). There is no separate Starter band: the easiest lessons open A1.
 - **Tests** use the authored bank from `CEFR - Test` (Long version), imported
   with `node scripts/import-placement-tests.mjs` into
   `lessons/placement-bank.ts` (grammar, vocabulary, reading and listening
@@ -525,16 +540,16 @@ Explore+ has its own curriculum, separate from Explore:
   - **Listening questions only appear from A2** (a total beginner can't be
     judged on spoken French), in both kinds of test.
   - **Initial placement** (offered only at the very beginning, 10–12 questions,
-    ~5–8 min): adaptive. It starts with an easy Starter question; a right answer
+    ~5–8 min): adaptive. It starts with a random A1 question; a right answer
     moves one band up, a wrong one moves one band down. It stops after 10
     questions once the estimate didn't change over the last 2 answers (max 12).
     Estimated level = the highest band with ≥ 2 right and ≥ 60% right there.
-    A clear beginner (4 answers at Starter with at most 1 right) is placed
+    A clear beginner (4 answers at A1 with at most 1 right) is placed
     after those 4 questions instead of 10–12.
     Result: every lesson of the bands up to that level opens and the learner
-    starts at the next band's first lesson (a total beginner starts at Starter).
+    starts at the next band's first lesson (a total beginner starts at A1).
   - **Level-unlock test** (later, by tapping a locked lesson of a higher band):
-    only that band's questions — 8 for Starter–B1, 10 from B2. ≥ 90% = strong
+    only that band's questions — 8 for A1–B1, 10 from B2. ≥ 90% = strong
     pass, ≥ 75% = provisional pass (with a revision tip), below = "not yet".
     A pass opens every lesson of that band (and all bands below) and moves the
     start to its first lesson.
@@ -546,12 +561,13 @@ Explore+ has its own curriculum, separate from Explore:
     "already unlocked for a refresher".
   - **Answers are never revealed** (no right/wrong colours, no explanation),
     so a retake isn't a memory game. Every question is drawn at random from
-    the band's whole pool (initial + level items, ~12 per band), and a level
+    the band's whole pool (initial + level items, ~12 per band; A1 has ~24
+    because it holds the former Starter items), and a level
     test always includes at least one listening question.
   - Listening items play bundled clips (`node scripts/gen-audio.mjs
     --placement`), falling back to the device voice.
 - **Deck layout**: deck `lesson-<lang>` (French only for now). Each band owns 40
-  fixed levels (Starter 1–40, A1 41–80, A2 81–120, B1 121–160, B2 161–200), so a
+  fixed levels (A1 1–40, A2 41–80, B1 81–120, B2 121–160), so a
   new lesson at the end of a band never shifts later bands' progress. Lessons
   must only be appended.
 - **Not yet**: dialogues, per-item spaced review across days, pre-generated

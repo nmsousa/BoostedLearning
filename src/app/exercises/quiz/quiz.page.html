@@ -31,17 +31,53 @@
   </div>
 
   <!-- Play phase -->
-  <div *ngIf="!isLoading && phase === 'play'" class="quiz-container">
+  <!-- Quiz Audio: the CEFR placement-test look (hear the word, pick it). -->
+  <div *ngIf="!isLoading && phase === 'play' && audioMode" class="qa-body">
+    <div class="qa-head">
+      <span class="xp-focus-count">{{ currentIndex + 1 }} / {{ total }}</span>
+      <span class="xp-focus-band">{{ levelTitle || ('mode.titleQuiz' | translate) }}</span>
+    </div>
+    <span class="qa-progress-track"><span class="qa-progress-fill" [style.width.%]="progress"></span></span>
+
+    <h2 class="qa-hint">{{ 'mode.quizAudioPrompt' | translate }}</h2>
+    <button type="button" class="qa-listen app-audio-btn" [class.playing]="playing()" (click)="playWord()" [attr.aria-label]="'mode.playPronunciation' | translate">
+      <ion-icon name="volume-high" aria-hidden="true"></ion-icon>
+      <span>{{ 'xp.listen' | translate }}</span>
+    </button>
+
+    <div class="xp-test-options">
+      <button
+        *ngFor="let opt of options"
+        type="button"
+        class="xp-opt"
+        [class.opt-right]="opt.revealed && opt.correct"
+        [class.opt-wrong]="opt.revealed && opt.chosen && !opt.correct"
+        [class.opt-dim]="opt.revealed && !opt.correct && !opt.chosen"
+        [disabled]="opt.revealed"
+        (click)="choose(opt)">
+        <span class="xp-opt-text">{{ opt.label }}</span>
+        <ion-icon *ngIf="opt.revealed && opt.correct" name="checkmark-circle"></ion-icon>
+        <ion-icon *ngIf="opt.revealed && opt.chosen && !opt.correct" name="close-circle"></ion-icon>
+      </button>
+    </div>
+
+    <button type="button" class="qa-skip" [style.visibility]="canSkipAudio ? 'visible' : 'hidden'" [disabled]="!canSkipAudio" (click)="skipAudioQuestion()">{{ 'mode.cantListen' | translate }}</button>
+  </div>
+
+  <div *ngIf="!isLoading && phase === 'play' && !audioMode" class="quiz-container">
     <p class="quiz-hint">{{ 'mode.whichTranslation' | translate }}</p>
 
     <!-- Word on its own line, with the audio button(s) on their OWN centred
          line below (matching the Learn/Flashcards card) so a long word never
          wraps around a side button. -->
     <div class="quiz-prompt-row">
-      <span class="quiz-prompt">{{ prompt }}</span>
+      <button *ngIf="allowPromptPeek; else plainPrompt" type="button"
+        class="quiz-prompt quiz-prompt-peek tt-seg" [class.revealed]="tapPopup.isOpenFor(this)"
+        [attr.aria-expanded]="tapPopup.isOpenFor(this)" #peek (click)="showTranslation(peek)">{{ prompt }}</button>
+      <ng-template #plainPrompt><span class="quiz-prompt">{{ prompt }}</span></ng-template>
     </div>
     <div class="quiz-audio-row">
-      <button type="button" class="audio-icon audio-wave-btn" [class.playing]="playing()" (click)="playWord()" [attr.aria-label]="'mode.playPronunciation' | translate">
+      <button type="button" class="audio-icon audio-wave-btn app-audio-btn" [class.playing]="playing()" (click)="playWord()" [attr.aria-label]="'mode.playPronunciation' | translate">
         <app-audio-play-icon [active]="!!playKind()" [playToken]="playSeq()"></app-audio-play-icon>
       </button>
     </div>
@@ -58,6 +94,7 @@
         {{ opt.label }}
       </button>
     </div>
+
   </div>
 
   <!-- Complete phase -->

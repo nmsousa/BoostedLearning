@@ -87,6 +87,21 @@
           <p>{{ 'settings.reducedDistractionDesc' | translate }}</p>
         </ion-toggle>
       </ion-item>
+
+      <!-- Automatic error reports (JS errors and crashes) sent to the developer. -->
+      <ion-item>
+        <ion-icon slot="start" name="bug-outline"></ion-icon>
+        <ion-toggle
+          mode="ios"
+          justify="space-between"
+          [checked]="autoReportErrors"
+          (ionChange)="onAutoReportErrorsChange($event)"
+          aria-label="Send errors automatically"
+        >
+          {{ 'settings.autoReportErrors' | translate }}
+          <p>{{ 'settings.autoReportErrorsDesc' | translate }}</p>
+        </ion-toggle>
+      </ion-item>
     </ion-item-group>
 
     <!-- Flashcards Section -->

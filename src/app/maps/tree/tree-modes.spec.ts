@@ -11,11 +11,15 @@ import { topicLevelsUpTo, themeLevelOf } from './tree-curriculum';
 const passing = (ids: string[]) => (m: TreeModeDef) => ids.includes(m.id);
 const GAMES = TREE_MODES.filter(isGameMode).map(m => m.id);
 
-describe('level completion rule (Learn + 6 of 8 games)', () => {
-  it('has Learn plus 8 games (Blanks included), 6 of them required', () => {
+const REQUIRED = TREE_MODES.filter(m => isGameMode(m) && !m.optional).map(m => m.id);
+
+describe('level completion rule (Learn + the 6 required games)', () => {
+  it('has Learn plus 8 games; the 2 audio games are optional, the other 6 are required', () => {
     expect(REQUIRED_GAMES).toBe(6);
+    expect(REQUIRED).toEqual(['quiz', 'match', 'write', 'builder', 'blanks', 'mix']);
     expect(GAME_COUNT).toBe(8);
     expect(GAMES).toContain('blanks');
+    expect(GAMES).not.toContain('builder-plus');
     expect(TREE_MODES.filter(m => !isGameMode(m)).map(m => m.id)).toEqual(['learn']);
   });
 
@@ -25,29 +29,35 @@ describe('level completion rule (Learn + 6 of 8 games)', () => {
     expect(p.percent).toBe(0);
   });
 
-  it('is incomplete with Learn + only 5 games', () => {
-    const p = tierProgress(passing(['learn', ...GAMES.slice(0, 5)]));
+  it('is incomplete with Learn + only 5 required games', () => {
+    const p = tierProgress(passing(['learn', ...REQUIRED.slice(0, 5)]));
     expect(p.complete).toBe(false);
     expect(p.gamesDone).toBe(5);
     expect(p.percent).toBe(86);   // 6 of 7 steps
   });
 
-  it('is complete with Learn + any 6 games, in any order', () => {
-    // Deliberately NOT the first six, to show the order doesn't matter.
-    const p = tierProgress(passing(['learn', GAMES[6], GAMES[2], GAMES[4], GAMES[0], GAMES[5], GAMES[7]]));
+  it('is complete with Learn + the 6 required games, in any order', () => {
+    // Deliberately reversed, to show the order doesn't matter.
+    const p = tierProgress(passing(['learn', ...[...REQUIRED].reverse()]));
     expect(p.complete).toBe(true);
     expect(p.percent).toBe(100);
   });
 
-  it('needs Learn: 6 games alone do not complete a level', () => {
-    const p = tierProgress(passing(GAMES.slice(0, 6)));
+  it('optional audio games never gate completion, and do not count as required', () => {
+    const p = tierProgress(passing(['learn', 'match-audio', 'quiz-audio', ...REQUIRED.slice(0, 5)]));
+    expect(p.complete).toBe(false);
+    expect(p.gamesDone).toBe(5);
+  });
+
+  it('needs Learn: all games alone do not complete a level', () => {
+    const p = tierProgress(passing(GAMES));
     expect(p.complete).toBe(false);
     expect(p.learnDone).toBe(false);
   });
 
-  it('extra games beyond 6 are optional and never push past 100%', () => {
+  it('never pushes past 100%', () => {
     const p = tierProgress(passing(['learn', ...GAMES]));
-    expect(p.gamesDone).toBe(8);
+    expect(p.gamesDone).toBe(6);
     expect(p.complete).toBe(true);
     expect(p.percent).toBe(100);
   });
@@ -63,7 +73,10 @@ describe('game groups drive the "next activity" order', () => {
     expect(grouped).toHaveLength(GAME_COUNT);
   });
 
-  it('puts recall before listening before production, so Quiz is followed by Match', () => {
+  it('uses the requested lesson order: Learn, Quiz, Match, Match Audio, Write, Builder, Blanks, Mix', () => {
+    expect(TREE_MODES.map(m => m.id)).toEqual([
+      'learn', 'quiz', 'match', 'match-audio', 'quiz-audio', 'write', 'builder', 'blanks', 'mix',
+    ]);
     expect(GAME_ORDER.indexOf('quiz')).toBeLessThan(GAME_ORDER.indexOf('match'));
     expect(GAME_ORDER.indexOf('match')).toBeLessThan(GAME_ORDER.indexOf('match-audio'));
     expect(GAME_ORDER.indexOf('match-audio')).toBeLessThan(GAME_ORDER.indexOf('write'));
@@ -102,14 +115,14 @@ describe('level page return route', () => {
   });
 
   it('falls back to the list if the level details are missing', () => {
-    expect(journeyBackUrl(convertToParamMap({ from: 'tier-detail', tierOrigin: 'explore-plus' }))).toBe('/practice/explore-plus');
-    expect(journeyBackUrl(convertToParamMap({ from: 'tier-detail' }))).toBe('/practice/tree-plus');
+    expect(journeyBackUrl(convertToParamMap({ from: 'tier-detail', tierOrigin: 'explore-plus' }))).toBe('/practice/explore');
+    expect(journeyBackUrl(convertToParamMap({ from: 'tier-detail' }))).toBe('/practice/explore');
   });
 
   it('maps the origin to its list page', () => {
-    expect(tierOriginUrl('explore-plus')).toBe('/practice/explore-plus');
-    expect(tierOriginUrl('tree-plus')).toBe('/practice/tree-plus');
-    expect(tierOriginUrl(null)).toBe('/practice/tree-plus');
+    expect(tierOriginUrl('explore-plus')).toBe('/practice/explore');
+    expect(tierOriginUrl('tree-plus')).toBe('/practice/explore');
+    expect(tierOriginUrl(null)).toBe('/practice/explore');
   });
 });
 

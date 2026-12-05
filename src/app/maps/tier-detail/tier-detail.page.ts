@@ -1,10 +1,10 @@
 /**
  * Tier Detail Page — the ONE level page shared by Explore and Explore+.
  *
- * Tapping a Core/topic card in either list opens this page for that node's
- * level (tier): its words (hidden behind a toggle), the Learn step, and the 8
- * games. A level is complete when Learn is done and ANY 6 of the 8 games are
- * passed (in any order) — the other two are optional. A pinned Continue plays
+ * Tapping a lesson card opens this page for that lesson's level: its words
+ * (hidden behind a toggle), the Learn step, and the 8 games. A level is
+ * complete when Learn is done and the 6 required games are passed (in any
+ * order); the 2 audio games are optional. A pinned Continue plays
  * the next activity; an optional Flashcards review sits underneath.
  *
  * It runs its own TreeEngine over the shared `tree-v2-<lang>` deck, so progress
@@ -26,7 +26,7 @@ import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { BackInterceptorService } from '../../services/back-interceptor.service';
 import {
-  JOURNEY_EXPLORE_PLUS_FROM, JOURNEY_TIER_DETAIL_FROM, JOURNEY_TREE_PLUS_FROM, tierOriginUrl,
+  JOURNEY_EXPLORE_PLUS_FROM, JOURNEY_TIER_DETAIL_FROM, tierOriginUrl,
 } from '../journey/journey-back';
 import {
   TreeEngine, type LevelEngine, type TreeNode, type TreeTier, type TreeModeView,
@@ -38,7 +38,7 @@ import { grammarForLesson } from '../explore-plus/lessons/grammar';
 import { LessonSheetComponent, type SheetWord } from './lesson-sheet.component';
 import { registerOf, withoutRegister } from '../../shared/register';
 import { stripGlossNotes } from '../../shared/gloss-text';
-import { genderOf } from '../../shared/articles';
+import { genderFromNote, genderOf } from '../../shared/articles';
 
 @Component({
   selector: 'app-tier-detail',
@@ -60,12 +60,12 @@ export class TierDetailPage implements OnInit, OnDestroy {
   /** Which node ('core' or a theme id) and tier this page shows. */
   nodeId = '';
   tier = 1;
-  /** The list page we came from ('tree-plus' = Explore, 'explore-plus'). */
-  origin: string = JOURNEY_TREE_PLUS_FROM;
+  /** The list page we came from ('explore-plus'). */
+  origin: string = JOURNEY_EXPLORE_PLUS_FROM;
 
-  /** Explore+ (lessons) or Explore (Core + topics), chosen by the origin. */
+  /** Explore lessons (the shared engine still supports the legacy origin). */
   private engine: LevelEngine = this.createEngine(
-    this.route.snapshot.queryParamMap.get('origin') ?? JOURNEY_TREE_PLUS_FROM,
+    this.route.snapshot.queryParamMap.get('origin') ?? JOURNEY_EXPLORE_PLUS_FROM,
   );
 
   private createEngine(origin: string): LevelEngine {
@@ -114,15 +114,18 @@ export class TierDetailPage implements OnInit, OnDestroy {
     });
   }
 
-  /** The words with their badges (gender + register), for the word sheet. */
+  /** The words with their badges (gender + register) and note, for the word sheet. */
   private sheetWords(): SheetWord[] {
     return (this.tierDef?.words ?? []).map(w => {
       const meta = this.flashcards.isLessonDeckId(this.engine.deckId) ? lookupLessonWord(w.fr) : undefined;
+      const rawEn = meta?.en ?? w.en;
+      const explicit = meta?.gender ?? null;
       return {
         fr: w.fr,
-        en: stripGlossNotes(withoutRegister(meta?.en ?? w.en)),
-        gender: genderOf(w.fr, meta?.en ?? w.en),
-        register: registerOf(meta?.en ?? w.en),
+        en: stripGlossNotes(withoutRegister(rawEn)),
+        note: meta?.note ?? '',
+        gender: explicit === 'feminine' ? 'f' : explicit === 'masculine' ? 'm' : (genderOf(w.fr, rawEn) ?? genderFromNote(rawEn)),
+        register: registerOf(rawEn),
       };
     });
   }
@@ -219,9 +222,9 @@ export class TierDetailPage implements OnInit, OnDestroy {
   async ngOnInit(): Promise<void> {
     const p = this.route.snapshot.paramMap;
     this.nodeId = p.get('nodeId') ?? 'core';
-    // parseInt (not Number) so a mangled value like '1?origin=tree-plus' still reads as 1.
+    // parseInt (not Number) so a mangled value like '1?origin=explore-plus' still reads as 1.
     this.tier = Math.max(1, parseInt(p.get('tier') ?? '1', 10) || 1);
-    this.origin = this.route.snapshot.queryParamMap.get('origin') ?? JOURNEY_TREE_PLUS_FROM;
+    this.origin = this.route.snapshot.queryParamMap.get('origin') ?? JOURNEY_EXPLORE_PLUS_FROM;
     this.engine = this.createEngine(this.origin);
     await this.flashcards.initialize();
     await this.load();
@@ -284,6 +287,15 @@ export class TierDetailPage implements OnInit, OnDestroy {
     // Reviewing never finishes the level, so don't bounce back to the list.
     this.launched = false;
     this.engine.launchReview(this.nodeId, this.tier);
+  }
+
+  /** Whether this level offers the optional '+' practice row. */
+  get hasPlus(): boolean { return !!this.engine.launchPlus; }
+
+  /** Optional '+' practice for this level (never gates completion). */
+  plus(style: 'plus' | 'write' | 'typed'): void {
+    this.launched = false;
+    this.engine.launchPlus?.(this.nodeId, this.tier, style);
   }
 
   /** Spaced review of the previous level's words (never gates completion). */

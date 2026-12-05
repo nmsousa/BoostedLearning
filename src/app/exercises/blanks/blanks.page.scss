@@ -1,5 +1,21 @@
+@use '../../shared/cefr-test';
+
+// Colours for the shared CEFR test look (see shared/cefr-test.scss).
+:host {
+  --xp-bg-top: var(--ion-toolbar-background);
+  --xp-bg-bot: var(--ion-background-color);
+  --xp-glass: var(--ion-card-background, rgba(255, 255, 255, 0.06));
+  --xp-glass-line: var(--ion-border-color, rgba(255, 255, 255, 0.12));
+  --xp-muted: var(--ion-color-medium);
+  --xp-text: var(--ion-text-color);
+  --xp-green: var(--ion-color-success);
+  --xp-next: var(--next-hl, var(--ion-color-primary));
+  --xp-next-rgb: var(--next-hl-rgb, var(--ion-color-primary-rgb));
+  --xp-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
 .blanks-content {
-  --padding-top: 0;
+
   --padding-bottom: 0;
   --padding-start: 16px;
   --padding-end: 16px;
@@ -62,15 +78,15 @@
   }
 }
 
+// Original (English) sentence: shown above the exercise, large and readable.
+// Not tappable, so no underline.
 .blanks-gloss {
   text-align: center;
-  color: var(--ion-color-medium);
-  font-size: 0.95rem;
-  font-style: italic;
-  margin: 0 0 24px;
- text-decoration: underline dashed;
- text-underline-offset: 3px;
- text-decoration-thickness: 1px;
+  color: var(--ion-text-color);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 0 12px 28px;
 }
 
 .blanks-options {
@@ -125,3 +141,176 @@
 .complete-container h1 { font-size: 1.75rem; font-weight: 700; margin: 0 0 8px; }
 .complete-sub { color: var(--ion-color-medium); margin: 0 0 28px; }
 .finish-button { max-width: 320px; width: 100%; min-height: 56px; font-size: 1.125rem; font-weight: 600; }
+
+// ---- Blanks+ / Write+ (CEFR test look) --------------------------------------
+.bp-gap {
+  display: inline-block;
+  min-width: 3em;
+  border-bottom: 3px solid var(--xp-next);
+  color: transparent;
+  line-height: 1;
+}
+
+.bp-gloss { margin-top: 14px; }
+
+.wp-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 54px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--xp-glass-line);
+  background: var(--xp-glass);
+  color: var(--xp-text);
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  outline: none;
+  margin-bottom: 14px;
+
+  &:focus { border-color: var(--xp-next); box-shadow: 0 0 0 3px rgba(var(--xp-next-rgb), 0.18); }
+  &.right { border-color: var(--xp-green); color: var(--xp-green); }
+  &.wrong { border-color: var(--ion-color-danger); color: var(--ion-color-danger); }
+}
+
+.wp-answer { margin: 0 0 12px; color: var(--ion-color-danger); }
+
+// ---- Write++ (typed word inside the sentence; its own look) -----------------
+.wpp {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 10px 14px calc(28px + var(--ion-safe-area-bottom, 0px));
+  color: var(--xp-text);
+}
+
+.wpp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.wpp-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(120deg, #7b61ff, #00b4db);
+}
+
+.wpp-card {
+  position: relative;
+  margin-top: 18px;
+  padding: 26px 20px 22px;
+  border-radius: 22px;
+  background: var(--xp-glass);
+  border: 1px solid var(--xp-glass-line);
+  box-shadow: var(--xp-shadow);
+  overflow: hidden;
+
+  // Accent stripe along the top edge.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, #7b61ff, #00b4db, #2dd36f);
+  }
+}
+
+.wpp-meaning {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--xp-muted);
+  ion-icon { color: #7b61ff; font-size: 1.1rem; }
+}
+
+.wpp-sentence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.wpp-slot {
+  box-sizing: content-box;
+  min-width: 3ch;
+  padding: 2px 10px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(123, 97, 255, 0.14);
+  box-shadow: inset 0 -3px 0 #7b61ff;
+  color: var(--xp-text);
+  font: inherit;
+  font-weight: 800;
+  text-align: center;
+  outline: none;
+  &:focus { background: rgba(123, 97, 255, 0.22); }
+}
+
+.wpp-slot.done {
+  display: inline-block;
+  padding: 2px 10px;
+  box-shadow: inset 0 -3px 0 currentColor;
+  &.right { color: var(--ion-color-success); background: rgba(45, 211, 111, 0.14); }
+  &.wrong { color: var(--ion-color-danger); background: rgba(235, 68, 90, 0.12); }
+}
+
+.wpp-answer {
+  margin: 16px 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ion-color-danger);
+}
+
+.wpp-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.wpp-listen {
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid var(--xp-glass-line);
+  background: var(--xp-glass);
+  color: #00b4db;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.wpp-check {
+  flex: 1 1 auto;
+  background: linear-gradient(120deg, #7b61ff, #00b4db);
+  border-color: transparent;
+}
+
+.bp-gap.filled { color: var(--xp-text); border-bottom-color: var(--xp-next); }
+.bp-gap.filled.correct { color: var(--xp-green); border-bottom-color: var(--xp-green); }
+.bp-gap.filled.wrong { color: #ff6b6b; border-bottom-color: #ff6b6b; }
+
+// Toolbar sits above the fullscreen content so back/close and title stay visible.
+ion-header {
+  position: relative;
+  z-index: 2;
+}
+
+ion-header ion-toolbar {
+  --background: var(--xp-bg-top);
+  --border-width: 0;
+}

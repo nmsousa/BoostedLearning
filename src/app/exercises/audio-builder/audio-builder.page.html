@@ -1,0 +1,86 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="close()" [attr.aria-label]="'mode.close' | translate">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ 'audioBuilder.title' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ab-content">
+  <div *ngIf="isLoading" class="ab-loading">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <div *ngIf="!isLoading && phase === 'play' && total === 0" class="ab-empty">
+    <ion-icon name="construct-outline"></ion-icon>
+    <p>{{ 'audioBuilder.unavailable' | translate }}</p>
+    <ion-button fill="clear" (click)="close()">{{ 'common.close' | translate }}</ion-button>
+  </div>
+
+  <div *ngIf="!isLoading && phase === 'play' && currentPhrase" class="ab-body">
+    <div class="ab-head">
+      <span class="ab-count">{{ currentIndex + 1 }} / {{ total }}</span>
+      <span class="ab-instruction">{{ 'audioBuilder.instruction' | translate }}</span>
+    </div>
+    <span class="ab-progress-track"><span class="ab-progress-fill" [style.width.%]="progress"></span></span>
+
+    <button type="button" class="ab-listen app-audio-btn" [class.playing]="playing()" (click)="play()" [attr.aria-label]="'mode.playPronunciation' | translate">
+      <ion-icon name="volume-high" aria-hidden="true"></ion-icon>
+      <span>{{ 'xp.listen' | translate }}</span>
+    </button>
+    <p class="ab-hint">{{ 'audioBuilder.hint' | translate }}</p>
+
+    <div class="ab-slots" role="group" [attr.aria-label]="'audioBuilder.yourAnswer' | translate">
+      <button
+        *ngFor="let word of chosenWords; let i = index"
+        type="button"
+        class="ab-chip ab-chip-chosen"
+        [disabled]="!!result"
+        (click)="unpick(i)">
+        {{ word }}
+      </button>
+      <span *ngIf="chosenWords.length === 0" class="ab-slot-empty">{{ 'audioBuilder.tapWords' | translate }}</span>
+    </div>
+
+    <div class="ab-bank" role="group" [attr.aria-label]="'audioBuilder.wordBank' | translate">
+      <button
+        *ngFor="let word of bank; let i = index"
+        type="button"
+        class="ab-chip"
+        [class.ab-chip-used]="chosen.includes(i)"
+        [disabled]="chosen.includes(i) || !!result"
+        (click)="pick(i)">
+        {{ word }}
+      </button>
+    </div>
+
+    <p *ngIf="result" class="ab-answer" [class.correct]="result === 'correct'" [class.wrong]="result === 'wrong'">
+      <ion-icon [name]="result === 'correct' ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
+      <span>{{ currentPhrase.target }}</span>
+    </p>
+
+    <div class="ab-actions">
+      <button *ngIf="!result" type="button" class="ab-primary" [disabled]="!canCheck" (click)="check()">
+        {{ 'audioBuilder.check' | translate }}
+      </button>
+      <button *ngIf="!result && chosen.length > 0" type="button" class="ab-reset" (click)="reset()">
+        {{ 'audioBuilder.reset' | translate }}
+      </button>
+      <button *ngIf="result" type="button" class="ab-primary" [class.wrong]="result === 'wrong'" (click)="next()">
+        {{ 'mode.continue' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && phase === 'complete'" class="ab-complete">
+    <div class="ab-stars">
+      <ion-icon *ngFor="let s of [1,2,3]" [name]="s <= earnedStars ? 'star' : 'star-outline'" [class.filled]="s <= earnedStars"></ion-icon>
+    </div>
+    <h1>{{ 'audioBuilder.complete' | translate }}</h1>
+    <p>{{ 'mode.correctOfTotal' | translate:{ correct: cleanCount, total: total } }}</p>
+    <ion-button expand="block" class="ab-done" (click)="done()">{{ 'mode.done' | translate }}</ion-button>
+  </div>
+</ion-content>

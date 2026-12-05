@@ -263,6 +263,12 @@ export class SettingsPage {
     this.settingsService.updateSetting('flashcardDirection', event.detail.value);
   }
 
+  get autoReportErrors() { return this.settingsService.getSettings().autoReportErrors; }
+
+  onAutoReportErrorsChange(event: CustomEvent): void {
+    this.settingsService.updateSetting('autoReportErrors', !!event.detail.checked);
+  }
+
   onAdminModeChange(event: CustomEvent): void {
     this.settingsService.updateSetting('adminMode', event.detail.checked);
   }

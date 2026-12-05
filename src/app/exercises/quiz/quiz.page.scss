@@ -1,3 +1,19 @@
+@use '../../shared/cefr-test';
+
+// Colours for the shared CEFR test look (see shared/cefr-test.scss).
+:host {
+  --xp-bg-top: var(--ion-toolbar-background);
+  --xp-bg-bot: var(--ion-background-color);
+  --xp-glass: var(--ion-card-background, rgba(255, 255, 255, 0.06));
+  --xp-glass-line: var(--ion-border-color, rgba(255, 255, 255, 0.12));
+  --xp-muted: var(--ion-color-medium);
+  --xp-text: var(--ion-text-color);
+  --xp-green: var(--ion-color-success);
+  --xp-next: var(--next-hl, var(--ion-color-primary));
+  --xp-next-rgb: var(--next-hl-rgb, var(--ion-color-primary-rgb));
+  --xp-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
 .quiz-content {
   --padding-top: 0;
   --padding-bottom: 0;
@@ -113,6 +129,121 @@
     border-color: var(--ion-color-danger);
     background: rgba(var(--ion-color-danger-rgb), 0.18);
   }
+}
+
+.quiz-skip {
+  display: block;
+  margin: 18px auto 0;
+  background: none;
+  border: 0;
+  color: var(--ion-color-medium);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+// ── Quiz Audio ────────────────────────────────────────────────────────────────
+// A focused "listen, then choose" layout: the same rounded progress bar as
+// Write+/Blanks+, a full-width Listen button (never clipped) and no prompt
+// word — only the audio gives the answer away.
+.qa-body {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 10px 0 calc(28px + var(--ion-safe-area-bottom, 0px));
+}
+
+.qa-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.qa-progress-track {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin: 12px 0 20px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(128, 128, 128, 0.24);
+  flex: none;
+}
+
+.qa-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--xp-green), var(--ion-color-primary));
+  transition: width 0.3s ease;
+}
+
+.qa-hint {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ion-text-color);
+}
+
+.qa-listen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  margin: 0 0 20px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(var(--ion-color-primary-rgb), 0.45);
+  background: rgba(var(--ion-color-primary-rgb), 0.14);
+  color: var(--ion-color-primary);
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+
+  ion-icon {
+    font-size: 26px;
+    flex: none;
+  }
+
+  span {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  &.playing {
+    background: rgba(var(--ion-color-primary-rgb), 0.24);
+  }
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.qa-body .xp-test-options {
+  gap: 10px;
+}
+
+.qa-skip {
+  display: block;
+  margin: 16px auto 0;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  color: var(--ion-color-medium);
+  font-family: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:disabled { cursor: default; opacity: 0.6; }
 }
 
 // ---------------------------------------------------------------------------

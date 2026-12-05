@@ -6,6 +6,7 @@ import { TapTextComponent } from './tap-text.component';
 import { TapPopupService } from './tap-popup.service';
 import { GlossaryService } from './glossary.service';
 import { SettingsService } from '../services/settings.service';
+import { AudioService } from '../services/audio.service';
 import { LESSONS, sentenceTokens } from '../maps/explore-plus/lessons/lessons';
 
 const texts = (segs: { text: string }[]): string[] => segs.map(s => s.text);
@@ -175,8 +176,10 @@ describe('tap-to-translate: one popup', () => {
 
   const meanings: Record<string, string[]> = { 'Je voudrais': ['I would like'], 'un': ['a'], 'The': ['l’'], 'bill': ['L’addition'] };
   let popup: TapPopupService;
+  let spoken: string[];
 
   beforeEach(() => {
+    spoken = [];
     Object.defineProperty(document.documentElement, 'clientWidth', { value: 400, configurable: true });
     Object.defineProperty(window, 'innerHeight', { value: 800, configurable: true });
     TestBed.configureTestingModule({
@@ -191,6 +194,9 @@ describe('tap-to-translate: one popup', () => {
           native: (_l: string, t: string) => t.split(' ').map(w => ({ text: w, lines: meanings[w] ?? [] })),
         } },
         { provide: SettingsService, useValue: { learningLanguage: () => 'fr' } },
+        { provide: AudioService, useValue: {
+          playWord: (text: string) => { spoken.push(text); return Promise.resolve({ ok: true }); },
+        } },
       ],
     });
     popup = TestBed.inject(TapPopupService);
@@ -228,6 +234,14 @@ describe('tap-to-translate: one popup', () => {
     segs('b')[1].click(); fixture.detectChanges();
     expect(popups().length).toBe(1);                       // never two at once
     expect(popups()[0].textContent).toContain('L’addition');
+  });
+
+  it('plays the tapped learning-language word, but not the native one', () => {
+    const { fixture, segs } = setup();
+    segs('a')[0].click(); fixture.detectChanges();
+    expect(spoken).toEqual(['Je voudrais']);
+    segs('b')[0].click(); fixture.detectChanges();
+    expect(spoken).toEqual(['Je voudrais']);               // English prompt stays silent
   });
 
   it('closes when the same word is tapped again, and highlights only the open word', () => {

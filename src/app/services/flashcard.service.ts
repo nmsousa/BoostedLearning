@@ -44,16 +44,17 @@ export type PracticeMode =
   // Standalone Learn (teach a level's words) and Mix (several activity types in
   // one session), both launched from the home mode list / Explore.
   | 'learn' | 'mix'
+  // Audio-only practice lists (Explore/Duome): Quiz Audio (hear a word, pick
+  // it) and Audio Builder (hear a sentence, then build it from blocks).
+  | 'quiz-audio' | 'audio-builder'
   | 'flip' | 'write' | 'match' | 'quiz' | 'journey' | 'builder' | 'blanks'
   | 'journey-flip' | 'journey-quiz' | 'journey-match' | 'journey-write' | 'journey-builder' | 'journey-blanks'
-  // Builder+ (self-checking, correct-order Builder): an Explore/Tree node.
-  | 'journey-builder-plus'
-  | 'journey-mix';
+  | 'journey-mix' | 'journey-quiz-audio';
 
 /** The Journey chapter node modes, in play order (French chapters add Blanks).
  *  'journey-match-audio' is a single-pass node too (used by the Tree). */
 export const JOURNEY_NODE_MODES: PracticeMode[] =
-  ['journey-learn', 'journey-flip', 'journey-quiz', 'journey-write', 'journey-match', 'journey-match-audio', 'journey-builder', 'journey-builder-plus', 'journey-blanks', 'journey-mix'];
+  ['journey-learn', 'journey-flip', 'journey-quiz', 'journey-write', 'journey-match', 'journey-match-audio', 'journey-quiz-audio', 'journey-builder', 'journey-blanks', 'journey-mix'];
 
 /** True for any Journey single-pass node mode. */
 export function isJourneyNodeMode(mode: PracticeMode): boolean {
@@ -340,11 +341,14 @@ export class FlashcardService {
   async initialize(): Promise<void> {
     if (this.initialized) return;
     if (this.initPromise) return this.initPromise;
-    this.initPromise = this.doInitialize();
+    this.initPromise = this.doInitialize().then(ok => {
+      // A failed load is not cached: clear the promise so the next caller retries.
+      if (!ok) this.initPromise = null;
+    });
     return this.initPromise;
   }
 
-  private async doInitialize(): Promise<void> {
+  private async doInitialize(): Promise<boolean> {
     try {
       // Load bundled decks (JSON assets) and user decks (IndexedDB) in
       // parallel, then merge saved progress with a single bulk read per deck.
@@ -359,12 +363,21 @@ export class FlashcardService {
         this.loadProgress(userDecks),
       ]);
 
-      this.decksSignal.set([...bundledDecks, ...userDecks]);
+      // Keep any curriculum decks registered while loading (Tree/lesson decks
+      // register synchronously from their pages) instead of overwriting them.
+      const loaded = [...bundledDecks, ...userDecks];
+      const loadedIds = new Set(loaded.map(d => d.id));
+      const registered = this.decksSignal().filter(d => !loadedIds.has(d.id));
+      this.decksSignal.set([...loaded, ...registered]);
       this.invalidateDedupe();
       this.initialized = true;
+      return true;
     } catch (e) {
-      console.error('[FlashcardService] Failed to initialize:', e);
-      this.initialized = true; // Prevent infinite retries
+      // Do not mark initialized: a transient IndexedDB failure (e.g. the database
+      // still closing from a killed process) would otherwise leave the decks empty
+      // for the whole session. The next initialize() call retries.
+      console.error('[FlashcardService] Failed to load decks, will retry:', e);
+      return false;
     }
   }
 
@@ -922,7 +935,7 @@ export class FlashcardService {
     languageCode: string,
     groups: {
       skill: string;
-      words: { fr: string; en: string; accepted?: string[]; notes?: Record<string, string> }[];
+      words: { fr: string; en: string; accepted?: string[]; notes?: Record<string, string>; acceptedEn?: string[] }[];
     }[],
     idPrefix = 'tree',
   ): string {
@@ -940,7 +953,9 @@ export class FlashcardService {
           text: w.fr,
           // Article rule: "le café" ↔ "the coffee", gender as a badge, not "(m.)".
           // Only the first alternative is shown ("hello", not "hello / good morning"); the rest stay as accepted answers.
-          translations: englishAlternatives(w.en).map(e => englishWithArticle(w.fr, e)),
+          // `acceptedEn` carries extra English answers (e.g. "you are called" for "your name is") that must also match.
+          translations: [...new Set([...englishAlternatives(w.en), ...(w.acceptedEn ?? [])])]
+            .map(e => englishWithArticle(w.fr, e)),
           gender: genderOf(w.fr, w.en) ?? undefined,
         register: registerOf(w.en) ?? undefined,
           // Authored alternatives (e.g. salut/coucou for "hello") are valid
@@ -992,7 +1007,39 @@ export class FlashcardService {
       this.decksSignal.update(list => [...list, deck]);
     }
     this.invalidateDedupe(deckId);
+    // Restore the learner's saved progress for this runtime deck. Its cards are
+    // rebuilt from the curriculum on every launch, so without this the saved
+    // rows in IndexedDB are ignored and "Your words" resets after a restart.
+    void this.restoreRuntimeDeckProgress(deckId);
     return deckId;
+  }
+
+  /** Merge saved IndexedDB progress into a runtime-built (curriculum) deck. */
+  private async restoreRuntimeDeckProgress(deckId: string): Promise<void> {
+    try {
+      const saved = await this.db.flashcards.where('deckId').equals(deckId).toArray();
+      if (saved.length === 0) return;
+      const byId = new Map(saved.map(s => [s.id, s]));
+      const deck = this.getDeck(deckId);
+      if (!deck) return;
+      for (const card of deck.cards) {
+        const p = byId.get(card.id);
+        if (!p) continue;
+        card.correctCount = p.correctCount;
+        card.incorrectCount = p.incorrectCount;
+        card.mediumCount = p.mediumCount ?? 0;
+        card.lastSeen = p.lastSeen;
+        card.nextReview = p.nextReview;
+        card.streak = p.streak;
+        card.recentResults = p.recentResults;
+        card.fsrs = p.fsrs;
+        card.priority = p.priority === 'boost' ? 'boost' : undefined;
+      }
+      this.invalidateDedupe(deckId);
+      this.decksSignal.update(list => [...list]);
+    } catch (e) {
+      console.warn(`[FlashcardService] Could not restore progress for ${deckId}`, e);
+    }
   }
 
   /**
@@ -2824,6 +2871,8 @@ export class FlashcardService {
     // Journey node modes: the Journey PAGE gates node/chapter unlocking, so the
     // exercise page itself shouldn't block on the generic rule.
     if (isJourneyNodeMode(mode)) return true;
+    // Explore lesson deck: every lesson is open to try from the practice modes.
+    if (this.isLessonDeckId(deckId)) return true;
 
     const previousProgress = await this.getLevelProgress(deckId, mode, levelNumber - 1);
     if (!previousProgress) return false;

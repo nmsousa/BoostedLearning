@@ -5,6 +5,10 @@
         <ion-icon name="chevron-back" aria-hidden="true"></ion-icon>
       </button>
       <h1 class="xp-title">{{ view === 'map' ? ('explorePlus.title' | translate) : testTitle }}</h1>
+      <button *ngIf="view === 'map'" type="button" class="xp-back xp-layout-toggle" [class.active]="listLayout === 'vertical'"
+        (click)="toggleLayout()" [attr.aria-pressed]="listLayout === 'vertical'" [attr.aria-label]="'xp.layoutToggle' | translate" [title]="'xp.layoutToggle' | translate">
+        <ion-icon name="list-outline" aria-hidden="true"></ion-icon>
+      </button>
       <button *ngIf="adminMode && view === 'map'; else xpSpacer" type="button" class="xp-admin-reset"
         (click)="resetProgress()" [attr.aria-label]="'explorePlus.resetProgress' | translate" [title]="'explorePlus.resetProgress' | translate">
         <ion-icon name="trash-outline" aria-hidden="true"></ion-icon>
@@ -14,7 +18,7 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="xp-content" [scrollY]="true">
+<ion-content class="xp-content" [scrollY]="true" #content>
   <div *ngIf="isLoading" class="xp-loading"><ion-spinner name="crescent"></ion-spinner></div>
 
   <div *ngIf="!isLoading && !available" class="xp-body">
@@ -35,17 +39,25 @@
         </div>
       </div>
     </div>
-
-    <!-- What the centred lesson is about. -->
-    <div class="xp-focus" *ngIf="focusedCard as f" [style.--hue]="f.band.hue">
-      <span class="xp-focus-band">{{ f.band.cefr }} · {{ f.band.nameKey | translate }}</span>
-      <span class="xp-focus-count">{{ 'xp.lessonOf' | translate:{ n: f.numberInBand, total: bandLessonCount(f.band.id) } }}</span>
-      <p class="xp-focus-goal">{{ f.lesson.goal }}</p>
-    </div>
   </div>
 
+  <!-- What the lesson in view is about. In the vertical list this bar is
+       pinned to the top, so the band, the "lesson x of y" count and the goal
+       stay visible while the cards scroll underneath. -->
+  @if (!isLoading && available && view === 'map') {
+    <div #focusBar class="xp-focus-bar" [class.pinned]="listLayout === 'vertical'">
+      @if (focusedCard; as f) {
+        <div class="xp-focus" [style.--hue]="f.band.hue">
+          <span class="xp-focus-band">{{ f.band.cefr }} · {{ f.band.nameKey | translate }}</span>
+          <span class="xp-focus-count">{{ 'xp.lessonOf' | translate:{ n: f.numberInBand, total: bandLessonCount(f.band.id) } }}</span>
+          <p class="xp-focus-goal">{{ f.lesson.goal }}</p>
+        </div>
+      }
+    </div>
+  }
+
   <!-- The carousel sits outside the padded body so cards can peek at the edges. -->
-  <div *ngIf="!isLoading && available && view === 'map'" #track class="xp-track" (scroll)="onTrackScroll()"
+  <div *ngIf="!isLoading && available && view === 'map'" #track class="xp-track" [class.xp-track-vertical]="listLayout === 'vertical'" (scroll)="onTrackScroll()"
     role="list" [attr.aria-label]="'explorePlus.title' | translate">
     <button type="button" class="xp-card" role="listitem" *ngFor="let c of cards; trackBy: trackCard"
       [ngClass]="'state-' + c.state" [class.current]="c.current" [class.focused]="c.index === focused"
@@ -54,6 +66,7 @@
       <span class="xp-card-top">
         <span class="xp-card-num">{{ 'xp.lessonN' | translate:{ n: c.numberInBand } }}</span>
         <span class="xp-card-band">{{ c.band.cefr }}</span>
+        <span *ngIf="c.lesson.kind === 'grammar'" class="xp-card-grammar">{{ 'xp.grammarBadge' | translate }}</span>
       </span>
       <span class="xp-card-emoji" aria-hidden="true">
         {{ c.lesson.icon }}
@@ -74,7 +87,7 @@
     </button>
   </div>
 
-  <div *ngIf="!isLoading && available && view === 'map'" class="xp-body xp-below">
+  <div *ngIf="!isLoading && available && view === 'map'" class="xp-body xp-below" [class.pinned]="listLayout === 'vertical'">
     <h3 class="xp-section">{{ 'xp.bands' | translate }}</h3>
     <div class="xp-chips">
       <button type="button" class="xp-chip" *ngFor="let ch of chips; trackBy: trackChip"

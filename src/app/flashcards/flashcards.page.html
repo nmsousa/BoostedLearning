@@ -1,7 +1,9 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/home"></ion-back-button>
+      <ion-button (click)="backToHome()" [attr.aria-label]="'mode.close' | translate">
+        <ion-icon slot="icon-only" name="chevron-back"></ion-icon>
+      </ion-button>
     </ion-buttons>
     <ion-title>
       <span class="mode-title">
@@ -50,6 +52,24 @@
   </div>
 
   <div *ngIf="!isLoading" class="flashcards-container">
+    <!-- Content source: Explore lessons or Duolingo (Duome) decks.
+         Native buttons instead of ion-segment: the segment's shadow styles
+         were not loading reliably, which left the labels unstyled. -->
+    <div class="content-source" role="tablist">
+      <button type="button" class="source-tab" role="tab"
+        [class.active]="contentSource === 'explore'"
+        [attr.aria-selected]="contentSource === 'explore'"
+        (click)="setContentSource('explore')">
+        {{ 'practice.sourceExplore' | translate }}
+      </button>
+      <button type="button" class="source-tab" role="tab"
+        [class.active]="contentSource === 'duome'"
+        [attr.aria-selected]="contentSource === 'duome'"
+        (click)="setContentSource('duome')">
+        {{ 'practice.sourceDuome' | translate }}
+      </button>
+    </div>
+
     <!-- Empty state -->
     <div *ngIf="decks.length === 0" class="empty-state">
       <ion-icon name="layers-outline"></ion-icon>
@@ -62,6 +82,7 @@
     </div>
 
     <!-- Deck order + add-word live in the header "⋮" menu (openMenu). -->
+
 
     <!-- Deck list -->
     <div *ngIf="decks.length > 0" class="deck-list">
@@ -148,7 +169,12 @@
                      redundant "Nível N ·" prefix: show the skill name alone,
                      falling back to "Nível N" only when a level has no skill. -->
                 <span class="level-number">
-                  {{ level.skill || ('practice.level' | translate:{ n: level.levelNumber }) }}
+                  <ng-container *ngIf="isLessonDeck(deck.id) && lessonAt(level); else plainLevelName">
+                    <span class="lesson-emoji" aria-hidden="true">{{ lessonAt(level)?.icon }}</span>
+                    {{ lessonCefr(level) }} - {{ 'xp.lessonN' | translate:{ n: lessonNumber(level) } }}
+                    <span class="lesson-title">{{ lessonAt(level)?.title }}</span>
+                  </ng-container>
+                  <ng-template #plainLevelName>{{ level.skill || ('practice.level' | translate:{ n: level.levelNumber }) }}</ng-template>
                 </span>
                 <span *ngIf="!level.isUnlocked" class="level-locked-hint">
                   {{ 'practice.unlockHint' | translate }}

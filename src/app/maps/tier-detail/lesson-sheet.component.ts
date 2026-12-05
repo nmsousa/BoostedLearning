@@ -21,6 +21,8 @@ export type LessonSheetKind = 'words' | 'grammar';
 export interface SheetWord {
   fr: string;
   en: string;
+  /** Learner-facing explanation (article, agreement, usage, register). */
+  note?: string;
   gender?: 'm' | 'f' | null;
   register?: Register | null;
 }
@@ -52,6 +54,7 @@ export interface SheetWord {
                 <div class="ls-word-text">
                   <span class="ls-word-fr">{{ w.fr }}</span>
                   <span class="ls-word-en">{{ w.en }}</span>
+                  @if (w.note) { <span class="ls-word-note">{{ w.note }}</span> }
                 </div>
                 <span class="ls-badges">
                   @if (w.gender) {
@@ -140,6 +143,7 @@ export interface SheetWord {
       .ls-word-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
       .ls-word-fr { font-weight: 700; font-size: 0.98rem; overflow-wrap: anywhere; }
       .ls-word-en { font-size: 0.84rem; color: #c6cbf0; }
+      .ls-word-note { font-size: 0.72rem; line-height: 1.35; color: #9aa3c7; }
       .ls-badges { display: inline-flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 
       /* ── Grammar ───────────────────────────────────────────────────────── */

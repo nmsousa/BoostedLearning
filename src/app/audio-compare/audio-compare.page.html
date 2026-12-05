@@ -9,31 +9,36 @@
 
 <ion-content [fullscreen]="true">
   <div class="ac-body">
+    <nav class="ac-tabs" role="tablist" aria-label="Engine">
+      @for (e of engines; track e.id) {
+        <button type="button" role="tab" class="ac-tab" [class.active]="activeEngine === e.id"
+          [attr.aria-selected]="activeEngine === e.id" (click)="selectEngine(e.id)">{{ e.id === 'supertone' ? 'Supertonic' : 'int8' }}</button>
+      }
+    </nav>
+
     <nav class="ac-jump" aria-label="Levels">
       @for (group of groups; track group.band.id) {
         <button type="button" class="ac-jump-btn" (click)="jumpTo(group.band.id)">{{ group.band.cefr }}</button>
       }
     </nav>
 
-    @for (e of engines; track e.id) {
-      <section class="ac-panel">
-        <h3 class="ac-engine">{{ e.label }}</h3>
-        <p class="ac-status">{{ e.status }}</p>
-        <button type="button" class="ac-download" (click)="downloadEngine(e)" [disabled]="e.loading">
-          Download {{ e.id === 'supertone' ? '(~360 MB)' : '(~105 MB)' }}
-        </button>
-        <label class="ac-field">
-          <span>…or pick a local folder</span>
-          <input type="file" webkitdirectory multiple (change)="onModelPicked(e, $event)" [disabled]="e.loading" />
-        </label>
-      </section>
-    }
+    <section class="ac-panel">
+      <h3 class="ac-engine">{{ engine.label }}</h3>
+      <p class="ac-status">{{ engine.status }}</p>
+      <button type="button" class="ac-download" (click)="downloadEngine(engine)" [disabled]="engine.loading">
+        Download {{ engine.id === 'supertone' ? '(~360 MB)' : '(~105 MB)' }}
+      </button>
+      <label class="ac-field">
+        <span>…or pick a local folder</span>
+        <input type="file" webkitdirectory multiple (change)="onModelPicked(engine, $event)" [disabled]="engine.loading" />
+      </label>
+    </section>
 
     <section class="ac-panel">
       <div class="ac-controls">
         <label class="ac-field">
           <span>Voice</span>
-          <select [value]="voiceName" (change)="selectVoice($any($event.target).value)" [disabled]="!voiceOptions.length">
+          <select [value]="voiceName" (change)="selectVoice($any($event.target).value)" [disabled]="!voiceOptions.length || busy">
             @for (v of voiceOptions; track v) {
               <option [value]="v">{{ v }}</option>
             }
@@ -41,7 +46,7 @@
         </label>
         <label class="ac-field">
           <span>Speed</span>
-          <select [value]="speed" (change)="onSpeedChange($any($event.target).value)">
+          <select [value]="speed" (change)="onSpeedChange($any($event.target).value)" [disabled]="busy">
             @for (s of speeds; track s.value) {
               <option [value]="s.value">{{ s.label }}</option>
             }
@@ -53,7 +58,31 @@
     @for (group of groups; track group.band.id) {
       <h2 class="ac-band" [id]="'band-' + group.band.id">{{ group.band.cefr }}</h2>
       @for (lg of group.lessons; track lg.lesson.id) {
-        <h3 class="ac-lesson">{{ lg.lesson.title }}</h3>
+        <div class="ac-lesson-head">
+          <h3 class="ac-lesson">{{ lg.lesson.title }}</h3>
+          <button type="button" class="ac-gen" (click)="generateLesson(lg)"
+            [disabled]="!engine.tts || busy">Generate lesson</button>
+        </div>
+        @if (lessonRun?.lessonId === lg.lesson.id) {
+          <div class="ac-run" aria-live="polite">
+            <div class="ac-bar"><span [style.width.%]="(lessonRun!.done / lessonRun!.total) * 100"></span></div>
+            <p class="ac-status">
+              {{ lessonRun!.running ? 'Generating' : 'Done' }} {{ lessonRun!.done }} / {{ lessonRun!.total }}
+              ({{ lessonRun!.engineId === 'supertone' ? 'Supertonic' : 'int8' }})
+            </p>
+            @if (!lessonRun!.running) {
+              <ul class="ac-summary">
+                @for (item of lessonRun!.items; track $index) {
+                  <li>{{ item.text }}: {{ item.cached ? 'cached' : fmt(item.ms) }}</li>
+                }
+              </ul>
+              <p class="ac-status">Total: {{ fmt(lessonRun!.totalMs) }}</p>
+              @if (lessonRun!.error) {
+                <p class="ac-status">Stopped: {{ lessonRun!.error }}</p>
+              }
+            }
+          </div>
+        }
         @for (row of lg.rows; track row.key) {
           <div class="ac-row">
             <div class="ac-text">
@@ -64,11 +93,9 @@
               }
             </div>
             <button type="button" [disabled]="!row.recordedUrl" (click)="playRecorded(row)">Recorded</button>
-            @for (e of engines; track e.id) {
-              <button type="button" [disabled]="!e.tts || busyKey !== null" (click)="playEngine(e, row)">
-                {{ busyKey === (e.id + '|' + row.key) ? '…' : (e.id === 'supertone' ? 'Supertonic' : 'int8') }}
-              </button>
-            }
+            <button type="button" [disabled]="!engine.tts || busyKey !== null" (click)="playEngine(engine, row)">
+              {{ busyKey === (engine.id + '|' + row.key) ? '…' : (engine.id === 'supertone' ? 'Supertonic' : 'int8') }}
+            </button>
           </div>
         }
       }

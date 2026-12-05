@@ -1,8 +1,9 @@
 /**
  * Quiz Page - multiple-choice practice.
  *
- * Shows a Dutch word and four English options; the user taps the correct
- * translation. Correct answers advance; wrong answers reveal the right one.
+ * Shows a Dutch word and three (all of A1) or four English options; the user
+ * taps the correct translation. In A1 the word itself can be tapped to reveal
+ * its meaning. Correct answers advance; wrong answers reveal the right one.
  * Level-based like the other modes, scored by first-try accuracy into stars
  * stored under the 'quiz' mode.
  *
@@ -15,16 +16,20 @@ import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectio
 import { ActivatedRoute, Router } from '@angular/router';
 import { FlashcardService, Flashcard, FlashcardDeck, PracticeMode } from '../../services/flashcard.service';
 import { ToastController, NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
+import { TapPopupService } from '../../shared/tap-popup.service';
 import { AudioService } from '../../services/audio.service';
+import { FeedbackSoundService } from '../../services/feedback-sound.service';
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { AddWordService } from '../../services/add-word.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
+import { VolumeWarningService } from '../../services/volume-warning.service';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { GameRulesService } from '../../services/game-rules.service';
 import { accuracyRulesText, tooManyMistakes } from '../../shared/star-rules';
 import { stripGlossNotes } from '../../shared/gloss-text';
 import { topicLevelsUpTo } from '../../maps/tree/tree-curriculum';
+import { lessonQuizOptions, lessonQuizPeek } from '../../maps/explore-plus/lessons/lessons';
 
 type QuizPhase = 'play' | 'complete';
 
@@ -49,8 +54,10 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
   private navCtrl = inject(NavController);
   private flashcardService = inject(FlashcardService);
   private audio = inject(AudioService);
+  private feedbackSound = inject(FeedbackSoundService);
   private settings = inject(SettingsService);
   private rules = inject(GameRulesService);
+  private volumeWarning = inject(VolumeWarningService);
   /** Admin mode: shows the star-rules button. */
   get adminMode(): boolean { return this.settings.adminMode(); }
   /** ADMIN: how stars are earned in this round. */
@@ -59,6 +66,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
   private cdr = inject(ChangeDetectorRef);
   private i18n = inject(I18nAngularService);
   private addWordService = inject(AddWordService);
+  protected readonly tapPopup = inject(TapPopupService);
 
   /** Live "is a clip playing" signal + the real slow rate, for the audio icons. */
   readonly playing = this.audio.playing;
@@ -69,7 +77,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
   readonly playSeq = this.audio.playSeq;
 
 
-  ngOnDestroy(): void { this.exitSession(); }
+  ngOnDestroy(): void { this.tapPopup.closeIf(this); this.exitSession(); }
   async ionViewWillEnter(): Promise<void> {
     this.enterSession();
     // Ionic caches + REUSES page instances in the nav stack, so ngOnInit runs
@@ -79,7 +87,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     // the earlier aborted load.
     if (this.didSetup) await this.setup();
   }
-  ionViewWillLeave(): void { this.exitSession(); }
+  ionViewWillLeave(): void { this.tapPopup.closeIf(this); this.exitSession(); }
 
   /** True when there is quiz progress worth confirming before leaving. */
   protected get hasProgress(): boolean {
@@ -138,7 +146,26 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
   roundInterstitial = false;
   private missedThisLevel = new Set<string>();
 
-  private readonly OPTION_COUNT = 4;
+  /**
+   * Answer options: all of A1 keeps three (a beginner shouldn't sift through
+   * four), A2 and above use four. Only Explore+ lesson decks carry a band.
+   */
+  private get optionCount(): number {
+    return this.isLessonLevel ? lessonQuizOptions(this.levelNumber) : 4;
+  }
+
+  /** True when this session is an Explore+ lesson (deck + authored level). */
+  private get isLessonLevel(): boolean {
+    return this.levelNumber > 0 && !!this.deck && this.flashcardService.isLessonDeckId(this.deck.id);
+  }
+
+  /** Quiz Audio (Journey node): the word is only heard; options are words. */
+  audioMode = false;
+
+  /** A1 only: tapping the prompt reveals its translation (a study aid). */
+  get allowPromptPeek(): boolean {
+    return this.isLessonLevel && lessonQuizPeek(this.levelNumber);
+  }
 
   // Cards for the session and progress through them.
   private cards: Flashcard[] = [];
@@ -147,6 +174,8 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
   currentIndex = 0;
 
   prompt = '';
+  /** Translation shown by the A1 hint (the current card's best meaning). */
+  translation = '';
   options: QuizOption[] = [];
 
   phase: QuizPhase = 'play';
@@ -174,6 +203,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     this.phase = 'play';
     this.mode = 'quiz';
     this.singlePass = false;
+    this.audioMode = false;
     this.currentIndex = 0;
     this.correctCount = 0;
     this.mistakes = 0;
@@ -187,10 +217,17 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     const levelParam = this.route.snapshot.queryParamMap.get('level');
     this.levelNumber = levelParam ? parseInt(levelParam, 10) : 0;
     // Journey Quiz node: score under 'journey-quiz', single pass, back to map.
-    if (this.route.snapshot.queryParamMap.get('mode') === 'journey-quiz') {
-      this.mode = 'journey-quiz';
+    const modeParam = this.route.snapshot.queryParamMap.get('mode');
+    if (modeParam === 'journey-quiz' || modeParam === 'journey-quiz-audio') {
+      this.mode = modeParam;
+      this.audioMode = modeParam === 'journey-quiz-audio';
       this.backUrl = journeyBackUrl(this.route.snapshot.queryParamMap);
       this.singlePass = true;
+    } else if (modeParam === 'quiz-audio') {
+      // Standalone Quiz Audio from the practice list: 5 scored rounds, like
+      // the normal Quiz, but every question is heard instead of shown.
+      this.mode = 'quiz-audio';
+      this.audioMode = true;
     }
 
     if (!deckId) {
@@ -256,9 +293,10 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     this.cdr.detectChanges();
   }
 
+  /** Rounded bar fill. Counts the question on screen so it is never empty. */
   get progress(): number {
     if (this.cards.length === 0) return 0;
-    return (this.currentIndex / this.cards.length) * 100;
+    return ((this.currentIndex + 1) / this.cards.length) * 100;
   }
 
   get total(): number {
@@ -273,6 +311,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
   /** Play the prompt word: recorded clip if available, else device TTS. */
   async playWord() {
     if (!this.currentCard) return;
+    if (this.audioMode) void this.volumeWarning.checkForAudio();
     const res = await this.audio.playWord(
       this.currentCard.text,
       this.currentCard.audioUrl,
@@ -289,8 +328,12 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     this.answered = false;
     const card = this.cards[this.currentIndex];
     this.prompt = card.text;
+    this.tapPopup.closeIf(this);
+
+    if (this.audioMode) { this.loadAudioQuestion(card.text.trim()); return; }
 
     const correctLabel = this.flashcardService.bestTranslation(card);
+    this.translation = stripGlossNotes(correctLabel);
     const promptLower = card.text.trim().toLowerCase();
     // Every valid meaning of this word (incl. synonyms like hello / hi / good morning):
     // none of them may show up as a WRONG option next to the right one.
@@ -300,12 +343,17 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     // excluding any that equal the correct answer or the prompt word itself.
     // "—" is the Tree deck's placeholder for not-yet-authored levels; it is
     // never a meaningful option.
+    // Options show the gloss WITHOUT its authoring note, so two cards whose
+    // notes differ ("which (m. sg.)" / "which (f. sg.)") would become the same
+    // visible label. Never offer such a card as a distractor.
+    const shownCorrect = stripGlossNotes(correctLabel).toLowerCase();
     const usable = (cards: Flashcard[]): string[] => cards
       .filter(c => c.id !== card.id)
       .map(c => this.flashcardService.bestTranslation(c))
       .filter(t => {
         const tl = t.trim().toLowerCase();
         return tl && tl !== '—' && tl !== correctLabel.toLowerCase() && tl !== promptLower
+          && stripGlossNotes(t).toLowerCase() !== shownCorrect
           && !validMeanings.some(m => sameMeaning(m, t));
       });
     const pool = usable(this.deck?.cards ?? []);
@@ -314,7 +362,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     // (this level + the topic's earlier levels), so an answer can't be ruled out
     // just because it's about something else (a travel word offered "head").
     // Only if the topic can't supply enough do we top up from the rest of the deck.
-    const need = this.OPTION_COUNT - 1;
+    const need = this.optionCount - 1;
     let distractors: string[];
     // Explore+ lessons: the lesson itself is the topic (its own words).
     const topicLevels = !this.deck ? []
@@ -347,6 +395,35 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     }
   }
 
+  /** Quiz Audio: the word is heard only; pick it from words of the same length. */
+  private loadAudioQuestion(word: string) {
+    const pool = (this.deck?.cards ?? [])
+      .map(c => c.text.trim())
+      .filter(t => t && t.toLowerCase() !== word.toLowerCase());
+    const distractors = this.pickDistractors(pool, word, this.optionCount - 1);
+    this.options = this.shuffle([word, ...distractors]).map(label => ({
+      label,
+      correct: label === word,
+      revealed: false,
+      chosen: false,
+    }));
+    setTimeout(() => void this.playWord(), 200);
+  }
+
+  /** Quiz Audio: "Can't listen right now". Ends the session; unanswered words are not scored. */
+  get canSkipAudio(): boolean {
+    return this.audioMode && !this.options.some(o => o.revealed);
+  }
+
+  skipAudioQuestion(): void {
+    if (!this.canSkipAudio || this.cards.length === 0) return;
+    this.tapPopup.closeIf(this);
+    if (this.currentIndex === 0) { this.finish(); return; }
+    this.cards.splice(this.currentIndex);
+    void this.completeSession();
+    this.cdr.detectChanges();
+  }
+
   /** Number of words in a translation label. */
   private wordCount(s: string): number {
     return s.trim().split(/\s+/).filter(Boolean).length;
@@ -377,6 +454,15 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     return ordered.slice(0, n);
   }
 
+  /** A1 hint: tapping the word shows its translation in the tap popup and hears the word. */
+  showTranslation(anchor: HTMLElement): void {
+    if (!this.allowPromptPeek) return;
+    if (this.tapPopup.isOpenFor(this)) { this.tapPopup.close(); return; }
+    const r = anchor.getBoundingClientRect();
+    this.tapPopup.show(this, { left: r.left, right: r.right, top: r.top, bottom: r.bottom }, [this.translation]);
+    void this.playWord();
+  }
+
   choose(option: QuizOption) {
     if (this.answered) return;
     this.answered = true;
@@ -386,6 +472,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     for (const o of this.options) o.revealed = true;
 
     if (option.correct) {
+      this.feedbackSound.playCorrect();
       this.correctCount++;
       // No replay on a correct answer: the word already played when the
       // question loaded, so hearing it again right before the next word is noise.
@@ -393,6 +480,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
         this.flashcardService.rateFlashcard(this.deck.id, this.cards[this.currentIndex].id, 'easy');
       }
     } else {
+      this.feedbackSound.playWrong();
       this.mistakes++;
       this.missedThisLevel.add(this.cards[this.currentIndex].id);
       if (this.deck) {

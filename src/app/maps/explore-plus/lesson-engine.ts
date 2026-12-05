@@ -2,8 +2,8 @@
  * Lesson engine — the brain behind Explore+ (lessons grouped by CEFR band).
  *
  *  - registers the "lesson-<lang>" deck: lesson N = deck level N (its words);
- *  - reads per-mode pass state; a lesson is complete with Learn + 6 of the 8
- *    games (the same rule as Explore, tree-modes.ts);
+ *  - reads per-mode pass state; a lesson is complete with Learn + the six
+ *    required non-audio games (the same rule as the shared level modes);
  *  - unlocking is linear: lesson N opens when lesson N-1 is complete. Tests
  *    open more: every lesson up to the start lesson, and EVERY lesson of each
  *    band up to the highest band passed. Test results only ever RAISE this;
@@ -60,6 +60,17 @@ export class LessonEngine implements LevelEngine {
 
   constructor(private readonly deps: TreeEngineDeps) {}
 
+  /**
+   * Registers the Explore lesson deck for every language with lessons. Called
+   * by pages that read deck data (home "Your words", Practice) so the words
+   * exist after a cold start, not only once the Explore page has opened.
+   */
+  static ensureDecks(flashcards: FlashcardService): void {
+    for (const lang of LessonEngine.LANGS) {
+      flashcards.registerTreeDeck(lang, lessonDeckGroups(), LessonEngine.DECK_PREFIX);
+    }
+  }
+
   get adminMode(): boolean { return this.deps.settings.adminMode(); }
   /** True when the learning language has lessons. */
   get available(): boolean { return LessonEngine.LANGS.includes(this.deps.settings.learningLanguage()); }
@@ -101,7 +112,7 @@ export class LessonEngine implements LevelEngine {
 
   bandIndex(band: LessonBand): number { return BANDS.findIndex(b => b.id === band); }
   /** Band index of the lesson to do now. */
-  currentBandIndex(): number { return this.bandIndex(LESSONS[this.currentIndex()]?.band ?? 'starter'); }
+  currentBandIndex(): number { return this.bandIndex(LESSONS[this.currentIndex()]?.band ?? 'a1'); }
 
   /**
    * Tapping a locked lesson of a band above the current one offers that band's
@@ -235,6 +246,15 @@ grammarExamples: lesson.grammarExamples,
     if (!this.deckId || !level || !def) return;
     void this.deps.nav.navigateForward([def.route, this.deckId], {
       queryParams: { level, mode: def.mode, from: this.deps.from, ...(this.deps.extraQuery?.() ?? {}) },
+    });
+  }
+
+  /** Optional Blanks+ / Write+ / Write++ practice on this lesson (no progress). */
+  launchPlus(nodeId: string, _tier: number, style: 'plus' | 'write' | 'typed'): void {
+    const level = levelOfLesson(nodeId);
+    if (!this.deckId || !level) return;
+    void this.deps.nav.navigateForward(['/practice/blanks', this.deckId], {
+      queryParams: { level, mode: 'journey-blanks', style, from: this.deps.from, ...(this.deps.extraQuery?.() ?? {}) },
     });
   }
 

@@ -34,12 +34,11 @@
     <!-- Top bar: timer + combo (hidden in reduced-distraction) -->
     <div class="match-top">
       <div class="match-stats gamification">
-        <!-- Match Audio is untimed (listen at your own pace) — no clock. -->
+        <!-- Match Audio is untimed (listen at your own pace) — no clock at all. -->
         <div class="stat time" *ngIf="!isAudio">
           <ion-icon name="time-outline"></ion-icon>
           <span>{{ formattedTime }}</span>
         </div>
-        <span class="stat untimed-pill" *ngIf="isAudio">{{ 'mode.untimed' | translate }}</span>
         <div class="stat combo" [class.active]="combo >= 2">
           <ion-icon name="flame"></ion-icon>
           <span>{{ combo }}<span class="combo-x" *ngIf="combo >= 2">{{ 'mode.comboX' | translate }}</span></span>

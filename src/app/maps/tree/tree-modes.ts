@@ -1,8 +1,8 @@
 /**
- * Tree lesson modes — the activities a Core/theme LEVEL contains: a Learn step,
- * then 8 games (quiz, write, match, match-audio, builder, builder+, blanks, mix).
- * A level is complete when Learn is done and any 6 of the 8 games are passed, in
- * any order (see tierProgress below) — the other 2 are optional.
+ * Lesson modes — the activities a level contains: a Learn step, then 8 games
+ * (quiz, match, match-audio, quiz-audio, write, builder, blanks, mix).
+ * A level is complete when Learn is done and the 6 REQUIRED games are passed, in any
+ * order. The audio games are optional (see TreeModeDef.optional); see tierProgress below.
  *
  * Flashcards (flip) is not one of them: it's offered as OPTIONAL review (see
  * FLASHCARDS_REVIEW_MODE) and never gates level completion.
@@ -17,7 +17,7 @@ import type { PracticeMode } from '../../services/flashcard.service';
 
 export interface TreeModeDef {
   /** Stable id / order key. */
-  id: 'learn' | 'flip' | 'quiz' | 'write' | 'match' | 'match-audio' | 'builder' | 'builder-plus' | 'blanks' | 'mix';
+  id: 'learn' | 'flip' | 'quiz' | 'write' | 'match' | 'match-audio' | 'quiz-audio' | 'builder' | 'blanks' | 'mix';
   /** Progress namespace (independent per mode). */
   mode: PracticeMode;
   /** Exercise route the node launches. */
@@ -31,18 +31,22 @@ export interface TreeModeDef {
    *  as the home card, so a mode reads the same everywhere. */
   homeKey: string;
   /** Home-card accent for the icon colour ('' = the default text colour). */
-  accent: '' | 'write' | 'match' | 'match-audio' | 'quiz' | 'builder' | 'builder-plus' | 'blanks';
+  accent: '' | 'write' | 'match' | 'match-audio' | 'quiz' | 'quiz-audio' | 'builder' | 'blanks';
+  /** Optional games are extra practice: passing them never gates level completion
+   *  (audio games need sound, and newer modes must not block existing progress). */
+  optional?: true;
 }
 
 /** The modes of a level, in display order (Learn first, then the games). */
 export const TREE_MODES: readonly TreeModeDef[] = [
   { id: 'learn',   mode: 'journey-learn',   route: '/practice/learn',           icon: 'school-outline',      labelKey: 'journey.node.learn', homeKey: 'home.mode.learn', accent: '' },
   { id: 'quiz',    mode: 'journey-quiz',    route: '/practice/quiz',            icon: 'help',                labelKey: 'journey.node.quiz', homeKey: 'home.mode.quiz', accent: 'quiz' },
-  { id: 'write',   mode: 'journey-write',   route: '/practice/journey-play',    icon: 'create-outline',      labelKey: 'journey.node.write', homeKey: 'home.mode.write', accent: 'write' },
   { id: 'match',   mode: 'journey-match',   route: '/practice/match',           icon: 'git-compare-outline', labelKey: 'journey.node.match', homeKey: 'home.mode.match', accent: 'match' },
-  { id: 'match-audio', mode: 'journey-match-audio', route: '/practice/match',    icon: 'volume-high-outline', labelKey: 'journey.node.matchAudio', homeKey: 'home.mode.matchAudio', accent: 'match-audio' },
+  { id: 'match-audio', mode: 'journey-match-audio', route: '/practice/match',    icon: 'volume-high-outline', labelKey: 'journey.node.matchAudio', homeKey: 'home.mode.matchAudio', accent: 'match-audio', optional: true },
+  // Quiz audio: hear the word, pick the word you heard (see quiz.page.ts audioMode).
+  { id: 'quiz-audio', mode: 'journey-quiz-audio', route: '/practice/quiz', icon: 'volume-high-outline', labelKey: 'journey.node.quizAudio', homeKey: 'home.mode.quizAudio', accent: 'quiz-audio', optional: true },
+  { id: 'write',   mode: 'journey-write',   route: '/practice/journey-play',    icon: 'create-outline',      labelKey: 'journey.node.write', homeKey: 'home.mode.write', accent: 'write' },
   { id: 'builder', mode: 'journey-builder', route: '/practice/journey-builder', icon: 'construct-outline',   labelKey: 'journey.node.builder', homeKey: 'home.mode.builder', accent: 'builder' },
-  { id: 'builder-plus', mode: 'journey-builder-plus', route: '/practice/journey-builder-plus', icon: 'construct', labelKey: 'journey.node.builderPlus', homeKey: 'home.mode.builderPlus', accent: 'builder-plus' },
   // Blanks: pick the missing word in a sentence (authored sentences in Explore+).
   { id: 'blanks',  mode: 'journey-blanks',  route: '/practice/blanks',          icon: 'reorder-four-outline', labelKey: 'home.mode.blanks', homeKey: 'home.mode.blanks', accent: 'blanks' },
   // Mix is the LAST node: a mixed session of the level's activities. It counts
@@ -57,9 +61,9 @@ export const TREE_MODES: readonly TreeModeDef[] = [
  * Write → …), never a card from a later group.
  */
 export const GAME_GROUPS: readonly { key: string; labelKey: string; ids: readonly string[] }[] = [
-  { key: 'recall', labelKey: 'tier.group.recall', ids: ['quiz', 'match', 'flip'] },
-  { key: 'listening', labelKey: 'tier.group.listening', ids: ['match-audio'] },
-  { key: 'production', labelKey: 'tier.group.production', ids: ['write', 'builder', 'builder-plus', 'blanks'] },
+  { key: 'recall', labelKey: 'tier.group.recall', ids: ['quiz', 'match'] },
+  { key: 'listening', labelKey: 'tier.group.listening', ids: ['match-audio', 'quiz-audio'] },
+  { key: 'production', labelKey: 'tier.group.production', ids: ['write', 'builder', 'blanks'] },
   { key: 'mix', labelKey: 'tier.group.mix', ids: ['mix'] },
 ];
 
@@ -67,24 +71,23 @@ export const GAME_GROUPS: readonly { key: string; labelKey: string; ids: readonl
 export const GAME_ORDER: readonly string[] = GAME_GROUPS.flatMap(g => g.ids);
 
 // ── Completion rule ───────────────────────────────────────────────────────────
-// A level is complete when its Learn step is done AND at least REQUIRED_GAMES of
-// the GAME modes (every mode except Learn) are passed — in ANY order. The rest
-// are optional. One shared rule so Explore, Explore+, the level page and the
-// radial Tree can never disagree.
+// A level is complete when its Learn step is done AND every REQUIRED game is passed
+// — in ANY order. Optional games (audio games) and flashcards never gate completion.
+// One shared rule so Explore, Explore+, the level page and the radial Tree can never disagree.
 
-/** How many of the games must be passed to complete a level. */
-export const REQUIRED_GAMES = 6;
+/** Games that gate level completion: every game that is not optional. */
+export const REQUIRED_GAMES = TREE_MODES.filter(m => isGameMode(m) && !m.optional).length;
 
 /** Learn is the teaching intro; every other mode is a "game". */
 export function isGameMode(m: { id: string }): boolean { return m.id !== 'learn'; }
 
-/** Number of game modes available per level (8 today). */
+/** Number of game modes available per level, required and optional (8 today). */
 export const GAME_COUNT = TREE_MODES.filter(isGameMode).length;
 
 /** Rough time a mode takes, for the "~4 min left" estimates on the level page. */
 export const MODE_MINUTES: Record<TreeModeDef['id'], number> = {
-  learn: 3, flip: 2, quiz: 2, write: 3, match: 2, 'match-audio': 3,
-  builder: 3, 'builder-plus': 3, blanks: 3, mix: 4,
+  learn: 3, flip: 2, quiz: 2, write: 3, match: 2, 'match-audio': 3, 'quiz-audio': 2,
+  builder: 3, blanks: 3, mix: 4,
 };
 
 /** Estimated minutes for a mode id (unknown ids fall back to 3). */
@@ -110,7 +113,7 @@ export interface TierProgress {
 /** Compute a level's progress; `passed(m)` says whether a mode is passed. */
 export function tierProgress(passed: (m: TreeModeDef) => boolean): TierProgress {
   const learnDone = TREE_MODES.some(m => !isGameMode(m) && passed(m));
-  const gamesDone = TREE_MODES.filter(m => isGameMode(m) && passed(m)).length;
+  const gamesDone = TREE_MODES.filter(m => isGameMode(m) && !m.optional && passed(m)).length;
   const steps = 1 + REQUIRED_GAMES;
   const doneSteps = (learnDone ? 1 : 0) + Math.min(gamesDone, REQUIRED_GAMES);
   return {

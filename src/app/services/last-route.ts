@@ -1,9 +1,11 @@
 /**
- * Remembers the last in-app screen (e.g. an exercise) so that when the native
- * WebView restarts while the app is in the background, the learner returns to
- * the same screen instead of the home page.
+ * Remembers the last in-app screen (e.g. an exercise) so that when Android
+ * recreates the app after killing it in the background, the learner returns
+ * to the same screen instead of the home page.
  *
- * Only the route string is stored; progress itself lives in IndexedDB.
+ * A fresh launch — the learner closed the app — must NOT reopen that screen:
+ * see `routeToRestoreOnLaunch`. Only the route string is stored; progress
+ * itself lives in IndexedDB.
  *
  * @module app/services
  */
@@ -41,4 +43,15 @@ export function rememberRoute(store: KeyValueStore, url: string): void {
 export function readRememberedRoute(store: KeyValueStore): string | null {
   const saved = store.getItem(LAST_ROUTE_KEY);
   return isRestorableRoute(saved) ? saved : null;
+}
+
+/**
+ * Route to reopen on this launch, or null to start at home.
+ *
+ * Only a launch that continued a task the system saved (the app was killed
+ * in the background) restores the screen; a fresh launch after the learner
+ * closed the app starts at home and clears the saved route.
+ */
+export function routeToRestoreOnLaunch(saved: string | null, activityRecreated: boolean): string | null {
+  return activityRecreated && isRestorableRoute(saved) ? saved : null;
 }

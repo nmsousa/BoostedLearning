@@ -6,8 +6,9 @@ Android app with over-the-air (OTA) web updates.
 
 ## Highlights
 
-- **Tree / Tree+ curriculum** — an authored Core-vocabulary + thematic path on
-  top of the imported Duolingo decks, with its own level/progress engine.
+- **Explore curriculum** — an authored Core-vocabulary + thematic path on top
+  of the imported Duolingo decks, with its own level/progress engine, plus the
+  Explore CEFR lesson path (shown in the app as **Explore**).
 - **Many exercise modes** — Flip (flashcards), Quiz, Match, Match Audio
   (listen → pick), Write (typed translation, word + phrase), Blanks
   (fill-in-the-blank), Builder, and a teaching "Learn" step.
@@ -78,10 +79,10 @@ Real environment variables override the `.env` file, so you can still do
 `$env:GOOGLE_TTS_API_KEY = '...'` for a one-off run. `.env` is never committed;
 `.env.example` is.
 
-## Explore words & sentences (editing the curriculum)
+## Core vocabulary curriculum (editing the curriculum)
 
-All Explore content (Core levels + topic levels: words, English, notes, icons
-and example sentences) lives in ONE source file:
+The Core levels + topic levels (words, English, notes, icons and example
+sentences) live in ONE source file:
 
 - **Source (edit this):** `src/app/maps/tree/tree-curriculum.ts`
 - **Readable export (generated, don't edit by hand):** `docs/EXPLORE-CONTENT.md`
@@ -143,10 +144,12 @@ Commit `tree-curriculum.ts`, `docs/EXPLORE-CONTENT.md` and the new files under
 3. Paste the result back into `tree-curriculum.ts` (or ask Kiro to merge it),
    then do Steps 2–5.
 
-## Explore+ lessons (editing the lessons)
+## Explore lessons (editing the lessons)
 
-Explore+ has its OWN content, separate from Explore: lessons grouped by CEFR
-band, each with its words AND its authored sentences (nothing is generated).
+The CEFR lesson path is shown in the app as **Explore** (its internal route and
+folder are still `explore-plus`). It has its OWN content, separate from the Core
+vocabulary curriculum above: lessons grouped by CEFR band, each with its words
+AND its authored sentences (nothing is generated).
 
 - **Source (edit this):** `src/app/maps/explore-plus/lessons/`
   - `lessons-starter.ts`, `lessons-a1.ts`, `lessons-a2.ts` — one file per band;
@@ -292,7 +295,7 @@ voice, so the whole Tree sounds consistent end to end. Downside: you lose the
 human recordings. You can switch from A to B at any time — this command rebuilds
 the clips currently tagged `duolingo` and retags them `tts`.
 
-> Either way, run `npm run build` afterwards and the Tree/Tree+ audio plays from
+> Either way, run `npm run build` afterwards and the Explore audio plays from
 > the bundled files, offline.
 
 The generator is **idempotent** — existing files are skipped, so re-runs only

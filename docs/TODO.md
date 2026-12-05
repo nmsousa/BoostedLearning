@@ -411,21 +411,24 @@ answer and the explanation should not eat into the clock — the time should cou
 only while the user is actually answering, not while reviewing the result.
 
 ### Rename the Tree+ / tree-plus files to "Explore" (once the name is final)
-Status: **not implemented** — pending the final product name.
+Status: **mostly done** — the visible pages are renamed; only internal names remain.
 
-The mode formerly called "Tree+" is now shown to users as **Explore** (and its
-stacked variant as **Explore+**), but the code still lives under the old names:
-- `src/app/maps/tree-plus/` (page, module, scss, spec) and the `TreePlusPage`
-  class, the `/practice/tree-plus` route, the `tree-plus` `from` tag, and the
-  `treePlus.*` i18n keys.
-- The shared engine is still `src/app/maps/tree/tree-engine.ts` and the deck
-  prefix `tree-v2`.
+What has changed:
+- The Tree and Tree+ **pages** are gone from the app and from the Home page.
+  `/practice/tree` and `/practice/tree-plus` redirect to `/practice/explore-plus`.
+- The CEFR lesson path is shown as **Explore** (header, Home card and i18n).
+- The `tree-plus` `from` tag still exists as a legacy value, but it now
+  resolves to `/practice/explore-plus`.
 
-When the final name is decided, rename these to match (files, class, route,
-`from` tag, i18n keys). ⚠️ The deck prefix `tree-v2-<lang>` is a STORAGE key —
-renaming it is a data migration (would orphan existing progress), so keep it or
-migrate explicitly. Route/`from` changes must be updated together in
-`flashcards-routing.module.ts` and `journey-back.ts`.
+What still uses the old names:
+- The shared engine is still `src/app/maps/tree/tree-engine.ts`, the curriculum
+  is still `src/app/maps/tree/tree-curriculum.ts` (Learn/Quiz/Glossary read it),
+  and the deck prefix is still `tree-v2`.
+
+Renaming those internals is optional. ⚠️ The deck prefix `tree-v2-<lang>` is a
+STORAGE key — renaming it is a data migration (would orphan existing progress),
+so keep it or migrate explicitly. Route/`from` changes must be updated
+together in `flashcards-routing.module.ts` and `journey-back.ts`.
 
 ### Audio stories (TTS-narrated short stories + comprehension questions)
 Status: **not implemented** — idea to evaluate.
@@ -519,7 +522,7 @@ In-app experience (when picked up):
 - Where it lives: a new activity for Explore+ (a lesson's optional extra, or a
   "Conversations" section), a new route under `src/app/exercises/`, and a
   progress namespace `dialogue` / `journey-dialogue`. Decide whether it counts
-  towards the 6-of-8 games or stays optional practice.
+  towards the six required games or stays optional practice.
 - UI: chat bubbles with the NPC avatar and a speaker button, the learner's
   reply as a right-aligned bubble, and a bottom "Your turn" panel (options, a
   text field, and later a mic button + the slow-replay snail).

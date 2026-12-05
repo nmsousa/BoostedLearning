@@ -39,6 +39,16 @@ export function genderOf(fr: string, en = ''): Gender | null {
 }
 
 /**
+ * Gender declared by a full-word gloss note, e.g. "tall / big (masculine)".
+ * Only full words count: "a (m.)" keeps its note as meaning, not as a badge.
+ */
+export function genderFromNote(en: string): Gender | null {
+  const m = /\(\s*(masculine|feminine)\b[^)]*\)/i.exec(en);
+  if (!m) return null;
+  return m[1].toLowerCase() === 'masculine' ? 'm' : 'f';
+}
+
+/**
  * English for a French article + noun, with the matching English article and
  * without the gender note: ("l’hôtel", "hotel (m.)") → "the hotel",
  * ("un café", "coffee") → "a coffee". Anything else is returned unchanged.

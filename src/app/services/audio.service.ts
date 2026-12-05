@@ -17,10 +17,8 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { ToastController } from '@ionic/angular';
 import { SettingsService } from './settings.service';
 import { createTTSService, TTSService } from '../../services/tts';
-import { readDeviceVolume } from '../../services/device-volume';
 
 /** Map an app language code to a BCP 47 tag for TTS voice selection. */
 const LANG_TO_BCP47: Record<string, string> = {
@@ -60,20 +58,11 @@ interface ManifestEntry {
 export class AudioService {
   private settings = inject(SettingsService);
   private http = inject(HttpClient);
-  private toastCtrl = inject(ToastController);
   private tts: TTSService = createTTSService();
   private audioEl: HTMLAudioElement | null = null;
   /** The playback rate the current clip SHOULD use, re-asserted after the new
    *  src loads (some engines reset playbackRate to 1 on load). */
   private pendingRate: number | null = null;
-
-  /** Below this media-volume level (0–1) the app warns that audio may be inaudible. */
-  private static readonly QUIET_LEVEL = 0.15;
-
-  /** Minimum gap between two volume warnings. */
-  private static readonly QUIET_TOAST_GAP_MS = 15000;
-
-  private lastQuietWarning = 0;
 
   /** How many hearings of the same word play at the normal speed before the
    *  slow speed takes over. Once slow, a word stays slow. */
@@ -247,21 +236,6 @@ export class AudioService {
     return this.localAudio.get(langCode)?.get(this.audioKey(text));
   }
 
-  /** Shows a short toast when the media volume is off or very low (Android only). */
-  private async warnIfQuiet(): Promise<void> {
-    const volume = await readDeviceVolume();
-    if (!volume || (!volume.muted && volume.level >= AudioService.QUIET_LEVEL)) return;
-    const now = Date.now();
-    if (now - this.lastQuietWarning < AudioService.QUIET_TOAST_GAP_MS) return;
-    this.lastQuietWarning = now;
-    const toast = await this.toastCtrl.create({
-      message: 'Turn up the volume to hear the audio.',
-      duration: 2500,
-      position: 'top',
-    });
-    await toast.present();
-  }
-
   /**
    * Where a word's bundled local clip came from — 'duolingo' (borrowed course
    * recording), 'tts' (our generated voice), or undefined if there's no local
@@ -319,7 +293,6 @@ export class AudioService {
     // replays its sound-wave animation (also when it is a repeat).
     this.playKind.set(slow ? 'slow' : 'normal');
     this.playSeq.update(n => n + 1);
-    void this.warnIfQuiet();
 
     // 1. Bundled LOCAL file first — works offline, no device voice needed.
     //    Covers Tree words AND example sentences, without each caller having to
@@ -344,7 +317,7 @@ export class AudioService {
     }
 
     // 3. Device TTS as a last resort. With no clip AND no device voice there is
-    //    nothing to say: fail silently (no reason → no toast) so a word that has
+    //    nothing to say: fail silently (no reason → no message) so a word that has
     //    no generated audio yet doesn't show a confusing device-speech message.
     const tts = await this.playTts(text, langCode);
     if (!tts.ok && (!this.tts.isSupported() || !this.tts.hasVoiceFor(LANG_TO_BCP47[langCode] ?? langCode))) {

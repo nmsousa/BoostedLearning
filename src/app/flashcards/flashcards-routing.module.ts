@@ -51,26 +51,29 @@ const routes: Routes = [
     loadChildren: () => import('../maps/journey-plus-plus/journey-plus-plus.module').then(m => m.JourneyPlusPlusPageModule)
   },
   {
-    // EXPERIMENTAL: Tree — a radial "learning network" map. Central Core
-    // Vocabulary hub with thematic unit branches. Shares journey-* progress.
-    path: 'tree',
-    loadChildren: () => import('../maps/tree/tree.module').then(m => m.TreePageModule)
-  },
-  {
-    // Explore (formerly "Tree+") — the Tree engine/data in a vertical,
-    // card-based layout. Route kept as 'tree-plus' for stability. Shares deck.
-    path: 'tree-plus',
-    loadChildren: () => import('../maps/tree-plus/tree-plus.module').then(m => m.TreePlusPageModule)
-  },
-  {
-    // Explore+ — a stacked vertical variant of Explore: Core 1, Themes 1,
-    // Core 2, Themes 2, … all laid out top-to-bottom. Shares the Tree deck.
-    path: 'explore-plus',
+    // Explore — the CEFR lesson path. Old 'explore-plus' links redirect below.
+    path: 'explore',
     loadChildren: () => import('../maps/explore-plus/explore-plus.module').then(m => m.ExplorePlusPageModule)
   },
   {
-    // The level page shared by Explore and Explore+: one node's level (words,
-    // Learn, 7 games — 5 to complete). /practice/tier/<core|themeId>/<tier>?origin=…
+    // The retired Tree and old Explore pages now resolve to Explore.
+    path: 'tree',
+    redirectTo: 'explore',
+    pathMatch: 'full'
+  },
+  {
+    path: 'tree-plus',
+    redirectTo: 'explore',
+    pathMatch: 'full'
+  },
+  {
+    path: 'explore-plus',
+    redirectTo: 'explore',
+    pathMatch: 'full'
+  },
+  {
+    // The level page used by Explore: one node's level (words, Learn, 8 games
+    // — 6 of them required, the 2 audio games optional). /practice/tier/<core|themeId>/<tier>?origin=…
     path: 'tier/:nodeId/:tier',
     loadChildren: () => import('../maps/tier-detail/tier-detail.module').then(m => m.TierDetailPageModule)
   },
@@ -97,28 +100,33 @@ const routes: Routes = [
     loadChildren: () => import('../exercises/learn/learn.module').then(m => m.LearnPageModule)
   },
   {
-    // EXPERIMENTAL: Builder mode (grammar groups -> phrases). Its own page.
-    path: 'builder',
-    loadChildren: () => import('../exercises/builder/builder.module').then(m => m.BuilderPageModule)
+    // Audio Builder: hear a sentence, then build it from blocks. Reached through
+    // the practice list (Explore/Duome → level), never from a Home shortcut.
+    path: 'audio-builder/:id',
+    loadChildren: () => import('../exercises/audio-builder/audio-builder.module').then(m => m.AudioBuilderPageModule)
   },
   {
-    // EXPERIMENTAL: Builder+ — self-checking Builder (correct order only,
-    // dashed underline slots, no Check button; wrong taps blink red).
-    path: 'builder-plus',
-    loadChildren: () => import('../exercises/builder-plus/builder-plus.module').then(m => m.BuilderPlusPageModule)
-  },
-  {
-    // Journey BUILDER node: the Builder page in journey-phrase mode, scored
-    // under 'journey-builder' (via ?mode=journey-builder&level=N).
+    // Journey BUILDER node: the same audio-only phrase builder, scored under
+    // 'journey-builder' (via ?mode=journey-builder&level=N).
     path: 'journey-builder/:id',
-    loadChildren: () => import('../exercises/builder/builder.module').then(m => m.BuilderPageModule)
+    loadChildren: () => import('../exercises/audio-builder/audio-builder.module').then(m => m.AudioBuilderPageModule)
   },
   {
-    // Journey BUILDER+ node: the self-checking Builder page in journey-phrase
-    // mode (via ?mode=journey-builder-plus&level=N). Shares 'journey-builder'
-    // progress-saving is NOT reused — it saves its own node below.
+    // The old group/phrase Builder page is gone; old links return to the
+    // practice list instead of opening a deleted screen.
+    path: 'builder',
+    redirectTo: '',
+    pathMatch: 'full'
+  },
+  {
+    path: 'builder-plus',
+    redirectTo: '',
+    pathMatch: 'full'
+  },
+  {
     path: 'journey-builder-plus/:id',
-    loadChildren: () => import('../exercises/builder-plus/builder-plus.module').then(m => m.BuilderPlusPageModule)
+    redirectTo: 'journey-builder/:id',
+    pathMatch: 'full'
   }
 ];
 

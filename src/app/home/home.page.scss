@@ -129,14 +129,91 @@
   }
 }
 
-.practice-section {
-  margin-bottom: 24px;
+.explore-section,
+.practice-section,
+.games-section,
+.journeys-section {
+  margin-bottom: 26px;
 }
 
 .mode-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
+}
+
+.mode-grid-tools {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mode-group {
+  .section-title {
+    color: var(--ion-color-medium-shade);
+    letter-spacing: 0.01em;
+  }
+}
+
+.explore-hero {
+  width: 100%;
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid rgba(var(--ion-color-primary-rgb), 0.24);
+  border-radius: 20px;
+  color: var(--ion-text-color);
+  text-align: left;
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(var(--ion-color-primary-rgb), 0.24), transparent 42%),
+    linear-gradient(135deg, rgba(var(--ion-color-primary-rgb), 0.12), rgba(var(--ion-color-primary-rgb), 0.03)),
+    var(--ion-color-light);
+  box-shadow: 0 12px 30px rgba(var(--ion-color-primary-rgb), 0.12);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+
+  &:active { transform: scale(0.985); }
+  &:hover { box-shadow: 0 16px 38px rgba(var(--ion-color-primary-rgb), 0.18); }
+
+  .explore-hero-icon {
+    flex: 0 0 auto;
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    color: var(--ion-color-primary);
+    background: rgba(var(--ion-color-primary-rgb), 0.16);
+    border: 1px solid rgba(var(--ion-color-primary-rgb), 0.2);
+
+    ion-icon { font-size: 29px; }
+  }
+
+  .explore-hero-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .explore-hero-title {
+    font-size: 1.3rem;
+    line-height: 1.15;
+    font-weight: 850;
+  }
+
+  .explore-hero-desc {
+    font-size: 0.86rem;
+    line-height: 1.35;
+    color: var(--ion-color-medium);
+  }
+
+  .explore-hero-arrow {
+    flex: 0 0 auto;
+    font-size: 22px;
+    color: var(--ion-color-primary);
+  }
 }
 
 .mode-card {
@@ -183,6 +260,9 @@
   &.match-audio ion-icon { color: var(--mode-match-audio); }
   &.quiz ion-icon  { color: var(--ion-color-success); }
   &.blanks ion-icon { color: var(--ion-color-danger); }
+  &.blanks-plus ion-icon, &.write-plus-plus ion-icon { color: var(--ion-color-danger); }
+  &.write-plus ion-icon { color: var(--ion-color-secondary); }
+  &.builder-audio ion-icon { color: var(--mode-builder); }
   &.journey ion-icon { color: var(--ion-color-warning); }
   &.journey-plus ion-icon { color: #22d3ee; }
   &.journey-plus-plus ion-icon { color: #4cf59a; }
@@ -191,6 +271,19 @@
   &.builder-plus ion-icon { color: var(--mode-builder-plus); }
   &.grammar ion-icon { color: #b39cff; }
   &.audiolab ion-icon { color: #7fd1ae; }
+  &.practice ion-icon { color: #facc15; }
+  &.learn ion-icon { color: #60a5fa; }
+  &.mix ion-icon { color: #fb7185; }
+}
+
+@media (max-width: 380px) {
+  .mode-grid-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mode-grid-tools .mode-card:last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .stats-section {
@@ -227,6 +320,11 @@
 
 .knowledge-section {
   margin-bottom: 24px;
+}
+
+// "Your words" sits inside the Practice group, below its mode cards.
+.knowledge-block {
+  margin-top: 16px;
 }
 
 // "Your words" hero banner (design D): bold total, thick segmented bar,

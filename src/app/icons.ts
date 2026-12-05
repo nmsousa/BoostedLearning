@@ -33,7 +33,10 @@ import {
   starHalfOutline, starOutline, statsChart, swapHorizontalOutline,
   swapVerticalOutline, syncOutline, textOutline, thumbsDown, thumbsUp,
   timeOutline, trashOutline, trophy, trophyOutline, volumeHighOutline,
-  volumeMuteOutline, locate,
+  volumeMuteOutline, locate, add, arrowDown, barbellOutline, bookmarkOutline,
+  checkboxOutline, construct, listOutline, personAddOutline, ribbonOutline,
+  shieldCheckmarkOutline, shuffleOutline, sparkles, volumeHigh,
+  bugOutline, headsetOutline,
 } from 'ionicons/icons';
 
 /** Call once at bootstrap (before Angular renders). */
@@ -69,6 +72,8 @@ export function registerAppIcons(): void {
     'compass-outline': compassOutline,
     'construct-outline': constructOutline,
     'create-outline': createOutline,
+    'bug-outline': bugOutline,
+    'headset-outline': headsetOutline,
     ellipse,
     'ellipse-outline': ellipseOutline,
     'ellipsis-vertical': ellipsisVertical,
@@ -124,5 +129,18 @@ export function registerAppIcons(): void {
     'trophy-outline': trophyOutline,
     'volume-high-outline': volumeHighOutline,
     'volume-mute-outline': volumeMuteOutline,
+    add,
+    'arrow-down': arrowDown,
+    'barbell-outline': barbellOutline,
+    'bookmark-outline': bookmarkOutline,
+    'checkbox-outline': checkboxOutline,
+    construct,
+    'list-outline': listOutline,
+    'person-add-outline': personAddOutline,
+    'ribbon-outline': ribbonOutline,
+    'shield-checkmark-outline': shieldCheckmarkOutline,
+    'shuffle-outline': shuffleOutline,
+    sparkles,
+    'volume-high': volumeHigh,
   });
 }

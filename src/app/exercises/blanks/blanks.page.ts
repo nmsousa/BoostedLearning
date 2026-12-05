@@ -19,6 +19,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
 import { FlashcardService, Flashcard, FlashcardDeck, PracticeMode } from '../../services/flashcard.service';
 import { AudioService } from '../../services/audio.service';
+import { FeedbackSoundService } from '../../services/feedback-sound.service';
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { AddWordService } from '../../services/add-word.service';
@@ -27,13 +28,26 @@ import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { stripGlossNotes } from '../../shared/gloss-text';
 import { GameRulesService } from '../../services/game-rules.service';
 import { accuracyRulesText, tooManyMistakes } from '../../shared/star-rules';
-import { lessonPhrases } from '../../maps/explore-plus/lessons/lessons';
+import { BAND_SLOTS, bandOf, lessonAtLevel, lessonPhrases, lessonWriteWords, sentenceTokens } from '../../maps/explore-plus/lessons/lessons';
 import {
   buildTokens, buildTreeTokens, generatePhrases, type BuilderToken, type BuilderLang,
   type GeneratedPhrase, type WordCategory,
 } from '../../../core/phrase-builder/phrase-builder';
 
 type BlanksPhase = 'play' | 'complete';
+
+/**
+ * Practice style from ?style=: 'classic' (the level/Journey blanks), 'plus'
+ * (Blanks+: CEFR-test style, pick the word), 'write' (Write+: type the word
+ * for its English meaning) and 'typed' (Write++: type the missing word in the
+ * sentence). The non-classic styles are practice-only (level 0, no progress).
+ */
+type BlanksStyle = 'classic' | 'plus' | 'write' | 'typed';
+
+/** Normalise a typed answer for comparison (case and spacing). */
+function normAnswer(s: string): string {
+  return s.trim().toLowerCase().replace(/\s+/g, ' ');
+}
 
 interface BlankOption {
   label: string;
@@ -54,6 +68,8 @@ interface BlankQuestion {
   gloss: string;
   /** The correct missing word. */
   answer: string;
+  /** Every typed spelling accepted as correct (Write / Write++). */
+  accepted: string[];
   options: BlankOption[];
 }
 
@@ -70,6 +86,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
   private navCtrl = inject(NavController);
   private flashcardService = inject(FlashcardService);
   private audio = inject(AudioService);
+  private feedbackSound = inject(FeedbackSoundService);
   private settings = inject(SettingsService);
   private cdr = inject(ChangeDetectorRef);
   private i18n = inject(I18nAngularService);
@@ -110,6 +127,14 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
 
   deck: FlashcardDeck | null = null;
   levelNumber = 0;
+  /** Level whose content is shown; stays > 0 for practice styles, which use 0 for progress. */
+  private contentLevel = 0;
+  /** Practice style (see BlanksStyle). */
+  style: BlanksStyle = 'classic';
+  /** Blanks+: the option the user has tapped, before Check. */
+  selected: BlankOption | null = null;
+  /** Write / Write++: the text typed for the current question. */
+  typedValue = '';
   /** Progress namespace: 'blanks' normally, 'journey-blanks' as a Journey node. */
   private mode: PracticeMode = 'blanks';
   private backUrl = '/practice';
@@ -122,8 +147,10 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
 
   questions: BlankQuestion[] = [];
   currentIndex = 0;
-  /** Skill/title of the level (for the header), if any. */
+  /** Lesson/skill name shown in the toolbar. */
   levelTitle = '';
+  /** CEFR level + lesson number shown in the exercise head badge, e.g. "A1 - Lesson 3". */
+  levelBadge = '';
 
   phase: BlanksPhase = 'play';
   isLoading = true;
@@ -131,7 +158,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
   mistakes = 0;
   earnedStars = 0;
   isNewBest = false;
-  private answered = false;
+  answered = false;
   /** The word the user picked for the current blank (fills the blank once
    *  chosen), and whether it was correct. Reset for each question. */
   chosenLabel = '';
@@ -159,7 +186,15 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
 
     const deckId = this.route.snapshot.paramMap.get('id');
     const levelParam = this.route.snapshot.queryParamMap.get('level');
-    this.levelNumber = levelParam ? parseInt(levelParam, 10) : 0;
+    this.contentLevel = levelParam ? parseInt(levelParam, 10) : 0;
+    this.levelNumber = this.contentLevel;
+    const styleParam = this.route.snapshot.queryParamMap.get('style');
+    if (styleParam === 'plus' || styleParam === 'write' || styleParam === 'typed') {
+      this.style = styleParam;
+      // Practice-only styles earn no progress/stars, but keep the content level
+      // from the URL so the exercise still shows the lesson the user picked.
+      this.levelNumber = 0;
+    }
     if (this.route.snapshot.queryParamMap.get('mode') === 'journey-blanks') {
       this.mode = 'journey-blanks';
       this.backUrl = journeyBackUrl(this.route.snapshot.queryParamMap);
@@ -169,12 +204,23 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     if (!deckId) { this.router.navigateByUrl(this.backUrl); return; }
     this.deck = this.flashcardService.getDeck(deckId);
     if (!this.deck) { this.router.navigateByUrl(this.backUrl); return; }
+    // Explore lessons: the lesson name is the page title, while the head badge
+    // keeps the CEFR band and lesson number. Blanks+/Write+ are practice-only,
+    // so levelNumber stays 0 even though the metadata still comes from ?level=.
+    const exploreLesson = deckId.startsWith('lesson') && this.contentLevel > 0
+      ? lessonAtLevel(this.contentLevel)
+      : undefined;
+    if (exploreLesson) {
+      this.levelTitle = exploreLesson.title;
+      this.levelBadge = `${bandOf(exploreLesson.band).cefr} - Lesson ${((this.contentLevel - 1) % BAND_SLOTS) + 1}`;
+    }
 
     // TEMPORARY: admin test level — the phrase-builder can't make sentences
     // from "wifi"/"internet", so build 2 trivial one-word questions directly.
     // No persistence (completeSession is guarded by levelNumber > 0).
-    if (this.flashcardService.isTestLevel(this.levelNumber)) {
+    if (this.flashcardService.isTestLevel(this.contentLevel)) {
       this.levelTitle = 'Level 0 (test)';
+      this.levelBadge = 'Level 0 (test)';
       this.questions = this.buildTestQuestions(deckId);
       this.phase = this.questions.length === 0 ? 'complete' : 'play';
       this.isLoading = false;
@@ -185,10 +231,14 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     if (this.levelNumber > 0) {
       const isUnlocked = await this.flashcardService.isLevelUnlocked(deckId, this.mode, this.levelNumber);
       if (!isUnlocked) { this.router.navigateByUrl(this.backUrl); return; }
-      this.levelTitle = this.flashcardService.getLevelCards(deckId, this.levelNumber)[0]?.skill ?? '';
+      if (!this.levelTitle) {
+        this.levelTitle = this.flashcardService.getLevelCards(deckId, this.levelNumber)[0]?.skill ?? '';
+      }
     }
 
-    this.questions = this.buildQuestions(deckId, this.levelNumber);
+    this.questions = this.style === 'write'
+      ? this.buildWriteQuestions(this.contentLevel)
+      : this.buildQuestions(deckId, this.contentLevel);
 
     // No phrases could be generated (non-French deck, or too few words). As a
     // Journey node, auto-pass so the chapter isn't blocked; standalone shows a
@@ -210,20 +260,17 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     this.cdr.detectChanges();
   }
 
-  /**
-   * Generate fill-in-the-blank questions from the level's words (+ earlier
-   * levels for review), via the phrase-builder. Only phrases that expose a
-   * blankIndex are usable; options are the correct word + distractors of the
-   * SAME grammatical category drawn from the token pool.
-   */
-  /**
-   * Which closed-class vocabulary the phrase-builder should use, from the
-   * deck's language. Only 'fr' and 'nl' are supported; any other language
-   * falls back to 'fr', whose word lists won't match, so no phrases are
-   * generated (the mode stays hidden / the Journey node auto-passes).
-   */
-  private builderLang(): BuilderLang {
-    return this.deck?.languageCode === 'nl' ? 'nl' : 'fr';
+  /** Write+: lesson words as "type the word for this meaning" questions. */
+  private buildWriteQuestions(level: number): BlankQuestion[] {
+    return lessonWriteWords(level, this.MAX_QUESTIONS).map(w => ({
+      before: '',
+      after: '',
+      full: w.fr,
+      gloss: stripGlossNotes(w.en),
+      answer: w.fr,
+      accepted: w.accepted,
+      options: [],
+    }));
   }
 
   /**
@@ -251,6 +298,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
         full: answer,
         gloss: stripGlossNotes(card.translations[0] ?? answer),
         answer,
+        accepted: [answer],
         options: labels.map(label => ({
           label,
           correct: label === answer,
@@ -261,9 +309,26 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     });
   }
 
+  /**
+   * Which closed-class vocabulary the phrase-builder should use, from the
+   * deck's language. Only 'fr' and 'nl' are supported; any other language
+   * falls back to 'fr', whose word lists won't match, so no phrases are
+   * generated (the mode stays hidden / the Journey node auto-passes).
+   */
+  private builderLang(): BuilderLang {
+    return this.deck?.languageCode === 'nl' ? 'nl' : 'fr';
+  }
+
+  /**
+   * Generate fill-in-the-blank questions for the deck level. Explore+ lesson
+   * decks use their AUTHORED sentences; Explore's tree and ordinary vocabulary
+   * decks keep the phrase-builder path they have always used.
+   */
   private buildQuestions(deckId: string, level: number): BlankQuestion[] {
     const toSrc = (c: { text: string; translations: string[] }) => ({ text: c.text, translations: c.translations });
-    const current = (level > 0 ? this.flashcardService.getLevelCards(deckId, level) : this.flashcardService.getFlashcardQueue(deckId, 20)).map(toSrc);
+    const current = (level > 0
+      ? this.flashcardService.getLevelCards(deckId, level)
+      : this.flashcardService.getFlashcardQueue(deckId, 20)).map(toSrc);
     const earlier: { text: string; translations: string[] }[] = [];
     for (let n = 1; n < level; n++) {
       for (const c of this.flashcardService.getLevelCards(deckId, n)) earlier.push(toSrc(c));
@@ -293,15 +358,10 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     phrases = phrases.filter(p => p.blankIndex !== undefined);
 
     const questions: BlankQuestion[] = [];
-    const usedAnswers = new Set<string>();
     for (const p of phrases) {
       if (questions.length >= this.MAX_QUESTIONS) break;
       const q = this.toQuestion(p, tokens);
-      if (!q) continue;
-      // Avoid asking the exact same missing word twice in a row of generation.
-      if (usedAnswers.has(q.answer.toLowerCase())) continue;
-      usedAnswers.add(q.answer.toLowerCase());
-      questions.push(q);
+      if (q) questions.push(q);
     }
     return this.shuffle(questions);
   }
@@ -314,24 +374,39 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     const before = p.tokens.slice(0, idx).join(' ');
     const after = p.tokens.slice(idx + 1).join(' ');
 
+    // Authored alternatives (e.g. the masculine form of the same sentence) that
+    // differ from the key only at the blank also make their word correct.
+    const alts = (p.accepted ?? []).map(sentenceTokens);
+    const sameExceptBlank = (a: string[]) =>
+      a.length === p.tokens.length &&
+      a.every((t, i) => i === idx || t.toLowerCase() === p.tokens[i].toLowerCase());
+    const correctWords = [answer];
+    for (const a of alts) {
+      if (!sameExceptBlank(a)) continue;
+      if (!correctWords.some(w => w.toLowerCase() === a[idx].toLowerCase())) correctWords.push(a[idx]);
+    }
+    const isCorrectWord = (w: string) => correctWords.some(c => c.toLowerCase() === w.toLowerCase());
+
     // Authored (Explore+) and v2 phrases carry wrong options that can never form
     // another correct sentence; otherwise fall back to same-category words.
-    const own = (p.distractors ?? []).filter(d => d.toLowerCase() !== answer.toLowerCase());
-    const distractors = own.length >= this.OPTION_COUNT - 1
-      ? this.shuffle([...new Set(own)]).slice(0, this.OPTION_COUNT - 1)
-      : this.pickDistractors(tokens, answer, p.blankCategory, this.OPTION_COUNT - 1);
-    if (distractors.length < this.OPTION_COUNT - 1) return null; // not enough plausible options
+    const need = this.OPTION_COUNT - correctWords.length;
+    const own = (p.distractors ?? []).filter(d => !isCorrectWord(d));
+    const distractors = own.length >= need
+      ? this.shuffle([...new Set(own)]).slice(0, need)
+      : this.pickDistractors(tokens, answer, p.blankCategory, need).filter(d => !isCorrectWord(d));
+    if (distractors.length < need) return null; // not enough plausible options
 
-    const labels = this.shuffle([answer, ...distractors]);
+    const labels = this.shuffle([...correctWords, ...distractors]);
     return {
       before,
       after,
       full: p.target,
       gloss: stripGlossNotes(p.en),
       answer,
+      accepted: correctWords,
       options: labels.map(label => ({
         label,
-        correct: label === answer,
+        correct: isCorrectWord(label),
         revealed: false,
         chosen: false,
       })),
@@ -376,6 +451,11 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
    return Math.max(longest, this.chosenLabel.length) + 2;
   }
 
+  /** Write++: width of the inline input, so it has room for a typed word. */
+  get typedWidthCh(): number {
+    return Math.max(8, this.typedValue.length + 2);
+  }
+
   get progress(): number {
     if (this.questions.length === 0) return 0;
     return (this.currentIndex / this.questions.length) * 100;
@@ -390,6 +470,35 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     if (full) void this.audio.playWord(full, undefined, this.settings.learningLanguage());
   }
 
+  /** Blanks+: tap an option to select it (Check confirms). */
+  pickPlus(option: BlankOption): void {
+    if (this.answered) return;
+    this.selected = option;
+  }
+
+  confirmPlus(): void {
+    if (this.selected) this.choose(this.selected);
+  }
+
+  /** Write / Write++: check the typed text against the accepted spellings. */
+  submitTyped(): void {
+    const q = this.current;
+    if (this.answered || !q || !this.typedValue.trim()) return;
+    const ok = q.accepted.some(a => normAnswer(a) === normAnswer(this.typedValue));
+    this.answered = true;
+    this.chosenLabel = this.typedValue.trim();
+    this.chosenCorrect = ok;
+    if (ok) {
+      this.feedbackSound.playCorrect();
+      this.correctCount++;
+    } else {
+      this.feedbackSound.playWrong();
+      this.mistakes++;
+    }
+    this.cdr.detectChanges();
+    setTimeout(() => this.advance(), ok ? 1100 : 2200);
+  }
+
   choose(option: BlankOption): void {
     if (this.answered) return;
     this.answered = true;
@@ -402,8 +511,13 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     this.chosenLabel = option.label;
     this.chosenCorrect = option.correct;
 
-    if (option.correct) this.correctCount++;
-    else this.mistakes++;
+    if (option.correct) {
+      this.feedbackSound.playCorrect();
+      this.correctCount++;
+    } else {
+      this.feedbackSound.playWrong();
+      this.mistakes++;
+    }
 
     this.cdr.detectChanges();
 
@@ -414,17 +528,22 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     }
     // Hold a touch longer so the user can read the completed sentence (longer
     // still on a wrong pick, where the correct option is also highlighted).
-    setTimeout(() => {
-      this.currentIndex++;
-      this.answered = false;
-      this.chosenLabel = '';
-      this.chosenCorrect = false;
-      if (this.currentIndex >= this.questions.length) {
-        void this.completeSession();
-      } else {
-        this.cdr.detectChanges();
-      }
-    }, option.correct ? 1100 : 1700);
+    setTimeout(() => this.advance(), option.correct ? 1100 : 1700);
+  }
+
+  /** Move to the next question (or finish) after the answer is shown. */
+  private advance(): void {
+    this.currentIndex++;
+    this.answered = false;
+    this.selected = null;
+    this.typedValue = '';
+    this.chosenLabel = '';
+    this.chosenCorrect = false;
+    if (this.currentIndex >= this.questions.length) {
+      void this.completeSession();
+    } else {
+      this.cdr.detectChanges();
+    }
   }
 
   private async completeSession(): Promise<void> {

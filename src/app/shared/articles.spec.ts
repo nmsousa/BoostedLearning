@@ -1,4 +1,4 @@
-import { englishWithArticle, genderOf } from './articles';
+import { englishWithArticle, genderFromNote, genderOf } from './articles';
 import { MixSessionService } from '../exercises/mix/mix-session.service';
 import type { Flashcard } from '../services/flashcard.service';
 
@@ -16,6 +16,15 @@ describe('article rule', () => {
     expect(englishWithArticle('un', 'a (m.)')).toBe('a (m.)');
     expect(englishWithArticle('ma', 'my (f.)')).toBe('my (f.)');
     expect(englishWithArticle('voyager', 'to travel')).toBe('to travel');
+  });
+
+  it('reads a full-word gender note but not an abbreviated meaning note', () => {
+    expect(genderFromNote('tall / big (masculine)')).toBe('m');
+    expect(genderFromNote('tall / big (feminine)')).toBe('f');
+    expect(genderFromNote('which (masculine singular)')).toBe('m');
+    expect(genderFromNote('a (m.)')).toBeNull();
+    expect(genderFromNote('my (before a masculine noun)')).toBeNull();
+    expect(genderFromNote('coffee')).toBeNull();
   });
 
   it('reads the gender from the article or the note', () => {

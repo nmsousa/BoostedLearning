@@ -53,9 +53,9 @@ export function recentGrammarIds(completed: ReadonlySet<string>, limit = 4): str
 }
 
 /**
- * Group the grammar points by CEFR level (Starter is shown inside A1), levels
- * and points in curriculum order. Lesson numbers run continuously across the
- * level's bands, so A1 reads Lesson 1–80 rather than restarting at Lesson 1.
+ * Group the grammar points by CEFR level, levels and points in curriculum
+ * order. Lesson numbers run continuously across a level's band, so A1 reads
+ * Lesson 1–40 rather than restarting at Lesson 1.
  */
 export function buildGrammarSections(): GrammarSection[] {
   const lessonsById = new Map(LESSONS.map(l => [l.id, l]));

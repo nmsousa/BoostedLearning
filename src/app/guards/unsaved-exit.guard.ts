@@ -5,7 +5,7 @@ import { ExitConfirmService } from '../services/exit-confirm.service';
 
 /** Minimal contract the guard needs from an exercise page. Write (StudyPage)
  *  uses its own `endStudy()` contract; every other mode (Quiz, Match, Mix,
- *  Builder, Builder+, Blanks) uses the shared ExitConfirmService instead. */
+ *  Builder, Blanks) uses the shared ExitConfirmService instead. */
 interface GuardablePage {
   // Write (StudyPage) contract.
   endStudy?: () => void;
@@ -28,7 +28,7 @@ export class UnsavedExitGuard implements CanDeactivate<StudyPage> {
     // ── Write (StudyPage) branch — unchanged contract ────────────────────────
     if (typeof page?.endStudy === 'function') {
       // Only Write (StudyPage) implements this contract. Every other game mode
-      // (Quiz, Match, Mix, Builder, Builder+, Blanks) has NO endStudy().
+      // (Quiz, Match, Mix, Builder, Blanks) has NO endStudy().
       const study = component as StudyPage;
 
       // If the study has no progress to lose, allow navigation.
@@ -51,7 +51,7 @@ export class UnsavedExitGuard implements CanDeactivate<StudyPage> {
       return false;
     }
 
-    // ── Non-Write modes (Quiz, Match, Mix, Builder, Builder+, Blanks) ───────
+    // ── Non-Write modes (Quiz, Match, Mix, Builder, Blanks) ─────────────────
     if (!page) {
       // No component (nothing to protect) — allow.
       return true;

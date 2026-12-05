@@ -35,7 +35,7 @@
       </div>
       <!-- ONE audio button: the first 3 hearings are normal speed, the 4th is slower. -->
       <span class="learn-audio-row">
-        <button type="button" class="learn-audio audio-wave-btn" [class.playing]="playing()"
+        <button type="button" class="learn-audio audio-wave-btn app-audio-btn" [class.playing]="playing()"
           (click)="playWord()" [attr.aria-label]="'mode.playPronunciation' | translate">
           <app-audio-play-icon tone="inherit" [active]="!!playKind()" [playToken]="playSeq()"></app-audio-play-icon>
         </button>

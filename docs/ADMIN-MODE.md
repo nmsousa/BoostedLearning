@@ -14,8 +14,8 @@ Gate used everywhere: `SettingsService.adminMode()`.
   current learning language is HIDDEN for regular users, but SHOWN for admins
   with a grey **"Not available"** badge (so admins can still open/inspect it).
   Driver: `HomePage.showModeCard(available)` + `.na-badge`. Today this applies
-  to the Tree-based modes (Explore, Explore+, radial Tree), which only have an
-  authored curriculum for **French** (`HomePage.TREE_LANGS = {'fr'}`).
+  to Explore, which only has an authored curriculum for **French**
+  (`HomePage.EXPLORE_LANGS = {'fr'}`).
 
 - **Explore / Explore+ / Tree "complete level" double-tap:** double-tapping an
   active node/row on the Explore / Explore+ lists force-completes its next level
@@ -25,10 +25,10 @@ Gate used everywhere: `SettingsService.adminMode()`.
 
   > Level completion rule (shared by Explore, Explore+, the level page and the
   > radial Tree — `tierProgress()` in `maps/tree/tree-modes.ts`): a level is
-  > complete when **Learn** is done and any **6 of the 8 games** (quiz, write,
-  > match, match audio, builder, builder+, blanks, mix) are passed, in any order. The
-  > games unlock once Learn is done; the rest are optional. Flashcards is an
-  > optional review that never counts.
+  > complete when **Learn** is done and the **six required games** (quiz, match,
+  > write, builder, blanks, mix) are passed, in any order. The games unlock once
+  > Learn is done. The audio games (match audio, quiz audio) and the "+" modes are
+  > optional. Flashcards is an optional review that never counts.
 
 - **Explore reset:** the red **"Reset progress"** button in the admin tip bar
   wipes all Tree/Explore progress (shared `tree-v2-<lang>` deck).
@@ -52,7 +52,7 @@ Gate used everywhere: `SettingsService.adminMode()`.
   `admin-ctl`); admin tip bars use the same shield. Checked on all themes
   (all are dark: ocean, slate, forest).
 - **Star rules button:** in Explore games (Quiz, Write, Match, Match Audio,
-  Mix, Builder, Builder+) a shield button at the top right opens a modal with
+  Mix, Builder) a shield button at the top right opens a modal with
   the exact star rules for the current round (from
   `src/app/shared/star-rules.ts`, via `GameRulesService.showRules`).
 

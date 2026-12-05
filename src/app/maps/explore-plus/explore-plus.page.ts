@@ -1,5 +1,5 @@
 /**
- * Explore+ Page — lessons grouped by CEFR band (Starter → B2).
+ * Explore+ Page — lessons grouped by CEFR band (A1 → B2).
  *
  * One big lesson card at a time in a horizontal, snapping carousel: the
  * previous and next cards peek at the edges, finished lessons are greyed out
@@ -19,7 +19,8 @@
  */
 
 import {
-  Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy, ElementRef, ViewChild,
+  Component, OnInit, OnDestroy, AfterViewInit, inject, ChangeDetectorRef, ChangeDetectionStrategy,
+  ElementRef, NgZone, ViewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { NavController, AlertController, ToastController } from '@ionic/angular';
@@ -27,9 +28,11 @@ import { FlashcardService } from '../../services/flashcard.service';
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { BackInterceptorService } from '../../services/back-interceptor.service';
+import { ExitConfirmService } from '../../services/exit-confirm.service';
 import { AudioService } from '../../services/audio.service';
 import { JOURNEY_EXPLORE_PLUS_FROM } from '../journey/journey-back';
 import { LessonEngine, type LessonCard } from './lesson-engine';
+import { headerCardIndex } from './explore-plus-focus';
 import { BANDS, LESSONS, bandOf, type BandDef, type LessonBand } from './lessons/lessons';
 import {
   AdaptivePlacement, levelTestQuestions, levelVerdict, skillBreakdown,
@@ -66,19 +69,23 @@ interface TestResult {
   standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ExplorePlusPage implements OnInit, OnDestroy {
+export class ExplorePlusPage implements OnInit, AfterViewInit, OnDestroy {
   private router = inject(Router);
   private flashcards = inject(FlashcardService);
   private settings = inject(SettingsService);
   private i18n = inject(I18nAngularService);
   private cdr = inject(ChangeDetectorRef);
+  private zone = inject(NgZone);
   private navCtrl = inject(NavController);
   private alertCtrl = inject(AlertController);
   private toastCtrl = inject(ToastController);
   private backInterceptor = inject(BackInterceptorService);
+  private exitConfirm = inject(ExitConfirmService);
   private audio = inject(AudioService);
 
+  @ViewChild('content', { read: ElementRef }) private contentEl?: ElementRef<HTMLIonContentElement>;
   @ViewChild('track') private trackRef?: ElementRef<HTMLElement>;
+  @ViewChild('focusBar') private focusBarRef?: ElementRef<HTMLElement>;
 
   readonly engine = new LessonEngine({
     flashcards: this.flashcards,
@@ -88,10 +95,12 @@ export class ExplorePlusPage implements OnInit, OnDestroy {
     from: JOURNEY_EXPLORE_PLUS_FROM,
   });
 
-  private readonly onHardwareBack: () => boolean = () => { this.back(); return true; };
+  private readonly onHardwareBack: () => Promise<boolean> = () => this.handleBack();
 
   isLoading = true;
   view: View = 'map';
+  /** Lesson cards: horizontal carousel (default) or a vertical list. */
+  listLayout: 'horizontal' | 'vertical' = 'horizontal';
   cards: LessonCard[] = [];
   chips: BandChip[] = [];
   /** The card centred in the carousel (drives the header). */
@@ -117,10 +126,30 @@ export class ExplorePlusPage implements OnInit, OnDestroy {
     await this.load(true);
   }
 
+  ngAfterViewInit(): void {
+    void this.attachContentScroll();
+  }
+
+  /** Watch ion-content's scroll element (see onContentScroll). */
+  private async attachContentScroll(): Promise<void> {
+    const content = this.contentEl?.nativeElement;
+    if (!content) return;
+    // Ionic defines its custom elements lazily: getScrollElement exists only
+    // once ion-content has upgraded.
+    await customElements.whenDefined('ion-content');
+    const el = await content.getScrollElement();
+    if (!this.contentEl) return; // left the page before the scroll element resolved
+    this.scrollListenerEl = el;
+    this.zone.runOutsideAngular(() => el.addEventListener('scroll', this.onContentScroll, { passive: true }));
+  }
+
   ngOnDestroy(): void {
     this.audio.stop();
     this.backInterceptor.clear(this.onHardwareBack);
     if (this.tapTimer) { clearTimeout(this.tapTimer); this.tapTimer = null; }
+    if (this.focusRaf) { cancelAnimationFrame(this.focusRaf); this.focusRaf = 0; }
+    this.scrollListenerEl?.removeEventListener('scroll', this.onContentScroll);
+    this.scrollListenerEl = null;
   }
 
   async ionViewWillEnter(): Promise<void> {
@@ -141,10 +170,8 @@ export class ExplorePlusPage implements OnInit, OnDestroy {
   private async load(initialScroll: boolean): Promise<void> {
     await this.engine.load();
     this.cards = this.engine.cards();
-    // One chip per CEFR label (Starter is folded into A1).
-    const seen = new Set<string>();
+    // One chip per CEFR level, in curriculum order.
     this.chips = BANDS
-      .filter(band => !seen.has(band.cefr) && seen.add(band.cefr))
       .map(band => {
         const own = this.cards.filter(c => c.band.cefr === band.cefr);
         // Land on the lesson to do: the current one if it is in this level, else the
@@ -165,8 +192,15 @@ export class ExplorePlusPage implements OnInit, OnDestroy {
   private smoothTarget: number | null = null;
   private smoothTimer = 0;
 
+  toggleLayout(): void {
+    this.listLayout = this.listLayout === 'horizontal' ? 'vertical' : 'horizontal';
+    if (this.listLayout === 'vertical') this.endSmoothScroll();
+    this.cdr.detectChanges();
+    setTimeout(() => this.trackRef?.nativeElement.querySelectorAll<HTMLElement>('.xp-card')[this.focused]?.scrollIntoView({ block: 'center' }), 0);
+  }
+
   onTrackScroll(): void {
-    if (this.scrollRaf) return;
+    if (this.listLayout === 'vertical' || this.scrollRaf) return;
     this.scrollRaf = requestAnimationFrame(() => {
       this.scrollRaf = 0;
       // While a smooth scroll animates towards its target, the intermediate
@@ -180,6 +214,34 @@ export class ExplorePlusPage implements OnInit, OnDestroy {
       if (i !== this.focused) { this.focused = i; this.cdr.detectChanges(); }
     });
   }
+
+  private focusRaf = 0;
+  /** Programmatic smooth scroll in flight: intermediate positions must not move the header. */
+  private focusIgnoreUntil = 0;
+  private scrollListenerEl: HTMLElement | null = null;
+
+  /**
+   * Vertical list: keep the pinned header on the lesson scrolled under it.
+   *
+   * The listener goes straight on ion-content's scroll element: Ionic only
+   * wires its `ionScroll` output when scrollEvents is already true at first
+   * render, which an Angular property binding is too late for.
+   */
+  private readonly onContentScroll = (): void => {
+    if (this.listLayout !== 'vertical' || this.focusRaf) return;
+    this.focusRaf = requestAnimationFrame(() => {
+      this.focusRaf = 0;
+      if (this.listLayout !== 'vertical' || performance.now() < this.focusIgnoreUntil) return;
+      const cards = this.trackRef?.nativeElement.querySelectorAll<HTMLElement>('.xp-card');
+      if (!cards?.length) return;
+      // The line sits just under the pinned bar: the last card above it is the
+      // lesson being read.
+      const line = (this.focusBarRef?.nativeElement.getBoundingClientRect().bottom ?? 0) + 12;
+      const tops = Array.from(cards, el => el.getBoundingClientRect().top);
+      const i = headerCardIndex(tops, line);
+      if (i >= 0 && i !== this.focused) { this.focused = i; this.cdr.detectChanges(); }
+    });
+  };
 
   private cardStep(): number {
     const track = this.trackRef?.nativeElement;
@@ -202,6 +264,11 @@ export class ExplorePlusPage implements OnInit, OnDestroy {
     this.cdr.detectChanges();
     setTimeout(() => {
       const track = this.trackRef?.nativeElement;
+      if (this.listLayout === 'vertical') {
+        if (smooth) this.focusIgnoreUntil = performance.now() + 900;
+        track?.querySelectorAll<HTMLElement>('.xp-card')[this.focused]?.scrollIntoView({ block: 'center', behavior: smooth ? 'smooth' : 'auto' });
+        return;
+      }
       const step = this.cardStep();
       if (!track || !step) return;
       const left = this.focused * step;
@@ -478,10 +545,20 @@ export class ExplorePlusPage implements OnInit, OnDestroy {
   }
 
   // ── Misc ────────────────────────────────────────────────────────────────────
-  back(): void {
+  back(): void { void this.handleBack(); }
+
+  /** Header back and Android back. Leaving a running test asks first. */
+  private async handleBack(): Promise<boolean> {
+    if (this.view === 'test') {
+      return this.exitConfirm.request(true, () => { this.audio.stop(); void this.goToLessons(); }, undefined, {
+        header: this.t('xp.stopTestHeader'),
+        message: this.t('xp.stopTestMessage'),
+      });
+    }
     this.audio.stop();
-    if (this.view !== 'map') { void this.goToLessons(); return; }
+    if (this.view !== 'map') { void this.goToLessons(); return true; }
     this.router.navigate(['/home']);
+    return true;
   }
 
   trackCard = (_i: number, c: LessonCard): string => c.lesson.id;

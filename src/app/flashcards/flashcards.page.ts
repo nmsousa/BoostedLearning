@@ -13,12 +13,16 @@ import { FlashcardService, FlashcardDeck, DeckLevel, PracticeMode } from '../ser
 import { I18nAngularService } from '../services/i18n.service';
 import { SettingsService } from '../services/settings.service';
 import { AddWordService } from '../services/add-word.service';
+import { BAND_SLOTS, BANDS, bandOf, lessonAtLevel } from '../maps/explore-plus/lessons/lessons';
+import { LessonEngine } from '../maps/explore-plus/lesson-engine';
 
 /** Deck list ordering preference. */
 type DeckOrder = 'builtinFirst' | 'customFirst';
 
 /** A selectable learning language for the header flag picker. */
 interface LangOption { code: string; name: string; flagUrl: string; }
+
+export type ContentSource = 'explore' | 'duome';
 
 @Component({
   selector: 'app-flashcards',
@@ -158,14 +162,23 @@ export class FlashcardsPage implements OnInit {
 
   /** Practice mode chosen on the home page (defaults to Flashcards flip). */
   mode: PracticeMode = 'flip';
+  /** Blanks variant from the home page: plus (Blanks+), write (Write+), typed (Write++). */
+  blanksStyle: 'plus' | 'write' | 'typed' | null = null;
 
   /** Human label for the active mode, shown in the header. */
   get modeLabel(): string {
-    // Only the four original modes use this page; journey/builder have their
+    // Only the practice-list modes use this page; journey/builder have their
     // own pages. The journey-* node modes never route here. Partial map + a
     // sensible fallback covers the whole PracticeMode union.
+    if (this.mode === 'blanks') {
+      if (this.blanksStyle === 'plus') return 'Blanks+';
+      if (this.blanksStyle === 'write') return 'Write+';
+      if (this.blanksStyle === 'typed') return 'Write++';
+      return 'Blanks';
+    }
     const labels: Partial<Record<PracticeMode, string>> = {
       flip: 'Flashcards', write: 'Write', match: 'Match', 'match-audio': 'Match Audio', quiz: 'Quiz',
+      'quiz-audio': 'Quiz Audio', 'audio-builder': 'Audio Builder',
       journey: 'Journey', builder: 'Builder', blanks: 'Blanks', learn: 'Learn', mix: 'Mix',
     };
     return labels[this.mode] ?? 'Flashcards';
@@ -176,7 +189,8 @@ export class FlashcardsPage implements OnInit {
     const icons: Partial<Record<PracticeMode, string>> = {
       flip: 'albums-outline', write: 'create-outline', match: 'git-compare-outline',
       'match-audio': 'volume-high-outline',
-      quiz: 'help', journey: 'map-outline', builder: 'construct-outline',
+      quiz: 'help', 'quiz-audio': 'headset-outline', 'audio-builder': 'construct-outline',
+      journey: 'map-outline', builder: 'construct-outline',
       blanks: 'reorder-four-outline', learn: 'school-outline', mix: 'shuffle-outline',
     };
     return icons[this.mode] ?? 'albums-outline';
@@ -186,13 +200,40 @@ export class FlashcardsPage implements OnInit {
   get modeIconColor(): string {
     const colors: Partial<Record<PracticeMode, string>> = {
       flip: 'primary', write: 'secondary', match: 'tertiary', 'match-audio': 'tertiary',
-      quiz: 'success', journey: 'warning', builder: 'tertiary', blanks: 'danger',
+      quiz: 'success', 'quiz-audio': 'success', 'audio-builder': 'tertiary',
+      journey: 'warning', builder: 'tertiary', blanks: 'danger',
       learn: 'primary', mix: 'tertiary',
     };
     return colors[this.mode] ?? 'primary';
   }
 
   decks: FlashcardDeck[] = [];
+  /** Practice list source: Explore lessons or Duolingo (Duome) decks. Persisted. */
+  contentSource: ContentSource = this.loadContentSource();
+  private static readonly SOURCE_KEY = 'boosted-learning-content-source';
+
+  private loadContentSource(): ContentSource {
+    try {
+      if (localStorage.getItem(FlashcardsPage.SOURCE_KEY) === 'duome') return 'duome';
+    } catch {
+      // Ignore unavailable storage.
+    }
+    return 'explore';
+  }
+
+  async setContentSource(value: unknown): Promise<void> {
+    const next: ContentSource = value === 'duome' ? 'duome' : 'explore';
+    if (next === this.contentSource) return;
+    this.contentSource = next;
+    try {
+      localStorage.setItem(FlashcardsPage.SOURCE_KEY, next);
+    } catch {
+      // Ignore storage errors.
+    }
+    await this.loadDecks();
+    this.cdr.detectChanges();
+  }
+
   deckLevels: Map<string, DeckLevel[]> = new Map();
   /**
    * Deck ids the user has explicitly collapsed. Decks default to OPEN, so we
@@ -263,9 +304,11 @@ export class FlashcardsPage implements OnInit {
   async ngOnInit() {
     // Mode chosen on the home page; defaults to Flashcards (flip).
     const modeParam = this.route.snapshot.queryParamMap.get('mode') as PracticeMode | null;
-    if (modeParam && ['flip', 'write', 'match', 'match-audio', 'quiz', 'blanks', 'learn', 'mix'].includes(modeParam)) {
+    if (modeParam && ['flip', 'write', 'match', 'match-audio', 'quiz', 'quiz-audio', 'blanks', 'learn', 'mix', 'audio-builder'].includes(modeParam)) {
       this.mode = modeParam;
     }
+    const style = this.route.snapshot.queryParamMap.get('style');
+    this.blanksStyle = style === 'plus' || style === 'write' || style === 'typed' ? style : null;
 
     try {
       await this.flashcardService.initialize();
@@ -277,6 +320,11 @@ export class FlashcardsPage implements OnInit {
     this.cdr.detectChanges();
   }
 
+  /** Back always returns Home: this list is reached only from Home or from an exercise finishing. */
+  backToHome(): void {
+    this.navCtrl.navigateBack('/home');
+  }
+
   async ionViewWillEnter() {
     await this.flashcardService.initialize();
     await this.loadDecks();
@@ -285,6 +333,7 @@ export class FlashcardsPage implements OnInit {
 
   async loadDecks() {
     // Recompute which level is "current" / its knowledge breakdown on every load.
+    LessonEngine.ensureDecks(this.flashcardService);
     this.currentLevelCache.clear();
     this.knowledgeCache.clear();
     this.unknownCountCache.clear();
@@ -295,10 +344,14 @@ export class FlashcardsPage implements OnInit {
     // decks (no languageCode match) and the selected language's bundled deck.
     const lang = this.settings.learningLanguage();
     const all = this.flashcardService.getAllDecks();
-    this.decks = all.filter(d => d.languageCode === lang);
+    const langDecks = all.filter(d => d.languageCode === lang);
+    // Explore = authored lesson deck; Duolingo = every other (non-curriculum) deck.
+    this.decks = langDecks.filter(d => this.contentSource === 'explore'
+      ? this.flashcardService.isLessonDeckId(d.id)
+      : !this.flashcardService.isTreeDeckId(d.id));
     // Fallback: if nothing matches (e.g. a user deck with a different code),
     // show everything so the screen isn't empty.
-    if (this.decks.length === 0) this.decks = all;
+    if (langDecks.length === 0) this.decks = all;
     
     // Apply the user's deck-order preference.
     this.sortDecks();
@@ -309,7 +362,12 @@ export class FlashcardsPage implements OnInit {
     // tick for every deck).
     this.deckStats.clear();
     for (const deck of this.decks) {
-      const levels = await this.flashcardService.getDeckLevels(deck.id, this.mode);
+      let levels = await this.flashcardService.getDeckLevels(deck.id, this.mode);
+      // Explore lesson deck: one row per real lesson slot (placeholders hidden),
+      // all unlocked so every lesson can be tried from any practice mode.
+      if (this.flashcardService.isLessonDeckId(deck.id)) {
+        levels = levels.filter(l => !!lessonAtLevel(l.levelNumber)).map(l => ({ ...l, isUnlocked: true }));
+      }
 
       // Header stats reflect the REAL levels only (exclude the test row below).
       const totalStars = levels.reduce((sum, l) => sum + l.bestStars, 0);
@@ -478,6 +536,29 @@ export class FlashcardsPage implements OnInit {
     return this.deckLevels.get(deckId) ?? [];
   }
 
+  isLessonDeck(deckId: string): boolean {
+    return this.flashcardService.isLessonDeckId(deckId);
+  }
+
+  /** Explore lesson shown by a lesson-deck row (level number = lesson slot). */
+  lessonAt(level: DeckLevel) {
+    return lessonAtLevel(level.levelNumber);
+  }
+
+  /** CEFR band label of a lesson row, e.g. "A1". */
+  lessonCefr(level: DeckLevel): string {
+    const lesson = lessonAtLevel(level.levelNumber);
+    return lesson ? bandOf(lesson.band).cefr : '';
+  }
+
+  /** Lesson number within its band (1-based), for "A1 - Lesson 1". */
+  lessonNumber(level: DeckLevel): number {
+    const lesson = lessonAtLevel(level.levelNumber);
+    if (!lesson) return 0;
+    const bandIndex = BANDS.findIndex(b => b.id === lesson.band);
+    return level.levelNumber - bandIndex * BAND_SLOTS;
+  }
+
   toggleDeckExpand(deckId: string) {
     // Decks default to open; the set tracks the ones explicitly collapsed.
     if (this.collapsedDecks.has(deckId)) {
@@ -597,6 +678,15 @@ export class FlashcardsPage implements OnInit {
     // Pass the level param for real levels AND the admin test level (-1);
     // only quick study (0) omits it so the mode falls back to its queue.
     const queryParams = level !== 0 ? { level } : undefined;
+    // Blanks variants are practice-only: they open at level 0 with a style flag.
+    // Keep the level in the URL too, so the exercise can show the lesson name
+    // and CEFR badge without changing the level-0 practice selection.
+    if (this.mode === 'blanks' && this.blanksStyle) {
+      const params: Record<string, string | number> = { style: this.blanksStyle };
+      if (level !== 0) params['level'] = level;
+      this.navCtrl.navigateForward(['/practice/blanks', deck.id], { queryParams: params });
+      return;
+    }
     // Use Ionic's FORWARD navigation so the exercise is pushed onto the stack
     // with this list recorded behind it. The exercises return with
     // navCtrl.navigateBack(), which then pops cleanly back to this list — and
@@ -609,6 +699,8 @@ export class FlashcardsPage implements OnInit {
       match: '/practice/match',
       'match-audio': '/practice/match',
       quiz: '/practice/quiz',
+      'quiz-audio': '/practice/quiz',
+      'audio-builder': '/practice/audio-builder',
       blanks: '/practice/blanks',
       learn: '/practice/learn',
       mix: '/practice/mix',
@@ -616,8 +708,8 @@ export class FlashcardsPage implements OnInit {
     const base = routes[this.mode];
     if (!base) return;
     // Match Audio reuses the Match page; the mode param switches it to audio.
-    const qp = this.mode === 'match-audio'
-      ? { ...(queryParams ?? {}), mode: 'match-audio' }
+    const qp = this.mode === 'match-audio' || this.mode === 'quiz-audio' || this.mode === 'audio-builder'
+      ? { ...(queryParams ?? {}), mode: this.mode }
       : queryParams;
     this.navCtrl.navigateForward([base, deck.id], { queryParams: qp });
   }

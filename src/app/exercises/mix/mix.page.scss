@@ -13,32 +13,10 @@
 // on its own line below the word, matching the Learn/Flashcards/Quiz cards).
 .mix-prompt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; margin: 14px 0; }
 .mix-word { margin: 0; font-size: 2rem; font-weight: 800; color: var(--app-on-page); }
-.mix-audio, .mix-audio-big {
-  display: grid; place-items: center; border-radius: 50%; cursor: pointer;
-  background: var(--app-glass-strong); border: 1px solid var(--app-line); color: var(--app-muted);
-}
 .mix-audio-row { display: inline-flex; align-items: center; justify-content: center; gap: 12px; }
-.mix-audio { width: 40px; height: 40px; ion-icon { font-size: 20px; } }
-.mix-audio-big { width: 84px; height: 84px; ion-icon { font-size: 40px; } }
-
-// While a clip plays: the border sweeps ONCE to the primary colour and back,
-// and the icon gently bounces — the same "comes alive" feedback as Learn.
-.mix-audio.playing, .mix-audio-big.playing {
-  color: var(--app-on-page);
-  animation: mix-audio-border 0.9s ease-in-out;
-  ion-icon { animation: mix-audio-bounce 0.6s ease-in-out infinite alternate; }
-}
-@keyframes mix-audio-border {
-  0%   { border-color: var(--app-line); }
-  50%  { border-color: var(--ion-color-primary); }
-  100% { border-color: var(--app-line); }
-}
-@keyframes mix-audio-bounce { from { transform: scale(0.9); } to { transform: scale(1.1); } }
-:host-context(.reduced-motion) .mix-audio.playing,
-:host-context(.reduced-motion) .mix-audio-big.playing {
-  animation: none;
-  ion-icon { animation: none; }
-}
+// Sizes only; the shared .app-audio-btn class owns the look.
+.mix-audio { width: 40px; height: 40px; }
+.mix-audio-big { width: 84px; height: 84px; }
 
 // Multiple-choice options (quiz / audio / blank)
 .mix-options { display: flex; flex-direction: column; gap: 10px; }

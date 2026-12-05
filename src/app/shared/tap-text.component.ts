@@ -22,6 +22,7 @@ import { GlossaryService } from './glossary.service';
 import type { GlossSegment } from './glossary';
 import { TAP_SEGMENT_CLASS, TapPopupService, type AnchorRect } from './tap-popup.service';
 import { SettingsService } from '../services/settings.service';
+import { AudioService } from '../services/audio.service';
 import { stripGlossNotes } from './gloss-text';
 
 @Component({
@@ -55,6 +56,7 @@ export class TapTextComponent implements OnChanges, OnDestroy {
   protected readonly popup = inject(TapPopupService);
   private glossary = inject(GlossaryService);
   private settings = inject(SettingsService);
+  private audio = inject(AudioService);
 
   /** The sentence. */
   @Input() text = '';
@@ -88,6 +90,12 @@ export class TapTextComponent implements OnChanges, OnDestroy {
   toggle(ev: Event, seg: GlossSegment): void {
     if (ev instanceof KeyboardEvent) ev.preventDefault();
     if (this.popup.isOpenFor(seg)) { this.popup.close(); return; }
+    // The tapped word is in the learning language only for dir="learning"; hear
+    // it while its meaning opens (native prompts show the learning word, but
+    // the tapped text itself is English, so it stays silent).
+    if (this.dir === 'learning') {
+      void this.audio.playWord(seg.text, undefined, this.lang ?? this.settings.learningLanguage());
+    }
     this.popup.show(seg, this.anchorOf(ev), seg.lines);
   }
 

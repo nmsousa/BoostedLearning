@@ -3,12 +3,15 @@
  *
  * Thin wrapper around @capgo/capacitor-updater for over-the-air (OTA) updates.
  *
- * With `autoUpdate` enabled in capacitor.config.ts, the native plugin checks
- * the configured updateUrl on launch and downloads a newer web bundle on its
- * own. The one thing the app MUST do is call `notifyAppReady()` after it has
- * booted successfully — otherwise the plugin assumes the update is broken and
- * rolls back to the previous bundle. This service does that and surfaces a few
- * lifecycle logs.
+ * Native automatic updates are disabled in capacitor.config.ts (`autoUpdate:
+ * false`): the plugin's foreground check restarted a large bundle download on
+ * every resume, and backgrounding mid-download left partial ZIPs in the cache.
+ * Instead, this service checks ONCE after a cold start, downloads the bundle
+ * quietly and installs it on the NEXT cold start (Settings can still force a
+ * check and install immediately). The one thing the app MUST do is call
+ * `notifyAppReady()` after it has booted successfully — otherwise the plugin
+ * assumes the update is broken and rolls back to the previous bundle. This
+ * service does that and surfaces a few lifecycle logs.
  *
  * On the web (and anywhere the native plugin isn't available) every call is a
  * safe no-op, so this is harmless in the browser build and in tests.
@@ -84,6 +87,185 @@ export class AppUpdateService {
       // Web/no-plugin environments land here; nothing to do.
       console.debug('OTA updater not active:', err);
     }
+
+    // Transparent update: check once per app start, download in the background
+    // and apply on the next start. Never per foreground transition — that is
+    // what caused the cache to grow on every alt-tab.
+    this.startLaunchUpdate();
+  }
+
+  /**
+   * Run the launch check without blocking startup. Errors are swallowed: an
+   * offline launch must stay fully usable and try again next time.
+   */
+  private startLaunchUpdate(): void {
+    if (!Capacitor.isNativePlatform()) return;
+    void this.runLaunchUpdate().catch(err => {
+      console.debug('OTA: launch update skipped', err);
+    });
+  }
+
+  private async runLaunchUpdate(): Promise<void> {
+    // The launch that just installed an update skips its own server check, so a
+    // bad manifest can never trigger another download on the same boot.
+    if (this.consumeJustApplied()) {
+      const pending = this.readPending();
+      // If the running build is still older, the applied bundle rolled back:
+      // remember the failure so it is not downloaded in a loop.
+      if (pending && this.isNewer(pending.version, BUILD_INFO.version)) {
+        this.rememberFailure(pending.version);
+      }
+      this.clearPending();
+      await this.removeStaleBundles();
+      return;
+    }
+
+    // A bundle downloaded on a previous launch is installed before anything else.
+    if (await this.applyPendingBundle()) return;
+
+    // Drop copies left by older builds (each web bundle is ~190 MB on disk).
+    await this.removeStaleBundles();
+
+    const status = await this.getUpdateStatus();
+    if (!status.ok || !status.available || !status.url || !status.version) return;
+    // A bundle that already failed to boot must not be downloaded in a loop.
+    if (this.failedVersion() === status.version) return;
+
+    const bundle = await CapacitorUpdater.download({
+      version: status.version,
+      url: status.url,
+      checksum: status.checksum,
+    });
+    this.writePending({ id: bundle.id, version: status.version });
+    console.log('OTA: downloaded', status.version, '- installs on next launch');
+  }
+
+  /**
+   * Install a quietly downloaded bundle at the start of a later launch. Returns
+   * true when the bundle was applied (the JS context then reloads).
+   */
+  private async applyPendingBundle(): Promise<boolean> {
+    const pending = this.readPending();
+    if (!pending) return false;
+
+    if (!this.isNewer(pending.version, BUILD_INFO.version)) {
+      this.clearPending();
+      return false;
+    }
+
+    try {
+      const { bundles } = await CapacitorUpdater.list();
+      const bundle = bundles.find(b => b.id === pending.id);
+      if (!bundle || bundle.version !== pending.version) {
+        // The plugin no longer has the bundle (rolled back or never downloaded).
+        this.clearPending();
+        return false;
+      }
+      if (bundle.status === 'downloading') {
+        // It is still unpacking; leave it pending and skip the server check so
+        // the next launch can apply it instead of starting another download.
+        return true;
+      }
+      // download() reports the finished bundle as 'pending'; it becomes
+      // 'success' only after set()/notifyAppReady(). Both are ready to apply.
+      if (bundle.status !== 'pending' && bundle.status !== 'success') {
+        if (bundle.status === 'error') this.rememberFailure(pending.version);
+        this.clearPending();
+        return false;
+      }
+      // set() normally never resolves: it destroys this JS context and reloads.
+      // Record the version first so Home can confirm the silent update once.
+      try { localStorage.setItem(AppUpdateService.JUST_UPDATED_KEY, pending.version); } catch { /* ignore */ }
+      try { localStorage.setItem(AppUpdateService.JUST_APPLIED_KEY, '1'); } catch { /* ignore */ }
+      await CapacitorUpdater.set({ id: pending.id });
+      this.clearPending();
+      return true;
+    } catch (err) {
+      this.rememberFailure(pending.version);
+      this.clearPending();
+      try { localStorage.removeItem(AppUpdateService.JUST_UPDATED_KEY); } catch { /* ignore */ }
+      try { localStorage.removeItem(AppUpdateService.JUST_APPLIED_KEY); } catch { /* ignore */ }
+      console.debug('OTA: pending update could not be applied', err);
+      return false;
+    }
+  }
+
+  /**
+   * Remove downloaded bundles that are neither running nor queued to run.
+   *
+   * A failed apply used to leave one ~190 MB bundle behind per launch, and the
+   * plugin's own cleanup only removes the immediately previous bundle. Deleting
+   * every non-current copy reclaims that space without touching learner data or
+   * the active bundle.
+   */
+  private async removeStaleBundles(): Promise<void> {
+    try {
+      const [{ bundles }, current, next] = await Promise.all([
+        CapacitorUpdater.list(),
+        CapacitorUpdater.current(),
+        CapacitorUpdater.getNextBundle(),
+      ]);
+      const keep = new Set<string>(['builtin']);
+      if (current?.bundle?.id) keep.add(current.bundle.id);
+      if (next?.id) keep.add(next.id);
+
+      for (const bundle of bundles) {
+        if (!bundle?.id || keep.has(bundle.id)) continue;
+        if (bundle.status === 'downloading' || bundle.status === 'deleting') continue;
+        try {
+          await CapacitorUpdater.delete({ id: bundle.id });
+          console.log('OTA: removed stale bundle', bundle.version);
+        } catch (err) {
+          console.debug('OTA: stale bundle not removed', bundle.id, err);
+        }
+      }
+    } catch (err) {
+      console.debug('OTA: bundle cleanup skipped', err);
+    }
+  }
+
+  private static readonly PENDING_KEY = 'boosted-ota-pending-bundle';
+  private static readonly FAILED_KEY = 'boosted-ota-failed-version';
+  private static readonly JUST_APPLIED_KEY = 'boosted-ota-just-applied';
+
+  private consumeJustApplied(): boolean {
+    try {
+      if (localStorage.getItem(AppUpdateService.JUST_APPLIED_KEY) !== '1') return false;
+      localStorage.removeItem(AppUpdateService.JUST_APPLIED_KEY);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  private readPending(): { id: string; version: string } | null {
+    try {
+      const raw = localStorage.getItem(AppUpdateService.PENDING_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as { id?: unknown; version?: unknown };
+      if (typeof parsed?.id !== 'string' || typeof parsed?.version !== 'string') return null;
+      return { id: parsed.id, version: parsed.version };
+    } catch {
+      return null;
+    }
+  }
+
+  private writePending(pending: { id: string; version: string }): void {
+    try {
+      localStorage.setItem(AppUpdateService.PENDING_KEY, JSON.stringify(pending));
+    } catch { /* storage unavailable: retry next launch */ }
+  }
+
+  private clearPending(): void {
+    try { localStorage.removeItem(AppUpdateService.PENDING_KEY); } catch { /* ignore */ }
+  }
+
+  private failedVersion(): string | null {
+    try { return localStorage.getItem(AppUpdateService.FAILED_KEY); } catch { return null; }
+  }
+
+  private rememberFailure(version: string): void {
+    try { localStorage.setItem(AppUpdateService.FAILED_KEY, version); } catch { /* ignore */ }
   }
 
   /**

@@ -8,6 +8,7 @@
 import type { GeneratedPhrase } from '../../../../core/phrase-builder/phrase-builder';
 import { stripNotes } from '../../../../core/phrase-builder/blocks';
 import type { BuildStage } from '../../../../core/phrase-builder/build-run';
+import { englishWithArticle } from '../../../shared/articles';
 import { BANDS, type BandDef, type Lesson, type LessonBand, type LessonSentence, type LessonWord } from './lesson-types';
 import { LESSONS_STARTER } from './lessons-starter';
 import { LESSONS_A1 } from './lessons-a1';
@@ -21,9 +22,9 @@ export * from './lesson-types';
 export const LESSONS: readonly Lesson[] = [...LESSONS_STARTER, ...LESSONS_A1, ...LESSONS_A2, ...LESSONS_B1, ...LESSONS_B2];
 
 /**
- * Fixed deck layout: each band owns BAND_SLOTS levels (Starter → 1–40, A1 →
- * 41–80, A2 → 81–120…), so adding a lesson at the end of a band never shifts
- * the saved progress of the next bands. Unused slots are "—" placeholders.
+ * Fixed deck layout: each band owns BAND_SLOTS levels (A1 → 1–40, A2 → 41–80,
+ * B1 → 81–120, B2 → 121–160), so adding a lesson at the end of a band never
+ * shifts the saved progress of the next bands. Unused slots are "—" placeholders.
  */
 export const BAND_SLOTS = 40;
 
@@ -58,6 +59,8 @@ export interface LessonDeckWord {
   accepted?: string[];
   /** Learner-facing note per accepted form, so a valid alternative can be explained. */
   notes?: Record<string, string>;
+  /** Other valid English answers (e.g. “you are called” for “your name is”). */
+  acceptedEn?: string[];
 }
 
 /** Accepted alternatives of a lesson word, plus their notes. */
@@ -69,6 +72,33 @@ export function lessonWordAnswers(w: LessonWord): { accepted: string[]; notes: R
   return { accepted, notes };
 }
 
+/** The noun without its indefinite/partitive article ("une chaise" → "chaise"). */
+function withoutArticle(fr: string): string | null {
+  const t = fr.trim();
+  const bare = t
+    .replace(/^(?:un|une|du|des)\s+/i, '')
+    .replace(/^de la\s+/i, '')
+    .replace(/^de l['’]\s*/i, '');
+  return bare !== t ? bare.trim() : null;
+}
+
+/**
+ * Every French answer accepted when the learner translates a lesson word.
+ *
+ * The English gloss is intentionally bare ("chair", "milk"), so a noun typed
+ * without the article that the lesson displays ("une chaise", "du lait") is a
+ * valid translation too. Alternatives keep their own article forms as well.
+ */
+export function lessonWordAcceptedAnswers(w: LessonWord): string[] {
+  const answers = [w.fr, ...lessonWordAnswers(w).accepted];
+  const out = new Set(answers);
+  for (const form of answers) {
+    const bare = withoutArticle(form);
+    if (bare) out.add(bare);
+  }
+  return [...out];
+}
+
 /** The deck groups to register: one per slot, in level order. */
 export function lessonDeckGroups(): { skill: string; words: LessonDeckWord[] }[] {
   return Array.from({ length: BANDS.length * BAND_SLOTS }, (_v, i) => {
@@ -77,12 +107,15 @@ export function lessonDeckGroups(): { skill: string; words: LessonDeckWord[] }[]
     return {
       skill: lesson.title,
       words: lesson.words.map(w => {
-        const { accepted, notes } = lessonWordAnswers(w);
+        const { notes } = lessonWordAnswers(w);
+        const accepted = lessonWordAcceptedAnswers(w)
+          .filter(f => f.trim().toLowerCase() !== w.fr.trim().toLowerCase());
         return {
           fr: w.fr,
           en: w.en,
           ...(accepted.length ? { accepted } : {}),
           ...(Object.keys(notes).length ? { notes } : {}),
+          ...(w.acceptedTranslations?.length ? { acceptedEn: w.acceptedTranslations } : {}),
         };
       }),
     };
@@ -138,51 +171,63 @@ export function shuffled<T>(a: readonly T[]): T[] {
 }
 
 /** Up to `max` of a lesson's authored sentences as phrases, in random order. */
+/** Up to `max` authored sentences: the level's lesson, or every lesson at level 0. */
 export function lessonPhrases(level: number, max = 12): GeneratedPhrase[] {
-  const lesson = lessonAtLevel(level);
-  if (!lesson) return [];
-  return shuffled(lesson.sentences).slice(0, max).map(toPhrase);
+  const sentences = level > 0 ? (lessonAtLevel(level)?.sentences ?? []) : LESSONS.flatMap(l => l.sentences);
+  return shuffled(sentences).slice(0, max).map(toPhrase);
 }
 
 /**
- * How the Build games present a lesson's sentences: starter and the first half
- * of A1 use the easier direction only; the second half of A1 mixes both; A2+
- * mixes both and sometimes starts with the harder direction.
+ * How the Build games present a lesson's sentences: the whole of A1 uses the
+ * easier direction only; A2+ mixes both and sometimes starts with the harder
+ * direction.
  */
 export function lessonBuildStage(level: number): BuildStage {
   const lesson = lessonAtLevel(level);
   if (!lesson) return 'hard';
-  if (lesson.band === 'starter') return 'easy';
-  if (lesson.band === 'a1') {
-    const numberInBand = ((level - 1) % BAND_SLOTS) + 1;
-    return numberInBand <= Math.ceil(lessonsOfBand('a1').length / 2) ? 'easy' : 'mixed';
-  }
-  return 'advanced';
+  return lesson.band === 'a1' ? 'easy' : 'advanced';
 }
 
 /** Matching: whether this session shows English on the left (learning word on the right).
- *  Same progression as Build: never in the easy stage; sometimes from mid-A1 on. */
+ *  Same progression as Build: never in the easy stage; sometimes from A2 on. */
 export function lessonMatchEnglishLeft(level: number, random: () => number = Math.random): boolean {
   return lessonBuildStage(level) !== 'easy' && random() < 0.5;
+}
+
+/** CEFR band that owns a deck level, or undefined outside the authored slots. */
+function bandAtLevel(level: number): BandDef | undefined {
+  if (!Number.isFinite(level) || level < 1) return undefined;
+  return BANDS[Math.floor((level - 1) / BAND_SLOTS)];
 }
 
 /**
  * Match: how many pairs are on the board at once.
  *
- * Beginners should not meet five pairs in their first lesson: Starter opens on
- * three, A1 grows from three to four halfway through the band, and only A2 and
- * above use the full board of five.
+ * Beginners should not meet a big board in their first lesson: A1 keeps the
+ * board at three pairs, and A2 and above use four.
  */
 export function lessonMatchPairs(level: number): number {
-  if (!Number.isFinite(level) || level < 1) return 5;
-  const band = BANDS[Math.floor((level - 1) / BAND_SLOTS)];
-  if (!band) return 5;
-  if (band.id === 'starter') return 3;
-  if (band.id === 'a1') {
-    const inBand = ((level - 1) % BAND_SLOTS) + 1;
-    return inBand <= Math.ceil(lessonsOfBand('a1').length / 2) ? 3 : 4;
-  }
-  return 5;
+  return bandAtLevel(level)?.id === 'a1' ? 3 : 4;
+}
+
+/**
+ * Quiz: how many answer options to offer.
+ *
+ * All of A1 stays at three options so a beginner only compares two wrong
+ * answers; A2 and above use four.
+ */
+export function lessonQuizOptions(level: number): number {
+  return bandAtLevel(level)?.id === 'a1' ? 3 : 4;
+}
+
+/**
+ * Quiz: whether tapping the prompt may reveal its translation.
+ *
+ * A1 only: at that stage the quiz doubles as vocabulary study. From A2 on the
+ * hint would give the answer away, so the prompt stays plain text.
+ */
+export function lessonQuizPeek(level: number): boolean {
+  return bandAtLevel(level)?.id === 'a1';
 }
 
 /** English words of a lesson, as distractors for the reverse (build-English) direction. */
@@ -199,6 +244,23 @@ export function lessonEnglishPool(level: number): string[] {
  */
 export function englishTokens(en: string): string[] {
   return stripNotes(en).split(/\s+/).filter(Boolean);
+}
+
+/**
+ * One Write+ question: the English prompt shown, and every French form accepted.
+ * The English gloss is stored bare, so show its first natural alternative with
+ * the article the French answer needs ("chair" → "a chair").
+ */
+export function lessonWriteWord(w: LessonWord): { fr: string; en: string; accepted: string[] } {
+  // "un an" / "une heure" mean "one year" / "one o'clock", not "a one…".
+  const en = /^one\b/i.test(w.en) ? w.en : englishWithArticle(w.fr, w.en);
+  return { fr: w.fr, en, accepted: lessonWordAcceptedAnswers(w) };
+}
+
+/** Up to `max` lesson words for Write+ (the level's lesson, or every lesson at level 0). */
+export function lessonWriteWords(level: number, max: number): { fr: string; en: string; accepted: string[] }[] {
+  const words = level > 0 ? (lessonAtLevel(level)?.words ?? []) : LESSONS.flatMap(l => l.words);
+  return shuffled(words).slice(0, max).map(lessonWriteWord);
 }
 
 /** Up to `max` sentences for Write: the French to type + every accepted answer. */

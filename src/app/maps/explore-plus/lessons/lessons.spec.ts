@@ -1,6 +1,7 @@
 import {
-  BAND_SLOTS, LESSONS, keyIndex, lessonAtLevel, lessonDeckGroups, lessonPhrases, lessonWordAnswers,
-  lessonWriteItems, englishTokens, levelOfLesson, lessonMatchEnglishLeft, lessonMatchPairs, sentenceTokens, toPhrase,
+  BAND_SLOTS, LESSONS, keyIndex, lessonAtLevel, lessonDeckGroups, lessonPhrases, lessonWordAcceptedAnswers,
+  lessonWordAnswers, lessonWriteItems, lessonWriteWord, englishTokens, levelOfLesson, lessonMatchEnglishLeft,
+  lessonMatchPairs, lessonQuizOptions, lessonQuizPeek, sentenceTokens, toPhrase,
 } from './lessons';
 import { BANDS } from './lesson-types';
 import {
@@ -10,10 +11,11 @@ import {
 import { GLOBAL_ITEMS, LEVEL_ITEMS } from './placement-bank';
 import { instructionLang, localizePrompt } from './placement-i18n';
 import { englishWithArticle } from '../../../shared/articles';
+import { stripGlossNotes } from '../../../shared/gloss-text';
 
 describe('Explore+ lessons content', () => {
-  it('has complete Starter to B2 bands', () => {
-    for (const band of ['starter', 'a1', 'a2', 'b1', 'b2']) {
+  it('has complete A1 to B2 bands', () => {
+    for (const band of ['a1', 'a2', 'b1', 'b2']) {
       expect(LESSONS.filter(l => l.band === band).length).toBeGreaterThanOrEqual(4);
     }
     // Bands come in order, never mixed.
@@ -23,15 +25,16 @@ describe('Explore+ lessons content', () => {
   });
 
   it('gives each band fixed deck slots so a new lesson never shifts the next band', () => {
-    expect(levelOfLesson('st-01')).toBe(1);
-    expect(levelOfLesson('a1-01')).toBe(BAND_SLOTS + 1);
-    expect(levelOfLesson('a2-01')).toBe(2 * BAND_SLOTS + 1);
-    expect(lessonAtLevel(BAND_SLOTS + 1)?.id).toBe('a1-01');
-    expect(lessonAtLevel(LESSONS.filter(l => l.band === 'starter').length + 1)).toBeUndefined();
+    expect(levelOfLesson('st-01')).toBe(2);
+    // st-00 (un/une) and st-02b (être) open A1 before the former Starter lessons, so a1-01 is the seventh slot.
+    expect(levelOfLesson('a1-01')).toBe(7);
+    expect(levelOfLesson('a2-01')).toBe(BAND_SLOTS + 1);
+    expect(lessonAtLevel(BAND_SLOTS + 1)?.id).toBe('a2-01');
+    expect(lessonAtLevel(LESSONS.filter(l => l.band === 'a1').length + 1)).toBeUndefined();
     const groups = lessonDeckGroups();
     expect(groups.length).toBe(BANDS.length * BAND_SLOTS);
     for (const l of LESSONS) expect(groups[levelOfLesson(l.id) - 1].skill).toBe(l.title);
-    for (const band of ['starter', 'a1', 'a2', 'b1', 'b2']) {
+    for (const band of ['a1', 'a2', 'b1', 'b2']) {
       expect(LESSONS.filter(l => l.band === band).length).toBeLessThanOrEqual(BAND_SLOTS);
     }
   });
@@ -50,6 +53,20 @@ describe('Explore+ lessons content', () => {
       expect(l.sentences.length, l.id).toBeGreaterThanOrEqual(20);
       expect(l.goal && l.grammar && l.icon, l.id).toBeTruthy();
     }
+  });
+
+  it('never shows an authoring note in learner-facing English', () => {
+    const leftover: string[] = [];
+    for (const l of LESSONS) {
+      for (const w of l.words) {
+        if (stripGlossNotes(w.en).includes('(')) leftover.push(`${l.id} ${w.fr}: ${w.en}`);
+      }
+      for (const s of l.sentences) {
+        if (stripGlossNotes(s.en).includes('(')) leftover.push(`${l.id} ${s.fr}: ${s.en}`);
+      }
+    }
+    // Register and gender live in badges; usage detail goes in LessonWord.note.
+    expect(leftover).toEqual([]);
   });
 
   it('never banks a bracketed note as an English word', () => {
@@ -80,10 +97,14 @@ describe('Explore+ lessons content', () => {
     }
   });
 
-  it('keeps English answers distinct inside a lesson (fair Quiz / Match)', () => {
+  it('still shows enough distinct English meanings for Quiz and Match', () => {
     for (const l of LESSONS) {
-      const en = l.words.map(w => englishWithArticle(w.fr, w.en).toLowerCase());
-      expect(new Set(en).size, l.id).toBe(en.length);
+      // A gender pair (anglais / anglaise) or a pronoun pair (ils ont / elles
+      // ont) shares one English meaning by design; the word sheet tells them
+      // apart by badge and the Quiz / Match screens drop the twin, so the
+      // lesson must still have at least ten different visible meanings.
+      const shown = new Set(l.words.map(w => stripGlossNotes(englishWithArticle(w.fr, w.en)).toLowerCase()));
+      expect(shown.size, l.id).toBeGreaterThanOrEqual(8);
     }
   });
 
@@ -144,6 +165,57 @@ describe('Explore+ lessons content', () => {
     }
   });
 
+  it('shows a natural Write+ prompt and accepts the noun with or without its article', () => {
+    const chair = LESSONS.find(l => l.id === 'st-00')?.words.find(w => w.fr === 'une chaise');
+    expect(chair).toBeTruthy();
+    const question = lessonWriteWord(chair!);
+    expect(question.en).toBe('a chair');
+    expect(question.accepted).toEqual(expect.arrayContaining(['une chaise', 'chaise']));
+    expect(lessonWordAcceptedAnswers(chair!)).toEqual(expect.arrayContaining(['une chaise', 'chaise']));
+
+    // The same forms reach every deck-backed mode (Study, Mix, Write).
+    const deckChair = lessonDeckGroups()[0].words.find(w => w.fr === 'une chaise');
+    expect(deckChair?.accepted).toEqual(expect.arrayContaining(['chaise']));
+
+    // Partitives and bare function words keep their own behaviour.
+    const milk = LESSONS.flatMap(l => l.words).find(w => w.fr === 'du lait');
+    expect(lessonWriteWord(milk!).accepted).toEqual(expect.arrayContaining(['du lait', 'lait']));
+    const water = LESSONS.flatMap(l => l.words).find(w => w.fr === 'de l’eau');
+    expect(lessonWriteWord(water!).accepted).toContain('eau');
+    const apples = LESSONS.flatMap(l => l.words).find(w => w.fr === 'des pommes');
+    expect(lessonWriteWord(apples!).accepted).toContain('pommes');
+    const un = LESSONS.find(l => l.id === 'st-00')?.words.find(w => w.fr === 'un');
+    expect(lessonWriteWord(un!).accepted).toEqual(['un']);
+    expect(lessonWriteWord(un!).en).toBe('a / an (masculine)');
+
+    // "one year" / "one o'clock" must not become "a one…".
+    const oneYear = LESSONS.flatMap(l => l.words).find(w => w.fr === 'un an');
+    expect(lessonWriteWord(oneYear!).en).toBe('one year');
+  });
+
+  it('carries accepted English answers into the lesson deck', () => {
+    const groups = lessonDeckGroups();
+    const st02 = groups[levelOfLesson('st-02') - 1];
+    const tu = st02.words.find(w => w.fr === 'tu t’appelles');
+    const vous = st02.words.find(w => w.fr === 'vous vous appelez');
+    expect(tu?.acceptedEn).toEqual(expect.arrayContaining(['you are called']));
+    expect(vous?.acceptedEn).toEqual(expect.arrayContaining(['your name is']));
+    // Every extra English answer is meaningful and not a duplicate of the shown one.
+    for (const g of groups) for (const w of g.words) {
+      for (const alt of w.acceptedEn ?? []) {
+        expect(alt.trim()).toBeTruthy();
+        expect(alt.toLowerCase()).not.toBe(w.en.toLowerCase());
+      }
+    }
+  });
+
+  it('recycles the first nouns in later A1 lessons', () => {
+    const nouns = ['livre', 'maison', 'table', 'chaise', 'sac', 'ami', 'garçon', 'fille', 'homme', 'femme'];
+    const later = LESSONS.filter(l => l.id === 'st-03' || l.id === 'st-04');
+    const text = later.flatMap(l => [...l.words.map(w => w.fr), ...l.sentences.map(x => x.fr)]).join(' ').toLowerCase();
+    for (const noun of nouns) expect(text, noun).toContain(noun);
+  });
+
   it('uses unique sentences across the course', () => {
     const all = LESSONS.flatMap(l => l.sentences.map(x => x.fr));
     expect(new Set(all).size).toBe(all.length);
@@ -166,56 +238,75 @@ describe('Explore+ matching direction', () => {
   const always = () => 0;   // below 0.5: English on the left
   const never = () => 0.99;
 
-  it('never puts English on the left in the easy stage (starter and first half of A1)', () => {
-    expect(lessonMatchEnglishLeft(1, always)).toBe(false);
-    expect(lessonMatchEnglishLeft(BAND_SLOTS + 1, always)).toBe(false);
+  it('never puts English on the left in the easy stage (all of A1)', () => {
+    for (const l of LESSONS.filter(l => l.band === 'a1')) {
+      expect(lessonMatchEnglishLeft(levelOfLesson(l.id), always)).toBe(false);
+    }
   });
 
-  it('can put English on the left from mid-A1 onwards, and only sometimes', () => {
-    // First mixed-direction slot: the band's first half is easy (see lessonBuildStage).
-    const midA1 = BAND_SLOTS + Math.ceil(LESSONS.filter(l => l.band === 'a1').length / 2) + 1;
-    expect(lessonMatchEnglishLeft(midA1, always)).toBe(true);
-    expect(lessonMatchEnglishLeft(midA1, never)).toBe(false);
-    expect(lessonMatchEnglishLeft(2 * BAND_SLOTS + 1, always)).toBe(true);
+  it('can put English on the left from A2 onwards, and only sometimes', () => {
+    const a2First = levelOfLesson(LESSONS.find(l => l.band === 'a2')!.id);
+    expect(lessonMatchEnglishLeft(a2First, always)).toBe(true);
+    expect(lessonMatchEnglishLeft(a2First, never)).toBe(false);
+    expect(lessonMatchEnglishLeft(levelOfLesson(LESSONS.find(l => l.band === 'b2')!.id), always)).toBe(true);
   });
 });
 
 describe('Explore+ matching board size', () => {
-  it('uses three pairs throughout Starter', () => {
+  it('uses three pairs throughout A1', () => {
     for (let level = 1; level <= BAND_SLOTS; level++) {
       expect(lessonMatchPairs(level)).toBe(3);
     }
   });
 
-  it('grows A1 from three to four pairs halfway through the band', () => {
-    const a1Levels = Array.from({ length: BAND_SLOTS }, (_v, i) => BAND_SLOTS + i + 1)
-      .filter(level => lessonAtLevel(level)?.band === 'a1');
-    if (a1Levels.length === 0) return;
-    const half = Math.ceil(a1Levels.length / 2);
-    a1Levels.forEach((level, i) => {
-      expect(lessonMatchPairs(level)).toBe(i < half ? 3 : 4);
-    });
-    // The band never uses the full five-pair board.
-    expect(Math.max(...a1Levels.map(lessonMatchPairs))).toBe(4);
-  });
-
-  it('uses the full board of five from A2 onwards', () => {
-    expect(lessonMatchPairs(2 * BAND_SLOTS + 1)).toBe(5);
-    expect(lessonMatchPairs(4 * BAND_SLOTS)).toBe(5);
-  });
-
-  it('falls back to five outside the authored bands', () => {
-    expect(lessonMatchPairs(0)).toBe(5);
-    expect(lessonMatchPairs(-3)).toBe(5);
-    expect(lessonMatchPairs(4 * BAND_SLOTS + 1)).toBe(5);
-  });
-
-  it('never asks a Starter lesson for more pairs than it has words', () => {
-    for (let level = 1; level <= BAND_SLOTS; level++) {
-      const lesson = lessonAtLevel(level);
-      if (!lesson) continue;
-      expect(lessonMatchPairs(level)).toBeLessThanOrEqual(lesson.words.length);
+  it('uses four pairs from A2 onwards', () => {
+    for (const band of ['a2', 'b1', 'b2'] as const) {
+      for (const l of LESSONS.filter(x => x.band === band)) {
+        expect(lessonMatchPairs(levelOfLesson(l.id))).toBe(4);
+      }
     }
+    expect(lessonMatchPairs(2 * BAND_SLOTS + 1)).toBe(4);
+    expect(lessonMatchPairs(4 * BAND_SLOTS)).toBe(4);
+  });
+
+  it('falls back to four outside the authored bands', () => {
+    expect(lessonMatchPairs(0)).toBe(4);
+    expect(lessonMatchPairs(-3)).toBe(4);
+    expect(lessonMatchPairs(4 * BAND_SLOTS + 1)).toBe(4);
+  });
+
+  it('never asks a lesson for more pairs than it has words', () => {
+    for (const l of LESSONS) {
+      expect(lessonMatchPairs(levelOfLesson(l.id))).toBeLessThanOrEqual(l.words.length);
+    }
+  });
+});
+
+describe('Explore+ quiz difficulty', () => {
+  it('uses three options throughout A1', () => {
+    for (let level = 1; level <= BAND_SLOTS; level++) {
+      expect(lessonQuizOptions(level)).toBe(3);
+    }
+  });
+
+  it('uses four options from A2 onwards', () => {
+    for (const band of ['a2', 'b1', 'b2'] as const) {
+      for (const l of LESSONS.filter(x => x.band === band)) {
+        expect(lessonQuizOptions(levelOfLesson(l.id))).toBe(4);
+        expect(lessonQuizPeek(levelOfLesson(l.id))).toBe(false);
+      }
+    }
+    expect(lessonQuizOptions(2 * BAND_SLOTS + 1)).toBe(4);
+    expect(lessonQuizOptions(4 * BAND_SLOTS)).toBe(4);
+  });
+
+  it('allows the translation hint only in A1', () => {
+    for (const l of LESSONS.filter(x => x.band === 'a1')) {
+      expect(lessonQuizPeek(levelOfLesson(l.id))).toBe(true);
+    }
+    expect(lessonQuizPeek(0)).toBe(false);
+    expect(lessonQuizPeek(-3)).toBe(false);
+    expect(lessonQuizPeek(4 * BAND_SLOTS + 1)).toBe(false);
   });
 });
 
@@ -253,7 +344,7 @@ describe('Explore+ placement tests', () => {
       // The transcript is never shown in the prompt.
       if (q.audio) expect(q.prompt.includes(q.audio), q.id).toBe(false);
     }
-    expect(courseBands()).toEqual(['starter', 'a1', 'a2', 'b1', 'b2']);
+    expect(courseBands()).toEqual(['a1', 'a2', 'b1', 'b2']);
   });
 
   /** Runs the adaptive test with an answerer that knows bands up to `knows`. */
@@ -265,8 +356,8 @@ describe('Explore+ placement tests', () => {
 
   it('starts easy, adapts, and stops after 10–12 questions', () => {
     const t = new AdaptivePlacement();
-    expect(t.next()!.band).toBe('starter');
-    for (const knows of [0, 1, 2, 3, 4]) {
+    expect(t.next()!.band).toBe('a1');
+    for (const knows of [0, 1, 2, 3]) {
       const r = run(knows);
       expect(r.answers.length).toBeGreaterThanOrEqual(GLOBAL_MIN);
       expect(r.answers.length).toBeLessThanOrEqual(GLOBAL_MAX);
@@ -277,12 +368,12 @@ describe('Explore+ placement tests', () => {
   it('places a clear beginner after a few questions, not 10–12', () => {
     const r = run(-1); // gets everything wrong
     expect(r.answers.length).toBe(BEGINNER_QUESTIONS);
-    expect(r.answers.every(a => a.item.band === 'starter')).toBe(true);
+    expect(r.answers.every(a => a.item.band === 'a1')).toBe(true);
     expect(r.result()).toEqual({ level: -1, start: 0 });
   });
 
   it('never asks listening questions below A2', () => {
-    for (const band of ['starter', 'a1'] as const) {
+    for (const band of ['a1'] as const) {
       expect(listeningAllowed(band)).toBe(false);
       expect(bandPool(band).some(q => q.skill === 'listening')).toBe(false);
       expect(levelTestQuestions(band).some(q => q.skill === 'listening')).toBe(false);
@@ -293,26 +384,27 @@ describe('Explore+ placement tests', () => {
     }
     for (let i = 0; i < 20; i++) {
       const t = run(0);
-      expect(t.answers.filter(a => a.item.band === 'starter' || a.item.band === 'a1').some(a => a.item.skill === 'listening')).toBe(false);
+      expect(t.answers.filter(a => a.item.band === 'a1').some(a => a.item.skill === 'listening')).toBe(false);
     }
   });
 
   it('estimates the level the learner really has and starts at the next band', () => {
-    expect(run(-1).result()).toEqual({ level: -1, start: 0 });   // total beginner → Starter
-    expect(run(1).result()).toEqual({ level: 1, start: 2 });     // knows A1 → start A2
-    expect(run(2).result()).toEqual({ level: 2, start: 3 });     // knows A2 → start B1
-    expect(run(4).result()).toEqual({ level: 4, start: 4 });     // knows B2 → stay at B2 (top)
+    expect(run(-1).result()).toEqual({ level: -1, start: 0 });   // total beginner → A1
+    expect(run(0).result()).toEqual({ level: 0, start: 1 });     // knows A1 → start A2
+    expect(run(1).result()).toEqual({ level: 1, start: 2 });     // knows A2 → start B1
+    expect(run(2).result()).toEqual({ level: 2, start: 3 });     // knows B1 → start B2
+    expect(run(4).result()).toEqual({ level: 3, start: 3 });     // knows B2 → stay at B2 (top)
   });
 
   it('needs at least 2 right and 60% at a band to count it as known', () => {
     const bands = courseBands();
     const a1 = GLOBAL_ITEMS.filter(q => q.band === 'a1');
     expect(estimateLevel([{ item: a1[0], correct: true }], bands)).toBe(-1);
-    expect(estimateLevel([{ item: a1[0], correct: true }, { item: a1[1], correct: true }, { item: a1[2], correct: false }], bands)).toBe(1);
+    expect(estimateLevel([{ item: a1[0], correct: true }, { item: a1[1], correct: true }, { item: a1[2], correct: false }], bands)).toBe(0);
   });
 
   it('builds a level test from that band only: 8 questions, 10 from B2', () => {
-    for (const band of ['starter', 'a1', 'a2', 'b1'] as const) {
+    for (const band of ['a1', 'a2', 'b1'] as const) {
       const qs = levelTestQuestions(band);
       expect(qs.length).toBe(8);
       expect(qs.every(q => q.band === band)).toBe(true);

@@ -5,7 +5,7 @@
         <ion-icon slot="icon-only" name="close-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
-    <ion-title>
+    <ion-title class="blanks-title">
       <ng-container *ngIf="levelTitle">{{ levelTitle }}</ng-container>
       <ng-container *ngIf="!levelTitle">{{ 'mode.titleBlanks' | translate }}</ng-container>
     </ion-title>
@@ -28,31 +28,133 @@
   </div>
 
   <!-- Play phase -->
-  <div *ngIf="!isLoading && phase === 'play' && current" class="blanks-container">
-    <p class="blanks-hint">{{ 'mode.chooseMissingWord' | translate }}</p>
-
-    <!-- Sentence with the blank in the middle. Once the user picks a word it
-         FILLS the blank (coloured by correctness) so they can read the whole
-         sentence before the next question. -->
-    <div class="blanks-sentence" [style.--blank-ch]="blankWidthCh + 'ch'">
-      <app-tap-text *ngIf="current.before" class="part" [text]="current.before"></app-tap-text>
-      <span *ngIf="!chosenLabel" class="blank" aria-label="blank">&nbsp;</span>
-      <span *ngIf="chosenLabel" class="blank filled"
-        [class.correct]="chosenCorrect" [class.wrong]="!chosenCorrect">{{ chosenLabel }}</span>
-      <app-tap-text *ngIf="current.after" class="part" [text]="current.after"></app-tap-text>
+  <!-- Classic Blanks: same CEFR placement-test look; tapping an option reveals it and advances. -->
+  <div *ngIf="!isLoading && phase === 'play' && current && style === 'classic'" class="xp-body xp-test">
+    <div class="xp-test-head">
+      <span class="xp-focus-count">{{ currentIndex + 1 }} / {{ total }}</span>
+      <span class="xp-focus-band">{{ 'mode.chooseMissingWord' | translate }}</span>
     </div>
-    <p class="blanks-gloss">{{ current.gloss }}</p>
+    <span class="xp-progress-track xp-test-bar"><span class="xp-progress-fill" [style.width.%]="progress"></span></span>
 
-    <div class="blanks-options">
+    <h2 class="xp-test-prompt">
+      <span *ngIf="current.before">{{ current.before }} </span><span class="bp-gap" [class.filled]="chosenLabel" [class.correct]="chosenLabel && chosenCorrect" [class.wrong]="chosenLabel && !chosenCorrect">{{ chosenLabel || '_____' }}</span><span *ngIf="current.after"> {{ current.after }}</span>
+    </h2>
+    <p class="xp-test-ask bp-gloss">{{ current.gloss }}</p>
+
+    <div class="xp-test-options" role="radiogroup">
       <button
         *ngFor="let opt of current.options"
         type="button"
-        class="blanks-option"
-        [class.correct]="opt.revealed && opt.correct"
-        [class.wrong]="opt.revealed && opt.chosen && !opt.correct"
+        class="xp-opt"
+        role="radio"
+        [class.opt-right]="opt.revealed && opt.correct"
+        [class.opt-wrong]="opt.revealed && opt.chosen && !opt.correct"
+        [class.opt-dim]="opt.revealed && !opt.correct && !opt.chosen"
+        [attr.aria-checked]="opt.chosen"
         [disabled]="opt.revealed"
         (click)="choose(opt)">
-        {{ opt.label }}
+        <span class="xp-radio" aria-hidden="true"></span>
+        <span class="xp-opt-text">{{ opt.label }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Blanks+ : the CEFR placement-test look (pick one option, then Check). -->
+  <div *ngIf="!isLoading && phase === 'play' && current && style === 'plus'" class="xp-body xp-test">
+    <div class="xp-test-head">
+      <span class="xp-focus-count">{{ currentIndex + 1 }} / {{ total }}</span>
+      <span class="xp-focus-band">{{ levelBadge || ('mode.blanksPlusTag' | translate) }}</span>
+    </div>
+    <span class="xp-progress-track xp-test-bar"><span class="xp-progress-fill" [style.width.%]="progress"></span></span>
+
+    <h2 class="xp-test-prompt">
+      <span *ngIf="current.before">{{ current.before }} </span><span class="bp-gap">_____</span><span *ngIf="current.after"> {{ current.after }}</span>
+    </h2>
+    <p class="xp-test-ask">{{ 'mode.chooseMissingWord' | translate }}</p>
+
+    <div class="xp-test-options" role="radiogroup">
+      <button
+        *ngFor="let opt of current.options"
+        type="button"
+        class="xp-opt"
+        role="radio"
+        [class.opt-selected]="selected === opt && !answered"
+        [class.opt-right]="answered && opt.correct"
+        [class.opt-wrong]="answered && opt.chosen && !opt.correct"
+        [class.opt-dim]="answered && !opt.correct && !opt.chosen"
+        [attr.aria-checked]="selected === opt"
+        [disabled]="answered"
+        (click)="pickPlus(opt)">
+        <span class="xp-radio" aria-hidden="true"></span>
+        <span class="xp-opt-text">{{ opt.label }}</span>
+      </button>
+    </div>
+    <button type="button" class="xp-btn primary wide" [disabled]="!selected || answered" (click)="confirmPlus()">
+      {{ 'mode.check' | translate }}
+    </button>
+    <p *ngIf="answered" class="xp-test-ask bp-gloss">{{ current.gloss }}</p>
+  </div>
+
+  <!-- Write+ : type the word for an English meaning (same placement-test look). -->
+  <div *ngIf="!isLoading && phase === 'play' && current && style === 'write'" class="xp-body xp-test">
+    <div class="xp-test-head">
+      <span class="xp-focus-count">{{ currentIndex + 1 }} / {{ total }}</span>
+      <span class="xp-focus-band">{{ levelBadge || ('mode.writePlusTag' | translate) }}</span>
+    </div>
+    <span class="xp-progress-track xp-test-bar"><span class="xp-progress-fill" [style.width.%]="progress"></span></span>
+
+    <h2 class="xp-test-prompt">{{ current.gloss }}</h2>
+    <p class="xp-test-ask">{{ 'mode.typeTheWord' | translate }}</p>
+    <input
+      class="wp-input"
+      [class.right]="answered && chosenCorrect"
+      [class.wrong]="answered && !chosenCorrect"
+      [value]="typedValue"
+      [readonly]="answered"
+      (input)="typedValue = $any($event.target).value"
+      (keydown.enter)="submitTyped()"
+      [attr.aria-label]="'mode.typeTheWord' | translate"
+      autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" />
+    <p *ngIf="answered && !chosenCorrect" class="xp-test-ask wp-answer">{{ 'feedback.correctAnswer' | translate:{ answer: current.answer } }}</p>
+    <button type="button" class="xp-btn primary wide" [disabled]="answered || !typedValue.trim()" (click)="submitTyped()">
+      {{ 'mode.check' | translate }}
+    </button>
+  </div>
+
+  <!-- Write++ : type the missing word inside the sentence (no list to pick from). -->
+  <div *ngIf="!isLoading && phase === 'play' && current && style === 'typed'" class="wpp">
+    <div class="wpp-top">
+      <span class="xp-focus-count">{{ currentIndex + 1 }} / {{ total }}</span>
+      <span class="wpp-tag">{{ levelBadge || ('mode.writePlusPlusTag' | translate) }}</span>
+    </div>
+    <span class="xp-progress-track"><span class="xp-progress-fill" [style.width.%]="progress"></span></span>
+
+    <div class="wpp-card">
+      <p class="wpp-meaning"><ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon>{{ current.gloss }}</p>
+      <div class="wpp-sentence">
+        <span *ngIf="current.before" class="part">{{ current.before }}</span>
+        <input
+          *ngIf="!answered"
+          class="wpp-slot"
+          [style.width.ch]="typedWidthCh"
+          [value]="typedValue"
+          (input)="typedValue = $any($event.target).value"
+          (keydown.enter)="submitTyped()"
+          [attr.aria-label]="'mode.typeTheMissingWord' | translate"
+          autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" />
+        <span *ngIf="answered" class="wpp-slot done"
+          [class.right]="chosenCorrect" [class.wrong]="!chosenCorrect">{{ chosenLabel }}</span>
+        <span *ngIf="current.after" class="part">{{ current.after }}</span>
+      </div>
+      <p *ngIf="answered && !chosenCorrect" class="wpp-answer">{{ 'feedback.correctAnswer' | translate:{ answer: current.answer } }}</p>
+    </div>
+
+    <div class="wpp-row">
+      <button type="button" class="wpp-listen" (click)="playFull()" [attr.aria-label]="'xp.listen' | translate">
+        <ion-icon name="volume-high-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <button type="button" class="xp-btn primary wpp-check" [disabled]="answered || !typedValue.trim()" (click)="submitTyped()">
+        {{ 'mode.check' | translate }}
       </button>
     </div>
   </div>

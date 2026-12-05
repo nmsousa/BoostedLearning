@@ -11,7 +11,7 @@ import type { PlacementItem, PlacementBand } from './placement-types';
 export const GLOBAL_ITEMS: PlacementItem[] = [
   {
     "id": "g.pre.01",
-    "band": "starter",
+    "band": "a1",
     "skill": "languageUse",
     "prompt": "You meet someone in the morning. What is the most appropriate greeting?",
     "options": [
@@ -25,7 +25,7 @@ export const GLOBAL_ITEMS: PlacementItem[] = [
   },
   {
     "id": "g.pre.02",
-    "band": "starter",
+    "band": "a1",
     "skill": "reading",
     "prompt": "Read the message: « Salut Emma ! À demain. — Paul » What does Paul mean?",
     "options": [
@@ -39,7 +39,7 @@ export const GLOBAL_ITEMS: PlacementItem[] = [
   },
   {
     "id": "g.pre.03",
-    "band": "starter",
+    "band": "a1",
     "skill": "listening",
     "prompt": "Listen and choose the number you hear.",
     "options": [
@@ -54,7 +54,7 @@ export const GLOBAL_ITEMS: PlacementItem[] = [
   },
   {
     "id": "g.pre.04",
-    "band": "starter",
+    "band": "a1",
     "skill": "languageUse",
     "prompt": "Complete: « Je ___ Alex. »",
     "options": [
@@ -135,7 +135,7 @@ export const GLOBAL_ITEMS: PlacementItem[] = [
       "visiterons / irons"
     ],
     "answer": 1,
-    "explanation": "A completed past sequence uses passé composé. Paul and the speaker form a masculine/mixed nous; visiter takes avoir, while aller takes être."
+    "explanation": "A completed past sequence uses passé composé. Paul and the speaker make a masculine/mixed “we”; visiter takes avoir, while aller takes être."
   },
   {
     "id": "g.a2.02",
@@ -411,10 +411,10 @@ export const GLOBAL_ITEMS: PlacementItem[] = [
 ];
 
 export const LEVEL_ITEMS: Partial<Record<PlacementBand, PlacementItem[]>> = {
-  "starter": [
+  "a1": [
     {
       "id": "p.pre.01",
-      "band": "starter",
+      "band": "a1",
       "skill": "languageUse",
       "prompt": "What does « je » mean?",
       "options": [
@@ -428,7 +428,7 @@ export const LEVEL_ITEMS: Partial<Record<PlacementBand, PlacementItem[]>> = {
     },
     {
       "id": "p.pre.02",
-      "band": "starter",
+      "band": "a1",
       "skill": "languageUse",
       "prompt": "Complete: « Tu ___ Paul ? »",
       "options": [
@@ -442,7 +442,7 @@ export const LEVEL_ITEMS: Partial<Record<PlacementBand, PlacementItem[]>> = {
     },
     {
       "id": "p.pre.03",
-      "band": "starter",
+      "band": "a1",
       "skill": "reading",
       "prompt": "A door has the sign « SORTIE ». What does it indicate?",
       "options": [
@@ -456,7 +456,7 @@ export const LEVEL_ITEMS: Partial<Record<PlacementBand, PlacementItem[]>> = {
     },
     {
       "id": "p.pre.04",
-      "band": "starter",
+      "band": "a1",
       "skill": "reading",
       "prompt": "Read: « Café ouvert. » What does the sign tell you?",
       "options": [
@@ -470,7 +470,7 @@ export const LEVEL_ITEMS: Partial<Record<PlacementBand, PlacementItem[]>> = {
     },
     {
       "id": "p.pre.05",
-      "band": "starter",
+      "band": "a1",
       "skill": "listening",
       "prompt": "Listen. Which word do you hear?",
       "options": [
@@ -485,7 +485,7 @@ export const LEVEL_ITEMS: Partial<Record<PlacementBand, PlacementItem[]>> = {
     },
     {
       "id": "p.pre.06",
-      "band": "starter",
+      "band": "a1",
       "skill": "listening",
       "prompt": "How many tickets does the speaker want?",
       "options": [
@@ -500,7 +500,7 @@ export const LEVEL_ITEMS: Partial<Record<PlacementBand, PlacementItem[]>> = {
     },
     {
       "id": "p.pre.07",
-      "band": "starter",
+      "band": "a1",
       "skill": "vocabulary",
       "prompt": "Which expression means « Good evening »?",
       "options": [
@@ -514,7 +514,7 @@ export const LEVEL_ITEMS: Partial<Record<PlacementBand, PlacementItem[]>> = {
     },
     {
       "id": "p.pre.08",
-      "band": "starter",
+      "band": "a1",
       "skill": "vocabulary",
       "prompt": "Which word means « book »?",
       "options": [
@@ -525,9 +525,7 @@ export const LEVEL_ITEMS: Partial<Record<PlacementBand, PlacementItem[]>> = {
       ],
       "answer": 2,
       "explanation": "Livre means book."
-    }
-  ],
-  "a1": [
+    },
     {
       "id": "p.a1.01",
       "band": "a1",
@@ -823,7 +821,7 @@ export const LEVEL_ITEMS: Partial<Record<PlacementBand, PlacementItem[]>> = {
       "prompt": "Why did the speaker miss the beginning of the meeting?",
       "options": [
         "A train cancellation",
-        "A delayed connection",
+        "A dropped connection",
         "A forgotten appointment",
         "A childcare problem"
       ],
@@ -1120,7 +1118,7 @@ export const LEVEL_ITEMS: Partial<Record<PlacementBand, PlacementItem[]>> = {
         "anticipaient"
       ],
       "answer": 0,
-      "explanation": "Après « il eût été préférable que », on emploie le subjonctif ; ici le subjonctif passé exprime l’antériorité."
+      "explanation": "After « il eût été préférable que », French uses the subjunctive; here the past subjunctive expresses an action completed before the main verb."
     },
     {
       "id": "p.c2.02",

@@ -117,7 +117,7 @@
         <span class="lang-name">{{ targetLangName }}</span>
         <span class="lang-word target">
           {{ targetWord }}
-          <button type="button" class="pair-audio audio-wave-btn" (click)="playWord()" [attr.aria-label]="'mode.playPronunciation' | translate">
+          <button type="button" class="pair-audio audio-wave-btn app-audio-btn" (click)="playWord()" [attr.aria-label]="'mode.playPronunciation' | translate">
             <app-audio-play-icon [active]="!!playKind()" [playToken]="playSeq()"></app-audio-play-icon>
           </button>
         </span>

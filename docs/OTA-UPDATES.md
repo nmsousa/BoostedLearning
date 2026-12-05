@@ -7,20 +7,35 @@ a Cloudflare Worker provides the update-check endpoint.
 
 ## How it works
 
-Capgo's self-hosted auto-update sends a POST to the configured `updateUrl`.
-The Worker compares the installed bundle version with the latest release
-manifest and returns the bundle details only when a newer version is available.
+Updates are **silent but launch-only**. Capgo's native foreground check is
+disabled because it restarted a large bundle download on every resume, and
+backgrounding mid-download left partial ZIPs in the app cache. Instead,
+`AppUpdateService` checks once per cold start, downloads the new bundle in the
+background and installs it on the next launch. Settings can force a check and
+install immediately (useful for admins/testers). The check POSTs to the
+configured `updateUrl`; the Worker compares the installed bundle version with
+the latest release manifest and returns the bundle details only when a newer
+version is available.
 
 1. `capacitor.config.ts` points `CapacitorUpdater.updateUrl` at
    `https://boostionary-feedback.nmsousa.workers.dev/ota`.
-2. On launch, the plugin POSTs its current bundle version to `/ota`.
-   `worker/src/index.ts` fetches the latest release's `updates.json` and
-   compares versions using semver.
-3. If an update is available, the app downloads
-   `bundle-<version>.zip`, verifies its checksum and applies it on the next
-   app start.
+2. On a cold start (or when Settings checks), the app POSTs its current
+   bundle version to `/ota`. `worker/src/index.ts` fetches the latest
+   release's `updates.json` and compares versions using semver.
+3. If an update is available, the app downloads `bundle-<version>.zip` and
+   verifies its checksum. Capgo reports a finished download as `pending`, so
+   that status is treated as ready to install. The launch flow installs it on
+   the next launch; Settings installs it immediately.
 4. `AppUpdateService.init()` calls `notifyAppReady()` so a healthy launch is
    not rolled back.
+5. At launch, copies that are neither running nor queued are deleted. An
+   extracted web bundle is roughly 190 MB, so abandoned copies must not be
+   allowed to accumulate.
+
+Installs made before the `pending` status was recognised have a one-time
+native repair: `MainActivity` points Capacitor back at the built-in web assets
+and deletes `files/versions` on the first cold start. Learner progress lives in
+IndexedDB/localStorage and is not touched.
 
 The `updateUrl` is baked into the native app. Changing it, or initially adding
 the Worker, requires a new APK. After that, web-layer changes can ship over OTA.

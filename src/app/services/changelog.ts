@@ -27,6 +27,96 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.7.18',
+    date: '2026-12-05T21:25:28Z',
+    notes: [
+      'Write+ now shows the article in its prompt, for example a chair, and accepts both chaise and une chaise in every practice mode.',
+      'Practice list headers now say Write+, Write++ or Blanks+ instead of always saying Blanks.',
+      'The new Audio Builder replaces the old Builder: hear a sentence, then rebuild it from word blocks. The sentence stays hidden until you check your answer.',
+      'Audio Builder and Quiz Audio open the Explore lesson list or the Duome decks, and Journey Build steps now use the new Audio Builder.',
+      'Quiz Audio has a cleaner layout with a rounded progress bar, a full-width Listen button and a simpler skip link.',
+      'The end-of-session confirmation now sizes itself to its content, so it no longer opens too tall.',
+      'Correct and wrong answer sounds now use the latest recordings at a more comfortable volume.',
+    ],
+  },
+  {
+    version: '1.7.17',
+    date: '2026-12-05T20:04:22Z',
+    notes: [
+      'Practice: the Explore and Duolingo tabs now have clear selected and unselected styles.',
+      'Blanks+, Write+ and Write++ now take their questions from the lesson you picked. The lesson name is the page title, and the badge shows the CEFR level and lesson number.',
+      'Blanks works again on Duolingo and tree levels; typed answers tolerate normal spacing, and each round includes the full set of questions.',
+      'The end-of-session sheet now has a visible top edge and more space below the drag handle.',
+      'Android Back now closes the end-of-session sheet instead of leaving the exercise. Only Stay or Leave ends the session.',
+    ],
+  },
+  {
+    version: '1.7.16',
+    date: '2026-12-05T16:47:00Z',
+    notes: [
+      'Quiz Audio: "Can\'t listen right now" now ends the session cleanly and keeps the score for the words you already answered. If you have not answered any word, it leaves without saving.',
+      'Practice: the back button on the level list now returns Home.',
+      'Audio lab: clearer lesson headings and a "Generate lesson" run that shows progress, time per item and total time. The official Supertonic and int8 builds have separate tabs, and Slow now produces slower audio.',
+      'Blanks+ and Write+ now open correctly from Home, and their back button returns to the screen that opened them.',
+      'Fixed a storage leak: old downloaded update bundles could pile up and make the app\'s User Data grow. They are now cleaned up automatically. Old update bundles are no longer downloaded again on every launch. Your learning progress is not affected.',
+    ],
+  },
+  {
+    version: '1.7.15',
+    date: '2026-12-05T16:30:00Z',
+    notes: [
+      'New Practice modes in CEFR-test style: Blanks+ (pick the missing word), Write+ (type the word for its meaning) and Write++ (type the missing word in a sentence). They are practice only and do not change your progress.',
+      'Blanks and Write use the words from the Explore lessons, so the words match your current level.',
+      'Each Explore level page has a "+" row with the extra practice modes. They are optional.',
+      'Quiz Audio Builder: listen to a phrase and build it from the words.',
+      'Practice can switch between Explore lessons and the Duome decks.',
+      'The Blanks header shows the CEFR band and lesson, for example "A1 - Lesson 3", and fits on one row.',
+      'Lesson words are registered when the app starts, so they should appear on Home and in Practice after a restart.',
+    ],
+  },
+  {
+    version: '1.7.14',
+    date: '2026-12-05T03:35:00Z',
+    notes: [
+      'New optional Quiz Audio mode: listen to a word and pick the one you heard. You can skip a question you cannot hear right now.',
+      'The volume reminder now appears only in exercises that need sound, and at most once every 10 minutes.',
+      'Audio games (Match Audio and Quiz Audio) are optional for completing a level. The other games still count.',
+      'Tapping a word in the A1 quiz opens the same word popup used in Study and Builder.',
+      'The End Study sheet fits its content, and its title no longer sits under the drag handle.',
+      'Leaving Practice from a finished exercise returns you to the Practice screen.',
+      'Leaving a placement test asks you to confirm first, from the close button or the Android back button.',
+      'Builder shows a short how-to line on the phrase screen.',
+    ],
+  },
+  {
+    version: '1.7.13',
+    date: '2026-12-05T01:35:00Z',
+    notes: [
+      'Words you learn in Explore lessons and Tree now stay saved after you close and reopen the app.',
+      'Your words progress is restored on startup.',
+    ],
+  },
+  {
+    version: '1.7.12',
+    date: '2026-12-04T18:50:00Z',
+    notes: [
+      '"Your words" now sits inside the Practice section on Home, below the Practice, Grammar and Audio lab cards.',
+      'This update also includes a new APK with the startup screen and splash matching the app colours.',
+    ],
+  },
+  {
+    version: '1.7.11',
+    date: '2026-12-04T18:46:00Z',
+    notes: [
+      'Explore is now the main learning path on Home. The old Tree and Tree+ screens are retired, and their links open Explore.',
+      'Builder+ is retired; its links open the regular Builder.',
+      'Green and red answer feedback now plays a short success or buzzer sound on practice screens.',
+      'Leaving an exercise with unsaved progress asks you to Stay or Leave.',
+      'Explore lessons can be shown as a list or as cards, and grammar lessons are labelled.',
+      'The startup screen matches the app colours. The full native splash needs the next APK update.',
+    ],
+  },
+  {
     version: '1.7.10',
     date: '2026-12-04T03:40:00Z',
     notes: [

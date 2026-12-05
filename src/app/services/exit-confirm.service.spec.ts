@@ -1,46 +1,44 @@
 import { TestBed } from '@angular/core/testing';
-import { AlertController } from '@ionic/angular';
+import { ModalController } from '@ionic/angular/lazy';
 import { ExitConfirmService } from './exit-confirm.service';
 import { I18nAngularService } from './i18n.service';
 
-type FakeAlert = {
+type FakeModal = {
   present: () => Promise<void>;
-  dismiss: () => Promise<void>;
-  onDidDismiss: () => Promise<void>;
-  resolveDidDismiss: () => void;
+  dismiss: (data?: unknown, role?: string) => Promise<boolean>;
+  onDidDismiss: () => Promise<{ role?: string }>;
 };
 
-function makeFakeAlert(): FakeAlert {
-  let resolveDidDismiss: () => void = () => {};
-  const alert = {
+function makeFakeModal(): FakeModal {
+  let resolveDidDismiss: (value: { role?: string }) => void = () => {};
+  const didDismiss = new Promise<{ role?: string }>((resolve) => { resolveDidDismiss = resolve; });
+  return {
     present: vi.fn(async () => {}),
-    dismiss: vi.fn(async () => { resolveDidDismiss(); }),
-    onDidDismiss: vi.fn(() => new Promise<void>((resolve) => { resolveDidDismiss = resolve; })),
-    resolveDidDismiss: () => resolveDidDismiss(),
+    dismiss: vi.fn(async (_data?: unknown, role?: string) => { resolveDidDismiss({ role }); return true; }),
+    onDidDismiss: vi.fn(() => didDismiss),
   };
-  return alert as FakeAlert;
 }
 
 describe('ExitConfirmService', () => {
   let service: ExitConfirmService;
-  let alerts: FakeAlert[];
-  let alertConfigs: any[];
+  let modals: FakeModal[];
+  let modalConfigs: any[];
 
   const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
   beforeEach(() => {
-    alerts = [];
-    alertConfigs = [];
+    modals = [];
+    modalConfigs = [];
     TestBed.configureTestingModule({
       providers: [
         {
-          provide: AlertController,
+          provide: ModalController,
           useValue: {
             create: vi.fn(async (config: any) => {
-              alertConfigs.push(config);
-              const alert = makeFakeAlert();
-              alerts.push(alert);
-              return alert;
+              modalConfigs.push(config);
+              const modal = makeFakeModal();
+              modals.push(modal);
+              return modal;
             }),
           },
         },
@@ -57,80 +55,88 @@ describe('ExitConfirmService', () => {
     vi.useRealTimers();
   });
 
-  it('presents an exit-confirm modal and claims the press when there is progress', async () => {
+  it('presents a bottom-sheet confirm with the exit-confirm marker and claims the press when there is progress', async () => {
     const onLeave = vi.fn();
     const handled = await service.request(true, onLeave);
 
     expect(handled).toBe(true);
-    expect(alerts).toHaveLength(1);
-    const alert = alerts[0];
-    expect(alert.present).toHaveBeenCalledTimes(1);
-    expect(alertConfigs[0].cssClass).toBe(ExitConfirmService.MARKER_CLASS);
-    expect(alertConfigs[0].backdropDismiss).toBe(false);
-    expect(alertConfigs[0].buttons).toHaveLength(2);
-
-    const [cancel, end] = alertConfigs[0].buttons;
-    expect(cancel.role).toBe('cancel');
-    expect(end.role).toBe('confirm');
-    expect(end.handler).toBeDefined();
-    expect(onLeave).not.toHaveBeenCalled();
-
-    // Tapping Cancel: no navigation, confirm closes.
-    void service.dismiss();
-    await flush();
+    expect(modals).toHaveLength(1);
+    expect(modals[0].present).toHaveBeenCalledTimes(1);
+    const config = modalConfigs[0];
+    expect(config.cssClass).toContain(ExitConfirmService.MARKER_CLASS);
+    // Content-sized: a short confirm opens below half the screen, never above it.
+    expect(config.breakpoints[0]).toBe(0);
+    expect(config.initialBreakpoint).toBeGreaterThanOrEqual(0.3);
+    expect(config.initialBreakpoint).toBeLessThanOrEqual(0.5);
+    expect(config.breakpoints).toContain(config.initialBreakpoint);
+    expect(config.handle).toBe(true);
+    expect(config.backdropDismiss).toBe(true);
     expect(onLeave).not.toHaveBeenCalled();
   });
 
-  it('End button closes the confirm AND leaves (the reported regression)', async () => {
+  it('Stay (or drag/backdrop dismiss) keeps the page and runs onStay', async () => {
+    const onLeave = vi.fn();
+    const onStay = vi.fn();
+    await service.request(true, onLeave, onStay);
+
+    void modals[0].dismiss(null, 'stay');
+    await flush();
+
+    expect(onLeave).not.toHaveBeenCalled();
+    expect(onStay).toHaveBeenCalledTimes(1);
+    expect(service.isOpen).toBe(false);
+  });
+
+  it('Leave closes the confirm AND leaves', async () => {
     const onLeave = vi.fn();
     await service.request(true, onLeave);
     expect(service.isOpen).toBe(true);
 
-    const endButton = alertConfigs[0].buttons.find((b: any) => b.role === 'confirm');
-    // Ionic invokes this synchronously inside its buttonClick path.
-    endButton.handler();
+    void modals[0].dismiss(null, 'leave');
     await flush();
 
     expect(onLeave).toHaveBeenCalledTimes(1);
     expect(service.isOpen).toBe(false);
   });
 
-  it('leaves immediately without a modal when there is no progress', async () => {
+  it('leaves immediately without a sheet when there is no progress', async () => {
     const onLeave = vi.fn();
     const handled = await service.request(false, onLeave);
 
     expect(handled).toBe(true);
     expect(onLeave).toHaveBeenCalledTimes(1);
-    expect(alerts).toHaveLength(0);
+    expect(modals).toHaveLength(0);
   });
 
-  it('a second press while the confirm is open closes it and leaves', async () => {
+  it('a second press while the confirm is open closes it and keeps the session', async () => {
     vi.useFakeTimers({ now: 1_000_000 });
     const onLeave = vi.fn();
-    await service.request(true, onLeave);
+    const onStay = vi.fn();
+    await service.request(true, onLeave, onStay);
     expect(service.isOpen).toBe(true);
 
     vi.setSystemTime(1_000_000 + 600);
-    const handled = await service.request(true, onLeave);
+    const handled = await service.request(true, onLeave, onStay);
 
     expect(handled).toBe(true);
-    expect(onLeave).toHaveBeenCalledTimes(1);
+    expect(modals[0].dismiss).toHaveBeenCalledWith();
+    expect(onLeave).not.toHaveBeenCalled();
+    expect(onStay).toHaveBeenCalledTimes(1);
     expect(service.isOpen).toBe(false);
   });
 
   it('swallows trailing ticks right after the confirm closes', async () => {
     const onLeave = vi.fn();
     await service.request(true, onLeave);
-    expect(alerts).toHaveLength(1);
+    expect(modals).toHaveLength(1);
 
-    // Auto-dismiss the way the alert closes in the app.
-    await alerts[0].dismiss();
+    await modals[0].dismiss(null, 'stay');
     await flush();
 
-    // A press right after the close must NOT re-present the modal.
+    // A press right after the close must NOT re-present the sheet.
     const handled = await service.request(true, onLeave);
     expect(handled).toBe(true);
-    expect(alerts).toHaveLength(1);
+    expect(modals).toHaveLength(1);
     expect(onLeave).not.toHaveBeenCalled();
   });
 
@@ -156,6 +162,6 @@ describe('ExitConfirmService', () => {
 
     const handled = await service.request(true, onLeave);
     expect(handled).toBe(true);
-    expect(alerts).toHaveLength(2);
+    expect(modals).toHaveLength(2);
   });
 });

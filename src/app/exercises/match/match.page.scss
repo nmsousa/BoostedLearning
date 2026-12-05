@@ -56,16 +56,6 @@
     color: var(--ion-color-primary);
   }
 
-  // Match Audio has no clock: a small pill keeps the top-left row from looking empty.
-  .untimed-pill {
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    background: rgba(var(--ion-color-primary-rgb), 0.12);
-    color: var(--ion-color-primary);
-  }
-
   // Combo stays muted until it's meaningful (2+), then lights up.
   .stat.combo {
     color: var(--ion-color-medium);

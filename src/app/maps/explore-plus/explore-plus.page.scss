@@ -1,3 +1,5 @@
+@use '../../shared/cefr-test';
+
 // Explore+ — the Explore look (same colours, glass cards and "next" highlight),
 // with ONE big lesson card at a time in a horizontal snapping carousel.
 // NOTE: do not set `display` on :host (it is an ion-page flex column).
@@ -29,8 +31,16 @@
 
 .xp-content { --background: linear-gradient(180deg, var(--xp-bg-top), var(--xp-bg-bot)); color: var(--xp-text); }
 .xp-loading { display: grid; place-items: center; min-height: 60vh; }
-.xp-body { padding: 4px 14px 0; max-width: 560px; margin: 0 auto; }
-.xp-below { padding-bottom: calc(28px + var(--ion-safe-area-bottom, 0px)); }
+.xp-below {
+  padding-bottom: calc(28px + var(--ion-safe-area-bottom, 0px));
+  // Vertical list: the level chips stay pinned under the scrolling cards.
+  &.pinned {
+    position: sticky; bottom: 0; z-index: 6; padding-top: 8px;
+    padding-bottom: calc(10px + var(--ion-safe-area-bottom, 0px));
+    background: var(--xp-bg-bot);
+    border-top: 1px solid var(--xp-glass-line);
+  }
+}
 .xp-empty { margin: 40px 10px; text-align: center; color: var(--xp-muted); }
 
 /* Admin-only reset: a compact icon in the header's top-right corner (same footprint as the back button). */
@@ -41,13 +51,6 @@
 }
 
 // ── Buttons ──────────────────────────────────────────────────────────────────
-.xp-btn {
-  min-height: 44px; padding: 0 16px; border-radius: 14px; font-weight: 700; font-size: 0.92rem; cursor: pointer;
-  &.primary { background: var(--ion-color-primary); color: var(--ion-color-primary-contrast); border: none; }
-  &.ghost { background: transparent; color: var(--xp-text); border: 1px solid var(--xp-glass-line); }
-  &.wide { width: 100%; min-height: 52px; margin-top: 10px; }
-  &:disabled { opacity: 0.5; }
-}
 
 // ── First-visit intro ────────────────────────────────────────────────────────
 .xp-intro {
@@ -62,12 +65,24 @@
 
 // ── Header of the centred lesson ─────────────────────────────────────────────
 .xp-focus { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 2px 12px; }
-.xp-focus-band {
-  font-size: 0.76rem; font-weight: 800; padding: 3px 11px; border-radius: 999px; color: var(--xp-text);
-  background: hsla(var(--hue, 262), 70%, 55%, 0.35); border: 1px solid hsla(var(--hue, 262), 80%, 70%, 0.55);
-}
-.xp-focus-count { font-size: 0.78rem; font-weight: 700; color: var(--xp-muted); }
 .xp-focus-goal { flex: 1 0 100%; margin: 2px 0 0; font-size: 1.02rem; font-weight: 700; line-height: 1.3; min-height: 2.6em; }
+
+// Vertical list: the lesson header stays pinned above the scrolling cards, so
+// the band, the "lesson x of y" count and the goal are always readable.
+.xp-focus-bar {
+  max-width: 560px; margin: 0 auto; padding: 4px 14px 0;
+  &.pinned {
+    position: sticky; top: 0; z-index: 6; padding-bottom: 10px;
+    background: var(--xp-bg-top);
+    border-bottom: 1px solid var(--xp-glass-line);
+  }
+  // Every lesson gets the same goal height while pinned, so switching lesson
+  // does not shift the list under the bar. The longest goals fit in 3 lines.
+  &.pinned .xp-focus-goal {
+    height: 3.9em; min-height: 3.9em; overflow: hidden;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+  }
+}
 
 // ── Carousel ─────────────────────────────────────────────────────────────────
 .xp-track {
@@ -99,11 +114,22 @@
 }
 :host-context(.reduced-motion) .xp-card { transition: none; &:not(.focused) { transform: none; } }
 
+// Vertical list (header toggle): cards stack in a column; the carousel's peek and scale are dropped.
+.xp-track-vertical {
+  flex-direction: column; overflow: visible; scroll-snap-type: none; padding: 6px var(--xp-side) 18px;
+  .xp-card { flex: 0 0 auto; width: 100%; max-width: 560px; align-self: center; min-height: 0; scroll-snap-align: none; transform: none; opacity: 1; }
+}
+.xp-layout-toggle.active { color: var(--xp-next); border-color: var(--xp-next); }
+
 .xp-card-top { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; }
 .xp-card-num { font-size: 0.85rem; font-weight: 800; opacity: 0.92; }
 .xp-card-band {
   font-size: 0.72rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; color: #fff;
   background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.xp-card-grammar {
+  font-size: 0.72rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; color: #0f1b2d;
+  background: #facc15; margin-left: auto; margin-right: 6px;
 }
 .xp-card-emoji {
   position: relative; margin: 14px auto 4px; width: 112px; height: 112px; border-radius: 32px;
@@ -125,16 +151,6 @@
 }
 
 // Progress (shared look with Explore).
-.xp-progress { width: 100%; display: flex; align-items: center; gap: 8px; min-width: 0; }
-.xp-progress-track {
-  display: block; flex: 1 1 auto; height: 6px; border-radius: 999px; min-width: 0;
-  background: rgba(255, 255, 255, 0.22); overflow: hidden;
-}
-.xp-progress-fill {
-  display: block; height: 100%; border-radius: 999px;
-  background: linear-gradient(90deg, var(--xp-green), var(--ion-color-primary)); transition: width 0.3s ease;
-}
-.xp-progress-pct { flex: 0 0 auto; min-width: 2.6em; text-align: right; font-size: 0.74rem; font-weight: 800; }
 
 // ── Band chips + Find my level ───────────────────────────────────────────────
 .xp-section {
@@ -171,41 +187,6 @@
 .xp-find-title { font-weight: 800; }
 .xp-find-desc { font-size: 0.8rem; color: var(--xp-muted); }
 
-// ── Placement test ───────────────────────────────────────────────────────────
-.xp-test { padding-top: 10px; padding-bottom: calc(28px + var(--ion-safe-area-bottom, 0px)); }
-.xp-test-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.xp-test-bar { margin: 12px 0 22px; flex: none; }
-.xp-test-ask { margin: 0 0 6px; color: var(--xp-muted); font-weight: 600; font-size: 0.88rem; }
-.xp-test-prompt { margin: 0 0 18px; font-size: 1.45rem; font-weight: 800; line-height: 1.25; }
-.xp-test-options { display: flex; flex-direction: column; gap: 10px; }
-.xp-opt {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
-  min-height: 54px; padding: 12px 14px; border-radius: 14px; cursor: pointer; text-align: left;
-  font-size: 1.02rem; font-weight: 600; color: var(--xp-text);
-  background: var(--xp-glass); border: 1px solid var(--xp-glass-line);
-  ion-icon { flex: 0 0 auto; font-size: 22px; }
-  &.opt-right { border-color: var(--xp-green); background: rgba(var(--ion-color-success-rgb), 0.18); ion-icon { color: var(--xp-green); } }
-  &.opt-wrong { border-color: var(--ion-color-danger); background: rgba(var(--ion-color-danger-rgb), 0.16); ion-icon { color: var(--ion-color-danger); } }
-  &.opt-dim { opacity: 0.55; }
-  &:disabled { cursor: default; }
-}
-.xp-opt {
-  justify-content: flex-start;
-  .xp-opt-text { flex: 1 1 auto; min-width: 0; }
-  &.opt-selected { border-color: var(--xp-next); background: rgba(var(--xp-next-rgb), 0.14); }
-  &.opt-selected .xp-radio { border-color: var(--xp-next); box-shadow: inset 0 0 0 4px var(--xp-bg-bot); background: var(--xp-next); }
-}
-.xp-radio {
-  flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%;
-  border: 2px solid var(--xp-muted);
-}
-.xp-listen {
-  display: inline-flex; align-items: center; gap: 8px; margin: -6px 0 16px; padding: 10px 18px;
-  border-radius: 999px; cursor: pointer; font-weight: 800; color: var(--xp-text);
-  background: hsla(var(--hue, 262), 70%, 50%, 0.45); border: 1px solid hsla(var(--hue, 262), 80%, 70%, 0.6);
-  ion-icon { font-size: 22px; }
-}
-.xp-test .xp-test-prompt { font-size: 1.15rem; line-height: 1.35; }
 
 // Result summary.
 .xp-result-start { font-weight: 800; color: var(--xp-text) !important; font-size: 1.02rem; }

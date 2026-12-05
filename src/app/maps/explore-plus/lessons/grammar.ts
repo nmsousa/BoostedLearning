@@ -76,6 +76,16 @@ const definitions: Record<string, Omit<GrammarPoint, 'lessonId' | 'band'>> = {
     explanation: 'French uses avoir for age: literally “I have ten years”. Do not use être to say how old someone is.',
     examples: ['J’ai dix ans.', 'Tu as vingt ans ?', 'Elle a quinze ans.'], prerequisites: ['avoir-present-singular'],
   },
+  'etre-present-full': {
+    id: 'etre-present-full', title: 'Être in the present (all forms)',
+    explanation: 'Être means to be. Full present: je suis, tu es, il / elle est, nous sommes, vous êtes, ils / elles sont. Use est for he, she or it, and sont for they.',
+    examples: ['Nous sommes amis.', 'Vous êtes français ?', 'Ils sont à Paris.', 'Elle est médecin.'], prerequisites: ['etre-present-singular'],
+  },
+  'avoir-present-full': {
+    id: 'avoir-present-full', title: 'Avoir in the present (all forms)',
+    explanation: 'Avoir means to have. Full present: j’ai, tu as, il / elle a, nous avons, vous avez, ils / elles ont. Avoir is also used in expressions such as avoir faim, avoir soif, avoir froid and avoir raison.',
+    examples: ['Nous avons faim.', 'Vous avez raison.', 'Elles ont froid.', 'Il a un chat.'], prerequisites: ['avoir-present-singular'],
+  },
   'nationality-adjective-agreement': {
     id: 'nationality-adjective-agreement', title: 'Nationality agreement',
     explanation: 'Nationality adjectives agree with the person’s gender. They are not capitalised in French when used as adjectives.',
@@ -143,8 +153,8 @@ const definitions: Record<string, Omit<GrammarPoint, 'lessonId' | 'band'>> = {
   },
   'subject-pronouns-all-persons': {
     id: 'subject-pronouns-all-persons', title: 'All subject pronouns',
-    explanation: 'French present-tense verbs change according to the subject. Learn nous, ils and elles alongside je, tu, il, elle and vous.',
-    examples: ['nous parlons', 'vous parlez', 'ils parlent', 'elles parlent'], prerequisites: ['present-regular-er-verbs'],
+    explanation: 'French verbs change according to the subject. Learn nous, ils and elles alongside je, tu, il, elle and vous; on is common in spoken French for “we”.',
+    examples: ['nous sommes', 'vous êtes', 'ils sont', 'elles sont'], prerequisites: ['subject-pronouns-je-tu-vous'],
   },
   'negation-ne-pas-preview': {
     id: 'negation-ne-pas-preview', title: 'Preview: ne…pas',
@@ -198,7 +208,7 @@ const definitions: Record<string, Omit<GrammarPoint, 'lessonId' | 'band'>> = {
   },
   'et-quart-et-demie': {
     id: 'et-quart-et-demie', title: 'Quarter past and half past',
-    explanation: 'Et quart means quarter past; et demie means half past. The word heure is feminine, which explains demie.',
+    explanation: 'Et quart means quarter past; et demie means half past. The word heure is feminine, which explains demie. Midi and minuit take demi, not demie: il est midi et demi.',
     examples: ['huit heures et quart', 'neuf heures et demie'], prerequisites: ['telling-time-il-est'],
   },
   'frequency-le-plus-day': {

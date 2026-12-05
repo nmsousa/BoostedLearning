@@ -57,7 +57,7 @@
       <ng-container *ngTemplateOutlet="modeRow; context: { $implicit: m }"></ng-container>
     </div>
 
- <!-- Step 2: the 8 games, any order — 6 required, the rest optional. -->
+ <!-- Step 2: the 8 games, any order — 6 required, the 2 audio games optional. -->
     <div class="td-section-row">
       <h2 class="td-section">{{ 'tier.games' | translate }}</h2>
       <span class="td-count" [class.full]="requiredDone >= tierDef.progress.gamesRequired"
@@ -94,6 +94,11 @@
       <ion-icon name="albums-outline" aria-hidden="true"></ion-icon>
       <span>{{ 'explorePlus.reviewFlashcards' | translate }}</span>
     </button>
+    <div class="td-plus" *ngIf="hasPlus">
+      <button type="button" (click)="plus('plus')">{{ 'home.mode.blanksPlus' | translate }}</button>
+      <button type="button" (click)="plus('write')">{{ 'home.mode.writePlus' | translate }}</button>
+      <button type="button" (click)="plus('typed')">{{ 'home.mode.writePlusPlus' | translate }}</button>
+    </div>
   </div>
   <div class="td-footer-spacer" aria-hidden="true"></div>
 </ion-content>

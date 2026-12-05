@@ -29,10 +29,47 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="Boostionary" />
+
+  <!-- Startup placeholder: matches the native splash (#0F1B2D, same logo).
+       Inline so it paints before the app bundle loads; Angular replaces it on bootstrap. -->
+  <style>
+    html, body { margin: 0; background: #0F1B2D; }
+    /* Logo sits at the exact screen centre, same as the native splash icon, so
+       only the label appears below it. */
+    .boot-splash {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #0F1B2D; color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .boot-splash img {
+      position: absolute; left: 50%; top: 50%;
+      width: 160px; height: 160px; transform: translate(-50%, -50%);
+    }
+    .boot-splash span {
+      position: absolute; left: 0; right: 0; top: calc(50% + 100px);
+      text-align: center; font-size: 28px; font-weight: 700; letter-spacing: 0.02em;
+    }
+  </style>
+
+  <script>
+    // Android WebView before Chrome 93 has no Object.hasOwn, but Angular's
+    // runtime calls it while booting: without this the app never leaves the
+    // startup splash. Defining it here runs before the app bundle.
+    if (!Object.hasOwn) {
+      Object.hasOwn = function (object, key) {
+        return Object.prototype.hasOwnProperty.call(object, key);
+      };
+    }
+  </script>
 </head>
 
 <body>
-  <app-root></app-root>
+  <app-root>
+    <div class="boot-splash" aria-hidden="true">
+      <img src="/assets/icon/logo-foreground.png" alt="" />
+      <span>Boostionary</span>
+    </div>
+  </app-root>
 </body>
 
 </html>

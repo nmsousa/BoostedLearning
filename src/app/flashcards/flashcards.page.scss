@@ -338,6 +338,19 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+
+  .lesson-emoji {
+    margin-right: 4px;
+  }
+
+  .lesson-title {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 400;
+    opacity: 0.75;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .level-locked-hint {
     font-size: 0.8rem;
     font-style: italic;
@@ -514,3 +527,35 @@
 }
 
 
+
+.content-source {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 12px 16px 8px;
+  padding: 4px;
+  border: 1px solid var(--ion-color-light-shade);
+  border-radius: 12px;
+  background: var(--ion-color-light);
+
+  .source-tab {
+    appearance: none;
+    border: 0;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--ion-color-medium);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background 150ms ease, color 150ms ease;
+
+    &.active {
+      background: var(--ion-color-primary);
+      color: var(--ion-color-primary-contrast);
+    }
+  }
+}

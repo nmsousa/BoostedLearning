@@ -80,9 +80,9 @@ For every vocabulary item and every sentence you author:
 ## Sentences
 
 - Unique across the entire course (case-insensitive), and each lesson needs at
-  least 20. The games draw from this bank, and a learner plays 6 of the 8 of
-  them, so a thin bank repeats the same sentences round after round. Aim for
-  25–30 in starter/A1 and 20–25 from A2 up.
+  least 20. The games draw from this bank, and a learner plays 6 of the 7
+  games, so a thin bank repeats the same sentences round after round. Aim for
+  25–30 in A1 and 20–25 from A2 up.
 - `key` is exactly one token that appears in `fr`; it is the word Blanks hides.
 - `wrong` is exactly three distinct single-token distractors, none equal to the
   key, all plausible members of the same word class.

@@ -13,9 +13,9 @@
  *
  * Every game with right/wrong answers stops early once MORE than half of its
  * questions have been answered wrong: it shows an encouraging message and goes
- * back to the level page so the learner can try again. Builder / Builder+ never
- * mark an answer wrong (they only let you place the correct word), so they can't
- * fail and have no stars.
+ * back to the level page so the learner can try again. Builder never marks an
+ * answer wrong (it only lets you place the correct word), so it can't fail and
+ * has no stars.
  */
 
 /** Seconds allowed per pair in Match (for 3 stars). Same for every level. */
@@ -102,7 +102,7 @@ export function matchRulesText(pairs: number, timed: boolean): string {
   ].join('\n');
 }
 
-/** Builder / Builder+ (self-checking, no stars). */
+/** Builder (self-checking, no stars). */
 export function builderRulesText(gameName: string, phrases: number): string {
   return [
     `${gameName}: ${phrases} phrase${phrases === 1 ? '' : 's'}.`,

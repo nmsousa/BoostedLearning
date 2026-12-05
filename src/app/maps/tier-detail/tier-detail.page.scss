@@ -173,3 +173,12 @@
   .td-objective { font-size: 0.9rem; }
   .td-body { padding-top: 4px; }
 }
+
+.td-plus {
+  display: flex; gap: 8px; margin-top: 10px;
+  button {
+    flex: 1; padding: 10px 6px; border-radius: 12px; cursor: pointer;
+    background: transparent; border: 1px dashed var(--td-glass-line); color: var(--td-muted);
+    font-size: 0.8rem; font-weight: 600;
+  }
+}

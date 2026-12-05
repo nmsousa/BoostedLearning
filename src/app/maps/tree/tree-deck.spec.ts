@@ -98,6 +98,15 @@ describe('Tree synthetic deck level mapping', () => {
     }
   });
 
+  it('keeps extra accepted English answers alongside the shown one', () => {
+    const deckId = svc.registerTreeDeck('fr', [{ skill: 'Intro', words: [
+      { fr: 'tu t’appelles', en: 'your name is', acceptedEn: ['you are called'] },
+    ] }], 'tree-v2');
+    const card = svc.getLevelCards(deckId, 1)[0];
+    expect(card.translations).toEqual(expect.arrayContaining(['your name is', 'you are called']));
+    expect(svc.bestTranslation(card)).toBe('your name is');
+  });
+
   it('shows the authored English, never the course deck\'s curated overrides', () => {
     const deckId = svc.registerTreeDeck('fr', [{ skill: 'Core 3', words: [{ fr: 'ma', en: 'my (f.)' }] }], 'tree-v2');
     expect(svc.bestTranslation(svc.getLevelCards(deckId, 1)[0])).toBe('my (f.)');

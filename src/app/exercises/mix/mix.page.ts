@@ -18,6 +18,7 @@ import { SettingsService } from '../../services/settings.service';
 import { AddWordService } from '../../services/add-word.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { AudioService } from '../../services/audio.service';
+import { FeedbackSoundService } from '../../services/feedback-sound.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { gradeAnswer } from '../../../core/answer-validator/typo-grader';
@@ -53,6 +54,7 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
   showRules(): void { void this.rules.showRules(accuracyRulesText('Mix', this.total)); }
   private i18n = inject(I18nAngularService);
   private audio = inject(AudioService);
+  private feedbackSound = inject(FeedbackSoundService);
   private mix = inject(MixSessionService);
   private cdr = inject(ChangeDetectorRef);
 
@@ -291,11 +293,13 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
     if (correct) {
       this.answered = true;
       this.builderResult = 'correct';
+      this.feedbackSound.playCorrect();
       this.mix.recordCorrect(); this.correctCount++;
       this.cdr.detectChanges();
       this.autoNext(true);
     } else {
       this.builderResult = 'wrong';
+      this.feedbackSound.playWrong();
       this.cdr.detectChanges();
       setTimeout(() => { if (this.builderResult === 'wrong') { this.builderResult = 'none'; this.cdr.detectChanges(); } }, 600);
     }
@@ -313,6 +317,7 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
     const ok = grade !== 'wrong';
     this.answered = true;
     this.writeResult = ok ? 'correct' : 'wrong';
+    if (ok) this.feedbackSound.playCorrect(); else this.feedbackSound.playWrong();
     if (ok) { this.mix.recordCorrect(); this.correctCount++; }
     this.cdr.detectChanges();
     this.autoNext(ok);

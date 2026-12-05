@@ -3,10 +3,10 @@
 ## Included files
 
 - `lesson-types.ts` — additive optional curriculum metadata and vocabulary typing.
-- `lessons-starter.ts` — revised four Starter lessons.
-- `lessons-a1.ts` — revised twelve A1 lessons.
-- `vocabulary.ts` — central vocabulary registry built from all five bands.
-- `grammar.ts` — reusable grammar reference for the revised Starter/A1 curriculum.
+- `lessons-starter.ts` — revised four absolute-beginner lessons (they now open A1).
+- `lessons-a1.ts` — revised A1 lessons (they follow the four absolute-beginner ones).
+- `vocabulary.ts` — central vocabulary registry built from all four bands.
+- `grammar.ts` — reusable grammar reference for the revised A1 curriculum.
 - `curriculum.ts` — lesson sequence metadata and prerequisite validation.
 
 ## Integration
@@ -68,7 +68,7 @@ The registry canonicalises articles and regular plural forms, so `un livre` / `l
 
 ## Prerequisites and unlocks
 
-`prerequisites` are stable lesson IDs. The revised Starter/A1 lessons use a simple sequential chain. The existing deck layout and lesson IDs are unchanged.
+`prerequisites` are stable lesson IDs. The revised A1 lessons (including the four absolute-beginner ones that open the band) use a simple sequential chain. The existing deck layout and lesson IDs are unchanged.
 
 `validateCurriculum()` checks that prerequisites exist and appear earlier in the course. Run `validateCurriculum()`, `validateLessonContent()` and `validateGrammarLinks()` in a unit test or content-validation script. The deeper content validator checks lesson minimums, duplicate entries/sentences, focus keys and distractor shape.
 
