@@ -209,6 +209,13 @@
     "durMs": 816,
     "slow": true
   },
+  "as-tu une sœur ?": {
+    "file": "as-tu-une-sœur-88ccddb1.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1128,
+    "slow": true
+  },
   "assez de": {
     "file": "assez-de-256082dd.mp3",
     "source": "tts",
@@ -272,6 +279,20 @@
     "durMs": 744,
     "slow": true
   },
+  "au cinéma": {
+    "file": "au-cinéma-e69345ce.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 936,
+    "slow": true
+  },
+  "au printemps, il fait beau.": {
+    "file": "au-printemps-il-fait-beau-de56a959.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1752,
+    "slow": true
+  },
   "au revoir, léa !": {
     "file": "au-revoir-léa-d0b1265b.mp3",
     "source": "tts",
@@ -333,6 +354,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 1800,
+    "slow": true
+  },
+  "aujourd'hui, il pleut.": {
+    "file": "aujourd-hui-il-pleut-2311633a.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1464,
     "slow": true
   },
   "aujourd'hui": {
@@ -811,6 +839,13 @@
     "durMs": 888,
     "slow": true
   },
+  "c'est mon frère.": {
+    "file": "c-est-mon-frère-505f0185.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 960,
+    "slow": true
+  },
   "c'est mon livre.": {
     "file": "c-est-mon-livre-2c770064.mp3",
     "source": "tts",
@@ -839,6 +874,13 @@
     "durMs": 2040,
     "slow": true
   },
+  "c'est un ami, pas une amie.": {
+    "file": "c-est-un-ami-pas-une-amie-644ef950.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1896,
+    "slow": true
+  },
   "c'est un beau livre.": {
     "file": "c-est-un-beau-livre-24d37e69.mp3",
     "source": "tts",
@@ -860,6 +902,13 @@
     "durMs": 1728,
     "slow": true
   },
+  "c'est un garçon, pas une fille.": {
+    "file": "c-est-un-garçon-pas-une-fille-85facc8b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 2112,
+    "slow": true
+  },
   "c'est un garçon.": {
     "file": "c-est-un-garçon-f83030a4.mp3",
     "source": "tts",
@@ -872,6 +921,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 960,
+    "slow": true
+  },
+  "c'est un livre, pas un sac.": {
+    "file": "c-est-un-livre-pas-un-sac-ba432add.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1872,
     "slow": true
   },
   "c'est un livre.": {
@@ -1210,6 +1266,26 @@
     "durMs": 1128,
     "slow": true
   },
+  "ce sont des hommes sympas.": {
+    "file": "ce-sont-des-hommes-sympas-f6005a05.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1584,
+    "slow": true
+  },
+  "ce sont mes parents.": {
+    "file": "ce-sont-mes-parents-762642a8.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1056,
+    "slow": true
+  },
+  "ce sont": {
+    "file": "ce-sont-5b63b135.mp3",
+    "source": "duolingo",
+    "durMs": 1704,
+    "slow": true
+  },
   "cependant, je préfère attendre encore un peu.": {
     "file": "cependant-je-préfère-attendre-encore-un--ddf92c92.mp3",
     "source": "tts",
@@ -1399,6 +1475,13 @@
     "durMs": 1248,
     "slow": true
   },
+  "combien coûte le café ?": {
+    "file": "combien-coûte-le-café-ee1559f7.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1368,
+    "slow": true
+  },
   "combien coûte le pain ?": {
     "file": "combien-coûte-le-pain-08d78c17.mp3",
     "source": "tts",
@@ -1504,6 +1587,13 @@
     "durMs": 1176,
     "slow": true
   },
+  "comment vas-tu ?": {
+    "file": "comment-vas-tu-bb6db08d.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 864,
+    "slow": true
+  },
   "comment vous vous appelez ?": {
     "file": "comment-vous-vous-appelez-3663009a.mp3",
     "source": "tts",
@@ -1593,6 +1683,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 696,
+    "slow": true
+  },
+  "contents": {
+    "file": "contents-4a756ca0.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 768,
     "slow": true
   },
   "continuer": {
@@ -1980,6 +2077,13 @@
     "durMs": 816,
     "slow": true
   },
+  "des légumes": {
+    "file": "des-légumes-3c2eb3e0.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 984,
+    "slow": true
+  },
   "des nuages": {
     "file": "des-nuages-b8e2be26.mp3",
     "source": "tts",
@@ -1999,6 +2103,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 936,
+    "slow": true
+  },
+  "des œufs": {
+    "file": "des-œufs-65fe3e53.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 768,
     "slow": true
   },
   "des": {
@@ -2169,6 +2280,12 @@
     "durMs": 744,
     "slow": true
   },
+  "drôle": {
+    "file": "drôle-cb77c492.mp3",
+    "source": "duolingo",
+    "durMs": 1752,
+    "slow": true
+  },
   "du fromage": {
     "file": "du-fromage-80da9663.mp3",
     "source": "tts",
@@ -2202,6 +2319,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 1032,
+    "slow": true
+  },
+  "du sucre": {
+    "file": "du-sucre-a2ec9b86.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 960,
     "slow": true
   },
   "du vent": {
@@ -2358,11 +2482,25 @@
     "durMs": 912,
     "slow": true
   },
+  "elle a faim.": {
+    "file": "elle-a-faim-f39c3616.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 816,
+    "slow": true
+  },
   "elle a fait ses devoirs.": {
     "file": "elle-a-fait-ses-devoirs-2e4a7592.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 1488,
+    "slow": true
+  },
+  "elle a froid.": {
+    "file": "elle-a-froid-e0e6a599.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 792,
     "slow": true
   },
   "elle a mal aux dents.": {
@@ -2428,6 +2566,20 @@
     "durMs": 1128,
     "slow": true
   },
+  "elle a soif.": {
+    "file": "elle-a-soif-f365d28a.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 984,
+    "slow": true
+  },
+  "elle a sommeil.": {
+    "file": "elle-a-sommeil-62354f40.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 960,
+    "slow": true
+  },
   "elle a tout préparé pour éviter les problèmes.": {
     "file": "elle-a-tout-préparé-pour-éviter-les-prob-0a7955c2.mp3",
     "source": "tts",
@@ -2484,11 +2636,32 @@
     "durMs": 1296,
     "slow": true
   },
+  "elle achète du pain et des œufs.": {
+    "file": "elle-achète-du-pain-et-des-œufs-a9792332.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1728,
+    "slow": true
+  },
   "elle adore danser.": {
     "file": "elle-adore-danser-937ef4d7.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 1152,
+    "slow": true
+  },
+  "elle aime la musique.": {
+    "file": "elle-aime-la-musique-24d64916.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1200,
+    "slow": true
+  },
+  "elle aime lire le soir.": {
+    "file": "elle-aime-lire-le-soir-03ccacc5.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1416,
     "slow": true
   },
   "elle allait à l'école à pied.": {
@@ -2519,6 +2692,13 @@
     "durMs": 1680,
     "slow": true
   },
+  "elle boit de l'eau.": {
+    "file": "elle-boit-de-l-eau-b1be5e06.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 960,
+    "slow": true
+  },
   "elle commence à neuf heures.": {
     "file": "elle-commence-à-neuf-heures-c8ac4093.mp3",
     "source": "tts",
@@ -2531,6 +2711,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 1080,
+    "slow": true
+  },
+  "elle danse.": {
+    "file": "elle-danse-aca88e93.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 936,
     "slow": true
   },
   "elle discute avec ses amis en faisant ses devoirs.": {
@@ -2568,6 +2755,13 @@
     "durMs": 888,
     "slow": true
   },
+  "elle est anglaise.": {
+    "file": "elle-est-anglaise-4b7e9d10.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1008,
+    "slow": true
+  },
   "elle est belge.": {
     "file": "elle-est-belge-1b3b3463.mp3",
     "source": "tts",
@@ -2582,11 +2776,32 @@
     "durMs": 1512,
     "slow": true
   },
+  "elle est fatiguée.": {
+    "file": "elle-est-fatiguée-d0c09491.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1056,
+    "slow": true
+  },
   "elle est gentille avec tout le monde.": {
     "file": "elle-est-gentille-avec-tout-le-monde-e4a9885f.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 1704,
+    "slow": true
+  },
+  "elle est gentille.": {
+    "file": "elle-est-gentille-20bf2546.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1056,
+    "slow": true
+  },
+  "elle est grande, elle n'est pas petite.": {
+    "file": "elle-est-grande-elle-n-est-pas-petite-54d996d2.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 2064,
     "slow": true
   },
   "elle est grande.": {
@@ -2610,6 +2825,13 @@
     "durMs": 2160,
     "slow": true
   },
+  "elle est médecin.": {
+    "file": "elle-est-médecin-74ea6307.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1032,
+    "slow": true
+  },
   "elle est partie samedi dernier.": {
     "file": "elle-est-partie-samedi-dernier-403d9c2b.mp3",
     "source": "tts",
@@ -2624,6 +2846,13 @@
     "durMs": 2376,
     "slow": true
   },
+  "elle est petite et drôle.": {
+    "file": "elle-est-petite-et-drôle-9d49fdf0.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1440,
+    "slow": true
+  },
   "elle est petite mais forte.": {
     "file": "elle-est-petite-mais-forte-0af697c0.mp3",
     "source": "tts",
@@ -2636,6 +2865,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 1224,
+    "slow": true
+  },
+  "elle est prof.": {
+    "file": "elle-est-prof-36eefc22.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 912,
     "slow": true
   },
   "elle est professeur depuis deux ans.": {
@@ -2701,11 +2937,53 @@
     "durMs": 576,
     "slow": true
   },
+  "elle fait de la natation.": {
+    "file": "elle-fait-de-la-natation-dbf2cb2a.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1440,
+    "slow": true
+  },
   "elle fait du vélo.": {
     "file": "elle-fait-du-vélo-f4341c34.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 1008,
+    "slow": true
+  },
+  "elle habite devant la banque.": {
+    "file": "elle-habite-devant-la-banque-b9f764cc.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1632,
+    "slow": true
+  },
+  "elle habite ici.": {
+    "file": "elle-habite-ici-865bd32e.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1032,
+    "slow": true
+  },
+  "elle habite à lyon.": {
+    "file": "elle-habite-à-lyon-c7ba09ba.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1080,
+    "slow": true
+  },
+  "elle joue au tennis le mardi.": {
+    "file": "elle-joue-au-tennis-le-mardi-ea1b9cf7.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1752,
+    "slow": true
+  },
+  "elle joue au tennis le samedi.": {
+    "file": "elle-joue-au-tennis-le-samedi-cc556398.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1824,
     "slow": true
   },
   "elle joue au tennis.": {
@@ -2750,11 +3028,39 @@
     "durMs": 1944,
     "slow": true
   },
+  "elle ne boit pas de lait.": {
+    "file": "elle-ne-boit-pas-de-lait-7a5e34ea.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1272,
+    "slow": true
+  },
+  "elle ne mange pas de viande.": {
+    "file": "elle-ne-mange-pas-de-viande-bf3eccb6.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1440,
+    "slow": true
+  },
   "elle ne peut pas venir à la fête.": {
     "file": "elle-ne-peut-pas-venir-à-la-fête-75537583.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 1824,
+    "slow": true
+  },
+  "elle ne rit pas.": {
+    "file": "elle-ne-rit-pas-84d75bc8.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 936,
+    "slow": true
+  },
+  "elle ne travaille pas.": {
+    "file": "elle-ne-travaille-pas-6a09ad45.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1128,
     "slow": true
   },
   "elle nous a demandé de patienter un peu.": {
@@ -2769,6 +3075,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 1320,
+    "slow": true
+  },
+  "elle prend un café noir.": {
+    "file": "elle-prend-un-café-noir-fd5abd79.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1536,
     "slow": true
   },
   "elle regrette d'avoir raté cette occasion.": {
@@ -2813,6 +3126,13 @@
     "durMs": 1536,
     "slow": true
   },
+  "elle travaille ici.": {
+    "file": "elle-travaille-ici-0d59cb7d.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1200,
+    "slow": true
+  },
   "elle travaille à la pharmacie.": {
     "file": "elle-travaille-à-la-pharmacie-35716ba0.mp3",
     "source": "tts",
@@ -2832,6 +3152,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 1320,
+    "slow": true
+  },
+  "elle vient de bruxelles.": {
+    "file": "elle-vient-de-bruxelles-ff3471c3.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1344,
     "slow": true
   },
   "elle vient de france.": {
@@ -2855,6 +3182,13 @@
     "durMs": 1152,
     "slow": true
   },
+  "elle écoute la musique.": {
+    "file": "elle-écoute-la-musique-888c53f4.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1320,
+    "slow": true
+  },
   "elle écoute la radio.": {
     "file": "elle-écoute-la-radio-b6c8f715.mp3",
     "source": "tts",
@@ -2867,6 +3201,118 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 1224,
+    "slow": true
+  },
+  "elle étudie.": {
+    "file": "elle-étudie-0e2240d9.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 912,
+    "slow": true
+  },
+  "elles jouent aux échecs.": {
+    "file": "elles-jouent-aux-échecs-fb268c4e.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1200,
+    "slow": true
+  },
+  "elles ont faim.": {
+    "file": "elles-ont-faim-4419093a.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 888,
+    "slow": true
+  },
+  "elles ont froid.": {
+    "file": "elles-ont-froid-4eb093c3.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 864,
+    "slow": true
+  },
+  "elles ont raison.": {
+    "file": "elles-ont-raison-05a6ff6d.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 960,
+    "slow": true
+  },
+  "elles ont sommeil.": {
+    "file": "elles-ont-sommeil-e7462f20.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1032,
+    "slow": true
+  },
+  "elles ont un frère.": {
+    "file": "elles-ont-un-frère-b31e134b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1128,
+    "slow": true
+  },
+  "elles ont": {
+    "file": "elles-ont-a36a1e9a.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 672,
+    "slow": true
+  },
+  "elles sont belges.": {
+    "file": "elles-sont-belges-1f14eda3.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 960,
+    "slow": true
+  },
+  "elles sont en retard.": {
+    "file": "elles-sont-en-retard-97e52167.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1200,
+    "slow": true
+  },
+  "elles sont fatiguées.": {
+    "file": "elles-sont-fatiguées-213ee8e4.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1152,
+    "slow": true
+  },
+  "elles sont gentilles.": {
+    "file": "elles-sont-gentilles-130c3e77.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1104,
+    "slow": true
+  },
+  "elles sont ici.": {
+    "file": "elles-sont-ici-716c48a2.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1032,
+    "slow": true
+  },
+  "elles sont jeunes.": {
+    "file": "elles-sont-jeunes-1f844d11.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 984,
+    "slow": true
+  },
+  "elles sont suisses.": {
+    "file": "elles-sont-suisses-52be8c1d.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1008,
+    "slow": true
+  },
+  "elles sont": {
+    "file": "elles-sont-2413bfe7.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 768,
     "slow": true
   },
   "elles travaillent beaucoup.": {
@@ -2890,6 +3336,20 @@
     "durMs": 792,
     "slow": true
   },
+  "en automne, il fait frais.": {
+    "file": "en-automne-il-fait-frais-db5a65ec.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1728,
+    "slow": true
+  },
+  "en automne, il fait souvent du vent.": {
+    "file": "en-automne-il-fait-souvent-du-vent-9704afd5.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 2208,
+    "slow": true
+  },
   "en automne, il pleut souvent.": {
     "file": "en-automne-il-pleut-souvent-bf4d8e0b.mp3",
     "source": "tts",
@@ -2911,11 +3371,25 @@
     "durMs": 840,
     "slow": true
   },
+  "en hiver, il fait très froid.": {
+    "file": "en-hiver-il-fait-très-froid-4c640405.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 2088,
+    "slow": true
+  },
   "en hiver, il neige souvent.": {
     "file": "en-hiver-il-neige-souvent-87154d5a.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 2064,
+    "slow": true
+  },
+  "en juillet, il fait très chaud.": {
+    "file": "en-juillet-il-fait-très-chaud-a7b8ed03.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1848,
     "slow": true
   },
   "en outre": {
@@ -2937,6 +3411,12 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 5952,
+    "slow": true
+  },
+  "en retard": {
+    "file": "en-retard-5865d4b6.mp3",
+    "source": "duolingo",
+    "durMs": 1848,
     "slow": true
   },
   "en revanche, le salaire est intéressant.": {
@@ -2972,6 +3452,20 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 1632,
+    "slow": true
+  },
+  "en été, il y a du soleil.": {
+    "file": "en-été-il-y-a-du-soleil-058a98bf.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1848,
+    "slow": true
+  },
+  "en été, je nage souvent.": {
+    "file": "en-été-je-nage-souvent-5ae5e61d.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1752,
     "slow": true
   },
   "en": {
@@ -3093,11 +3587,25 @@
     "durMs": 1608,
     "slow": true
   },
+  "est-ce que tu parles anglais ?": {
+    "file": "est-ce-que-tu-parles-anglais-eaf62608.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1488,
+    "slow": true
+  },
   "est-ce que vous êtes belge ?": {
     "file": "est-ce-que-vous-êtes-belge-6a829506.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 1320,
+    "slow": true
+  },
+  "est-ce que vous êtes français ?": {
+    "file": "est-ce-que-vous-êtes-français-0d2445b5.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1464,
     "slow": true
   },
   "est-ce que": {
@@ -3168,6 +3676,32 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 912,
+    "slow": true
+  },
+  "faim": {
+    "file": "faim-ad5a0d71.mp3",
+    "source": "duolingo",
+    "durMs": 1512,
+    "slow": true
+  },
+  "faire de la musique": {
+    "file": "faire-de-la-musique-20bdf7c9.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1272,
+    "slow": true
+  },
+  "faire de la natation": {
+    "file": "faire-de-la-natation-bf43e263.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1344,
+    "slow": true
+  },
+  "faire du vélo": {
+    "file": "faire-du-vélo-7391b5fd.mp3",
+    "source": "duolingo",
+    "durMs": 2040,
     "slow": true
   },
   "faire du": {
@@ -3443,6 +3977,13 @@
     "durMs": 1560,
     "slow": true
   },
+  "il a faim ?": {
+    "file": "il-a-faim-5a687daa.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 744,
+    "slow": true
+  },
   "il a mal au ventre.": {
     "file": "il-a-mal-au-ventre-6385047e.mp3",
     "source": "tts",
@@ -3478,6 +4019,13 @@
     "durMs": 1224,
     "slow": true
   },
+  "il a raison.": {
+    "file": "il-a-raison-746c4ac7.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 816,
+    "slow": true
+  },
   "il a raté son examen de peu.": {
     "file": "il-a-raté-son-examen-de-peu-5d9289d2.mp3",
     "source": "tts",
@@ -3492,11 +4040,32 @@
     "durMs": 1848,
     "slow": true
   },
+  "il a soif.": {
+    "file": "il-a-soif-3c2f52fb.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 984,
+    "slow": true
+  },
   "il a trois amis.": {
     "file": "il-a-trois-amis-6e4f9a26.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 1104,
+    "slow": true
+  },
+  "il a trois sœurs.": {
+    "file": "il-a-trois-sœurs-52272e36.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1104,
+    "slow": true
+  },
+  "il a un chat.": {
+    "file": "il-a-un-chat-f9919038.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 840,
     "slow": true
   },
   "il a un frère.": {
@@ -3513,6 +4082,20 @@
     "durMs": 2328,
     "slow": true
   },
+  "il a un sac.": {
+    "file": "il-a-un-sac-eb4065d7.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 960,
+    "slow": true
+  },
+  "il a une petite voiture rouge.": {
+    "file": "il-a-une-petite-voiture-rouge-52e394f9.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1752,
+    "slow": true
+  },
   "il a zéro euro.": {
     "file": "il-a-zéro-euro-b3a2daf7.mp3",
     "source": "tts",
@@ -3527,6 +4110,13 @@
     "durMs": 552,
     "slow": true
   },
+  "il adore danser.": {
+    "file": "il-adore-danser-0d7119bf.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1152,
+    "slow": true
+  },
   "il aime la musique.": {
     "file": "il-aime-la-musique-fd8b6e1a.mp3",
     "source": "tts",
@@ -3534,11 +4124,25 @@
     "durMs": 1200,
     "slow": true
   },
+  "il boit un peu de lait.": {
+    "file": "il-boit-un-peu-de-lait-1ade8a99.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1368,
+    "slow": true
+  },
   "il chante et danse.": {
     "file": "il-chante-et-danse-8ba3596d.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 1272,
+    "slow": true
+  },
+  "il déteste faire du sport.": {
+    "file": "il-déteste-faire-du-sport-1fecd911.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1848,
     "slow": true
   },
   "il déteste le football.": {
@@ -3569,11 +4173,25 @@
     "durMs": 816,
     "slow": true
   },
+  "il est américain et elle est américaine.": {
+    "file": "il-est-américain-et-elle-est-américaine-b2785f96.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 2376,
+    "slow": true
+  },
   "il est arrivé trop tard pour le concert.": {
     "file": "il-est-arrivé-trop-tard-pour-le-concert-bfa26f5d.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 2184,
+    "slow": true
+  },
+  "il est cinq heures moins le quart.": {
+    "file": "il-est-cinq-heures-moins-le-quart-e92abc2e.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1680,
     "slow": true
   },
   "il est deux heures et demie.": {
@@ -3583,11 +4201,60 @@
     "durMs": 1368,
     "slow": true
   },
+  "il est deux heures et quart.": {
+    "file": "il-est-deux-heures-et-quart-fb949a5d.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1488,
+    "slow": true
+  },
+  "il est dix heures et demie.": {
+    "file": "il-est-dix-heures-et-demie-65a933d8.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1440,
+    "slow": true
+  },
+  "il est dix heures et quart.": {
+    "file": "il-est-dix-heures-et-quart-ea270f0e.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1488,
+    "slow": true
+  },
+  "il est en retard.": {
+    "file": "il-est-en-retard-72e28b66.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1128,
+    "slow": true
+  },
   "il est espagnol.": {
     "file": "il-est-espagnol-cc24d159.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 1176,
+    "slow": true
+  },
+  "il est fatigué.": {
+    "file": "il-est-fatigué-f1815e16.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 960,
+    "slow": true
+  },
+  "il est gentil.": {
+    "file": "il-est-gentil-2b6226f9.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 960,
+    "slow": true
+  },
+  "il est grand et sympathique.": {
+    "file": "il-est-grand-et-sympathique-f320d599.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1728,
     "slow": true
   },
   "il est grand, mais elle est petite.": {
@@ -3632,11 +4299,25 @@
     "durMs": 2184,
     "slow": true
   },
+  "il est là.": {
+    "file": "il-est-là-b7b377e8.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 720,
+    "slow": true
+  },
   "il est malade depuis lundi.": {
     "file": "il-est-malade-depuis-lundi-cc5be2d7.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 1584,
+    "slow": true
+  },
+  "il est midi et demi.": {
+    "file": "il-est-midi-et-demi-015d995f.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1320,
     "slow": true
   },
   "il est midi et demie.": {
@@ -3660,11 +4341,32 @@
     "durMs": 864,
     "slow": true
   },
+  "il est médecin.": {
+    "file": "il-est-médecin-74979c0c.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1008,
+    "slow": true
+  },
   "il est neuf heures et quart.": {
     "file": "il-est-neuf-heures-et-quart-9b37ab2f.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 1488,
+    "slow": true
+  },
+  "il est neuf heures moins le quart.": {
+    "file": "il-est-neuf-heures-moins-le-quart-1de5cf54.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1608,
+    "slow": true
+  },
+  "il est neuf heures.": {
+    "file": "il-est-neuf-heures-2837623b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1032,
     "slow": true
   },
   "il est petit et gentil.": {
@@ -3723,6 +4425,20 @@
     "durMs": 1200,
     "slow": true
   },
+  "il est quatre heures moins le quart.": {
+    "file": "il-est-quatre-heures-moins-le-quart-6b0459b7.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1656,
+    "slow": true
+  },
+  "il est sept heures et demie.": {
+    "file": "il-est-sept-heures-et-demie-478ce650.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1488,
+    "slow": true
+  },
   "il est sympa.": {
     "file": "il-est-sympa-d1aea657.mp3",
     "source": "tts",
@@ -3744,11 +4460,25 @@
     "durMs": 1560,
     "slow": true
   },
+  "il est trois heures.": {
+    "file": "il-est-trois-heures-2ded6cec.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1008,
+    "slow": true
+  },
   "il est très beau.": {
     "file": "il-est-très-beau-a14eb6e6.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 912,
+    "slow": true
+  },
+  "il est une heure.": {
+    "file": "il-est-une-heure-61d70971.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 936,
     "slow": true
   },
   "il est": {
@@ -3779,6 +4509,27 @@
     "durMs": 1224,
     "slow": true
   },
+  "il fait chaud au mois de juillet.": {
+    "file": "il-fait-chaud-au-mois-de-juillet-39888c18.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1728,
+    "slow": true
+  },
+  "il fait chaud en été.": {
+    "file": "il-fait-chaud-en-été-47f0a845.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1464,
+    "slow": true
+  },
+  "il fait chaud": {
+    "file": "il-fait-chaud-c796912f.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 864,
+    "slow": true
+  },
   "il fait chaud.": {
     "file": "il-fait-chaud-96f90d87.mp3",
     "source": "tts",
@@ -3793,6 +4544,27 @@
     "durMs": 1488,
     "slow": true
   },
+  "il fait doux aujourd'hui.": {
+    "file": "il-fait-doux-aujourd-hui-bccb39b0.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1296,
+    "slow": true
+  },
+  "il fait du soleil.": {
+    "file": "il-fait-du-soleil-1fd41f11.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1200,
+    "slow": true
+  },
+  "il fait frais le matin.": {
+    "file": "il-fait-frais-le-matin-79e2f167.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1416,
+    "slow": true
+  },
   "il fait froid en hiver.": {
     "file": "il-fait-froid-en-hiver-65b34480.mp3",
     "source": "tts",
@@ -3805,6 +4577,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 1656,
+    "slow": true
+  },
+  "il fait froid": {
+    "file": "il-fait-froid-17fee012.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 936,
     "slow": true
   },
   "il fait mauvais en automne.": {
@@ -3933,11 +4712,39 @@
     "durMs": 1704,
     "slow": true
   },
+  "il gèle en hiver.": {
+    "file": "il-gèle-en-hiver-5e05bab2.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1248,
+    "slow": true
+  },
+  "il habite aux états-unis.": {
+    "file": "il-habite-aux-états-unis-36a9b356.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1488,
+    "slow": true
+  },
   "il habite en espagne.": {
     "file": "il-habite-en-espagne-b5fdba4f.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 1320,
+    "slow": true
+  },
+  "il habite ici.": {
+    "file": "il-habite-ici-15a99f4b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1104,
+    "slow": true
+  },
+  "il joue au football.": {
+    "file": "il-joue-au-football-17da296f.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1272,
     "slow": true
   },
   "il lui parle tous les jours.": {
@@ -3975,11 +4782,25 @@
     "durMs": 2184,
     "slow": true
   },
+  "il marche.": {
+    "file": "il-marche-865e888c.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 792,
+    "slow": true
+  },
   "il n'est pas ici.": {
     "file": "il-n-est-pas-ici-059e95f5.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 1128,
+    "slow": true
+  },
+  "il n'y a pas de pain.": {
+    "file": "il-n-y-a-pas-de-pain-b9a71031.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1200,
     "slow": true
   },
   "il n'y a rien dans le frigo.": {
@@ -3996,6 +4817,13 @@
     "durMs": 1584,
     "slow": true
   },
+  "il ne mange pas de viande.": {
+    "file": "il-ne-mange-pas-de-viande-330f08d1.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1440,
+    "slow": true
+  },
   "il ne répond jamais au téléphone.": {
     "file": "il-ne-répond-jamais-au-téléphone-6016c395.mp3",
     "source": "tts",
@@ -4010,11 +4838,25 @@
     "durMs": 2016,
     "slow": true
   },
+  "il ne travaille jamais le dimanche.": {
+    "file": "il-ne-travaille-jamais-le-dimanche-851f3425.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1944,
+    "slow": true
+  },
   "il neige en hiver.": {
     "file": "il-neige-en-hiver-3a21f212.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 1272,
+    "slow": true
+  },
+  "il neige souvent en montagne.": {
+    "file": "il-neige-souvent-en-montagne-1779dc34.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1800,
     "slow": true
   },
   "il neige": {
@@ -4029,6 +4871,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 2016,
+    "slow": true
+  },
+  "il parle.": {
+    "file": "il-parle-08d34315.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 792,
     "slow": true
   },
   "il passe ses soirées à scroller sur son écran.": {
@@ -4052,6 +4901,13 @@
     "durMs": 1176,
     "slow": true
   },
+  "il pleut en automne.": {
+    "file": "il-pleut-en-automne-76c979a2.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1224,
+    "slow": true
+  },
   "il pleut et il fait froid.": {
     "file": "il-pleut-et-il-fait-froid-ee008253.mp3",
     "source": "tts",
@@ -4064,6 +4920,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 1656,
+    "slow": true
+  },
+  "il pleut souvent.": {
+    "file": "il-pleut-souvent-ffcf3c4b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1008,
     "slow": true
   },
   "il pleut": {
@@ -4178,11 +5041,32 @@
     "durMs": 1008,
     "slow": true
   },
+  "il vient d'espagne": {
+    "file": "il-vient-d-espagne-3397d499.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1248,
+    "slow": true
+  },
+  "il vient d'espagne.": {
+    "file": "il-vient-d-espagne-d8f596e3.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1152,
+    "slow": true
+  },
   "il vient du portugal ?": {
     "file": "il-vient-du-portugal-b5be0ff2.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 1320,
+    "slow": true
+  },
+  "il voudrait une bière.": {
+    "file": "il-voudrait-une-bière-4a96f92b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1272,
     "slow": true
   },
   "il y a beaucoup de monde au musée aujourd'hui.": {
@@ -4220,6 +5104,13 @@
     "durMs": 1224,
     "slow": true
   },
+  "il y a de la viande.": {
+    "file": "il-y-a-de-la-viande-fbd63477.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1320,
+    "slow": true
+  },
   "il y a des carottes.": {
     "file": "il-y-a-des-carottes-b66801da.mp3",
     "source": "tts",
@@ -4234,11 +5125,32 @@
     "durMs": 1296,
     "slow": true
   },
+  "il y a deux chats dans la cuisine.": {
+    "file": "il-y-a-deux-chats-dans-la-cuisine-aadb7cc2.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1872,
+    "slow": true
+  },
+  "il y a du café.": {
+    "file": "il-y-a-du-café-9b9c41e9.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1272,
+    "slow": true
+  },
   "il y a du lait.": {
     "file": "il-y-a-du-lait-ec12940c.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 1032,
+    "slow": true
+  },
+  "il y a du soleil en juin.": {
+    "file": "il-y-a-du-soleil-en-juin-ee130082.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1632,
     "slow": true
   },
   "il y a du soleil.": {
@@ -4248,11 +5160,25 @@
     "durMs": 1248,
     "slow": true
   },
+  "il y a du vent au printemps.": {
+    "file": "il-y-a-du-vent-au-printemps-6e9ff74c.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1584,
+    "slow": true
+  },
   "il y a du vent aujourd'hui.": {
     "file": "il-y-a-du-vent-aujourd-hui-1a9e5a65.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 1560,
+    "slow": true
+  },
+  "il y a du vent": {
+    "file": "il-y-a-du-vent-60a7adb3.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1104,
     "slow": true
   },
   "il y a un billet dans ma poche.": {
@@ -4276,6 +5202,13 @@
     "durMs": 1416,
     "slow": true
   },
+  "il y a un garçon.": {
+    "file": "il-y-a-un-garçon-343840e4.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1272,
+    "slow": true
+  },
   "il y a un hôpital dans la ville.": {
     "file": "il-y-a-un-hôpital-dans-la-ville-7834accc.mp3",
     "source": "tts",
@@ -4283,11 +5216,32 @@
     "durMs": 1872,
     "slow": true
   },
+  "il y a un nuage dans le ciel.": {
+    "file": "il-y-a-un-nuage-dans-le-ciel-ba8498e1.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1752,
+    "slow": true
+  },
+  "il y a un parc près de la gare.": {
+    "file": "il-y-a-un-parc-près-de-la-gare-f7f70eca.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1752,
+    "slow": true
+  },
   "il y a un restaurant ici.": {
     "file": "il-y-a-un-restaurant-ici-4a95c99c.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 1656,
+    "slow": true
+  },
+  "il y a une banque ici.": {
+    "file": "il-y-a-une-banque-ici-c710917e.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1368,
     "slow": true
   },
   "il y a une banque près de la gare.": {
@@ -4304,11 +5258,25 @@
     "durMs": 1680,
     "slow": true
   },
+  "il y a une femme.": {
+    "file": "il-y-a-une-femme-6aac3f86.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1176,
+    "slow": true
+  },
   "il y a une fuite dans la salle de bain.": {
     "file": "il-y-a-une-fuite-dans-la-salle-de-bain-6a7b7f19.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 1920,
+    "slow": true
+  },
+  "il y a une fuite dans la salle de bains.": {
+    "file": "il-y-a-une-fuite-dans-la-salle-de-bains-94b1c6e7.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1848,
     "slow": true
   },
   "il y a une rue derrière l'hôpital.": {
@@ -4318,11 +5286,25 @@
     "durMs": 1848,
     "slow": true
   },
+  "il y a une table.": {
+    "file": "il-y-a-une-table-563ed22a.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1224,
+    "slow": true
+  },
   "il y a une taille plus petite.": {
     "file": "il-y-a-une-taille-plus-petite-7ba7bc47.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 1680,
+    "slow": true
+  },
+  "il y a une école à côté.": {
+    "file": "il-y-a-une-école-à-côté-93a5af64.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1488,
     "slow": true
   },
   "il y a une école.": {
@@ -4402,11 +5384,39 @@
     "durMs": 1560,
     "slow": true
   },
+  "ils aiment le café.": {
+    "file": "ils-aiment-le-café-3292cf2d.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1200,
+    "slow": true
+  },
   "ils dansent ensemble.": {
     "file": "ils-dansent-ensemble-b994704a.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 1272,
+    "slow": true
+  },
+  "ils dansent le samedi.": {
+    "file": "ils-dansent-le-samedi-a3b987f8.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1368,
+    "slow": true
+  },
+  "ils font de la musique.": {
+    "file": "ils-font-de-la-musique-487c6fb5.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1392,
+    "slow": true
+  },
+  "ils habitent en espagne.": {
+    "file": "ils-habitent-en-espagne-fd7a30ff.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1488,
     "slow": true
   },
   "ils iront à lyon la semaine prochaine.": {
@@ -4423,6 +5433,20 @@
     "durMs": 1248,
     "slow": true
   },
+  "ils n'habitent pas ici.": {
+    "file": "ils-n-habitent-pas-ici-93720f0b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1248,
+    "slow": true
+  },
+  "ils ne prennent pas de sucre.": {
+    "file": "ils-ne-prennent-pas-de-sucre-2008a411.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1488,
+    "slow": true
+  },
   "ils ont dit qu'ils étaient fatigués.": {
     "file": "ils-ont-dit-qu-ils-étaient-fatigués-e3bf058c.mp3",
     "source": "tts",
@@ -4430,11 +5454,39 @@
     "durMs": 1800,
     "slow": true
   },
+  "ils ont faim.": {
+    "file": "ils-ont-faim-2724e971.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 840,
+    "slow": true
+  },
   "ils ont pris le train hier.": {
     "file": "ils-ont-pris-le-train-hier-0e568de8.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 1680,
+    "slow": true
+  },
+  "ils ont raison.": {
+    "file": "ils-ont-raison-342e4aa4.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 984,
+    "slow": true
+  },
+  "ils ont soif.": {
+    "file": "ils-ont-soif-e67a55f7.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 984,
+    "slow": true
+  },
+  "ils ont sommeil.": {
+    "file": "ils-ont-sommeil-60da95f2.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1128,
     "slow": true
   },
   "ils ont": {
@@ -4458,6 +5510,20 @@
     "durMs": 816,
     "slow": true
   },
+  "ils parlent.": {
+    "file": "ils-parlent-be251223.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 888,
+    "slow": true
+  },
+  "ils préfèrent nager.": {
+    "file": "ils-préfèrent-nager-c47d7ae0.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1272,
+    "slow": true
+  },
   "ils prévoient un long voyage.": {
     "file": "ils-prévoient-un-long-voyage-db0d6a8f.mp3",
     "source": "tts",
@@ -4479,6 +5545,20 @@
     "durMs": 2424,
     "slow": true
   },
+  "ils sont en retard.": {
+    "file": "ils-sont-en-retard-a5b6ca61.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1152,
+    "slow": true
+  },
+  "ils sont ici.": {
+    "file": "ils-sont-ici-86e2efa6.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1032,
+    "slow": true
+  },
   "ils sont partis en vacances.": {
     "file": "ils-sont-partis-en-vacances-74b9bca5.mp3",
     "source": "tts",
@@ -4486,11 +5566,39 @@
     "durMs": 1704,
     "slow": true
   },
+  "ils sont profs.": {
+    "file": "ils-sont-profs-3af9de48.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1080,
+    "slow": true
+  },
+  "ils sont timides.": {
+    "file": "ils-sont-timides-aa67cb72.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1032,
+    "slow": true
+  },
+  "ils sont à paris.": {
+    "file": "ils-sont-à-paris-68febbc0.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1104,
+    "slow": true
+  },
   "ils sont": {
     "file": "ils-sont-07f10b46.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 768,
+    "slow": true
+  },
+  "ils viennent de lyon.": {
+    "file": "ils-viennent-de-lyon-89cdb8c6.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1104,
     "slow": true
   },
   "ils vont au parc à vélo.": {
@@ -4596,6 +5704,12 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 1512,
+    "slow": true
+  },
+  "j'adore": {
+    "file": "j-adore-031eb894.mp3",
+    "source": "duolingo",
+    "durMs": 1896,
     "slow": true
   },
   "j'ai accepté ce poste parce que je peux désormais aller au travail à vélo et que mes nouvelles fonctions me permettent de coordonner une petite équipe.": {
@@ -4745,6 +5859,13 @@
     "durMs": 792,
     "slow": true
   },
+  "j'ai froid.": {
+    "file": "j-ai-froid-e4904413.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 768,
+    "slow": true
+  },
   "j'ai mal au dos depuis hier.": {
     "file": "j-ai-mal-au-dos-depuis-hier-404ff5f3.mp3",
     "source": "tts",
@@ -4871,6 +5992,13 @@
     "durMs": 912,
     "slow": true
   },
+  "j'ai soif.": {
+    "file": "j-ai-soif-70fff9fb.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 840,
+    "slow": true
+  },
   "j'ai travaillé à londres pendant six mois.": {
     "file": "j-ai-travaillé-à-londres-pendant-six-moi-9e81132d.mp3",
     "source": "tts",
@@ -4885,11 +6013,25 @@
     "durMs": 1920,
     "slow": true
   },
+  "j'ai un cousin.": {
+    "file": "j-ai-un-cousin-6ef0506b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 984,
+    "slow": true
+  },
   "j'ai un examen demain.": {
     "file": "j-ai-un-examen-demain-d43278c5.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 1272,
+    "slow": true
+  },
+  "j'ai un fils et une fille.": {
+    "file": "j-ai-un-fils-et-une-fille-f3822d3f.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1560,
     "slow": true
   },
   "j'ai un frère et une sœur.": {
@@ -4960,6 +6102,20 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 1296,
+    "slow": true
+  },
+  "j'aime chanter.": {
+    "file": "j-aime-chanter-ed72a369.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1032,
+    "slow": true
+  },
+  "j'aime jouer de la guitare.": {
+    "file": "j-aime-jouer-de-la-guitare-3c3ad368.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1632,
     "slow": true
   },
   "j'aime la musique et le vélo.": {
@@ -5102,6 +6258,13 @@
     "durMs": 984,
     "slow": true
   },
+  "j'habite une maison.": {
+    "file": "j-habite-une-maison-1322c938.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1176,
+    "slow": true
+  },
   "j'habite à bruxelles.": {
     "file": "j-habite-à-bruxelles-490624b0.mp3",
     "source": "tts",
@@ -5186,6 +6349,13 @@
     "durMs": 888,
     "slow": true
   },
+  "je cherche une chaise.": {
+    "file": "je-cherche-une-chaise-88f9b628.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1200,
+    "slow": true
+  },
   "je commence le travail à dix heures.": {
     "file": "je-commence-le-travail-à-dix-heures-bb312c86.mp3",
     "source": "tts",
@@ -5254,6 +6424,27 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 936,
+    "slow": true
+  },
+  "je déteste courir.": {
+    "file": "je-déteste-courir-7b941d62.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1392,
+    "slow": true
+  },
+  "je déteste": {
+    "file": "je-déteste-302f53da.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1032,
+    "slow": true
+  },
+  "je fais du sport.": {
+    "file": "je-fais-du-sport-817896bc.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1056,
     "slow": true
   },
   "je fais du vélo.": {
@@ -5340,6 +6531,13 @@
     "durMs": 792,
     "slow": true
   },
+  "je lis un livre.": {
+    "file": "je-lis-un-livre-337b469f.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1080,
+    "slow": true
+  },
   "je lui laisse un message.": {
     "file": "je-lui-laisse-un-message-dc93114c.mp3",
     "source": "tts",
@@ -5387,6 +6585,20 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 984,
+    "slow": true
+  },
+  "je mange beaucoup de légumes.": {
+    "file": "je-mange-beaucoup-de-légumes-3ddb9d69.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1584,
+    "slow": true
+  },
+  "je mange du pain.": {
+    "file": "je-mange-du-pain-09969c5a.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1080,
     "slow": true
   },
   "je mange une pomme.": {
@@ -5550,6 +6762,13 @@
     "durMs": 936,
     "slow": true
   },
+  "je ne mange pas de viande.": {
+    "file": "je-ne-mange-pas-de-viande-2fa43018.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1368,
+    "slow": true
+  },
   "je ne me couche pas avant minuit.": {
     "file": "je-ne-me-couche-pas-avant-minuit-aa1e426a.mp3",
     "source": "tts",
@@ -5562,6 +6781,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 1776,
+    "slow": true
+  },
+  "je ne parle pas.": {
+    "file": "je-ne-parle-pas-764b0eb0.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 984,
     "slow": true
   },
   "je ne pense pas que ce soit une bonne idée.": {
@@ -5704,6 +6930,13 @@
     "durMs": 792,
     "slow": true
   },
+  "je parle.": {
+    "file": "je-parle-d6a4fccf.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 864,
+    "slow": true
+  },
   "je pars": {
     "file": "je-pars-237155b0.mp3",
     "source": "tts",
@@ -5816,6 +7049,13 @@
     "durMs": 1848,
     "slow": true
   },
+  "je prends des œufs au petit déjeuner.": {
+    "file": "je-prends-des-œufs-au-petit-déjeuner-2b7e7c7b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1944,
+    "slow": true
+  },
   "je prends du lait, merci.": {
     "file": "je-prends-du-lait-merci-b2d1adef.mp3",
     "source": "tts",
@@ -5849,6 +7089,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 1608,
+    "slow": true
+  },
+  "je prends un café.": {
+    "file": "je-prends-un-café-a3dec62b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1152,
     "slow": true
   },
   "je prends un croissant.": {
@@ -5886,11 +7133,25 @@
     "durMs": 1536,
     "slow": true
   },
+  "je prends une eau gazeuse.": {
+    "file": "je-prends-une-eau-gazeuse-a299a885.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1488,
+    "slow": true
+  },
   "je prends": {
     "file": "je-prends-958325e0.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 768,
+    "slow": true
+  },
+  "je préfère le thé au café.": {
+    "file": "je-préfère-le-thé-au-café-53a50ecc.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1680,
     "slow": true
   },
   "je préfère regarder un film.": {
@@ -5912,6 +7173,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 2040,
+    "slow": true
+  },
+  "je regarde la télé.": {
+    "file": "je-regarde-la-télé-ef27e9d2.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1296,
     "slow": true
   },
   "je regrette de ne pas avoir accepté cette offre.": {
@@ -6012,6 +7280,13 @@
     "durMs": 1008,
     "slow": true
   },
+  "je suis belge.": {
+    "file": "je-suis-belge-3e83552f.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 912,
+    "slow": true
+  },
   "je suis content que vous soyez là.": {
     "file": "je-suis-content-que-vous-soyez-là-c3f26538.mp3",
     "source": "tts",
@@ -6059,6 +7334,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 5760,
+    "slow": true
+  },
+  "je suis fatigué.": {
+    "file": "je-suis-fatigué-8f91e424.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1032,
     "slow": true
   },
   "je suis heureux aujourd'hui.": {
@@ -6115,6 +7397,20 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 1080,
+    "slow": true
+  },
+  "je suis portugaise.": {
+    "file": "je-suis-portugaise-8e5afd98.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1200,
+    "slow": true
+  },
+  "je suis prêt.": {
+    "file": "je-suis-prêt-d5d12743.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 816,
     "slow": true
   },
   "je suis ravi que tu aies réussi ton examen.": {
@@ -6243,6 +7539,20 @@
     "durMs": 1896,
     "slow": true
   },
+  "je travaille ici.": {
+    "file": "je-travaille-ici-63df531f.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1080,
+    "slow": true
+  },
+  "je travaille le lundi.": {
+    "file": "je-travaille-le-lundi-da0f3a22.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1296,
+    "slow": true
+  },
   "je travaille le matin.": {
     "file": "je-travaille-le-matin-14a4bd6b.mp3",
     "source": "tts",
@@ -6283,6 +7593,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 1512,
+    "slow": true
+  },
+  "je vais au cinéma.": {
+    "file": "je-vais-au-cinéma-4956d667.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1056,
     "slow": true
   },
   "je vais chez moi en voiture.": {
@@ -6383,6 +7700,20 @@
     "durMs": 816,
     "slow": true
   },
+  "je viens des états-unis.": {
+    "file": "je-viens-des-états-unis-807b41fe.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1416,
+    "slow": true
+  },
+  "je viens du canada.": {
+    "file": "je-viens-du-canada-b71d417a.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1272,
+    "slow": true
+  },
   "je viens du portugal.": {
     "file": "je-viens-du-portugal-db02fe55.mp3",
     "source": "tts",
@@ -6395,6 +7726,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 672,
+    "slow": true
+  },
+  "je voudrais de l'eau.": {
+    "file": "je-voudrais-de-l-eau-8c07e0a3.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1008,
     "slow": true
   },
   "je voudrais de la viande.": {
@@ -6446,11 +7784,25 @@
     "durMs": 1872,
     "slow": true
   },
+  "je voudrais payer, s'il vous plaît.": {
+    "file": "je-voudrais-payer-s-il-vous-plaît-f0668deb.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1968,
+    "slow": true
+  },
   "je voudrais postuler pour ce poste.": {
     "file": "je-voudrais-postuler-pour-ce-poste-5c39e625.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 2088,
+    "slow": true
+  },
+  "je voudrais un café, s'il vous plaît.": {
+    "file": "je-voudrais-un-café-s-il-vous-plaît-bfc39bde.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1944,
     "slow": true
   },
   "je voudrais un café.": {
@@ -6471,6 +7823,13 @@
     "file": "je-voudrais-un-croissant-merci-368275c3.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
+    "durMs": 1896,
+    "slow": true
+  },
+  "je voudrais un peu de confiture.": {
+    "file": "je-voudrais-un-peu-de-confiture-c8d63d36.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
     "durMs": 1896,
     "slow": true
   },
@@ -6507,6 +7866,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 1248,
+    "slow": true
+  },
+  "je voudrais une table.": {
+    "file": "je-voudrais-une-table-d26c10a3.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1224,
     "slow": true
   },
   "je voudrais voir le médecin.": {
@@ -6572,11 +7938,25 @@
     "durMs": 696,
     "slow": true
   },
+  "jouer au football": {
+    "file": "jouer-au-football-1bb27454.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1224,
+    "slow": true
+  },
   "jouer au": {
     "file": "jouer-au-eb02721c.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 840,
+    "slow": true
+  },
+  "jouer aux cartes": {
+    "file": "jouer-aux-cartes-74e64598.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1128,
     "slow": true
   },
   "jouer": {
@@ -6901,6 +8281,13 @@
     "durMs": 792,
     "slow": true
   },
+  "l'homme": {
+    "file": "l-homme-f9eac6e6.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 672,
+    "slow": true
+  },
   "l'horaire": {
     "file": "l-horaire-65ba60a6.mp3",
     "source": "tts",
@@ -7090,6 +8477,13 @@
     "durMs": 1944,
     "slow": true
   },
+  "la banque": {
+    "file": "la-banque-5af2f4c8.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 792,
+    "slow": true
+  },
   "la batterie": {
     "file": "la-batterie-e669b661.mp3",
     "source": "tts",
@@ -7153,6 +8547,13 @@
     "durMs": 1176,
     "slow": true
   },
+  "la chaise et la table sont ici.": {
+    "file": "la-chaise-et-la-table-sont-ici-62b23f9d.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 2040,
+    "slow": true
+  },
   "la chaise": {
     "file": "la-chaise-8f0cf5b0.mp3",
     "source": "tts",
@@ -7214,6 +8615,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 888,
+    "slow": true
+  },
+  "la confiture": {
+    "file": "la-confiture-1b74bb09.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1176,
     "slow": true
   },
   "la couleur": {
@@ -7286,11 +8694,25 @@
     "durMs": 864,
     "slow": true
   },
+  "la femme est ici.": {
+    "file": "la-femme-est-ici-52e73358.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1128,
+    "slow": true
+  },
   "la femme qui parle est ma voisine.": {
     "file": "la-femme-qui-parle-est-ma-voisine-e259474f.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 1944,
+    "slow": true
+  },
+  "la femme": {
+    "file": "la-femme-0697efec.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 888,
     "slow": true
   },
   "la fenêtre ne ferme plus correctement.": {
@@ -7305,6 +8727,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 984,
+    "slow": true
+  },
+  "la fille est ici.": {
+    "file": "la-fille-est-ici-088a884f.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1176,
     "slow": true
   },
   "la fille": {
@@ -7361,6 +8790,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 888,
+    "slow": true
+  },
+  "la gare est loin d'ici.": {
+    "file": "la-gare-est-loin-d-ici-1e27d404.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1512,
     "slow": true
   },
   "la gare est près du restaurant.": {
@@ -7601,6 +9037,13 @@
     "durMs": 2184,
     "slow": true
   },
+  "la pharmacie est à droite.": {
+    "file": "la-pharmacie-est-à-droite-503b296a.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1752,
+    "slow": true
+  },
   "la pharmacie ouvre à neuf heures.": {
     "file": "la-pharmacie-ouvre-à-neuf-heures-adc3ec8c.mp3",
     "source": "tts",
@@ -7641,6 +9084,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 1152,
+    "slow": true
+  },
+  "la pluie tombe fort.": {
+    "file": "la-pluie-tombe-fort-8b4f23b9.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1344,
     "slow": true
   },
   "la pluie": {
@@ -7909,6 +9359,13 @@
     "durMs": 936,
     "slow": true
   },
+  "la télé": {
+    "file": "la-télé-dfcde9b7.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 840,
+    "slow": true
+  },
   "la tête": {
     "file": "la-tête-918d731d.mp3",
     "source": "tts",
@@ -7977,6 +9434,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 1032,
+    "slow": true
+  },
+  "la voiture est devant la maison.": {
+    "file": "la-voiture-est-devant-la-maison-83134f78.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1776,
     "slow": true
   },
   "la voiture": {
@@ -8077,6 +9541,13 @@
     "durMs": 1656,
     "slow": true
   },
+  "le café est sur la place.": {
+    "file": "le-café-est-sur-la-place-cfdd6a86.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1728,
+    "slow": true
+  },
   "le café": {
     "file": "le-café-6112677e.mp3",
     "source": "tts",
@@ -8112,11 +9583,25 @@
     "durMs": 1896,
     "slow": true
   },
+  "le chat est sous la chaise.": {
+    "file": "le-chat-est-sous-la-chaise-2d53558f.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1488,
+    "slow": true
+  },
   "le chat est sous le lit.": {
     "file": "le-chat-est-sous-le-lit-8a0bdfea.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 1296,
+    "slow": true
+  },
+  "le chat est vieux.": {
+    "file": "le-chat-est-vieux-d563b42b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1032,
     "slow": true
   },
   "le chat": {
@@ -8250,6 +9735,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 1008,
+    "slow": true
+  },
+  "le dimanche, je regarde la télé.": {
+    "file": "le-dimanche-je-regarde-la-télé-ae85862f.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 2112,
     "slow": true
   },
   "le dimanche, je visite mes grands-parents.": {
@@ -8427,6 +9919,27 @@
     "durMs": 936,
     "slow": true
   },
+  "le garçon est ici.": {
+    "file": "le-garçon-est-ici-0c071e98.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1272,
+    "slow": true
+  },
+  "le garçon et la fille sont ici.": {
+    "file": "le-garçon-et-la-fille-sont-ici-5a67de3f.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 2040,
+    "slow": true
+  },
+  "le garçon": {
+    "file": "le-garçon-49cfabfc.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 936,
+    "slow": true
+  },
   "le gouvernement a promis de baisser les impôts.": {
     "file": "le-gouvernement-a-promis-de-baisser-les--9001c057.mp3",
     "source": "tts",
@@ -8448,11 +9961,32 @@
     "durMs": 1080,
     "slow": true
   },
+  "le jardin est derrière l'école.": {
+    "file": "le-jardin-est-derrière-l-école-1c557b06.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1800,
+    "slow": true
+  },
   "le jardin": {
     "file": "le-jardin-6d7ec221.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 840,
+    "slow": true
+  },
+  "le jeudi, nous étudions.": {
+    "file": "le-jeudi-nous-étudions-47c2fb5d.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1848,
+    "slow": true
+  },
+  "le jeune homme est timide.": {
+    "file": "le-jeune-homme-est-timide-7cd6ec40.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1416,
     "slow": true
   },
   "le jour où nous nous sommes rencontrés, il neigeait.": {
@@ -8511,11 +10045,25 @@
     "durMs": 1512,
     "slow": true
   },
+  "le livre est ici.": {
+    "file": "le-livre-est-ici-b48fd29c.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1224,
+    "slow": true
+  },
   "le livre est sur la table.": {
     "file": "le-livre-est-sur-la-table-9564f6c8.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 1584,
+    "slow": true
+  },
+  "le livre et le sac sont ici.": {
+    "file": "le-livre-et-le-sac-sont-ici-3d699e79.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1896,
     "slow": true
   },
   "le livre": {
@@ -8574,6 +10122,13 @@
     "durMs": 1704,
     "slow": true
   },
+  "le lundi, je travaille le matin.": {
+    "file": "le-lundi-je-travaille-le-matin-94ca4fca.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 2160,
+    "slow": true
+  },
   "le légume": {
     "file": "le-légume-7b97eb6c.mp3",
     "source": "tts",
@@ -8628,6 +10183,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 840,
+    "slow": true
+  },
+  "le mercredi, il y a école.": {
+    "file": "le-mercredi-il-y-a-école-d629bdfa.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 2112,
     "slow": true
   },
   "le message": {
@@ -8691,6 +10253,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 2088,
+    "slow": true
+  },
+  "le médecin est ici.": {
+    "file": "le-médecin-est-ici-8fa2aa78.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1320,
     "slow": true
   },
   "le médecin": {
@@ -8854,8 +10423,22 @@
     "durMs": 1224,
     "slow": true
   },
+  "le portugal est au sud.": {
+    "file": "le-portugal-est-au-sud-05e8aa6a.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1728,
+    "slow": true
+  },
   "le portugal": {
     "file": "le-portugal-230e29d9.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1176,
+    "slow": true
+  },
+  "le printemps est beau.": {
+    "file": "le-printemps-est-beau-ffe6a817.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 1176,
@@ -8915,6 +10498,20 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 1320,
+    "slow": true
+  },
+  "le prof est fatigué.": {
+    "file": "le-prof-est-fatigué-d34a0252.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1368,
+    "slow": true
+  },
+  "le professeur est sympa.": {
+    "file": "le-professeur-est-sympa-f8e424fe.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1536,
     "slow": true
   },
   "le professeur": {
@@ -9022,6 +10619,13 @@
     "durMs": 840,
     "slow": true
   },
+  "le restaurant est en face de l'hôtel.": {
+    "file": "le-restaurant-est-en-face-de-l-hôtel-e553de1c.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 2160,
+    "slow": true
+  },
   "le restaurant est en face de la gare.": {
     "file": "le-restaurant-est-en-face-de-la-gare-bcd67b92.mp3",
     "source": "tts",
@@ -9120,6 +10724,27 @@
     "durMs": 1632,
     "slow": true
   },
+  "le sac est ici.": {
+    "file": "le-sac-est-ici-eb2aaec6.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1152,
+    "slow": true
+  },
+  "le sac est sous le lit.": {
+    "file": "le-sac-est-sous-le-lit-de8211aa.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1416,
+    "slow": true
+  },
+  "le sac": {
+    "file": "le-sac-3620d94e.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 816,
+    "slow": true
+  },
   "le salaire proposé me convient parfaitement.": {
     "file": "le-salaire-proposé-me-convient-parfaitem-fd215088.mp3",
     "source": "tts",
@@ -9153,6 +10778,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 2280,
+    "slow": true
+  },
+  "le sandwich est au fromage.": {
+    "file": "le-sandwich-est-au-fromage-693bf392.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1800,
     "slow": true
   },
   "le sandwich est avec du fromage.": {
@@ -9204,6 +10836,20 @@
     "durMs": 1128,
     "slow": true
   },
+  "le sport, j'adore ça.": {
+    "file": "le-sport-j-adore-ça-9eec2335.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1920,
+    "slow": true
+  },
+  "le sport": {
+    "file": "le-sport-fb6ac87b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 984,
+    "slow": true
+  },
   "le stage auquel je postule est à paris.": {
     "file": "le-stage-auquel-je-postule-est-à-paris-91a750a2.mp3",
     "source": "tts",
@@ -9216,6 +10862,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 984,
+    "slow": true
+  },
+  "le stylo est dans le sac.": {
+    "file": "le-stylo-est-dans-le-sac-688a83f9.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1680,
     "slow": true
   },
   "le stylo": {
@@ -9309,6 +10962,13 @@
     "durMs": 1008,
     "slow": true
   },
+  "le train part à midi et demi.": {
+    "file": "le-train-part-à-midi-et-demi-3eb371b6.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1776,
+    "slow": true
+  },
   "le train": {
     "file": "le-train-463bc91a.mp3",
     "source": "tts",
@@ -9321,6 +10981,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 936,
+    "slow": true
+  },
+  "le téléphone est ici.": {
+    "file": "le-téléphone-est-ici-06e273c9.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1440,
     "slow": true
   },
   "le téléphone": {
@@ -9342,6 +11009,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 2472,
+    "slow": true
+  },
+  "le vendredi soir, nous sortons.": {
+    "file": "le-vendredi-soir-nous-sortons-2a3c53de.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 2064,
     "slow": true
   },
   "le vendredi, il fait beau.": {
@@ -9442,11 +11116,32 @@
     "durMs": 864,
     "slow": true
   },
+  "les amis sont ici.": {
+    "file": "les-amis-sont-ici-bc173c2c.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1248,
+    "slow": true
+  },
+  "les amis": {
+    "file": "les-amis-651f2ea3.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 840,
+    "slow": true
+  },
   "les cartes": {
     "file": "les-cartes-f5c80359.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 840,
+    "slow": true
+  },
+  "les chaises sont ici.": {
+    "file": "les-chaises-sont-ici-aa623ddd.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1320,
     "slow": true
   },
   "les chaussures sont plus chères.": {
@@ -9482,6 +11177,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 2112,
+    "slow": true
+  },
+  "les clés sont dans la voiture.": {
+    "file": "les-clés-sont-dans-la-voiture-aaf69901.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1752,
     "slow": true
   },
   "les clés": {
@@ -9540,6 +11242,13 @@
     "durMs": 1344,
     "slow": true
   },
+  "les enfants sont petits.": {
+    "file": "les-enfants-sont-petits-2ba11fce.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1344,
+    "slow": true
+  },
   "les enfants vont à l'école à pied.": {
     "file": "les-enfants-vont-à-l-école-à-pied-0ac3d7e9.mp3",
     "source": "tts",
@@ -9554,11 +11263,46 @@
     "durMs": 2160,
     "slow": true
   },
+  "les femmes sont ici.": {
+    "file": "les-femmes-sont-ici-417440cd.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1248,
+    "slow": true
+  },
+  "les filles sont ici.": {
+    "file": "les-filles-sont-ici-a33ffa78.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1248,
+    "slow": true
+  },
+  "les garçons sont ici.": {
+    "file": "les-garçons-sont-ici-99a44a9b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1368,
+    "slow": true
+  },
   "les grands-parents": {
     "file": "les-grands-parents-25428dac.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 984,
+    "slow": true
+  },
+  "les hommes et les femmes sont ici.": {
+    "file": "les-hommes-et-les-femmes-sont-ici-e8bbc853.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1896,
+    "slow": true
+  },
+  "les hommes sont ici.": {
+    "file": "les-hommes-sont-ici-09ab21c5.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1272,
     "slow": true
   },
   "les inondations ont causé de nombreux dégâts.": {
@@ -9573,6 +11317,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 2448,
+    "slow": true
+  },
+  "les livres sont ici.": {
+    "file": "les-livres-sont-ici-94afbb44.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1368,
     "slow": true
   },
   "les objectifs affichés sont parfaitement lisibles. ce qui l'est beaucoup moins, en revanche, c'est la manière dont les moyens seront répartis et les responsabilités assumées sur le terrain.": {
@@ -9652,11 +11403,25 @@
     "durMs": 2784,
     "slow": true
   },
+  "les sacs sont ici.": {
+    "file": "les-sacs-sont-ici-f72b7d9c.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1224,
+    "slow": true
+  },
   "les soldes": {
     "file": "les-soldes-4bc6de67.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 840,
+    "slow": true
+  },
+  "les tables sont ici.": {
+    "file": "les-tables-sont-ici-f7b3aadc.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1344,
     "slow": true
   },
   "les toilettes sont près du restaurant.": {
@@ -9729,6 +11494,13 @@
     "durMs": 1032,
     "slow": true
   },
+  "les élèves sont contents.": {
+    "file": "les-élèves-sont-contents-d88dc29a.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1368,
+    "slow": true
+  },
   "les énergies renouvelables remplacent peu à peu le charbon.": {
     "file": "les-énergies-renouvelables-remplacent-pe-6abf186c.mp3",
     "source": "tts",
@@ -9741,6 +11513,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 1560,
+    "slow": true
+  },
+  "les états-unis": {
+    "file": "les-états-unis-2788554d.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1056,
     "slow": true
   },
   "les": {
@@ -9806,6 +11585,13 @@
     "durMs": 792,
     "slow": true
   },
+  "lyon": {
+    "file": "lyon-dcc69171.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 648,
+    "slow": true
+  },
   "là": {
     "file": "là-989190ed.mp3",
     "source": "tts",
@@ -9869,6 +11655,13 @@
     "durMs": 1320,
     "slow": true
   },
+  "ma fille aime la danse.": {
+    "file": "ma-fille-aime-la-danse-6d1e11af.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1464,
+    "slow": true
+  },
   "ma grand-mère est gentille.": {
     "file": "ma-grand-mère-est-gentille-228284f5.mp3",
     "source": "tts",
@@ -9883,6 +11676,13 @@
     "durMs": 1296,
     "slow": true
   },
+  "ma mère est française.": {
+    "file": "ma-mère-est-française-32954914.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1344,
+    "slow": true
+  },
   "ma mère est très gentille.": {
     "file": "ma-mère-est-très-gentille-137b90e3.mp3",
     "source": "tts",
@@ -9890,11 +11690,32 @@
     "durMs": 1632,
     "slow": true
   },
+  "ma mère travaille à paris.": {
+    "file": "ma-mère-travaille-à-paris-95adf551.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1632,
+    "slow": true
+  },
+  "ma mère": {
+    "file": "ma-mère-29d2a04c.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 792,
+    "slow": true
+  },
   "ma sœur a dix ans.": {
     "file": "ma-sœur-a-dix-ans-b9851774.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 1344,
+    "slow": true
+  },
+  "ma sœur est grande.": {
+    "file": "ma-sœur-est-grande-f8f387db.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1200,
     "slow": true
   },
   "ma sœur est jeune.": {
@@ -9909,6 +11730,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 1200,
+    "slow": true
+  },
+  "ma sœur est très belle.": {
+    "file": "ma-sœur-est-très-belle-84e698d6.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1416,
     "slow": true
   },
   "ma sœur regarde un film avec moi.": {
@@ -10107,6 +11935,20 @@
     "durMs": 912,
     "slow": true
   },
+  "mes amies sont sympas.": {
+    "file": "mes-amies-sont-sympas-5953b61e.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1344,
+    "slow": true
+  },
+  "mes amies sont sympathiques.": {
+    "file": "mes-amies-sont-sympathiques-0557ef10.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1536,
+    "slow": true
+  },
   "mes amis parlent français.": {
     "file": "mes-amis-parlent-français-0c70f527.mp3",
     "source": "tts",
@@ -10116,6 +11958,13 @@
   },
   "mes amis sont très sympas.": {
     "file": "mes-amis-sont-très-sympas-b608945f.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1608,
+    "slow": true
+  },
+  "mes cousins habitent à lyon.": {
+    "file": "mes-cousins-habitent-à-lyon-9aa0c4fb.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 1608,
@@ -10133,6 +11982,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 2568,
+    "slow": true
+  },
+  "mes enfants aiment le sport.": {
+    "file": "mes-enfants-aiment-le-sport-d8f18209.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1584,
     "slow": true
   },
   "mes enfants sont jeunes.": {
@@ -10154,6 +12010,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 1512,
+    "slow": true
+  },
+  "mes parents habitent en espagne.": {
+    "file": "mes-parents-habitent-en-espagne-922dc75a.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1896,
     "slow": true
   },
   "mes parents sont à la maison.": {
@@ -10198,6 +12061,12 @@
     "durMs": 984,
     "slow": true
   },
+  "moins le quart": {
+    "file": "moins-le-quart-8b6318d6.mp3",
+    "source": "duolingo",
+    "durMs": 1968,
+    "slow": true
+  },
   "moins": {
     "file": "moins-8332c9c5.mp3",
     "source": "tts",
@@ -10224,6 +12093,20 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 1584,
+    "slow": true
+  },
+  "mon amie habite à lyon.": {
+    "file": "mon-amie-habite-à-lyon-bf251911.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1560,
+    "slow": true
+  },
+  "mon amie parle espagnol.": {
+    "file": "mon-amie-parle-espagnol-ee66f276.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1560,
     "slow": true
   },
   "mon appartement est petit.": {
@@ -10254,6 +12137,13 @@
     "durMs": 1296,
     "slow": true
   },
+  "mon enfant aime le chocolat.": {
+    "file": "mon-enfant-aime-le-chocolat-6e57c6c4.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1656,
+    "slow": true
+  },
   "mon fils a quatre ans.": {
     "file": "mon-fils-a-quatre-ans-0ca268bd.mp3",
     "source": "tts",
@@ -10273,6 +12163,20 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 1176,
+    "slow": true
+  },
+  "mon frère est très drôle.": {
+    "file": "mon-frère-est-très-drôle-c2d0b673.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1536,
+    "slow": true
+  },
+  "mon frère et mon père sont là.": {
+    "file": "mon-frère-et-mon-père-sont-là-c03687f3.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1680,
     "slow": true
   },
   "mon frère s'appelle paul.": {
@@ -10331,6 +12235,13 @@
     "durMs": 1224,
     "slow": true
   },
+  "mon oncle habite à bruxelles.": {
+    "file": "mon-oncle-habite-à-bruxelles-9d6c6c88.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1776,
+    "slow": true
+  },
   "mon oncle habite à paris.": {
     "file": "mon-oncle-habite-à-paris-3f868630.mp3",
     "source": "tts",
@@ -10343,6 +12254,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 1680,
+    "slow": true
+  },
+  "mon père aime la musique.": {
+    "file": "mon-père-aime-la-musique-318bcf34.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1608,
     "slow": true
   },
   "mon père est grand.": {
@@ -10373,6 +12291,13 @@
     "durMs": 1536,
     "slow": true
   },
+  "mon père": {
+    "file": "mon-père-b4cb1486.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 816,
+    "slow": true
+  },
   "mon": {
     "file": "mon-33febd43.mp3",
     "source": "tts",
@@ -10399,6 +12324,12 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 888,
+    "slow": true
+  },
+  "médecin": {
+    "file": "médecin-a6702e11.mp3",
+    "source": "duolingo",
+    "durMs": 1632,
     "slow": true
   },
   "même s'il pleut, je sortirai.": {
@@ -10457,6 +12388,20 @@
     "durMs": 2136,
     "slow": true
   },
+  "ne … jamais": {
+    "file": "ne-jamais-9c3797f7.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1248,
+    "slow": true
+  },
+  "ne … pas": {
+    "file": "ne-pas-ba1f1fb5.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 960,
+    "slow": true
+  },
   "nettoyer": {
     "file": "nettoyer-ea0b1578.mp3",
     "source": "tts",
@@ -10513,6 +12458,13 @@
     "durMs": 1896,
     "slow": true
   },
+  "non, merci, sans lait.": {
+    "file": "non-merci-sans-lait-32ddcedf.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1944,
+    "slow": true
+  },
   "non, merci.": {
     "file": "non-merci-0146d09c.mp3",
     "source": "tts",
@@ -10534,6 +12486,20 @@
     "durMs": 2496,
     "slow": true
   },
+  "nous achetons des pommes.": {
+    "file": "nous-achetons-des-pommes-51360ba2.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1320,
+    "slow": true
+  },
+  "nous aimons le café.": {
+    "file": "nous-aimons-le-café-eb788b6c.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1224,
+    "slow": true
+  },
   "nous aimons voyager.": {
     "file": "nous-aimons-voyager-533bed6b.mp3",
     "source": "tts",
@@ -10553,6 +12519,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 1704,
+    "slow": true
+  },
+  "nous allons aux toilettes.": {
+    "file": "nous-allons-aux-toilettes-2d58b5c8.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1200,
     "slow": true
   },
   "nous allons dîner au restaurant.": {
@@ -10590,11 +12563,46 @@
     "durMs": 1224,
     "slow": true
   },
+  "nous avons deux enfants.": {
+    "file": "nous-avons-deux-enfants-2e8c9ee8.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1296,
+    "slow": true
+  },
+  "nous avons faim.": {
+    "file": "nous-avons-faim-ae72efda.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1008,
+    "slow": true
+  },
   "nous avons fait une promenade hier soir.": {
     "file": "nous-avons-fait-une-promenade-hier-soir-e2b7187c.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 2232,
+    "slow": true
+  },
+  "nous avons raison.": {
+    "file": "nous-avons-raison-5f7aa85c.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1080,
+    "slow": true
+  },
+  "nous avons sommeil.": {
+    "file": "nous-avons-sommeil-ca799cd3.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1128,
+    "slow": true
+  },
+  "nous avons un chien.": {
+    "file": "nous-avons-un-chien-351f0073.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1128,
     "slow": true
   },
   "nous avons un problème avec la voiture.": {
@@ -10618,6 +12626,13 @@
     "durMs": 816,
     "slow": true
   },
+  "nous buvons de l'eau.": {
+    "file": "nous-buvons-de-l-eau-d0aeac19.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1128,
+    "slow": true
+  },
   "nous chantons souvent.": {
     "file": "nous-chantons-souvent-9234beac.mp3",
     "source": "tts",
@@ -10637,6 +12652,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 1368,
+    "slow": true
+  },
+  "nous dansons.": {
+    "file": "nous-dansons-5723f49b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 888,
     "slow": true
   },
   "nous devons appeler un plombier.": {
@@ -10681,11 +12703,32 @@
     "durMs": 1416,
     "slow": true
   },
+  "nous dînons le vendredi.": {
+    "file": "nous-dînons-le-vendredi-81464315.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1368,
+    "slow": true
+  },
   "nous en parlons tous les jours.": {
     "file": "nous-en-parlons-tous-les-jours-d97a6cb6.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 1656,
+    "slow": true
+  },
+  "nous faisons de la natation.": {
+    "file": "nous-faisons-de-la-natation-71336254.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1632,
+    "slow": true
+  },
+  "nous faisons du ski en hiver.": {
+    "file": "nous-faisons-du-ski-en-hiver-36f7d88e.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1704,
     "slow": true
   },
   "nous finissons à six heures.": {
@@ -10709,11 +12752,25 @@
     "durMs": 1680,
     "slow": true
   },
+  "nous habitons en belgique.": {
+    "file": "nous-habitons-en-belgique-0148c4d2.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1416,
+    "slow": true
+  },
   "nous habitons ici.": {
     "file": "nous-habitons-ici-84ca2f7b.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 1176,
+    "slow": true
+  },
+  "nous habitons là.": {
+    "file": "nous-habitons-là-d241bf57.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1056,
     "slow": true
   },
   "nous habitons à bruxelles.": {
@@ -10737,6 +12794,13 @@
     "durMs": 1704,
     "slow": true
   },
+  "nous jouons aux cartes.": {
+    "file": "nous-jouons-aux-cartes-040835ea.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1248,
+    "slow": true
+  },
   "nous mangeons dans la cuisine.": {
     "file": "nous-mangeons-dans-la-cuisine-bf45ed4c.mp3",
     "source": "tts",
@@ -10751,11 +12815,32 @@
     "durMs": 2904,
     "slow": true
   },
+  "nous n'aimons pas le café.": {
+    "file": "nous-n-aimons-pas-le-café-8f4eaf40.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1392,
+    "slow": true
+  },
   "nous n'avons plus d'eau chaude.": {
     "file": "nous-n-avons-plus-d-eau-chaude-17f83b0b.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 1536,
+    "slow": true
+  },
+  "nous n'habitons pas ici.": {
+    "file": "nous-n-habitons-pas-ici-f4955142.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1392,
+    "slow": true
+  },
+  "nous ne mangeons pas de fromage.": {
+    "file": "nous-ne-mangeons-pas-de-fromage-67ddd104.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1608,
     "slow": true
   },
   "nous ne sommes pas d'accord.": {
@@ -10795,6 +12880,13 @@
   },
   "nous parlons": {
     "file": "nous-parlons-f8ac3ff8.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 864,
+    "slow": true
+  },
+  "nous parlons.": {
+    "file": "nous-parlons-5f3b5d56.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 864,
@@ -10856,6 +12948,13 @@
     "durMs": 1200,
     "slow": true
   },
+  "nous préférons marcher.": {
+    "file": "nous-préférons-marcher-6638f76c.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1272,
+    "slow": true
+  },
   "nous prévoyons de partir en septembre.": {
     "file": "nous-prévoyons-de-partir-en-septembre-d057a96e.mp3",
     "source": "tts",
@@ -10868,6 +12967,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 2352,
+    "slow": true
+  },
+  "nous serions arrivés à temps si le train n'avait pas été en retard.": {
+    "file": "nous-serions-arrivés-à-temps-si-le-train-b8c9c619.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 3552,
     "slow": true
   },
   "nous serions arrivés à temps si le train n'était pas en retard.": {
@@ -10891,11 +12997,25 @@
     "durMs": 2160,
     "slow": true
   },
+  "nous sommes amis.": {
+    "file": "nous-sommes-amis-0b46a506.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 960,
+    "slow": true
+  },
   "nous sommes arrivés à l'aéroport à midi.": {
     "file": "nous-sommes-arrivés-à-l-aéroport-à-midi-bc0c20c8.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 2376,
+    "slow": true
+  },
+  "nous sommes contents.": {
+    "file": "nous-sommes-contents-1a28ff92.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1032,
     "slow": true
   },
   "nous sommes d'accord.": {
@@ -10912,11 +13032,39 @@
     "durMs": 2400,
     "slow": true
   },
+  "nous sommes en retard.": {
+    "file": "nous-sommes-en-retard-cafb74c2.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1200,
+    "slow": true
+  },
   "nous sommes espagnols.": {
     "file": "nous-sommes-espagnols-3ea6ff85.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 1320,
+    "slow": true
+  },
+  "nous sommes fatigués.": {
+    "file": "nous-sommes-fatigués-7a298ce4.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1224,
+    "slow": true
+  },
+  "nous sommes français.": {
+    "file": "nous-sommes-français-475374df.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1152,
+    "slow": true
+  },
+  "nous sommes lundi.": {
+    "file": "nous-sommes-lundi-cf7acfa6.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1080,
     "slow": true
   },
   "nous sommes partis lundi.": {
@@ -10933,6 +13081,13 @@
     "durMs": 1632,
     "slow": true
   },
+  "nous sommes prêts.": {
+    "file": "nous-sommes-prêts-f864d194.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 960,
+    "slow": true
+  },
   "nous sommes": {
     "file": "nous-sommes-b819cea4.mp3",
     "source": "tts",
@@ -10945,6 +13100,27 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 2520,
+    "slow": true
+  },
+  "nous venons de belgique.": {
+    "file": "nous-venons-de-belgique-2c8e8ce2.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1272,
+    "slow": true
+  },
+  "nous venons de": {
+    "file": "nous-venons-de-af3f7412.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 936,
+    "slow": true
+  },
+  "nous voudrions deux cafés.": {
+    "file": "nous-voudrions-deux-cafés-8fa2a728.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1392,
     "slow": true
   },
   "nous y retournerons l'été prochain.": {
@@ -10966,6 +13142,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 2784,
+    "slow": true
+  },
+  "nous étudions le mardi et le jeudi.": {
+    "file": "nous-étudions-le-mardi-et-le-jeudi-a86ca3e9.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 2160,
     "slow": true
   },
   "nous étudions le soir.": {
@@ -11029,6 +13212,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 2232,
+    "slow": true
+  },
+  "on est ici.": {
+    "file": "on-est-ici-10f513dd.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 960,
     "slow": true
   },
   "on m'a demandé si je parlais français.": {
@@ -11150,6 +13340,13 @@
     "durMs": 1968,
     "slow": true
   },
+  "où est mon téléphone ?": {
+    "file": "où-est-mon-téléphone-96af4097.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1128,
+    "slow": true
+  },
   "où est": {
     "file": "où-est-1ba62773.mp3",
     "source": "tts",
@@ -11157,11 +13354,39 @@
     "durMs": 648,
     "slow": true
   },
+  "où est-ce que vous habitez ?": {
+    "file": "où-est-ce-que-vous-habitez-54f62168.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1344,
+    "slow": true
+  },
+  "où habites-tu ?": {
+    "file": "où-habites-tu-567d56fe.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 960,
+    "slow": true
+  },
   "où sont les toilettes ?": {
     "file": "où-sont-les-toilettes-2c6014df.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 1056,
+    "slow": true
+  },
+  "où sont mes clés ?": {
+    "file": "où-sont-mes-clés-49d2bb86.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1008,
+    "slow": true
+  },
+  "où sont tes enfants ?": {
+    "file": "où-sont-tes-enfants-8b363c8c.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1176,
     "slow": true
   },
   "où sont": {
@@ -11260,6 +13485,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 744,
+    "slow": true
+  },
+  "parles-tu anglais ?": {
+    "file": "parles-tu-anglais-3eab38d9.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1152,
     "slow": true
   },
   "partager": {
@@ -11472,11 +13704,25 @@
     "durMs": 816,
     "slow": true
   },
+  "pourquoi est-ce que tu ris ?": {
+    "file": "pourquoi-est-ce-que-tu-ris-d2fb9787.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1296,
+    "slow": true
+  },
   "pourquoi est-ce que tu étudies ?": {
     "file": "pourquoi-est-ce-que-tu-étudies-3533db2a.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 1488,
+    "slow": true
+  },
+  "pourquoi ne parles-tu pas ?": {
+    "file": "pourquoi-ne-parles-tu-pas-16e2897c.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1248,
     "slow": true
   },
   "pourquoi tu es belge ?": {
@@ -11598,6 +13844,12 @@
     "durMs": 2160,
     "slow": true
   },
+  "prof": {
+    "file": "prof-d9f02d46.mp3",
+    "source": "duolingo",
+    "durMs": 1632,
+    "slow": true
+  },
   "professeur": {
     "file": "professeur-e718ab41.mp3",
     "source": "tts",
@@ -11717,6 +13969,13 @@
     "durMs": 792,
     "slow": true
   },
+  "qu'est-ce que tu aimes ?": {
+    "file": "qu-est-ce-que-tu-aimes-325d059b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 912,
+    "slow": true
+  },
   "qu'est-ce que tu regardes ?": {
     "file": "qu-est-ce-que-tu-regardes-adcfd9ab.mp3",
     "source": "tts",
@@ -11757,6 +14016,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 1464,
+    "slow": true
+  },
+  "quand est-ce que tu pars ?": {
+    "file": "quand-est-ce-que-tu-pars-05ccb5a8.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1320,
     "slow": true
   },
   "quand est-ce que tu travailles ?": {
@@ -11822,6 +14088,13 @@
     "durMs": 720,
     "slow": true
   },
+  "que fais-tu ?": {
+    "file": "que-fais-tu-886e45ad.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 792,
+    "slow": true
+  },
   "que": {
     "file": "que-57b5ca45.mp3",
     "source": "tts",
@@ -11855,6 +14128,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 1224,
+    "slow": true
+  },
+  "quel temps fait-il à paris ?": {
+    "file": "quel-temps-fait-il-à-paris-0c3df7fd.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1656,
     "slow": true
   },
   "quel âge a-t-il ?": {
@@ -11955,6 +14235,13 @@
     "durMs": 768,
     "slow": true
   },
+  "qui est ton ami ?": {
+    "file": "qui-est-ton-ami-6d729828.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1056,
+    "slow": true
+  },
   "qui est ton professeur ?": {
     "file": "qui-est-ton-professeur-d30b8566.mp3",
     "source": "tts",
@@ -12016,6 +14303,12 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 840,
+    "slow": true
+  },
+  "raison": {
+    "file": "raison-24d8e030.mp3",
+    "source": "duolingo",
+    "durMs": 1584,
     "slow": true
   },
   "ranger": {
@@ -12093,6 +14386,12 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 768,
+    "slow": true
+  },
+  "rire": {
+    "file": "rire-b6222ec8.mp3",
+    "source": "duolingo",
+    "durMs": 1656,
     "slow": true
   },
   "récemment": {
@@ -12648,6 +14947,18 @@
     "durMs": 744,
     "slow": true
   },
+  "soif": {
+    "file": "soif-204132e9.mp3",
+    "source": "duolingo",
+    "durMs": 1752,
+    "slow": true
+  },
+  "sommeil": {
+    "file": "sommeil-c6240b30.mp3",
+    "source": "duolingo",
+    "durMs": 1896,
+    "slow": true
+  },
   "son projet est de devenir architecte.": {
     "file": "son-projet-est-de-devenir-architecte-40e561e1.mp3",
     "source": "tts",
@@ -12732,6 +15043,13 @@
     "durMs": 744,
     "slow": true
   },
+  "sympathique": {
+    "file": "sympathique-f1cf5811.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 960,
+    "slow": true
+  },
   "ta": {
     "file": "ta-00a6ba21.mp3",
     "source": "tts",
@@ -12774,6 +15092,13 @@
     "durMs": 1992,
     "slow": true
   },
+  "ton frère est sympa.": {
+    "file": "ton-frère-est-sympa-7ad9eac8.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1272,
+    "slow": true
+  },
   "ton": {
     "file": "ton-5e4b6ad2.mp3",
     "source": "tts",
@@ -12802,11 +15127,25 @@
     "durMs": 1872,
     "slow": true
   },
+  "tournez à droite.": {
+    "file": "tournez-à-droite-1a7d2888.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1176,
+    "slow": true
+  },
   "tournez à gauche à la pharmacie.": {
     "file": "tournez-à-gauche-à-la-pharmacie-a8188a9a.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 1920,
+    "slow": true
+  },
+  "tournez à gauche.": {
+    "file": "tournez-à-gauche-35246c2d.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1176,
     "slow": true
   },
   "tournez": {
@@ -12949,6 +15288,20 @@
     "durMs": 1200,
     "slow": true
   },
+  "tu aimes faire du vélo ?": {
+    "file": "tu-aimes-faire-du-vélo-79d3763c.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1368,
+    "slow": true
+  },
+  "tu aimes lire ?": {
+    "file": "tu-aimes-lire-95bbfb83.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 840,
+    "slow": true
+  },
   "tu as acheté des pommes ? oui, j'en ai acheté six.": {
     "file": "tu-as-acheté-des-pommes-oui-j-en-ai-ache-ddf1cf74.mp3",
     "source": "tts",
@@ -12984,6 +15337,20 @@
     "durMs": 1656,
     "slow": true
   },
+  "tu as faim ?": {
+    "file": "tu-as-faim-b0d0d376.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 768,
+    "slow": true
+  },
+  "tu as froid ?": {
+    "file": "tu-as-froid-57019ea4.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 840,
+    "slow": true
+  },
   "tu as huit ans ?": {
     "file": "tu-as-huit-ans-8e05611d.mp3",
     "source": "tts",
@@ -13012,11 +15379,25 @@
     "durMs": 816,
     "slow": true
   },
+  "tu as raison ?": {
+    "file": "tu-as-raison-2efbd3a5.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 888,
+    "slow": true
+  },
   "tu as seize ans ?": {
     "file": "tu-as-seize-ans-0d743f20.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 984,
+    "slow": true
+  },
+  "tu as sommeil ?": {
+    "file": "tu-as-sommeil-c5fdde99.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1008,
     "slow": true
   },
   "tu as un frère ?": {
@@ -13082,6 +15463,13 @@
     "durMs": 1416,
     "slow": true
   },
+  "tu chantes.": {
+    "file": "tu-chantes-0a98c96d.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 864,
+    "slow": true
+  },
   "tu connais marie ? oui, je la connais.": {
     "file": "tu-connais-marie-oui-je-la-connais-70d9a05a.mp3",
     "source": "tts",
@@ -13110,6 +15498,13 @@
     "durMs": 768,
     "slow": true
   },
+  "tu es américain ?": {
+    "file": "tu-es-américain-a8064bdd.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1008,
+    "slow": true
+  },
   "tu es arrivé quand ?": {
     "file": "tu-es-arrivé-quand-6cf9ac65.mp3",
     "source": "tts",
@@ -13117,11 +15512,25 @@
     "durMs": 1056,
     "slow": true
   },
+  "tu es belge ?": {
+    "file": "tu-es-belge-38fbbd2d.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 840,
+    "slow": true
+  },
   "tu es espagnol ou portugais ?": {
     "file": "tu-es-espagnol-ou-portugais-78187726.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 1944,
+    "slow": true
+  },
+  "tu es gentil.": {
+    "file": "tu-es-gentil-d91a401e.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 912,
     "slow": true
   },
   "tu es libre samedi prochain ?": {
@@ -13152,6 +15561,27 @@
     "durMs": 1152,
     "slow": true
   },
+  "tu es médecin ?": {
+    "file": "tu-es-médecin-7a446b5e.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1032,
+    "slow": true
+  },
+  "tu es prof ?": {
+    "file": "tu-es-prof-64e9e603.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 960,
+    "slow": true
+  },
+  "tu es prêt ?": {
+    "file": "tu-es-prêt-c2b63573.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 744,
+    "slow": true
+  },
   "tu es resté combien de temps ?": {
     "file": "tu-es-resté-combien-de-temps-026e71bc.mp3",
     "source": "tts",
@@ -13178,6 +15608,27 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 1368,
+    "slow": true
+  },
+  "tu habites en france ?": {
+    "file": "tu-habites-en-france-9c7e70d2.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1320,
+    "slow": true
+  },
+  "tu habites ici ?": {
+    "file": "tu-habites-ici-fd1540a8.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1128,
+    "slow": true
+  },
+  "tu habites ici.": {
+    "file": "tu-habites-ici-c09d4cb6.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1104,
     "slow": true
   },
   "tu habites où ?": {
@@ -13208,6 +15659,13 @@
     "durMs": 936,
     "slow": true
   },
+  "tu ne parles pas.": {
+    "file": "tu-ne-parles-pas-b4ed347b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1008,
+    "slow": true
+  },
   "tu parles espagnol ?": {
     "file": "tu-parles-espagnol-f1ebb6a4.mp3",
     "source": "tts",
@@ -13220,6 +15678,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 1440,
+    "slow": true
+  },
+  "tu parles.": {
+    "file": "tu-parles-52aa5678.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 864,
     "slow": true
   },
   "tu penses que c'est intéressant ?": {
@@ -13313,6 +15778,27 @@
     "durMs": 648,
     "slow": true
   },
+  "tu veux de la confiture ?": {
+    "file": "tu-veux-de-la-confiture-0b745edf.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1488,
+    "slow": true
+  },
+  "tu veux du fromage ?": {
+    "file": "tu-veux-du-fromage-b78135eb.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1200,
+    "slow": true
+  },
+  "tu veux du sucre ?": {
+    "file": "tu-veux-du-sucre-3fcd147a.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1080,
+    "slow": true
+  },
   "tu veux manger quelque chose ?": {
     "file": "tu-veux-manger-quelque-chose-3908b59c.mp3",
     "source": "tts",
@@ -13341,11 +15827,25 @@
     "durMs": 648,
     "slow": true
   },
+  "tu viens d'où ?": {
+    "file": "tu-viens-d-où-2841c1cb.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 888,
+    "slow": true
+  },
   "tu voyages souvent.": {
     "file": "tu-voyages-souvent-93c485da.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 1176,
+    "slow": true
+  },
+  "tu écoutes la musique.": {
+    "file": "tu-écoutes-la-musique-5d6f43ec.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1248,
     "slow": true
   },
   "tu étudies le français ici ?": {
@@ -13381,6 +15881,27 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 1296,
+    "slow": true
+  },
+  "un ami habite ici.": {
+    "file": "un-ami-habite-ici-207174e0.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1248,
+    "slow": true
+  },
+  "un ami parle avec une amie.": {
+    "file": "un-ami-parle-avec-une-amie-f8eedd55.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1704,
+    "slow": true
+  },
+  "un ami, c'est important.": {
+    "file": "un-ami-c-est-important-0f8e562f.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1800,
     "slow": true
   },
   "un ami": {
@@ -13425,6 +15946,13 @@
     "durMs": 1080,
     "slow": true
   },
+  "un beau garçon.": {
+    "file": "un-beau-garçon-c409ba76.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1056,
+    "slow": true
+  },
   "un billet pour paris, s'il vous plaît.": {
     "file": "un-billet-pour-paris-s-il-vous-plaît-759f9dc6.mp3",
     "source": "tts",
@@ -13437,6 +15965,20 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 1752,
+    "slow": true
+  },
+  "un bon ami.": {
+    "file": "un-bon-ami-bcc87fbc.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 864,
+    "slow": true
+  },
+  "un café avec du lait.": {
+    "file": "un-café-avec-du-lait-17d64046.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1440,
     "slow": true
   },
   "un café crème": {
@@ -13458,6 +16000,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 1752,
+    "slow": true
+  },
+  "un café, un livre.": {
+    "file": "un-café-un-livre-5aa9d90e.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1608,
     "slow": true
   },
   "un café": {
@@ -13530,6 +16079,13 @@
     "durMs": 840,
     "slow": true
   },
+  "un croissant avec du beurre.": {
+    "file": "un-croissant-avec-du-beurre-6121a6d7.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1656,
+    "slow": true
+  },
   "un croissant": {
     "file": "un-croissant-826754c3.mp3",
     "source": "tts",
@@ -13586,11 +16142,25 @@
     "durMs": 792,
     "slow": true
   },
+  "un fils": {
+    "file": "un-fils-af0858f7.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 912,
+    "slow": true
+  },
   "un four": {
     "file": "un-four-1068cf89.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 792,
+    "slow": true
+  },
+  "un frère": {
+    "file": "un-frère-0185431c.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 912,
     "slow": true
   },
   "un garçon et une fille.": {
@@ -13600,6 +16170,20 @@
     "durMs": 1536,
     "slow": true
   },
+  "un garçon parle ici.": {
+    "file": "un-garçon-parle-ici-6ce59b73.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1368,
+    "slow": true
+  },
+  "un garçon regarde une fille.": {
+    "file": "un-garçon-regarde-une-fille-578730b7.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1728,
+    "slow": true
+  },
   "un garçon": {
     "file": "un-garçon-c198ac97.mp3",
     "source": "tts",
@@ -13607,11 +16191,32 @@
     "durMs": 912,
     "slow": true
   },
+  "un grand café, s'il vous plaît.": {
+    "file": "un-grand-café-s-il-vous-plaît-6a90aa4b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1776,
+    "slow": true
+  },
+  "un homme brun.": {
+    "file": "un-homme-brun-0c4f4916.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 888,
+    "slow": true
+  },
   "un homme et une femme.": {
     "file": "un-homme-et-une-femme-f0b9b0d1.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 1344,
+    "slow": true
+  },
+  "un homme parle ici.": {
+    "file": "un-homme-parle-ici-13227534.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1248,
     "slow": true
   },
   "un homme": {
@@ -13663,11 +16268,25 @@
     "durMs": 1704,
     "slow": true
   },
+  "un jus d'orange, merci.": {
+    "file": "un-jus-d-orange-merci-88d754ec.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1872,
+    "slow": true
+  },
   "un jus d'orange": {
     "file": "un-jus-d-orange-0c0eeb5e.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 1128,
+    "slow": true
+  },
+  "un jus": {
+    "file": "un-jus-8d06e4d3.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 648,
     "slow": true
   },
   "un kilo de carottes, s'il vous plaît.": {
@@ -13682,6 +16301,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 1968,
+    "slow": true
+  },
+  "un kilo de pommes.": {
+    "file": "un-kilo-de-pommes-b785d36e.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1152,
     "slow": true
   },
   "un kilo de tomates, merci.": {
@@ -13703,6 +16329,20 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 672,
+    "slow": true
+  },
+  "un litre de lait, s'il vous plaît.": {
+    "file": "un-litre-de-lait-s-il-vous-plaît-ea6a8e40.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1920,
+    "slow": true
+  },
+  "un livre et une maison.": {
+    "file": "un-livre-et-une-maison-b7da83e1.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1416,
     "slow": true
   },
   "un livre": {
@@ -13733,6 +16373,13 @@
     "durMs": 888,
     "slow": true
   },
+  "un mois a trente jours en moyenne.": {
+    "file": "un-mois-a-trente-jours-en-moyenne-f7ad591b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1872,
+    "slow": true
+  },
   "un mois a trente jours.": {
     "file": "un-mois-a-trente-jours-ae0ff499.mp3",
     "source": "tts",
@@ -13759,6 +16406,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 960,
+    "slow": true
+  },
+  "un nuage": {
+    "file": "un-nuage-c688d88b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 912,
     "slow": true
   },
   "un objectif": {
@@ -13894,6 +16548,20 @@
     "durMs": 1248,
     "slow": true
   },
+  "un sac et une chaise.": {
+    "file": "un-sac-et-une-chaise-a4b38aa3.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1512,
+    "slow": true
+  },
+  "un sac, c'est pratique.": {
+    "file": "un-sac-c-est-pratique-276777ba.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1704,
+    "slow": true
+  },
   "un sac": {
     "file": "un-sac-38012ba9.mp3",
     "source": "tts",
@@ -13913,6 +16581,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 1776,
+    "slow": true
+  },
+  "un sandwich sans fromage.": {
+    "file": "un-sandwich-sans-fromage-6ef165fd.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1632,
     "slow": true
   },
   "un sandwich": {
@@ -13948,6 +16623,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 1872,
+    "slow": true
+  },
+  "un thé sans sucre.": {
+    "file": "un-thé-sans-sucre-e10844e7.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1200,
     "slow": true
   },
   "un thé": {
@@ -13992,6 +16674,20 @@
     "durMs": 1824,
     "slow": true
   },
+  "un verre de vin rouge.": {
+    "file": "un-verre-de-vin-rouge-09db4f0a.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1416,
+    "slow": true
+  },
+  "un vieil ami.": {
+    "file": "un-vieil-ami-b2567ba9.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 960,
+    "slow": true
+  },
   "un écran": {
     "file": "un-écran-b3488b1f.mp3",
     "source": "tts",
@@ -14006,6 +16702,20 @@
     "durMs": 576,
     "slow": true
   },
+  "une amie habite ici.": {
+    "file": "une-amie-habite-ici-5fc72ce5.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1344,
+    "slow": true
+  },
+  "une amie parle français.": {
+    "file": "une-amie-parle-français-8f84b25e.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1464,
+    "slow": true
+  },
   "une amie": {
     "file": "une-amie-4b8b8597.mp3",
     "source": "tts",
@@ -14018,6 +16728,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 1416,
+    "slow": true
+  },
+  "une année compte douze mois.": {
+    "file": "une-année-compte-douze-mois-53b5d607.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1584,
     "slow": true
   },
   "une année": {
@@ -14062,11 +16779,39 @@
     "durMs": 864,
     "slow": true
   },
+  "une belle maison.": {
+    "file": "une-belle-maison-abc3a9f6.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 984,
+    "slow": true
+  },
+  "une bonne idée.": {
+    "file": "une-bonne-idée-3ecbec16.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 960,
+    "slow": true
+  },
+  "une bouteille d'eau, s'il vous plaît.": {
+    "file": "une-bouteille-d-eau-s-il-vous-plaît-7456e29c.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1776,
+    "slow": true
+  },
   "une bouteille": {
     "file": "une-bouteille-18afff06.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 984,
+    "slow": true
+  },
+  "une carafe d'eau, s'il vous plaît.": {
+    "file": "une-carafe-d-eau-s-il-vous-plaît-eecff7d3.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1824,
     "slow": true
   },
   "une carotte": {
@@ -14081,6 +16826,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 936,
+    "slow": true
+  },
+  "une chaise, s'il vous plaît.": {
+    "file": "une-chaise-s-il-vous-plaît-454c0559.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1752,
     "slow": true
   },
   "une chaise": {
@@ -14188,11 +16940,53 @@
     "durMs": 864,
     "slow": true
   },
+  "une femme attend ici.": {
+    "file": "une-femme-attend-ici-808d646d.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1320,
+    "slow": true
+  },
+  "une femme grande et blonde.": {
+    "file": "une-femme-grande-et-blonde-0614bf5a.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1608,
+    "slow": true
+  },
+  "une femme parle ici.": {
+    "file": "une-femme-parle-ici-aef3cb5a.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1320,
+    "slow": true
+  },
+  "une femme regarde un homme.": {
+    "file": "une-femme-regarde-un-homme-9c458e3b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1608,
+    "slow": true
+  },
   "une femme": {
     "file": "une-femme-374d7949.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 816,
+    "slow": true
+  },
+  "une fille attend ici.": {
+    "file": "une-fille-attend-ici-9bb816aa.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1272,
+    "slow": true
+  },
+  "une fille et un homme.": {
+    "file": "une-fille-et-un-homme-1cfe4385.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1368,
     "slow": true
   },
   "une fille": {
@@ -14284,6 +17078,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 1776,
+    "slow": true
+  },
+  "une maison, un café.": {
+    "file": "une-maison-un-café-373cc1b7.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1656,
     "slow": true
   },
   "une maison": {
@@ -14398,11 +17199,39 @@
     "durMs": 1560,
     "slow": true
   },
+  "une semaine compte sept jours.": {
+    "file": "une-semaine-compte-sept-jours-4153eb00.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1800,
+    "slow": true
+  },
   "une semaine": {
     "file": "une-semaine-e53e1782.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 936,
+    "slow": true
+  },
+  "une sœur": {
+    "file": "une-sœur-3575ef75.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 816,
+    "slow": true
+  },
+  "une table et une chaise.": {
+    "file": "une-table-et-une-chaise-6c0ce610.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1536,
+    "slow": true
+  },
+  "une table pour deux, s'il vous plaît.": {
+    "file": "une-table-pour-deux-s-il-vous-plaît-8c5b6542.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1944,
     "slow": true
   },
   "une table": {
@@ -14431,6 +17260,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 960,
+    "slow": true
+  },
+  "une vieille maison.": {
+    "file": "une-vieille-maison-f7717bdf.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1080,
     "slow": true
   },
   "une école": {
@@ -14559,6 +17395,13 @@
     "durMs": 2088,
     "slow": true
   },
+  "voici la table.": {
+    "file": "voici-la-table-c5165650.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1056,
+    "slow": true
+  },
   "voici le roman dont je t'ai parlé.": {
     "file": "voici-le-roman-dont-je-t-ai-parlé-9f0a424b.mp3",
     "source": "tts",
@@ -14580,6 +17423,20 @@
     "durMs": 1368,
     "slow": true
   },
+  "voici les amis.": {
+    "file": "voici-les-amis-89fd1962.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1056,
+    "slow": true
+  },
+  "voici ma sœur.": {
+    "file": "voici-ma-sœur-f910fca0.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1248,
+    "slow": true
+  },
   "voici mes parents.": {
     "file": "voici-mes-parents-5ef12b53.mp3",
     "source": "tts",
@@ -14587,8 +17444,29 @@
     "durMs": 1176,
     "slow": true
   },
+  "voici mon oncle et ma tante.": {
+    "file": "voici-mon-oncle-et-ma-tante-b61d13a6.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1776,
+    "slow": true
+  },
   "voici un ami.": {
     "file": "voici-un-ami-2a22357c.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1104,
+    "slow": true
+  },
+  "voici un café.": {
+    "file": "voici-un-café-f069b08f.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1104,
+    "slow": true
+  },
+  "voici un homme.": {
+    "file": "voici-un-homme-6cc91953.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-C",
     "durMs": 1104,
@@ -14629,6 +17507,20 @@
     "durMs": 1896,
     "slow": true
   },
+  "voici une maison.": {
+    "file": "voici-une-maison-3fbc851d.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1104,
+    "slow": true
+  },
+  "voici une table.": {
+    "file": "voici-une-table-dd411ecf.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1104,
+    "slow": true
+  },
   "voici": {
     "file": "voici-5f275dd8.mp3",
     "source": "tts",
@@ -14664,6 +17556,13 @@
     "durMs": 888,
     "slow": true
   },
+  "vous adorez voyager ?": {
+    "file": "vous-adorez-voyager-c10dccad.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1368,
+    "slow": true
+  },
   "vous allez à la banque en voiture ?": {
     "file": "vous-allez-à-la-banque-en-voiture-f033fc6a.mp3",
     "source": "tts",
@@ -14683,6 +17582,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 2496,
+    "slow": true
+  },
+  "vous avez assez de pain ?": {
+    "file": "vous-avez-assez-de-pain-ba5d4794.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1440,
     "slow": true
   },
   "vous avez cette chemise en taille quarante ?": {
@@ -14706,6 +17612,41 @@
     "durMs": 1728,
     "slow": true
   },
+  "vous avez faim.": {
+    "file": "vous-avez-faim-72483c54.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 912,
+    "slow": true
+  },
+  "vous avez froid ?": {
+    "file": "vous-avez-froid-6a8e7523.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 936,
+    "slow": true
+  },
+  "vous avez raison.": {
+    "file": "vous-avez-raison-8bbaf3c2.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 984,
+    "slow": true
+  },
+  "vous avez soif ?": {
+    "file": "vous-avez-soif-4ffd8f29.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1032,
+    "slow": true
+  },
+  "vous avez soif, monsieur ?": {
+    "file": "vous-avez-soif-monsieur-3370d833.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1848,
+    "slow": true
+  },
   "vous avez trouvé mes clés ?": {
     "file": "vous-avez-trouvé-mes-clés-a91aab49.mp3",
     "source": "tts",
@@ -14718,6 +17659,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 2112,
+    "slow": true
+  },
+  "vous avez un menu ?": {
+    "file": "vous-avez-un-menu-9137cd57.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1032,
     "slow": true
   },
   "vous avez une plus petite taille ?": {
@@ -14762,11 +17710,53 @@
     "durMs": 864,
     "slow": true
   },
+  "vous habitez à lyon ?": {
+    "file": "vous-habitez-à-lyon-dee9b30b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1200,
+    "slow": true
+  },
+  "vous habitez à paris ?": {
+    "file": "vous-habitez-à-paris-4da43af1.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1320,
+    "slow": true
+  },
+  "vous jouez au basket ?": {
+    "file": "vous-jouez-au-basket-16aaa29e.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1392,
+    "slow": true
+  },
   "vous jouez aux cartes.": {
     "file": "vous-jouez-aux-cartes-e935688b.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-E",
     "durMs": 1224,
+    "slow": true
+  },
+  "vous mangez des légumes ?": {
+    "file": "vous-mangez-des-légumes-104c2c4a.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1320,
+    "slow": true
+  },
+  "vous ne dansez pas.": {
+    "file": "vous-ne-dansez-pas-8dfb458b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 984,
+    "slow": true
+  },
+  "vous ne parlez jamais anglais ?": {
+    "file": "vous-ne-parlez-jamais-anglais-cf18d10f.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1488,
     "slow": true
   },
   "vous parlez espagnol ?": {
@@ -14776,8 +17766,22 @@
     "durMs": 1272,
     "slow": true
   },
+  "vous parlez français ?": {
+    "file": "vous-parlez-français-77025d5b.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1224,
+    "slow": true
+  },
   "vous parlez": {
     "file": "vous-parlez-fbb24b79.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 792,
+    "slow": true
+  },
+  "vous parlez.": {
+    "file": "vous-parlez-c19c3ea5.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 792,
@@ -14811,6 +17815,13 @@
     "durMs": 1200,
     "slow": true
   },
+  "vous travaillez ici.": {
+    "file": "vous-travaillez-ici-b8996b5f.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-E",
+    "durMs": 1272,
+    "slow": true
+  },
   "vous travaillez où ?": {
     "file": "vous-travaillez-où-cd044f02.mp3",
     "source": "tts",
@@ -14832,11 +17843,32 @@
     "durMs": 2592,
     "slow": true
   },
+  "vous venez de france ?": {
+    "file": "vous-venez-de-france-626fc93e.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-D",
+    "durMs": 1224,
+    "slow": true
+  },
+  "vous voulez autre chose ?": {
+    "file": "vous-voulez-autre-chose-2ec4a3f1.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 1224,
+    "slow": true
+  },
   "vous voulez du sucre ?": {
     "file": "vous-voulez-du-sucre-28415939.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-D",
     "durMs": 1176,
+    "slow": true
+  },
+  "vous voulez un dessert ?": {
+    "file": "vous-voulez-un-dessert-e5c71fec.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1344,
     "slow": true
   },
   "vous vous appelez marie ?": {
@@ -14874,11 +17906,32 @@
     "durMs": 1368,
     "slow": true
   },
+  "vous êtes contents ?": {
+    "file": "vous-êtes-contents-acc3811e.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1032,
+    "slow": true
+  },
+  "vous êtes espagnols ?": {
+    "file": "vous-êtes-espagnols-55b819eb.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 1248,
+    "slow": true
+  },
   "vous êtes français ?": {
     "file": "vous-êtes-français-7a161191.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-B",
     "durMs": 984,
+    "slow": true
+  },
+  "vous êtes français, madame ?": {
+    "file": "vous-êtes-français-madame-8051fadf.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-A",
+    "durMs": 1920,
     "slow": true
   },
   "vous êtes française ?": {
@@ -14909,11 +17962,25 @@
     "durMs": 1392,
     "slow": true
   },
+  "vous êtes où ?": {
+    "file": "vous-êtes-où-95dccb09.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 768,
+    "slow": true
+  },
   "vous êtes partis en train ?": {
     "file": "vous-êtes-partis-en-train-a69f7b49.mp3",
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 1512,
+    "slow": true
+  },
+  "vous êtes prêts ?": {
+    "file": "vous-êtes-prêts-c55b3c04.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-C",
+    "durMs": 912,
     "slow": true
   },
   "vous êtes": {
@@ -15187,6 +18254,13 @@
     "source": "tts",
     "voice": "fr-FR-Neural2-A",
     "durMs": 864,
+    "slow": true
+  },
+  "ça fait combien ?": {
+    "file": "ça-fait-combien-4bf4dbb7.mp3",
+    "source": "tts",
+    "voice": "fr-FR-Neural2-B",
+    "durMs": 960,
     "slow": true
   },
   "ça va, madame ?": {
