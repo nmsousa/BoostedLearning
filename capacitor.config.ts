@@ -16,30 +16,36 @@ const config: CapacitorConfig = {
       resizeOnFullScreen: true,
     },
     CapacitorUpdater: {
-      // OTA auto-update. Background download; applied on the NEXT cold start.
-      autoUpdate: true,
+      // Native foreground auto-update is OFF on purpose. The plugin's automatic
+      // modes check on every foreground: an update download interrupted by
+      // backgrounding left partial ZIPs in cache/capgo_downloads and each
+      // resume started another one, growing the app by tens of MB per alt-tab.
+      // AppUpdateService checks once per cold start instead, downloads quietly
+      // and installs on the next launch. Settings can force a check/install.
+      autoUpdate: false,
       // `resetWhenUpdate` (default) discards a stored OTA bundle and falls back
       // to the APK's builtin whenever the native app version changes. The
       // builtin version is the Android versionName, now auto-synced to
       // package.json on every build (scripts/gen-build-info.mjs), so a new APK
       // never gets shadowed by an old downloaded bundle.
       resetWhenUpdate: true,
-      // The Capgo plugin POSTs to this URL on launch and expects the SERVER to
-      // compare versions and return the bundle to download. A static file (e.g.
-      // the GitHub release updates.json) can't do that — GitHub even rejects the
-      // POST with 422 — so we point at our Cloudflare Worker's /ota route, which
-      // reads the device's current version, checks the latest release manifest,
-      // and returns { version, url, checksum } only when a newer bundle exists.
+      // URL used by the manual check in Settings (CapacitorUpdater.getLatest).
+      // It expects the SERVER to compare versions and return the bundle to
+      // download. A static file (e.g. the GitHub release updates.json) can't do
+      // that — GitHub even rejects the POST with 422 — so we point at our
+      // Cloudflare Worker's /ota route, which reads the device's current
+      // version, checks the latest release manifest, and returns
+      // { version, url, checksum } only when a newer bundle exists.
       updateUrl: 'https://boostionary-feedback.nmsousa.workers.dev/ota',
       // NOTE: `directUpdate` is intentionally OFF. With it on, the plugin tried
       // to apply a pending update DURING launch, which made a blocking network
       // call to the update URL — so starting the app OFFLINE hung on the splash
-      // until the request timed out. Background download + apply-on-next-start
-      // keeps startup instant and fully functional offline.
+      // until the request timed out. Updates now download only on request, so
+      // startup stays instant and fully functional offline.
     },
   },
   android: {
-    backgroundColor: '#ffffff',
+    backgroundColor: '#0F1B2D',
     allowMixedContent: false,
     // captureInput is OFF. When ON, the native WebView intercepts key input,
     // which disables Gboard's glide/swipe typing AND its suggestion dictionary
