@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { buildGrammarSections, recentGrammarIds, START_HERE } from './grammar-index';
+import { buildGrammarSections, grammarBackHref, recentGrammarIds, START_HERE } from './grammar-index';
 
 import { GRAMMAR_POINTS } from '../maps/explore-plus/lessons/grammar';
 
@@ -135,5 +135,24 @@ describe('recentGrammarIds', () => {
     expect(ids.length).toBeLessThanOrEqual(4);
     const newest = withPoints[5].id;
     expect(GRAMMAR_POINTS.find(g => g.id === ids[0])?.lessonId).toBe(newest);
+  });
+});
+
+describe('grammarBackHref', () => {
+  it('falls back to Home when the hub was opened without an origin', () => {
+    expect(grammarBackHref(null)).toBe('/home');
+    expect(grammarBackHref(undefined)).toBe('/home');
+    expect(grammarBackHref('')).toBe('/home');
+  });
+
+  it('returns the lesson URL that opened the hub', () => {
+    expect(grammarBackHref('/practice/tier/st-00/1?origin=explore-plus'))
+      .toBe('/practice/tier/st-00/1?origin=explore-plus');
+  });
+
+  it('rejects anything that is not an in-app path', () => {
+    expect(grammarBackHref('https://example.com')).toBe('/home');
+    expect(grammarBackHref('//evil.example.com')).toBe('/home');
+    expect(grammarBackHref('home')).toBe('/home');
   });
 });

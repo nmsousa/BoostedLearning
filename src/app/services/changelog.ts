@@ -27,6 +27,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.7.19',
+    date: '2026-12-06T03:50:41Z',
+    notes: [
+      'Write+ and Blanks+ now keep the result on screen: after Check the button turns green with Next, or red with Ok, and waits for you.',
+      'Write+ focuses the answer field automatically on every question, and its progress bar is taller with no duplicate bar in the header.',
+      'Blanks+ no longer shows radio buttons; your picked option is the only highlight.',
+      'The quiz prompt can be tapped to see what it means.',
+    ],
+  },
+  {
     version: '1.7.18',
     date: '2026-12-05T21:25:28Z',
     notes: [

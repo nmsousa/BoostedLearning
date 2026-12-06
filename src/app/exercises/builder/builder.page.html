@@ -1,0 +1,178 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <!-- As a Journey node the Builder is a single-screen exercise (no group/
+           phrase map), so it shows a CLOSE (X) that returns to the Journey map,
+           consistent with the other journey nodes (Match, Quiz, …). Standalone,
+           it keeps the two-level flow: X on the map, ← inside a group/phrase. -->
+      <ion-button *ngIf="journeyMode || stage.kind === 'map'" (click)="close()"
+        [attr.aria-label]="'mode.close' | translate">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+      <ion-button *ngIf="!journeyMode && stage.kind !== 'map'" (click)="backToMap()"
+        [attr.aria-label]="'common.back' | translate">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="mode-title">
+        <ion-icon name="construct-outline" color="tertiary" class="mode-title-icon" aria-hidden="true"></ion-icon>
+        <span class="mode-title-text">{{ 'builder.title' | translate }}</span>
+      </span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <!-- ADMIN: how stars are earned here (admin controls are amber + shield). -->
+      <ion-button *ngIf="adminMode" class="admin-ctl" (click)="showRules()" [attr.aria-label]="'admin.rulesTitle' | translate">
+        <ion-icon slot="icon-only" name="shield-checkmark-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="openMenu()" [attr.aria-label]="'practice.menu' | translate">
+        <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-progress-bar *ngIf="journeyMode && stage.kind === 'phrase'" [value]="journeyProgress" color="primary"></ion-progress-bar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="builder-content">
+  <div *ngIf="isLoading" class="mode-loading"><ion-spinner name="crescent"></ion-spinner></div>
+
+  <!-- Empty state only for the STANDALONE builder (a journey node has no
+       dataset — it plays generated phrases, so `data` is intentionally null). -->
+  <div *ngIf="!isLoading && !data && !journeyMode" class="builder-empty">
+    <ion-icon name="construct-outline"></ion-icon>
+    <p>{{ 'builder.unavailable' | translate }}</p>
+  </div>
+
+  <!-- Safety net: a journey node that reached no playable stage (shouldn't
+       happen — it auto-passes and navigates back — but never leave the user
+       staring at a blank screen with no way out). -->
+  <div *ngIf="!isLoading && journeyMode && stage.kind === 'map'" class="builder-empty">
+    <ion-icon name="construct-outline"></ion-icon>
+    <p>{{ 'builder.unavailable' | translate }}</p>
+    <ion-button fill="clear" (click)="close()">{{ 'common.close' | translate }}</ion-button>
+  </div>
+
+  <!-- MAP: grammar groups that merge into phrase nodes -->
+  <div *ngIf="!isLoading && data && stage.kind === 'map'" class="builder-map">
+    <p class="builder-intro">{{ 'builder.intro' | translate }}</p>
+
+    <h4 class="builder-section">{{ 'builder.groups' | translate }}</h4>
+    <div class="group-grid">
+      <button type="button" class="group-node" *ngFor="let g of groups"
+        [class.done]="isDone(g.id)" (click)="openGroup(g)">
+        <span class="group-name">{{ g.name }}</span>
+        <span class="group-count">{{ g.words.length }}</span>
+        <ion-icon *ngIf="isDone(g.id)" name="checkmark-circle" class="group-check"></ion-icon>
+      </button>
+    </div>
+
+    <h4 class="builder-section">{{ 'builder.phrases' | translate }}</h4>
+    <div class="phrase-list">
+      <button type="button" class="phrase-node" *ngFor="let p of phrases"
+        [class.done]="isDone(p.id)" [class.locked]="!isPhraseUnlocked(p)"
+        [disabled]="!isPhraseUnlocked(p)" (click)="openPhrase(p)">
+        <ion-icon *ngIf="!isPhraseUnlocked(p)" name="lock-closed" class="phrase-lock"></ion-icon>
+        <ion-icon *ngIf="isDone(p.id)" name="checkmark-circle" class="phrase-check"></ion-icon>
+        <span class="phrase-en">{{ isPhraseUnlocked(p) ? plainEn(p.en) : ('builder.phraseLocked' | translate) }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- GROUP: flip through the group's words -->
+  <div *ngIf="stage.kind === 'group' && groupWord" class="builder-group">
+    <span class="group-progress">{{ stage.index + 1 }} / {{ stage.group.words.length }}</span>
+    <div class="word-card">
+      <span class="word-nl">
+        <span class="word-article" *ngIf="groupWord.article">{{ groupWord.article }} </span>{{ groupWord.text }}
+      </span>
+      <button type="button" class="word-audio" (click)="playWord(groupWord.text)" aria-label="Play">
+        <app-audio-play-icon tone="inherit" size="24px" [active]="!!playKind()" [playToken]="playSeq()"></app-audio-play-icon>
+      </button>
+      <span class="word-en">{{ groupWord.translations.join(', ') }}</span>
+    </div>
+    <ion-button expand="block" class="group-next" (click)="nextWord()">
+      {{ (stage.index === stage.group.words.length - 1 ? 'builder.finishGroup' : 'builder.nextWord') | translate }}
+    </ion-button>
+  </div>
+
+  <!-- PHRASE: tap words in the right order -->
+  <div *ngIf="stage.kind === 'phrase'" class="builder-phrase">
+    <span class="phrase-target" *ngIf="!stage.phrase.reverse; else learningPrompt"><app-tap-text [text]="stage.phrase.en" dir="native" [context]="stage.phrase.tokens"></app-tap-text></span>
+    <ng-template #learningPrompt><span class="phrase-target"><app-tap-text [text]="stage.phrase.target" dir="learning"></app-tap-text></span></ng-template>
+    <!-- Replay the learning-language sentence at any point. -->
+    <button type="button" class="word-audio phrase-replay" (click)="playTarget()" aria-label="Play">
+      <app-audio-play-icon tone="inherit" size="24px" [active]="!!playKind()" [playToken]="playSeq()"></app-audio-play-icon>
+    </button>
+
+    <!-- Chosen words. Tap one to remove it (back to the bank), or DRAG one onto
+         another to reorder. When the phrase is full but out of order the slots
+         stay red (with the hint) until you edit; `shaking` replays the shake. -->
+    <div class="phrase-slots" [class.shaking]="shaking" #slotsRow>
+      <ng-container *ngFor="let w of stage.chosen; let i = index">
+      <!-- A missing word has no block of its own: a yellow "?" ghost where it belongs. -->
+      <span class="slot missing" *ngIf="!stage.done && missingAt === i" aria-hidden="true">?</span>
+      <button type="button" class="slot"
+        [disabled]="stage.done"
+        [class.dragging]="dragIndex === i"
+        [class.order-error]="slotError[i] === 'order'"
+        [class.word-error]="slotError[i] === 'word'"
+        [class.fail]="slotError[i] === 'fail'"
+        [class.drop-target]="dropIndex === i && dragIndex !== i"
+        [class.gap-before]="gapBefore(i)"
+        [style.transform]="dragIndex === i ? dragTransform : null"
+        (pointerdown)="onPointerDown(i, $event)"
+        (click)="unpick(i)">{{ label(w) }}</button>
+      </ng-container>
+      <!-- Dashed "drop here" placeholder — shown ONLY before the first word is
+           placed (an empty row). As soon as any word is in the row we hide it,
+           so it never looks like "one more word is still required" (which was
+           confusing even right after placing the last word). -->
+      <!-- While dragging a chip, open a gap (and a marker) where it will land. -->
+      <span class="drop-end" *ngIf="gapAtEnd()"></span>
+      <span class="slot empty" *ngIf="!stage.done && stage.chosen.length === 0"
+        [class.drop-target]="dropIndex === 0"></span>
+      <!-- A missing word has no block of its own: show a yellow ghost slot. -->
+      <span class="slot missing" *ngIf="!stage.done && missingAt === stage.chosen.length" aria-hidden="true">?</span>
+    </div>
+    <!-- Always in the layout (just invisible when empty) so showing/hiding the
+         hint doesn't change the block height and shift the dashed line. -->
+    <span class="phrase-hint" [class.is-hidden]="stage.done" [class.is-warn]="warning">
+      <ion-icon *ngIf="warning" name="alert-circle-outline"></ion-icon>
+      {{ (wrongOrder ? 'builder.wrongOrder' : (missingAt !== null ? 'builder.wrongMissing' : (wrongWord ? 'builder.wrongWords' : 'builder.tapToRemove'))) | translate }}
+    </span>
+
+    <div class="phrase-bank" *ngIf="!stage.done">
+      <button type="button" class="bank-word" *ngFor="let w of bank; let i = index"
+        [class.used]="isUsed(i)" [disabled]="isUsed(i)"
+        [class.dragging]="dragSource === 'bank' && bankDragIndex === i"
+        [style.transform]="dragSource === 'bank' && bankDragIndex === i ? bankDragTransform : null"
+        (pointerdown)="onBankPointerDown(i, $event)" (click)="pick(w)">{{ label(w) }}</button>
+    </div>
+
+    <div class="phrase-result" [class.is-fail]="stage.revealed" *ngIf="stage.done">
+      <!-- Just a success check: the built phrase is already shown in the chips
+           above and the English prompt at the top, so neither is repeated. -->
+      <ion-icon *ngIf="!stage.revealed" name="checkmark-circle" color="success"></ion-icon>
+      <ion-icon *ngIf="stage.revealed" name="close-circle" color="danger"></ion-icon>
+      <span class="phrase-correct" *ngIf="!stage.revealed">{{ 'mode.correctLabel' | translate }}</span>
+      <span class="phrase-correct" *ngIf="stage.revealed">{{ 'builder.answerWas' | translate }}</span>
+      <span class="result-nl" *ngIf="stage.revealed">{{ stage.phrase.reverse ? plainEn(stage.phrase.en) : stage.phrase.target }}</span>
+    </div>
+  </div>
+</ion-content>
+
+<!-- Action bar: pinned to the bottom (like the Write mode) so the Check /
+     Continue button sits at a CONSTANT position and never jumps as the content
+     height above it changes (empty slots vs. full phrase vs. result). -->
+<ion-footer *ngIf="stage.kind === 'phrase'" class="builder-footer">
+  <div class="footer-inner">
+    <!-- Check: validate the arrangement only when the user is ready (the row
+         must be full). Nothing turns red until this is pressed. -->
+    <ion-button *ngIf="!stage.done" expand="block" [color]="warning ? 'warning' : undefined" [disabled]="!canCheck" (click)="check()">
+      {{ (warning ? 'mode.continue' : 'builder.check') | translate }}
+    </ion-button>
+    <!-- Journey node: advance through the generated phrases; standalone: back to map. -->
+    <ion-button *ngIf="stage.done && journeyMode" expand="block" [color]="stage.revealed ? 'danger' : 'success'" (click)="journeyNext()">{{ 'mode.continue' | translate }}</ion-button>
+    <ion-button *ngIf="stage.done && !journeyMode" expand="block" [color]="stage.revealed ? 'danger' : 'success'" (click)="backToMap()">{{ 'builder.done' | translate }}</ion-button>
+  </div>
+</ion-footer>

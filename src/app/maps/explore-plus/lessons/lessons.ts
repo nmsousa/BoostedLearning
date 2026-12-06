@@ -220,16 +220,6 @@ export function lessonQuizOptions(level: number): number {
   return bandAtLevel(level)?.id === 'a1' ? 3 : 4;
 }
 
-/**
- * Quiz: whether tapping the prompt may reveal its translation.
- *
- * A1 only: at that stage the quiz doubles as vocabulary study. From A2 on the
- * hint would give the answer away, so the prompt stays plain text.
- */
-export function lessonQuizPeek(level: number): boolean {
-  return bandAtLevel(level)?.id === 'a1';
-}
-
 /** English words of a lesson, as distractors for the reverse (build-English) direction. */
 export function lessonEnglishPool(level: number): string[] {
   const lesson = lessonAtLevel(level);

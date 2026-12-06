@@ -225,9 +225,16 @@ export interface SheetWord {
 
     /** Leave the lesson for the grammar hub, opened on this rule. */
     async openAllGrammar(): Promise<void> {
+      // `/grammar` is a root route. Carry this lesson's URL so the hub's back
+      // button returns here even when the Ionic stack has no page to pop
+      // (deep link, restored session) instead of falling back to Home.
+      const from = this.router.url;
       await this.modalCtrl.dismiss();
       void this.router.navigate(['/grammar'], {
-        queryParams: this.grammarPointId ? { point: this.grammarPointId } : {},
+        queryParams: {
+          ...(this.grammarPointId ? { point: this.grammarPointId } : {}),
+          from,
+        },
       });
     }
   }

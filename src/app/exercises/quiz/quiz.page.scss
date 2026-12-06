@@ -15,8 +15,8 @@
 }
 
 .quiz-content {
-  --padding-top: 0;
-  --padding-bottom: 0;
+  --padding-top: 0px;
+  --padding-bottom: 0px;
   --padding-start: 16px;
   --padding-end: 16px;
 }
@@ -67,6 +67,28 @@
   font-weight: 700;
   color: var(--ion-text-color);
   overflow-wrap: anywhere;
+}
+
+// The tappable prompt. Its dotted underline is drawn here rather than borrowed
+// from <app-tap-text>'s .tt-seg rule: that component may never be rendered on
+// this page, so its styles may not exist yet. A plain <button> would otherwise
+// fall back to the browser's own grey box (the "highlight" look).
+.quiz-prompt-peek {
+  border: 0;
+  background: transparent;
+  padding: 2px 6px;
+  margin: -2px -6px;
+  border-radius: 8px;
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  // The underline is the ONLY affordance: no box, no highlight fill.
+  text-decoration: underline dotted;
+  text-decoration-color: rgba(var(--ion-text-color-rgb, 255, 255, 255), 0.45);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+
+  &:focus-visible { outline: 2px solid var(--ion-color-primary, #6c63ff); outline-offset: 1px; }
 }
 
 // Audio button(s) on their OWN centred line below the word (not beside it), so

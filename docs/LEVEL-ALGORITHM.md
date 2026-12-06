@@ -509,10 +509,9 @@ Explore+ has its own curriculum, separate from Explore:
     of the screen, above otherwise, and stays inside the screen.
   - Where: Builder prompt, Mix builder prompt, Blanks and Mix-blank
     visible French parts. Not on the Blanks English gloss or
-    Write prompts. Bank tiles and placed chips are plain. (The **A1 Quiz
-    prompt** is tappable too, but it reveals its meaning inline — see the band
-    rules below — and from A2 on it stays plain because the hint would give
-    the answer away.)
+    Write prompts. Bank tiles and placed chips are plain. (The **Quiz
+    prompt** is tappable in every band too: it reveals its meaning in this
+    popup and carries the same dotted underline so the affordance is visible.)
   - Meanings come from (`shared/glossary.service.ts`), best first: hand-written
     words (`shared/french-glosses.ts`), Explore+ lesson words and Explore
     Core + topic words, then the course deck as a fallback. A test fails if any
@@ -523,8 +522,9 @@ Explore+ has its own curriculum, separate from Explore:
   - **Match** — the whole of A1 shows **3 pairs**; A2+ shows 4
     (`lessonMatchPairs`).
   - **Quiz** — the whole of A1 offers **3 options** (the right answer + 2
-    distractors) and lets the learner **tap the prompt to see its translation**;
-    A2+ uses 4 options and no hint (`lessonQuizOptions`, `lessonQuizPeek`).
+    distractors); A2+ uses 4 options (`lessonQuizOptions`). The prompt can be
+    tapped in every band to see its translation (a study aid, underlined to
+    look tappable); the band rule no longer gates the hint.
   - **Builder** — A1 builds in the easy direction only; A2+ mixes
     directions (`lessonBuildStage`).
 - **Same activities and rules as Explore**: Learn + the 6 required games

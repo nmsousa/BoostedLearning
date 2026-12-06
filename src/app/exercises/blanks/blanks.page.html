@@ -19,7 +19,8 @@
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
-  <ion-progress-bar [value]="progress / 100" color="primary"></ion-progress-bar>
+  <!-- Write+ keeps only its in-body progress bar (the header one is being retired). -->
+  <ion-progress-bar *ngIf="style !== 'write'" [value]="progress / 100" color="primary"></ion-progress-bar>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="blanks-content">
@@ -85,18 +86,23 @@
         [attr.aria-checked]="selected === opt"
         [disabled]="answered"
         (click)="pickPlus(opt)">
-        <span class="xp-radio" aria-hidden="true"></span>
         <span class="xp-opt-text">{{ opt.label }}</span>
       </button>
     </div>
-    <button type="button" class="xp-btn primary wide" [disabled]="!selected || answered" (click)="confirmPlus()">
-      {{ 'mode.check' | translate }}
+    <button
+      type="button"
+      class="xp-btn primary wide bp-check"
+      [class.right]="answered && chosenCorrect"
+      [class.wrong]="answered && !chosenCorrect"
+      [disabled]="!answered && !selected"
+      (click)="plusAction()">
+      {{ !answered ? ('mode.check' | translate) : (chosenCorrect ? ('common.next' | translate) : ('common.ok' | translate)) }}
     </button>
     <p *ngIf="answered" class="xp-test-ask bp-gloss">{{ current.gloss }}</p>
   </div>
 
   <!-- Write+ : type the word for an English meaning (same placement-test look). -->
-  <div *ngIf="!isLoading && phase === 'play' && current && style === 'write'" class="xp-body xp-test">
+  <div *ngIf="!isLoading && phase === 'play' && current && style === 'write'" class="xp-body xp-test write-plus">
     <div class="xp-test-head">
       <span class="xp-focus-count">{{ currentIndex + 1 }} / {{ total }}</span>
       <span class="xp-focus-band">{{ levelBadge || ('mode.writePlusTag' | translate) }}</span>
@@ -106,6 +112,7 @@
     <h2 class="xp-test-prompt">{{ current.gloss }}</h2>
     <p class="xp-test-ask">{{ 'mode.typeTheWord' | translate }}</p>
     <input
+      #wpInput
       class="wp-input"
       [class.right]="answered && chosenCorrect"
       [class.wrong]="answered && !chosenCorrect"
@@ -116,8 +123,14 @@
       [attr.aria-label]="'mode.typeTheWord' | translate"
       autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" />
     <p *ngIf="answered && !chosenCorrect" class="xp-test-ask wp-answer">{{ 'feedback.correctAnswer' | translate:{ answer: current.answer } }}</p>
-    <button type="button" class="xp-btn primary wide" [disabled]="answered || !typedValue.trim()" (click)="submitTyped()">
-      {{ 'mode.check' | translate }}
+    <button
+      type="button"
+      class="xp-btn primary wide wp-check"
+      [class.right]="answered && chosenCorrect"
+      [class.wrong]="answered && !chosenCorrect"
+      [disabled]="!answered && !typedValue.trim()"
+      (click)="writeAction()">
+      {{ !answered ? ('mode.check' | translate) : (chosenCorrect ? ('common.next' | translate) : ('common.ok' | translate)) }}
     </button>
   </div>
 
@@ -129,11 +142,14 @@
     </div>
     <span class="xp-progress-track"><span class="xp-progress-fill" [style.width.%]="progress"></span></span>
 
-    <div class="wpp-card">
-      <p class="wpp-meaning"><ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon>{{ current.gloss }}</p>
+    <!-- Keyed on the question index so each new card re-plays its entrance. -->
+    <div class="wpp-card" *ngFor="let n of [currentIndex]" [class.is-right]="answered && chosenCorrect" [class.is-wrong]="answered && !chosenCorrect">
+      <span *ngIf="answered" class="wpp-stamp" aria-hidden="true"><ion-icon [name]="chosenCorrect ? 'checkmark' : 'close-outline'"></ion-icon></span>
+      <p class="wpp-meaning"><ion-icon name="create-outline" aria-hidden="true"></ion-icon>{{ current.gloss }}</p>
       <div class="wpp-sentence">
         <span *ngIf="current.before" class="part">{{ current.before }}</span>
         <input
+          #wppInput
           *ngIf="!answered"
           class="wpp-slot"
           [style.width.ch]="typedWidthCh"

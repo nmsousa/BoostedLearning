@@ -14,7 +14,7 @@
  * @module app/exercises/blanks
  */
 
-import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy, ElementRef, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
 import { FlashcardService, Flashcard, FlashcardDeck, PracticeMode } from '../../services/flashcard.service';
@@ -26,6 +26,7 @@ import { AddWordService } from '../../services/add-word.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { stripGlossNotes } from '../../shared/gloss-text';
+import { optionLabel } from '../../shared/option-case';
 import { GameRulesService } from '../../services/game-rules.service';
 import { accuracyRulesText, tooManyMistakes } from '../../shared/star-rules';
 import { BAND_SLOTS, bandOf, lessonAtLevel, lessonPhrases, lessonWriteWords, sentenceTokens } from '../../maps/explore-plus/lessons/lessons';
@@ -135,6 +136,10 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
   selected: BlankOption | null = null;
   /** Write / Write++: the text typed for the current question. */
   typedValue = '';
+  /** Write+ answer input (focused on every new question so typing can start at once). */
+  @ViewChild('wpInput') private wpInput?: ElementRef<HTMLInputElement>;
+  /** Write++ answer slot (same auto-focus). */
+  @ViewChild('wppInput') private wppInput?: ElementRef<HTMLInputElement>;
   /** Progress namespace: 'blanks' normally, 'journey-blanks' as a Journey node. */
   private mode: PracticeMode = 'blanks';
   private backUrl = '/practice';
@@ -258,6 +263,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
 
     this.isLoading = false;
     this.cdr.detectChanges();
+    this.focusAnswerInput();
   }
 
   /** Write+: lesson words as "type the word for this meaning" questions. */
@@ -397,6 +403,10 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     if (distractors.length < need) return null; // not enough plausible options
 
     const labels = this.shuffle([...correctWords, ...distractors]);
+    // A blank that opens the sentence gives EVERY option the capital the slot
+    // requires, so the answer is never the only capitalised one. Proper nouns
+    // keep their own capital everywhere (see option-case.ts).
+    const opensSentence = idx === 0;
     return {
       before,
       after,
@@ -405,7 +415,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
       answer,
       accepted: correctWords,
       options: labels.map(label => ({
-        label,
+        label: optionLabel(label, opensSentence),
         correct: isCorrectWord(label),
         revealed: false,
         chosen: false,
@@ -480,6 +490,18 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     if (this.selected) this.choose(this.selected);
   }
 
+  /** Blanks+ button: Check first, then Next (right) / Ok (wrong) to continue. */
+  plusAction(): void {
+    if (this.answered) { this.advance(); return; }
+    this.confirmPlus();
+  }
+
+  /** Write+ button: Check first, then Next (right) / Ok (wrong) to continue. */
+  writeAction(): void {
+    if (this.answered) { this.advance(); return; }
+    this.submitTyped();
+  }
+
   /** Write / Write++: check the typed text against the accepted spellings. */
   submitTyped(): void {
     const q = this.current;
@@ -496,7 +518,9 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
       this.mistakes++;
     }
     this.cdr.detectChanges();
-    setTimeout(() => this.advance(), ok ? 1100 : 2200);
+    // Write+ turns Check into Next/Ok and waits for the user; Write++ keeps its
+    // short auto-advance.
+    if (this.style !== 'write') setTimeout(() => this.advance(), ok ? 1100 : 2200);
   }
 
   choose(option: BlankOption): void {
@@ -526,9 +550,9 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
       setTimeout(() => void this.rules.stopEarly(() => { void this.finish(); }), 1500);
       return;
     }
-    // Hold a touch longer so the user can read the completed sentence (longer
-    // still on a wrong pick, where the correct option is also highlighted).
-    setTimeout(() => this.advance(), option.correct ? 1100 : 1700);
+    // Blanks+ holds the result until the user taps Next/Ok; classic still
+    // advances on its own after a beat (longer on a wrong pick).
+    if (this.style !== 'plus') setTimeout(() => this.advance(), option.correct ? 1100 : 1700);
   }
 
   /** Move to the next question (or finish) after the answer is shown. */
@@ -543,7 +567,18 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
       void this.completeSession();
     } else {
       this.cdr.detectChanges();
+      this.focusAnswerInput();
     }
+  }
+
+  /** Focus the answer input of the current question (Write+ / Write++). */
+  private focusAnswerInput(): void {
+    if (this.style !== 'write' && this.style !== 'typed') return;
+    // The input is created by *ngIf / *ngFor in this same change-detection pass.
+    setTimeout(() => {
+      const el = (this.style === 'write' ? this.wpInput : this.wppInput)?.nativeElement;
+      el?.focus({ preventScroll: true });
+    });
   }
 
   private async completeSession(): Promise<void> {

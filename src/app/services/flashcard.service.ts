@@ -48,13 +48,13 @@ export type PracticeMode =
   // it) and Audio Builder (hear a sentence, then build it from blocks).
   | 'quiz-audio' | 'audio-builder'
   | 'flip' | 'write' | 'match' | 'quiz' | 'journey' | 'builder' | 'blanks'
-  | 'journey-flip' | 'journey-quiz' | 'journey-match' | 'journey-write' | 'journey-builder' | 'journey-blanks'
+  | 'journey-flip' | 'journey-quiz' | 'journey-match' | 'journey-write' | 'journey-builder' | 'journey-sentence-builder' | 'journey-blanks'
   | 'journey-mix' | 'journey-quiz-audio';
 
 /** The Journey chapter node modes, in play order (French chapters add Blanks).
  *  'journey-match-audio' is a single-pass node too (used by the Tree). */
 export const JOURNEY_NODE_MODES: PracticeMode[] =
-  ['journey-learn', 'journey-flip', 'journey-quiz', 'journey-write', 'journey-match', 'journey-match-audio', 'journey-quiz-audio', 'journey-builder', 'journey-blanks', 'journey-mix'];
+  ['journey-learn', 'journey-flip', 'journey-quiz', 'journey-write', 'journey-match', 'journey-match-audio', 'journey-quiz-audio', 'journey-builder', 'journey-sentence-builder', 'journey-blanks', 'journey-mix'];
 
 /** True for any Journey single-pass node mode. */
 export function isJourneyNodeMode(mode: PracticeMode): boolean {

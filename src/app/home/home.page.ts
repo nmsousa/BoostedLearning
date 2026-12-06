@@ -148,8 +148,9 @@ export class HomePage implements OnInit {
   }
 
   constructor() {
-    // Initialize content immediately in constructor
-    this.content.initialize();
+    // Initialize content immediately in constructor (it is normally already
+    // loaded by the bootstrap initializer; this is the retry path)
+    void this.content.initialize().catch(() => undefined);
 
     // Keep the "Your words" breakdown reactive: recompute whenever the deck
     // data changes (e.g. after an exercise writes progress via
@@ -182,6 +183,7 @@ export class HomePage implements OnInit {
       console.error('[HomePage] flashcard init failed:', e);
     }
     LessonEngine.ensureDecks(this.flashcards);
+    await this.content.initialize().catch(() => undefined);
     this.refreshLanguages();
     this.loadDashboardData();
     this.wordsReady = true;

@@ -20,7 +20,7 @@ import { LESSONS, lessonDeckGroups, levelOfLesson } from '../maps/explore-plus/l
 import { isModePassed, tierProgress } from '../maps/tree/tree-modes';
 import { stripGlossNotes } from '../shared/gloss-text';
 import {
-  START_HERE, buildGrammarSections, recentGrammarIds, type GrammarSection,
+  START_HERE, buildGrammarSections, grammarBackHref, recentGrammarIds, type GrammarSection,
 } from './grammar-index';
 
 @Component({
@@ -38,6 +38,8 @@ export class GrammarPage implements OnInit {
   private settings = inject(SettingsService);
 
   query = '';
+  /** Fallback for the back button: the page that opened the hub, else Home. */
+  backHref = '/home';
   private readonly opened = new Set<string>();
 
   /** Shortcut ids: the recently learned rules once lessons are passed, else the defaults. */
@@ -48,6 +50,7 @@ export class GrammarPage implements OnInit {
 
   ngOnInit(): void {
     void this.loadRecent();
+    this.backHref = grammarBackHref(this.route.snapshot.queryParamMap.get('from'));
     const point = this.route.snapshot.queryParamMap.get('point');
     if (point && this.hasPoint(point)) {
       this.opened.add(point);

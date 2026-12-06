@@ -7,7 +7,7 @@
  * @module app/progress
  */
 
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, OnDestroy } from '@angular/core';
 import { MemoryEngineService } from '../services/memory-engine.service';
 import { ContentService } from '../services/content.service';
 import { AnalyticsService } from '../services/analytics.service';
@@ -30,6 +30,8 @@ interface ModuleProgress {
   totalLessons: number;
   completedLessons: number;
   progress: number;
+  /** `progress` as a 0–1 value, precomputed for the progress bar. */
+  progressValue: number;
 }
 
 @Component({
@@ -37,6 +39,7 @@ interface ModuleProgress {
   templateUrl: './progress.page.html',
   styleUrls: ['./progress.page.scss'],
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProgressPage implements OnInit, OnDestroy {
   stats: ProgressStats = {
@@ -56,16 +59,21 @@ export class ProgressPage implements OnInit, OnDestroy {
   selectedLanguage = 'nl';
   recommendation = '';
 
+  /** Overall progress as 0–100, and the ring's dash offset, precomputed on load. */
+  overallProgress = 0;
+  overallRingOffset = 251.2;
+
   private destroy$ = new Subject<void>();
 
   constructor(
     private memoryEngine: MemoryEngineService,
     private contentService: ContentService,
-    private analyticsService: AnalyticsService
+    private analyticsService: AnalyticsService,
+    private cdr: ChangeDetectorRef
   ) {}
 
   async ngOnInit() {
-    this.contentService.initialize();
+    await this.contentService.initialize().catch(() => undefined);
     await this.loadProgress();
 
     // Refresh stats every minute
@@ -83,6 +91,9 @@ export class ProgressPage implements OnInit, OnDestroy {
     await this.loadStats();
     await this.loadModuleProgress();
     await this.loadAnalytics();
+    // OnPush: refreshes come from a timer and the refresher, not from events
+    // in this view, so mark it explicitly once the data is in.
+    this.cdr.markForCheck();
   }
 
   private async loadAnalytics() {
@@ -102,6 +113,8 @@ export class ProgressPage implements OnInit, OnDestroy {
     const allItemIds = new Set<string>();
     let learnedCount = 0;
     let masteredCount = 0;
+    // Recomputed from scratch on every refresh; it used to accumulate.
+    this.totalReviews = 0;
 
     // Collect all items across modules
     for (const module of modules) {
@@ -137,6 +150,9 @@ export class ProgressPage implements OnInit, OnDestroy {
       newItems: allItemIds.size - learnedCount,
       masteredItems: masteredCount,
     };
+
+    this.overallProgress = this.getOverallProgress();
+    this.overallRingOffset = 251.2 - this.overallProgress * 2.512;
   }
 
   private async loadModuleProgress() {
@@ -163,12 +179,14 @@ export class ProgressPage implements OnInit, OnDestroy {
       }
 
       const totalLessons = lessons.length;
+      const progress = totalLessons > 0 ? (completedLessons / totalLessons) * 100 : 0;
       this.moduleProgress.push({
         moduleId: module.id,
         moduleName: module.title,
         totalLessons,
         completedLessons,
-        progress: totalLessons > 0 ? (completedLessons / totalLessons) * 100 : 0,
+        progress,
+        progressValue: progress / 100,
       });
     }
   }

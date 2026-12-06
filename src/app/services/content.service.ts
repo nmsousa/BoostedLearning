@@ -8,10 +8,6 @@
  */
 
 import { Injectable } from '@angular/core';
-import {
-  dutchA1Content,
-  frenchB2ValidationContent,
-} from '../../content';
 import type {
   LanguageEntity,
   ModuleEntity,
@@ -50,14 +46,38 @@ export class ContentService {
   
   private contentGapLog: string[] = [];
   private initialized = false;
+  private initializing: Promise<void> | null = null;
 
   constructor() {}
 
   /**
-   * Initialize content with seed data
+   * Initialize content with seed data.
+   *
+   * The curriculum lives in its own chunk (see `loadSeedContent`), so this is
+   * async. The app initializer awaits it before the first render, which keeps
+   * every getter below synchronous for the rest of the app.
    */
-  initialize(): void {
-    if (this.initialized) return;
+  initialize(): Promise<void> {
+    if (this.initialized) return Promise.resolve();
+    if (!this.initializing) {
+      this.initializing = this.loadSeedContent().catch(error => {
+        // Allow a later retry instead of caching a rejected promise forever.
+        this.initializing = null;
+        throw error;
+      });
+    }
+    return this.initializing;
+  }
+
+  private async loadSeedContent(): Promise<void> {
+    // Import the data modules directly instead of the content barrel so the
+    // bundler keeps the curriculum out of the main bundle.
+    const [dutch, french] = await Promise.all([
+      import('../../content/data/dutch-a1-content'),
+      import('../../content/data/french-b2-validation'),
+    ]);
+    const dutchA1Content = dutch.dutchA1Content;
+    const frenchB2ValidationContent = french.frenchB2ValidationContent;
     
     // Load Dutch A1 content
     this.languages.push(dutchA1Content.language);

@@ -8,7 +8,9 @@
  * @module app/session
  */
 
-import { Component, OnInit, OnDestroy, inject, HostListener, ViewChild, AfterViewInit } from '@angular/core';
+import {
+  AfterViewInit, ChangeDetectionStrategy, Component, HostListener, OnDestroy, OnInit, ViewChild, inject,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { AlertController, IonInput } from '@ionic/angular';
 import { SessionService } from '../services/session.service';
@@ -30,6 +32,7 @@ type FeedbackResult = 'correct' | 'almost' | 'incorrect';
   templateUrl: './session.page.html',
   styleUrls: ['./session.page.scss'],
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SessionPage implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('answerInput') answerInput!: IonInput;
@@ -63,6 +66,9 @@ export class SessionPage implements OnInit, OnDestroy, AfterViewInit {
   targetLanguage = 'nl';
   showAudioControls = false;
   canSlowDown = false;
+
+  /** Final numbers, computed once when the session reaches the summary. */
+  summary: ReturnType<SessionService['getSessionSummary']> | null = null;
   
   // Session state from service
   get isActive() { return this.sessionService.isActive(); }
@@ -73,8 +79,8 @@ export class SessionPage implements OnInit, OnDestroy, AfterViewInit {
   get currentItem() { return this.sessionService.currentItem(); }
 
   ngOnInit() {
-    // Ensure content is initialized
-    this.contentService.initialize();
+    // Content is loaded at bootstrap; this is only the retry path.
+    void this.contentService.initialize().catch(() => undefined);
     
     if (!this.isActive) {
       this.router.navigate(['/home'], { replaceUrl: true });
@@ -133,7 +139,7 @@ export class SessionPage implements OnInit, OnDestroy, AfterViewInit {
   private loadCurrentExercise(): void {
     const item = this.currentItem;
     if (!item) {
-      this.phase = 'complete';
+      this.enterComplete();
       return;
     }
 
@@ -413,7 +419,7 @@ export class SessionPage implements OnInit, OnDestroy, AfterViewInit {
     this.sessionService.nextItem();
     
     if (this.isComplete) {
-      this.phase = 'complete';
+      this.enterComplete();
     } else {
       this.loadCurrentExercise();
     }
@@ -454,8 +460,10 @@ export class SessionPage implements OnInit, OnDestroy, AfterViewInit {
     this.router.navigate(['/progress'], { replaceUrl: true });
   }
 
-  getSummary() {
-    return this.sessionService.getSessionSummary();
+  /** Enter the summary phase and snapshot its numbers once. */
+  private enterComplete(): void {
+    this.phase = 'complete';
+    this.summary = this.sessionService.getSessionSummary();
   }
 
   t(key: string, params?: Record<string, string | number>): string {

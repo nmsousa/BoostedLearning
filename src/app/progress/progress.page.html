@@ -31,9 +31,9 @@
               <circle class="progress-ring-bg" cx="50" cy="50" r="40"/>
               <circle class="progress-ring-fill" cx="50" cy="50" r="40"
                 [style.strokeDasharray]="'251.2'"
-                [style.strokeDashoffset]="251.2 - (getOverallProgress() * 2.512)"/>
+                [style.strokeDashoffset]="overallRingOffset"/>
             </svg>
-            <div class="progress-value">{{ getOverallProgress() | number:'1.0-0' }}%</div>
+            <div class="progress-value">{{ overallProgress | number:'1.0-0' }}%</div>
           </div>
           <div class="progress-label">Items Learned</div>
         </div>
@@ -105,7 +105,7 @@
             <span class="module-name">{{ module.moduleName }}</span>
             <span class="module-count">{{ module.completedLessons }}/{{ module.totalLessons }}</span>
           </div>
-          <ion-progress-bar [value]="module.progress / 100"></ion-progress-bar>
+          <ion-progress-bar [value]="module.progressValue"></ion-progress-bar>
         </div>
       </ion-card-content>
     </ion-card>

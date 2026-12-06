@@ -2,8 +2,9 @@
  * Quiz Page - multiple-choice practice.
  *
  * Shows a Dutch word and three (all of A1) or four English options; the user
- * taps the correct translation. In A1 the word itself can be tapped to reveal
- * its meaning. Correct answers advance; wrong answers reveal the right one.
+ * taps the correct translation. The word itself can be tapped to reveal its
+ * meaning: a study aid, underlined so the affordance is visible.
+ * Correct answers advance; wrong answers reveal the right one.
  * Level-based like the other modes, scored by first-try accuracy into stars
  * stored under the 'quiz' mode.
  *
@@ -29,7 +30,7 @@ import { GameRulesService } from '../../services/game-rules.service';
 import { accuracyRulesText, tooManyMistakes } from '../../shared/star-rules';
 import { stripGlossNotes } from '../../shared/gloss-text';
 import { topicLevelsUpTo } from '../../maps/tree/tree-curriculum';
-import { lessonQuizOptions, lessonQuizPeek } from '../../maps/explore-plus/lessons/lessons';
+import { lessonQuizOptions } from '../../maps/explore-plus/lessons/lessons';
 
 type QuizPhase = 'play' | 'complete';
 
@@ -162,9 +163,11 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
   /** Quiz Audio (Journey node): the word is only heard; options are words. */
   audioMode = false;
 
-  /** A1 only: tapping the prompt reveals its translation (a study aid). */
+  /** Tapping the prompt reveals its translation (a study aid). */
   get allowPromptPeek(): boolean {
-    return this.isLessonLevel && lessonQuizPeek(this.levelNumber);
+    // "—" is the Tree deck's placeholder for a meaning that is not authored yet.
+    const meaning = this.translation.trim();
+    return !this.audioMode && !!meaning && meaning !== '—';
   }
 
   // Cards for the session and progress through them.
@@ -454,7 +457,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     return ordered.slice(0, n);
   }
 
-  /** A1 hint: tapping the word shows its translation in the tap popup and hears the word. */
+  /** Tapping the word shows its translation in the tap popup and hears the word. */
   showTranslation(anchor: HTMLElement): void {
     if (!this.allowPromptPeek) return;
     if (this.tapPopup.isOpenFor(this)) { this.tapPopup.close(); return; }

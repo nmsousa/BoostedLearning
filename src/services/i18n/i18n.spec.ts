@@ -5,12 +5,15 @@
  * Requirements: 16.1, 16.2, 16.3
  */
 
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 import * as fc from 'fast-check';
 import {
   createI18nService,
   getMessageCatalog,
   getAllKeys,
+  loadCatalog,
+  loadCatalogs,
+  isCatalogLoaded,
   DEFAULT_EXPLANATION_LANGUAGE,
   I18nService,
   ExplanationLanguage,
@@ -19,8 +22,28 @@ import {
 describe('i18n Service', () => {
   let i18n: I18nService;
   
+  // Catalogs are lazy-loaded per language. The service API under test is
+  // synchronous, so the suite pulls every catalog into memory first (the app
+  // does the same for the active language during bootstrap).
+  beforeAll(async () => {
+    await loadCatalogs(['pt', 'fr', 'en', 'es']);
+  });
+  
   beforeEach(() => {
     i18n = createI18nService();
+  });
+
+  describe('Lazy catalog loading', () => {
+    it('should expose the loaded state of every catalog', () => {
+      for (const lang of ['pt', 'fr', 'en', 'es'] as ExplanationLanguage[]) {
+        expect(isCatalogLoaded(lang)).toBe(true);
+      }
+    });
+
+    it('should treat repeated loads as a no-op', async () => {
+      await expect(loadCatalog('en')).resolves.toBeUndefined();
+      await expect(loadCatalogs(['en', 'pt'])).resolves.toBeUndefined();
+    });
   });
   
   describe('createI18nService factory', () => {

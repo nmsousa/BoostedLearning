@@ -1,7 +1,7 @@
 import {
   BAND_SLOTS, LESSONS, keyIndex, lessonAtLevel, lessonDeckGroups, lessonPhrases, lessonWordAcceptedAnswers,
   lessonWordAnswers, lessonWriteItems, lessonWriteWord, englishTokens, levelOfLesson, lessonMatchEnglishLeft,
-  lessonMatchPairs, lessonQuizOptions, lessonQuizPeek, sentenceTokens, toPhrase,
+  lessonMatchPairs, lessonQuizOptions, sentenceTokens, toPhrase,
 } from './lessons';
 import { BANDS } from './lesson-types';
 import {
@@ -293,20 +293,10 @@ describe('Explore+ quiz difficulty', () => {
     for (const band of ['a2', 'b1', 'b2'] as const) {
       for (const l of LESSONS.filter(x => x.band === band)) {
         expect(lessonQuizOptions(levelOfLesson(l.id))).toBe(4);
-        expect(lessonQuizPeek(levelOfLesson(l.id))).toBe(false);
       }
     }
     expect(lessonQuizOptions(2 * BAND_SLOTS + 1)).toBe(4);
     expect(lessonQuizOptions(4 * BAND_SLOTS)).toBe(4);
-  });
-
-  it('allows the translation hint only in A1', () => {
-    for (const l of LESSONS.filter(x => x.band === 'a1')) {
-      expect(lessonQuizPeek(levelOfLesson(l.id))).toBe(true);
-    }
-    expect(lessonQuizPeek(0)).toBe(false);
-    expect(lessonQuizPeek(-3)).toBe(false);
-    expect(lessonQuizPeek(4 * BAND_SLOTS + 1)).toBe(false);
   });
 });
 

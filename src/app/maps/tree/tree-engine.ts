@@ -355,7 +355,7 @@ export class TreeEngine implements LevelEngine {
       level, mode: def.mode, from: this.deps.from, ...(this.deps.extraQuery?.() ?? {}),
     };
     // Builder, Blanks and Mix (whose recipe includes a builder step) need the pool.
-    if (def.id === 'builder' || def.id === 'blanks' || def.id === 'mix') {
+    if (def.id === 'builder' || def.id === 'sentence-builder' || def.id === 'blanks' || def.id === 'mix') {
       const pool = this.builderPoolLevels(nodeId, tier);
       if (pool.length) queryParams['pool'] = pool.join(',');
     }

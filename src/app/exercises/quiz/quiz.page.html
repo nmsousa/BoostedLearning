@@ -71,8 +71,11 @@
          line below (matching the Learn/Flashcards card) so a long word never
          wraps around a side button. -->
     <div class="quiz-prompt-row">
+      <!-- The prompt doubles as a study aid: dotted underline + tap opens the
+           shared meaning popup (same look as the tappable words elsewhere).
+           The tt-seg class keeps the shared popup from closing itself on tap. -->
       <button *ngIf="allowPromptPeek; else plainPrompt" type="button"
-        class="quiz-prompt quiz-prompt-peek tt-seg" [class.revealed]="tapPopup.isOpenFor(this)"
+        class="quiz-prompt quiz-prompt-peek tt-seg"
         [attr.aria-expanded]="tapPopup.isOpenFor(this)" #peek (click)="showTranslation(peek)">{{ prompt }}</button>
       <ng-template #plainPrompt><span class="quiz-prompt">{{ prompt }}</span></ng-template>
     </div>

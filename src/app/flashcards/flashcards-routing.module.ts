@@ -112,11 +112,16 @@ const routes: Routes = [
     loadChildren: () => import('../exercises/audio-builder/audio-builder.module').then(m => m.AudioBuilderPageModule)
   },
   {
-    // The old group/phrase Builder page is gone; old links return to the
-    // practice list instead of opening a deleted screen.
+    // Builder: build a sentence from blocks, then (reverse stage) rebuild its
+    // translation in the other language. Standalone = grammar-group map.
     path: 'builder',
-    redirectTo: '',
-    pathMatch: 'full'
+    loadChildren: () => import('../exercises/builder/builder.module').then(m => m.BuilderPageModule)
+  },
+  {
+    // Journey Builder node: the same block builder, scored under
+    // 'journey-sentence-builder' (via ?mode=journey-sentence-builder&level=N).
+    path: 'sentence-builder/:id',
+    loadChildren: () => import('../exercises/builder/builder.module').then(m => m.BuilderPageModule)
   },
   {
     path: 'builder-plus',

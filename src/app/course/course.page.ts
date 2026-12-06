@@ -7,7 +7,7 @@
  * @module app/course
  */
 
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ContentService } from '../services/content.service';
 import { MemoryEngineService } from '../services/memory-engine.service';
@@ -35,6 +35,8 @@ interface CourseOverview {
   totalLessons: number;
   totalItems: number;
   progress: number;
+  /** `progress` as a 0–1 value, precomputed for the progress bar. */
+  progressValue: number;
 }
 
 @Component({
@@ -42,6 +44,7 @@ interface CourseOverview {
   templateUrl: './course.page.html',
   styleUrls: ['./course.page.scss'],
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CoursePage implements OnInit {
   languageCode = 'nl';
@@ -62,19 +65,22 @@ export class CoursePage implements OnInit {
     private router: Router,
     private contentService: ContentService,
     private memoryEngine: MemoryEngineService,
-    private sessionService: SessionService
+    private sessionService: SessionService,
+    private cdr: ChangeDetectorRef
   ) {}
 
   async ngOnInit() {
     // Get language from route params
-    this.route.paramMap.subscribe(params => {
+    this.route.paramMap.subscribe(async params => {
       const langCode = params.get('langCode');
       if (langCode) {
         this.languageCode = langCode;
         this.courseName = this.languageNames[langCode] || `${langCode.toUpperCase()} Course`;
       }
       
-      this.contentService.initialize();
+      // The curriculum chunk is loaded at bootstrap; awaiting keeps direct
+      // deep links correct even if that initial load failed and retries here.
+      await this.contentService.initialize().catch(() => undefined);
       this.loadCourse();
     });
   }
@@ -140,11 +146,13 @@ export class CoursePage implements OnInit {
       });
     }
 
+    const progress = totalItems > 0 ? (learnedItems / totalItems) * 100 : 0;
     this.courseOverview = {
       totalModules: this.modules.length,
       totalLessons,
       totalItems,
-      progress: totalItems > 0 ? (learnedItems / totalItems) * 100 : 0,
+      progress,
+      progressValue: progress / 100,
     };
 
     // Expand first incomplete module by default
@@ -156,6 +164,9 @@ export class CoursePage implements OnInit {
         this.expandedModule = this.modules[0].id;
       }
     }
+
+    // OnPush: loading runs from a subscription, so mark the view explicitly.
+    this.cdr.markForCheck();
   }
 
   toggleModule(moduleId: string) {

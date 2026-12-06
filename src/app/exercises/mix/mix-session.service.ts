@@ -14,6 +14,7 @@
  * @module app/exercises/mix
  */
 import { sameMeaning } from '../../shared/synonyms';
+import { optionLabel } from '../../shared/option-case';
 import { Injectable } from '@angular/core';
 import type { Flashcard } from '../../services/flashcard.service';
 import {
@@ -209,9 +210,13 @@ export class MixSessionService {
     const after = p.tokens.slice(idx + 1).join(' ');
     const distractors = (p.distractors ?? []).filter(d => d.toLowerCase() !== answer.toLowerCase());
     if (distractors.length < MixSessionService.OPTIONS - 1) return null;
+    // A blank that opens the sentence gives EVERY option the capital the slot
+    // requires, so the answer is never the only capitalised one. Proper nouns
+    // keep their own capital everywhere (see option-case.ts).
+    const opensSentence = idx === 0;
     const choices = this.shuffle([answer, ...this.uniqueShuffle(distractors).slice(0, MixSessionService.OPTIONS - 1)])
-      .map(label => ({ label, correct: label === answer }));
-    return { kind: 'blank', before, after, gloss: p.en, answer, full: p.target, choices };
+      .map(label => ({ label: optionLabel(label, opensSentence), correct: label.toLowerCase() === answer.toLowerCase() }));
+    return { kind: 'blank', before, after, gloss: p.en, answer: optionLabel(answer, opensSentence), full: p.target, choices };
   }
 
   private matchItem(cards: Flashcard[], bestTr: (c: Flashcard) => string): MixMatchItem | null {

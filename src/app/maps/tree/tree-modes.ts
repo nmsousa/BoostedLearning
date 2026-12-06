@@ -17,7 +17,7 @@ import type { PracticeMode } from '../../services/flashcard.service';
 
 export interface TreeModeDef {
   /** Stable id / order key. */
-  id: 'learn' | 'flip' | 'quiz' | 'write' | 'match' | 'match-audio' | 'quiz-audio' | 'builder' | 'blanks' | 'mix';
+  id: 'learn' | 'flip' | 'quiz' | 'write' | 'match' | 'match-audio' | 'quiz-audio' | 'builder' | 'sentence-builder' | 'blanks' | 'mix';
   /** Progress namespace (independent per mode). */
   mode: PracticeMode;
   /** Exercise route the node launches. */
@@ -46,7 +46,10 @@ export const TREE_MODES: readonly TreeModeDef[] = [
   // Quiz audio: hear the word, pick the word you heard (see quiz.page.ts audioMode).
   { id: 'quiz-audio', mode: 'journey-quiz-audio', route: '/practice/quiz', icon: 'volume-high-outline', labelKey: 'journey.node.quizAudio', homeKey: 'home.mode.quizAudio', accent: 'quiz-audio', optional: true },
   { id: 'write',   mode: 'journey-write',   route: '/practice/journey-play',    icon: 'create-outline',      labelKey: 'journey.node.write', homeKey: 'home.mode.write', accent: 'write' },
-  { id: 'builder', mode: 'journey-builder', route: '/practice/journey-builder', icon: 'construct-outline',   labelKey: 'journey.node.builder', homeKey: 'home.mode.builder', accent: 'builder' },
+  { id: 'builder', mode: 'journey-builder', route: '/practice/journey-builder', icon: 'construct-outline', labelKey: 'home.mode.audioBuilder', homeKey: 'home.mode.audioBuilder', accent: 'builder' },
+  // Builder: build the sentence from blocks, then rebuild its translation in the other
+  // language. Optional, so it never gates level completion for existing progress.
+  { id: 'sentence-builder', mode: 'journey-sentence-builder', route: '/practice/sentence-builder', icon: 'construct-outline', labelKey: 'home.mode.builder', homeKey: 'home.mode.builder', accent: 'builder', optional: true },
   // Blanks: pick the missing word in a sentence (authored sentences in Explore+).
   { id: 'blanks',  mode: 'journey-blanks',  route: '/practice/blanks',          icon: 'reorder-four-outline', labelKey: 'home.mode.blanks', homeKey: 'home.mode.blanks', accent: 'blanks' },
   // Mix is the LAST node: a mixed session of the level's activities. It counts
@@ -63,7 +66,7 @@ export const TREE_MODES: readonly TreeModeDef[] = [
 export const GAME_GROUPS: readonly { key: string; labelKey: string; ids: readonly string[] }[] = [
   { key: 'recall', labelKey: 'tier.group.recall', ids: ['quiz', 'match'] },
   { key: 'listening', labelKey: 'tier.group.listening', ids: ['match-audio', 'quiz-audio'] },
-  { key: 'production', labelKey: 'tier.group.production', ids: ['write', 'builder', 'blanks'] },
+  { key: 'production', labelKey: 'tier.group.production', ids: ['write', 'builder', 'sentence-builder', 'blanks'] },
   { key: 'mix', labelKey: 'tier.group.mix', ids: ['mix'] },
 ];
 
@@ -87,7 +90,7 @@ export const GAME_COUNT = TREE_MODES.filter(isGameMode).length;
 /** Rough time a mode takes, for the "~4 min left" estimates on the level page. */
 export const MODE_MINUTES: Record<TreeModeDef['id'], number> = {
   learn: 3, flip: 2, quiz: 2, write: 3, match: 2, 'match-audio': 3, 'quiz-audio': 2,
-  builder: 3, blanks: 3, mix: 4,
+  builder: 3, 'sentence-builder': 3, blanks: 3, mix: 4,
 };
 
 /** Estimated minutes for a mode id (unknown ids fall back to 3). */

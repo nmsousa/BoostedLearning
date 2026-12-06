@@ -53,6 +53,21 @@ export function recentGrammarIds(completed: ReadonlySet<string>, limit = 4): str
 }
 
 /**
+ * Where the grammar hub's back button falls back to when there is no page
+ * left in the Ionic stack.
+ *
+ * `/grammar` is a root route, so a hub opened from a lesson can end up as the
+ * only view (deep link, restored session, a stack reset) and the back button
+ * would otherwise fall back to Home. Callers pass their own URL in `?from=`;
+ * only in-app absolute paths are accepted, so a crafted link can never
+ * redirect the button to another host or scheme.
+ */
+export function grammarBackHref(from: string | null | undefined): string {
+  if (!from || !from.startsWith('/') || from.startsWith('//')) return '/home';
+  return from;
+}
+
+/**
  * Group the grammar points by CEFR level, levels and points in curriculum
  * order. Lesson numbers run continuously across a level's band, so A1 reads
  * Lesson 1–40 rather than restarting at Lesson 1.

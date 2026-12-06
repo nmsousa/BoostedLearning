@@ -14,10 +14,10 @@ const GAMES = TREE_MODES.filter(isGameMode).map(m => m.id);
 const REQUIRED = TREE_MODES.filter(m => isGameMode(m) && !m.optional).map(m => m.id);
 
 describe('level completion rule (Learn + the 6 required games)', () => {
-  it('has Learn plus 8 games; the 2 audio games are optional, the other 6 are required', () => {
+  it('has Learn plus 9 games; the 3 optional games (2 audio + Sentence Builder) do not gate, the other 6 are required', () => {
     expect(REQUIRED_GAMES).toBe(6);
     expect(REQUIRED).toEqual(['quiz', 'match', 'write', 'builder', 'blanks', 'mix']);
-    expect(GAME_COUNT).toBe(8);
+    expect(GAME_COUNT).toBe(9);
     expect(GAMES).toContain('blanks');
     expect(GAMES).not.toContain('builder-plus');
     expect(TREE_MODES.filter(m => !isGameMode(m)).map(m => m.id)).toEqual(['learn']);
@@ -73,9 +73,9 @@ describe('game groups drive the "next activity" order', () => {
     expect(grouped).toHaveLength(GAME_COUNT);
   });
 
-  it('uses the requested lesson order: Learn, Quiz, Match, Match Audio, Write, Builder, Blanks, Mix', () => {
+  it('uses the requested lesson order: Learn, Quiz, Match, Match Audio, Write, Builder, Sentence Builder, Blanks, Mix', () => {
     expect(TREE_MODES.map(m => m.id)).toEqual([
-      'learn', 'quiz', 'match', 'match-audio', 'quiz-audio', 'write', 'builder', 'blanks', 'mix',
+      'learn', 'quiz', 'match', 'match-audio', 'quiz-audio', 'write', 'builder', 'sentence-builder', 'blanks', 'mix',
     ]);
     expect(GAME_ORDER.indexOf('quiz')).toBeLessThan(GAME_ORDER.indexOf('match'));
     expect(GAME_ORDER.indexOf('match')).toBeLessThan(GAME_ORDER.indexOf('match-audio'));

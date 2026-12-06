@@ -21,4 +21,18 @@ describe('QuizPage', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('offers the tap-to-translate hint on every question, in every band', () => {
+    // The prompt is a study aid: tappable (and underlined) as soon as the
+    // question carries a meaning — no CEFR band gate.
+    const page = component as unknown as { audioMode: boolean; translation: string };
+    expect(component.allowPromptPeek).toBe(false);
+    page.translation = 'on the other hand';
+    expect(component.allowPromptPeek).toBe(true);
+    page.translation = '—';
+    expect(component.allowPromptPeek).toBe(false);
+    page.translation = 'on the other hand';
+    page.audioMode = true;
+    expect(component.allowPromptPeek).toBe(false);
+  });
 });

@@ -43,11 +43,13 @@
 - Read `docs/LEVEL-ALGORITHM.md` before changing level progression, rounds, scoring, stars, unlocking or word selection.
 - Do not assume generated content, lesson content and runtime-generated phrases are interchangeable.
 - Learner-facing prose must not include parenthetical authoring notes such as `(tu)`, `(formal)` or `(masculine)`. Put person, register and gender in metadata badges; keep translations natural.
+- Answer options must never reveal the correct answer: never let capitalisation, spacing or formatting single out one option. An option keeps the word's own form, so proper nouns and words that are always capitalised ("Paris", "Marie") keep their capital. A capital that exists only because the word opens the sentence belongs to the slot, not to the answer: when the blank is sentence-initial, give EVERY option that capital via `optionLabel` (`src/app/shared/option-case.ts`) instead of leaving the correct option as the only capitalised one. Add a regression test for each new option builder, including authored Explore+ sentences whose key word comes first.
 
 ## Engineering rules
 - Preserve existing user progress and backward compatibility, especially IndexedDB schemas, migrations, stored IDs, level positions and progress keys.
 - Before changing persistence, inspect existing entities, database versions, migrations and all relevant readers/writers.
 - Prefer small, focused changes. Avoid unrelated refactors, broad formatting changes and speculative abstractions.
+- Ionic content padding variables that Ionic feeds into `calc()` (`--padding-top`, `--padding-bottom`) must carry a unit, e.g. `0px`, never a bare `0`. A unitless zero makes the `calc()` invalid, silently drops the padding, and slides fullscreen content up under the translucent header (text showing through the progress bar). Use `--padding-start`/`--padding-end` for horizontal padding.
 - Follow existing Angular, Ionic, RxJS and TypeScript conventions.
 - Keep business logic testable; prefer pure functions in `src/core/` where appropriate.
 - Add or update tests for changed behaviour, including edge cases and regressions.

@@ -146,17 +146,17 @@
     
     <h1>{{ 'session.complete' | translate }}</h1>
     
-    <div class="summary-card">
+    <div class="summary-card" *ngIf="summary as s">
       <div class="summary-stat">
-        <span class="stat-value">{{ getSummary().completedItems }}</span>
-        <span class="stat-label">{{ 'session.itemsStudied' | translate:{ count: getSummary().completedItems } }}</span>
+        <span class="stat-value">{{ s.completedItems }}</span>
+        <span class="stat-label">{{ 'session.itemsStudied' | translate:{ count: s.completedItems } }}</span>
       </div>
       <div class="summary-stat">
-        <span class="stat-value">{{ getSummary().accuracy }}%</span>
-        <span class="stat-label">{{ 'session.accuracy' | translate:{ percent: getSummary().accuracy } }}</span>
+        <span class="stat-value">{{ s.accuracy }}%</span>
+        <span class="stat-label">{{ 'session.accuracy' | translate:{ percent: s.accuracy } }}</span>
       </div>
-      <div class="summary-stat" *ngIf="getSummary().durationMinutes > 0">
-        <span class="stat-value">{{ getSummary().durationMinutes }}</span>
+      <div class="summary-stat" *ngIf="s.durationMinutes > 0">
+        <span class="stat-value">{{ s.durationMinutes }}</span>
         <span class="stat-label">minutes</span>
       </div>
     </div>
