@@ -1,4 +1,4 @@
-<ion-header [translucent]="true">
+<ion-header [translucent]="true" [attr.data-arcade]="arcade.variant()">
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-button (click)="close()" [attr.aria-label]="'mode.close' | translate">
@@ -7,6 +7,7 @@
     </ion-buttons>
     <ion-title>{{ 'mix.title' | translate }}</ion-title>
     <ion-buttons slot="end">
+      <app-arcade-hud></app-arcade-hud>
       <!-- ADMIN: how stars are earned here (admin controls are amber + shield). -->
       <ion-button *ngIf="adminMode" class="admin-ctl" (click)="showRules()" [attr.aria-label]="'admin.rulesTitle' | translate">
         <ion-icon slot="icon-only" name="shield-checkmark-outline"></ion-icon>
@@ -20,7 +21,7 @@
   <ion-progress-bar *ngIf="phase === 'play'" [value]="progress / 100" color="primary"></ion-progress-bar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="mix-content">
+<ion-content [fullscreen]="true" class="mix-content" [attr.data-arcade]="arcade.variant()">
   <div *ngIf="isLoading" class="mode-loading"><ion-spinner name="crescent"></ion-spinner></div>
 
   <!-- ONE question at a time, by type. -->
@@ -122,6 +123,12 @@
         {{ 'builder.check' | translate }}
       </ion-button>
     </ng-container>
+
+    <!-- Correct / incorrect as words: the option colours alone are not enough. -->
+    <p class="answer-status" *ngIf="answerStatus as status" [class.is-correct]="status === 'correct'" [class.is-wrong]="status === 'wrong'" role="status">
+      <ion-icon [name]="status === 'correct' ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
+      {{ (status === 'correct' ? 'feedback.correct' : 'feedback.incorrect') | translate }}
+    </p>
   </div>
 
   <!-- Recap -->

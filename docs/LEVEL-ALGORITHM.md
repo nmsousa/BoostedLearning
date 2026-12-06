@@ -59,6 +59,10 @@ Rules:
   enough.
 - If a level has very few words, percentages round to whole words and review is
   capped so a round never exceeds `S + a small margin`.
+- **A card never appears twice in the same round.** Round 5 reviews this level's
+  misses, and a missed card can also be drawn as one of the round's "new"
+  words; the duplicate is dropped so one session never asks the same question
+  twice.
 
 ## 4. Scoring a round & stars
 

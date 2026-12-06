@@ -1,0 +1,520 @@
+/*
+ * Arcade game modes
+ * ----------------------------------------------------------------
+ * The Arcade reuses the existing exercises ("same words, new rules") and
+ * layers a shared score/streak game on top. Each skin gets one committed
+ * visual language; every page opts in with data-arcade on its header and
+ * content, so these rules stay central and no exercise is forked.
+ */
+
+ion-header[data-arcade] ion-toolbar {
+  --background: var(--arcade-bg, #070a0d);
+  --color: #f4fbf4;
+  --border-color: transparent;
+  --min-height: 52px;
+}
+ion-header[data-arcade] ion-title { color: var(--arcade-ink, #f4fbf4); font-weight: 800; letter-spacing: -0.01em; }
+ion-header[data-arcade] ion-button { --color: var(--arcade-ink, #f4fbf4); }
+ion-header[data-arcade] ion-progress-bar {
+  --background: rgba(255, 255, 255, 0.08);
+  --progress-background: var(--arcade-accent, #c6ff3d);
+  height: 3px;
+  filter: drop-shadow(0 0 5px var(--arcade-accent, #c6ff3d));
+}
+
+ion-content[data-arcade] {
+  --ion-background-color: #070a0d;
+  --ion-text-color: var(--arcade-ink, #f4fbf4);
+  --ion-color-primary: var(--arcade-accent, #c6ff3d);
+  --ion-color-primary-contrast: var(--arcade-accent-ink, #081008);
+  color: var(--arcade-ink, #f4fbf4);
+  font-family: var(--arcade-body, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+}
+ion-content[data-arcade]::part(background) {
+  /* The fine scanline is painted into the same background layer as the
+     atmosphere: no fixed overlay, so it can never sit above the header. */
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 5px),
+    radial-gradient(900px 520px at 12% -8%, var(--arcade-glow-a, transparent), transparent 62%),
+    radial-gradient(760px 540px at 104% 34%, var(--arcade-glow-b, transparent), transparent 64%),
+    var(--arcade-bg, #070a0d);
+}
+ion-content[data-arcade]::part(scroll) { background: transparent; }
+
+/* ---------- Skin tokens ---------- */
+[data-arcade='neon'] {
+  --arcade-accent: #c6ff3d;
+  --arcade-accent-2: #22d3ee;
+  --arcade-accent-ink: #0a1304;
+  --arcade-ink: #f2ffe9;
+  --arcade-muted: rgba(214, 255, 198, 0.55);
+  --arcade-panel: rgba(10, 22, 15, 0.74);
+  --arcade-panel-2: rgba(16, 31, 21, 0.9);
+  --arcade-line: rgba(198, 255, 61, 0.2);
+  --arcade-line-strong: rgba(198, 255, 61, 0.5);
+  --arcade-danger: #ff4f87;
+  --arcade-bg: #060a08;
+  --arcade-glow-a: rgba(198, 255, 61, 0.13);
+  --arcade-glow-b: rgba(34, 211, 238, 0.12);
+  --arcade-display: 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', sans-serif;
+  --arcade-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, monospace;
+  --arcade-radius: 0px;
+}
+
+[data-arcade='aurora'] {
+  --arcade-accent: #7ff5d4;
+  --arcade-accent-2: #d4a7ff;
+  --arcade-accent-ink: #04221c;
+  --arcade-ink: #f1fffb;
+  --arcade-muted: rgba(203, 242, 235, 0.6);
+  --arcade-panel: rgba(8, 28, 32, 0.5);
+  --arcade-panel-2: rgba(13, 38, 43, 0.7);
+  --arcade-line: rgba(159, 255, 232, 0.18);
+  --arcade-line-strong: rgba(159, 255, 232, 0.42);
+  --arcade-danger: #ff9bb8;
+  --arcade-bg: #061314;
+  --arcade-glow-a: rgba(127, 245, 212, 0.16);
+  --arcade-glow-b: rgba(212, 167, 255, 0.14);
+  --arcade-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --arcade-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, monospace;
+  --arcade-radius: 22px;
+}
+
+[data-arcade='legend'] {
+  --arcade-accent: #ffd166;
+  --arcade-accent-2: #ff9d5c;
+  --arcade-accent-ink: #1e1605;
+  --arcade-ink: #fff8e6;
+  --arcade-muted: rgba(244, 226, 188, 0.58);
+  --arcade-panel: rgba(26, 21, 11, 0.72);
+  --arcade-panel-2: rgba(38, 30, 14, 0.88);
+  --arcade-line: rgba(255, 209, 102, 0.24);
+  --arcade-line-strong: rgba(255, 209, 102, 0.55);
+  --arcade-danger: #ff6b6b;
+  --arcade-bg: #0a0805;
+  --arcade-glow-a: rgba(255, 209, 102, 0.14);
+  --arcade-glow-b: rgba(255, 157, 92, 0.1);
+  --arcade-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --arcade-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, monospace;
+  --arcade-radius: 6px;
+}
+
+
+/* ---------- Shared chrome ---------- */
+ion-content[data-arcade] .xp-focus-count,
+ion-content[data-arcade] .xp-focus-band,
+ion-content[data-arcade] .wpp-top,
+ion-content[data-arcade] .qa-head,
+ion-content[data-arcade] .quiz-hint,
+ion-content[data-arcade] .match-hint,
+ion-content[data-arcade] .rating-prompt,
+ion-content[data-arcade] .tap-hint {
+  font-family: var(--arcade-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.62rem;
+  color: var(--arcade-muted);
+}
+
+ion-content[data-arcade] .xp-progress-track,
+ion-content[data-arcade] .qa-progress-track {
+  background: rgba(255, 255, 255, 0.07);
+  height: 4px;
+  border-radius: 0;
+  overflow: hidden;
+}
+ion-content[data-arcade] .xp-progress-fill,
+ion-content[data-arcade] .qa-progress-fill {
+  background: linear-gradient(90deg, var(--arcade-accent), var(--arcade-accent-2));
+  box-shadow: 0 0 12px var(--arcade-accent);
+}
+
+ion-content[data-arcade] h1,
+ion-content[data-arcade] .xp-test-prompt,
+ion-content[data-arcade] .quiz-prompt,
+ion-content[data-arcade] .wpp-meaning,
+ion-content[data-arcade] .learn-fr {
+  font-family: var(--arcade-display);
+  color: var(--arcade-ink);
+}
+
+/* Neon headings are condensed and loud; aurora/legend lean editorial. */
+ion-content[data-arcade='neon'] h1,
+ion-content[data-arcade='neon'] .xp-test-prompt,
+ion-content[data-arcade='neon'] .quiz-prompt {
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+  font-weight: 900;
+  text-shadow: 0 0 26px rgba(198, 255, 61, 0.2);
+}
+ion-content[data-arcade='aurora'] h1,
+ion-content[data-arcade='aurora'] .xp-test-prompt,
+ion-content[data-arcade='aurora'] .quiz-prompt {
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+ion-content[data-arcade='legend'] h1,
+ion-content[data-arcade='legend'] .xp-test-prompt,
+ion-content[data-arcade='legend'] .quiz-prompt {
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+/* ---------- Answer options ---------- */
+ion-content[data-arcade] .xp-opt,
+ion-content[data-arcade] .quiz-option,
+ion-content[data-arcade] .mix-option {
+  position: relative;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 18px;
+  color: var(--arcade-ink);
+  background: var(--arcade-panel);
+  border: 1px solid var(--arcade-line);
+  border-radius: var(--arcade-radius);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: left;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  backdrop-filter: blur(8px);
+}
+ion-content[data-arcade] .xp-opt:not(:disabled):hover,
+ion-content[data-arcade] .quiz-option:not(:disabled):hover,
+ion-content[data-arcade] .mix-option:not(:disabled):hover {
+  border-color: var(--arcade-line-strong);
+  box-shadow: 0 0 0 1px var(--arcade-line), 0 10px 30px rgba(0, 0, 0, 0.28);
+  transform: translateY(-1px);
+}
+ion-content[data-arcade] .xp-opt.opt-selected {
+  border-color: var(--arcade-accent);
+  background: color-mix(in srgb, var(--arcade-accent) 14%, var(--arcade-panel));
+  box-shadow: 0 0 0 1px var(--arcade-accent), 0 0 24px color-mix(in srgb, var(--arcade-accent) 22%, transparent);
+}
+ion-content[data-arcade] .xp-opt.opt-right,
+ion-content[data-arcade] .quiz-option.correct,
+ion-content[data-arcade] .mix-option.correct {
+  border-color: var(--arcade-accent);
+  background: var(--arcade-accent);
+  color: var(--arcade-accent-ink);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--arcade-accent) 30%, transparent);
+}
+ion-content[data-arcade] .xp-opt.opt-wrong,
+ion-content[data-arcade] .quiz-option.wrong,
+ion-content[data-arcade] .mix-option.wrong {
+  border-color: var(--arcade-danger);
+  background: color-mix(in srgb, var(--arcade-danger) 18%, var(--arcade-panel));
+  color: var(--arcade-ink);
+  box-shadow: 0 0 0 1px var(--arcade-danger);
+}
+ion-content[data-arcade] .xp-opt.opt-dim,
+ion-content[data-arcade] .quiz-option.opt-dim {
+  opacity: 0.36;
+}
+ion-content[data-arcade] .xp-radio {
+  border-color: var(--arcade-line-strong);
+}
+ion-content[data-arcade] .xp-opt.opt-right .xp-radio {
+  border-color: var(--arcade-accent-ink);
+  background: var(--arcade-accent-ink);
+}
+
+/* Neon options: notched corners and hard edge. */
+ion-content[data-arcade='neon'] .xp-opt,
+ion-content[data-arcade='neon'] .quiz-option,
+ion-content[data-arcade='neon'] .mix-option {
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  border-radius: 0;
+}
+ion-content[data-arcade='neon'] .xp-opt::after,
+ion-content[data-arcade='neon'] .quiz-option::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 5px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--arcade-accent), transparent);
+  opacity: 0.25;
+}
+
+/* Legend options: engraved double rule. */
+ion-content[data-arcade='legend'] .xp-opt,
+ion-content[data-arcade='legend'] .quiz-option,
+ion-content[data-arcade='legend'] .mix-option {
+  box-shadow: inset 0 0 0 1px rgba(255, 209, 102, 0.08), inset 0 0 0 3px rgba(0, 0, 0, 0.18);
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Buttons ---------- */
+ion-content[data-arcade] .xp-btn.primary,
+ion-content[data-arcade] .finish-button,
+ion-content[data-arcade] .mix-check,
+ion-content[data-arcade] .mix-done-btn {
+  --background: var(--arcade-accent);
+  --background-hover: var(--arcade-accent);
+  --color: var(--arcade-accent-ink);
+  --border-radius: var(--arcade-radius);
+  --box-shadow: 0 10px 30px color-mix(in srgb, var(--arcade-accent) 20%, transparent);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+ion-content[data-arcade] .xp-btn.primary.wrong {
+  --background: var(--arcade-danger);
+  --color: #23050d;
+}
+ion-content[data-arcade] .xp-btn.primary.right {
+  --background: var(--arcade-accent);
+}
+
+/* ---------- Feedback line ---------- */
+ion-content[data-arcade] .answer-status {
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+ion-content[data-arcade] .answer-status.is-correct { color: var(--arcade-accent); }
+ion-content[data-arcade] .answer-status.is-wrong { color: var(--arcade-danger); }
+
+/* ---------- Completion screens ---------- */
+ion-content[data-arcade] .complete-container {
+  color: var(--arcade-ink);
+  padding-top: 40px;
+}
+ion-content[data-arcade] .complete-container h1 {
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  line-height: 1.05;
+  margin: 6px 0 10px;
+}
+ion-content[data-arcade] .complete-sub { color: var(--arcade-muted); }
+ion-content[data-arcade] .stars-display .star.filled { color: var(--arcade-accent); filter: drop-shadow(0 0 10px var(--arcade-accent)); }
+ion-content[data-arcade] .complete-emoji { filter: drop-shadow(0 8px 26px rgba(0, 0, 0, 0.45)); }
+
+/* ================= QUIZ ================= */
+ion-content[data-arcade] .quiz-container { padding-top: 26px; }
+ion-content[data-arcade] .quiz-prompt { font-size: clamp(1.9rem, 8vw, 2.8rem); margin: 10px 0 4px; }
+ion-content[data-arcade] .quiz-options,
+ion-content[data-arcade] .xp-test-options { gap: 10px; }
+ion-content[data-arcade] .qa-listen {
+  background: var(--arcade-panel-2);
+  border: 1px solid var(--arcade-line-strong);
+  color: var(--arcade-ink);
+  border-radius: var(--arcade-radius);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--arcade-accent) 16%, transparent);
+}
+ion-content[data-arcade] .qa-listen.playing { color: var(--arcade-accent); }
+ion-content[data-arcade] .qa-skip { color: var(--arcade-muted); }
+ion-content[data-arcade] .qa-body { padding-top: 22px; }
+
+/* ================= BLANKS / WRITE ================= */
+ion-content[data-arcade] .blanks-content,
+ion-content[data-arcade] .xp-body { padding-top: 24px; }
+ion-content[data-arcade] .bp-gap {
+  color: var(--arcade-accent);
+  border-bottom: 2px solid var(--arcade-accent);
+  padding: 0 2px;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--arcade-accent) 40%, transparent);
+}
+ion-content[data-arcade] .bp-gap.correct { color: var(--arcade-accent); }
+ion-content[data-arcade] .bp-gap.wrong { color: var(--arcade-danger); border-bottom-color: var(--arcade-danger); }
+ion-content[data-arcade] .wp-input {
+  background: var(--arcade-panel);
+  border: 1px solid var(--arcade-line-strong);
+  color: var(--arcade-ink);
+  border-radius: var(--arcade-radius);
+  font-family: var(--arcade-display);
+  font-size: 1.5rem;
+  padding: 14px 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+ion-content[data-arcade] .wp-input:focus {
+  border-color: var(--arcade-accent);
+  box-shadow: 0 0 0 1px var(--arcade-accent), 0 0 28px color-mix(in srgb, var(--arcade-accent) 24%, transparent);
+  outline: none;
+}
+ion-content[data-arcade] .wp-input.right { border-color: var(--arcade-accent); }
+ion-content[data-arcade] .wp-input.wrong { border-color: var(--arcade-danger); }
+ion-content[data-arcade='neon'] .wp-input { clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); border-radius: 0; }
+
+ion-content[data-arcade] .wpp-card {
+  background: var(--arcade-panel);
+  border: 1px solid var(--arcade-line);
+  border-radius: var(--arcade-radius);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  padding: 26px 20px;
+}
+ion-content[data-arcade] .wpp-card.is-right { border-color: var(--arcade-accent); box-shadow: 0 0 0 1px var(--arcade-accent), 0 0 40px color-mix(in srgb, var(--arcade-accent) 16%, transparent); }
+ion-content[data-arcade] .wpp-card.is-wrong { border-color: var(--arcade-danger); }
+ion-content[data-arcade] .wpp-meaning { color: var(--arcade-muted); }
+ion-content[data-arcade] .wpp-sentence { color: var(--arcade-ink); }
+ion-content[data-arcade] .wpp-slot {
+  background: transparent;
+  border-bottom: 2px solid var(--arcade-accent);
+  color: var(--arcade-accent);
+  font-family: var(--arcade-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+ion-content[data-arcade] .wpp-slot.done.right { color: var(--arcade-accent); }
+ion-content[data-arcade] .wpp-slot.done.wrong { color: var(--arcade-danger); border-bottom-color: var(--arcade-danger); }
+ion-content[data-arcade] .wpp-stamp { color: var(--arcade-accent); }
+ion-content[data-arcade] .wpp-answer { color: var(--arcade-accent); }
+ion-content[data-arcade] .wpp-listen {
+  background: var(--arcade-panel-2);
+  border: 1px solid var(--arcade-line);
+  color: var(--arcade-ink);
+  border-radius: var(--arcade-radius);
+}
+ion-content[data-arcade] .wpp-tag { color: var(--arcade-accent); border-color: var(--arcade-line-strong); }
+
+/* ================= MATCH ================= */
+ion-content[data-arcade] .match-play { padding-top: 16px; }
+ion-content[data-arcade] .match-item {
+  background: var(--arcade-panel);
+  border: 1px solid var(--arcade-line);
+  border-radius: var(--arcade-radius);
+  color: var(--arcade-ink);
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+ion-content[data-arcade] .match-item:not(:disabled):hover { border-color: var(--arcade-line-strong); transform: translateY(-1px); }
+ion-content[data-arcade] .match-item.selected {
+  border-color: var(--arcade-accent);
+  background: color-mix(in srgb, var(--arcade-accent) 16%, var(--arcade-panel));
+  box-shadow: 0 0 0 1px var(--arcade-accent), 0 0 26px color-mix(in srgb, var(--arcade-accent) 22%, transparent);
+}
+ion-content[data-arcade] .match-item.matched {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--arcade-accent) 80%, #ffffff);
+  color: var(--arcade-accent-ink);
+  opacity: 1;
+}
+ion-content[data-arcade] .match-item.wrong {
+  border-color: var(--arcade-danger);
+  background: color-mix(in srgb, var(--arcade-danger) 22%, var(--arcade-panel));
+}
+ion-content[data-arcade] .stat.time,
+ion-content[data-arcade] .stat.combo {
+  background: var(--arcade-panel);
+  border: 1px solid var(--arcade-line);
+  color: var(--arcade-ink);
+  border-radius: var(--arcade-radius);
+}
+ion-content[data-arcade] .stat.combo.active { color: var(--arcade-accent); border-color: var(--arcade-accent); }
+
+/* ================= FLIP ================= */
+ion-content[data-arcade] .flip-container { padding-top: 22px; }
+ion-content[data-arcade] .flip-card-face {
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.05), transparent 45%),
+    var(--arcade-panel-2);
+  border: 1px solid var(--arcade-line-strong);
+  color: var(--arcade-ink);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+ion-content[data-arcade='aurora'] .flip-card-face { border-radius: 28px; }
+ion-content[data-arcade='neon'] .flip-card-face { clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); }
+ion-content[data-arcade] .card-word { font-family: var(--arcade-display); color: var(--arcade-ink); }
+ion-content[data-arcade] .lang-tag { color: var(--arcade-accent); border-color: var(--arcade-line-strong); }
+ion-content[data-arcade] .rating-prompt { color: var(--arcade-muted); }
+ion-content[data-arcade] .rate-btn {
+  background: var(--arcade-panel);
+  border: 1px solid var(--arcade-line);
+  border-radius: var(--arcade-radius);
+  color: var(--arcade-ink);
+}
+ion-content[data-arcade] .rate-btn.easy { border-color: var(--arcade-accent); color: var(--arcade-accent); }
+ion-content[data-arcade] .rate-btn.hard { border-color: var(--arcade-danger); color: var(--arcade-danger); }
+ion-content[data-arcade] .rate-label { color: inherit; }
+ion-content[data-arcade] .summary-card { background: var(--arcade-panel); border: 1px solid var(--arcade-line); border-radius: var(--arcade-radius); }
+
+/* ================= LEARN ================= */
+ion-content[data-arcade] .learn-stage { padding-top: 18px; }
+ion-content[data-arcade] .learn-card {
+  background:
+    radial-gradient(600px 260px at 20% 0%, color-mix(in srgb, var(--arcade-accent) 12%, transparent), transparent 60%),
+    var(--arcade-panel-2);
+  border: 1px solid var(--arcade-line-strong);
+  border-radius: var(--arcade-radius);
+  color: var(--arcade-ink);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+ion-content[data-arcade='neon'] .learn-card { clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px); }
+ion-content[data-arcade] .learn-fr { color: var(--arcade-ink); }
+ion-content[data-arcade] .learn-en { color: var(--arcade-muted); }
+ion-content[data-arcade] .learn-audio { background: color-mix(in srgb, var(--arcade-accent) 12%, transparent); color: var(--arcade-accent); }
+ion-content[data-arcade] .learn-next {
+  --background: var(--arcade-accent);
+  --color: var(--arcade-accent-ink);
+  font-weight: 800;
+}
+
+/* ================= MIX ================= */
+ion-content[data-arcade] .mix-play { padding-top: 18px; }
+ion-content[data-arcade] .mix-gloss,
+ion-content[data-arcade] .mix-hint { color: var(--arcade-muted); }
+ion-content[data-arcade] .mix-prompt,
+ion-content[data-arcade] .mix-word,
+ion-content[data-arcade] .mix-sentence { color: var(--arcade-ink); }
+ion-content[data-arcade] .mix-sentence { font-family: var(--arcade-display); }
+ion-content[data-arcade] .mix-tile,
+ion-content[data-arcade] .mix-option,
+ion-content[data-arcade] .mix-bank .bank-word,
+ion-content[data-arcade] .mix-slots .slot {
+  background: var(--arcade-panel);
+  border: 1px solid var(--arcade-line);
+  border-radius: var(--arcade-radius);
+  color: var(--arcade-ink);
+}
+ion-content[data-arcade] .mix-tile.selected,
+ion-content[data-arcade] .mix-slots .slot.filled {
+  border-color: var(--arcade-accent);
+  background: color-mix(in srgb, var(--arcade-accent) 15%, var(--arcade-panel));
+}
+ion-content[data-arcade] .mix-write-input {
+  background: var(--arcade-panel);
+  border: 1px solid var(--arcade-line-strong);
+  border-radius: var(--arcade-radius);
+  color: var(--arcade-ink);
+}
+ion-content[data-arcade] .mix-done-title { color: var(--arcade-ink); }
+ion-content[data-arcade] .mix-done-sub { color: var(--arcade-muted); }
+
+/* ================= AURORA & LEGEND DETAILS ================= */
+ion-content[data-arcade='aurora'] .xp-opt,
+ion-content[data-arcade='aurora'] .quiz-option,
+ion-content[data-arcade='aurora'] .match-item,
+ion-content[data-arcade='aurora'] .mix-tile {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+ion-content[data-arcade='aurora'] .quiz-container,
+ion-content[data-arcade='aurora'] .qa-body { position: relative; }
+ion-content[data-arcade='legend'] .xp-opt,
+ion-content[data-arcade='legend'] .quiz-option {
+  font-family: var(--arcade-display);
+  font-size: 1.12rem;
+}
+ion-content[data-arcade='legend'] .quiz-prompt,
+ion-content[data-arcade='legend'] .xp-test-prompt {
+  background: linear-gradient(100deg, #fff6dc 20%, var(--arcade-accent) 55%, #fff1c0 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Completion emoji gets a small stage. */
+ion-content[data-arcade] .complete-emoji {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ion-content[data-arcade] *,
+  ion-content[data-arcade] *::before,
+  ion-content[data-arcade] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

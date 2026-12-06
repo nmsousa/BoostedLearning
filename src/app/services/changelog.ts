@@ -27,6 +27,18 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.8.0',
+    date: '2026-12-06T16:08:38Z',
+    notes: [
+      'The Arcade is here: 17 new game modes on Home, spread across three worlds — Neon Rush, Aurora Flow and the gold Legend.',
+      'Play Learn+, Learn++, Blanks++, Blanks+++, Quiz+, Quiz++, Quiz Audio+, Quiz Audio++, Mix+, Mix++, Match+, Match++, Match Audio+, Match Audio++, Flashcards+, Flashcards++ and Write+++. They use the same lessons as their base exercises.',
+      'Every Arcade run adds a score, a streak and a rising multiplier. Your normal progress still counts exactly as before.',
+      'Builder drag and drop is smooth again: a block-sized drop ghost and floating preview are back, with no dashed target over occupied slots.',
+      'Correct and wrong answers now show a readable result in Quiz, Blanks, Write+, Audio Builder, Mix and Match.',
+      'Write+ no longer repeats the same English prompt in one session, and flashcards no longer repeat a card within a round.',
+    ],
+  },
+  {
     version: '1.7.19',
     date: '2026-12-06T03:50:41Z',
     notes: [

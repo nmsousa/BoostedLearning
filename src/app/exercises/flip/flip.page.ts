@@ -16,6 +16,7 @@ import { ToastController, NavController, ViewWillEnter, ViewWillLeave } from '@i
 import { AudioService } from '../../services/audio.service';
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
+import { ArcadeService, parseArcadeVariant } from '../../services/arcade.service';
 import { AddWordService } from '../../services/add-word.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
@@ -32,6 +33,7 @@ type FlipPhase = 'card' | 'complete';
 })
 export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
   private route = inject(ActivatedRoute);
+  readonly arcade = inject(ArcadeService);
   private router = inject(Router);
   private navCtrl = inject(NavController);
   private flashcardService = inject(FlashcardService);
@@ -154,6 +156,7 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
   isNewBest = false;
 
   async ngOnInit() {
+    this.arcade.begin(parseArcadeVariant(this.route.snapshot.queryParamMap.get('variant')));
     await this.flashcardService.initialize();
 
     const deckId = this.route.snapshot.paramMap.get('id');
@@ -279,9 +282,9 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     this.animating = true;
     this.pendingRating = rating;
 
-    if (rating === 'hard') this.ratedHard++;
-    else if (rating === 'medium') this.ratedMedium++;
-    else this.ratedEasy++;
+    if (rating === 'hard') { this.ratedHard++; this.arcade.wrong(); }
+    else if (rating === 'medium') { this.ratedMedium++; this.arcade.correct(60); }
+    else { this.ratedEasy++; this.arcade.correct(); }
 
     // Persist the rating immediately; the visual swipe runs in parallel.
     await this.flashcardService.rateFlashcard(this.deck.id, card.id, rating);

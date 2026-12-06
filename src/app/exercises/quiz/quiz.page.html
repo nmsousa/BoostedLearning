@@ -1,4 +1,4 @@
-<ion-header [translucent]="true">
+<ion-header [translucent]="true" [attr.data-arcade]="arcade.variant()">
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-button (click)="close()" [attr.aria-label]="'mode.close' | translate">
@@ -12,6 +12,7 @@
       <ng-container *ngIf="!levelTitle">{{ 'mode.titleQuiz' | translate }}</ng-container>
     </ion-title>
     <ion-buttons slot="end">
+      <app-arcade-hud></app-arcade-hud>
       <!-- ADMIN: how stars are earned here (admin controls are amber + shield). -->
       <ion-button *ngIf="adminMode" class="admin-ctl" (click)="showRules()" [attr.aria-label]="'admin.rulesTitle' | translate">
         <ion-icon slot="icon-only" name="shield-checkmark-outline"></ion-icon>
@@ -24,7 +25,7 @@
   <ion-progress-bar [value]="progress / 100" color="primary"></ion-progress-bar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="quiz-content">
+<ion-content [fullscreen]="true" class="quiz-content" [attr.data-arcade]="arcade.variant()">
   <!-- Loading: while the session/question is being prepared (DB load). -->
   <div *ngIf="isLoading" class="quiz-loading">
     <ion-spinner name="crescent"></ion-spinner>
@@ -60,6 +61,11 @@
         <ion-icon *ngIf="opt.revealed && opt.chosen && !opt.correct" name="close-circle"></ion-icon>
       </button>
     </div>
+
+    <p class="answer-status" *ngIf="isAnswered" [class.is-correct]="lastAnswerCorrect" [class.is-wrong]="!lastAnswerCorrect" role="status">
+      <ion-icon [name]="lastAnswerCorrect ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
+      {{ (lastAnswerCorrect ? 'feedback.correct' : 'feedback.incorrect') | translate }}
+    </p>
 
     <button type="button" class="qa-skip" [style.visibility]="canSkipAudio ? 'visible' : 'hidden'" [disabled]="!canSkipAudio" (click)="skipAudioQuestion()">{{ 'mode.cantListen' | translate }}</button>
   </div>
@@ -98,6 +104,10 @@
       </button>
     </div>
 
+    <p class="answer-status" *ngIf="isAnswered" [class.is-correct]="lastAnswerCorrect" [class.is-wrong]="!lastAnswerCorrect" role="status">
+      <ion-icon [name]="lastAnswerCorrect ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
+      {{ (lastAnswerCorrect ? 'feedback.correct' : 'feedback.incorrect') | translate }}
+    </p>
   </div>
 
   <!-- Complete phase -->

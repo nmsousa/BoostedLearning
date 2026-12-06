@@ -1,4 +1,4 @@
-<ion-header [translucent]="true">
+<ion-header [translucent]="true" [attr.data-arcade]="arcade.variant()">
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-button (click)="close()" [attr.aria-label]="'mode.close' | translate">
@@ -7,9 +7,10 @@
     </ion-buttons>
     <ion-title class="blanks-title">
       <ng-container *ngIf="levelTitle">{{ levelTitle }}</ng-container>
-      <ng-container *ngIf="!levelTitle">{{ 'mode.titleBlanks' | translate }}</ng-container>
+      <ng-container *ngIf="!levelTitle">{{ modeNameKey | translate }}</ng-container>
     </ion-title>
     <ion-buttons slot="end">
+      <app-arcade-hud></app-arcade-hud>
       <!-- ADMIN: how stars are earned here (admin controls are amber + shield). -->
       <ion-button *ngIf="adminMode && singlePass" class="admin-ctl" (click)="showRules()" [attr.aria-label]="'admin.rulesTitle' | translate">
         <ion-icon slot="icon-only" name="shield-checkmark-outline"></ion-icon>
@@ -23,7 +24,7 @@
   <ion-progress-bar *ngIf="style !== 'write'" [value]="progress / 100" color="primary"></ion-progress-bar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="blanks-content">
+<ion-content [fullscreen]="true" class="blanks-content" [attr.data-arcade]="arcade.variant()">
   <div *ngIf="isLoading" class="mode-loading">
     <ion-spinner name="crescent"></ion-spinner>
   </div>
@@ -58,6 +59,10 @@
         <span class="xp-opt-text">{{ opt.label }}</span>
       </button>
     </div>
+    <p class="answer-status" *ngIf="answered" [class.is-correct]="chosenCorrect" [class.is-wrong]="!chosenCorrect" role="status">
+      <ion-icon [name]="chosenCorrect ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
+      {{ (chosenCorrect ? 'feedback.correct' : 'feedback.incorrect') | translate }}
+    </p>
   </div>
 
   <!-- Blanks+ : the CEFR placement-test look (pick one option, then Check). -->
@@ -89,6 +94,10 @@
         <span class="xp-opt-text">{{ opt.label }}</span>
       </button>
     </div>
+    <p class="answer-status" *ngIf="answered" [class.is-correct]="chosenCorrect" [class.is-wrong]="!chosenCorrect" role="status">
+      <ion-icon [name]="chosenCorrect ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
+      {{ (chosenCorrect ? 'feedback.correct' : 'feedback.incorrect') | translate }}
+    </p>
     <button
       type="button"
       class="xp-btn primary wide bp-check"
@@ -122,6 +131,10 @@
       (keydown.enter)="submitTyped()"
       [attr.aria-label]="'mode.typeTheWord' | translate"
       autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" />
+    <p class="answer-status" *ngIf="answered" [class.is-correct]="chosenCorrect" [class.is-wrong]="!chosenCorrect" role="status">
+      <ion-icon [name]="chosenCorrect ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
+      {{ (chosenCorrect ? 'feedback.correct' : 'feedback.incorrect') | translate }}
+    </p>
     <p *ngIf="answered && !chosenCorrect" class="xp-test-ask wp-answer">{{ 'feedback.correctAnswer' | translate:{ answer: current.answer } }}</p>
     <button
       type="button"
@@ -162,6 +175,10 @@
           [class.right]="chosenCorrect" [class.wrong]="!chosenCorrect">{{ chosenLabel }}</span>
         <span *ngIf="current.after" class="part">{{ current.after }}</span>
       </div>
+      <p class="answer-status" *ngIf="answered" [class.is-correct]="chosenCorrect" [class.is-wrong]="!chosenCorrect" role="status">
+        <ion-icon [name]="chosenCorrect ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
+        {{ (chosenCorrect ? 'feedback.correct' : 'feedback.incorrect') | translate }}
+      </p>
       <p *ngIf="answered && !chosenCorrect" class="wpp-answer">{{ 'feedback.correctAnswer' | translate:{ answer: current.answer } }}</p>
     </div>
 
@@ -193,7 +210,7 @@
       </div>
       <div *ngIf="levelNumber === 0" class="complete-emoji gamification">🎉</div>
 
-      <h1>{{ 'mode.blanksComplete' | translate }}</h1>
+      <h1>{{ completeKey | translate }}</h1>
       <p *ngIf="isNewBest" class="new-best gamification">{{ 'mode.newBest' | translate }}</p>
       <p class="complete-sub">
         {{ 'mode.correctOfTotal' | translate:{ correct: correctCount, total: total } }}

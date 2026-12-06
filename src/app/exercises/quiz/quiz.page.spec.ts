@@ -35,4 +35,31 @@ describe('QuizPage', () => {
     page.audioMode = true;
     expect(component.allowPromptPeek).toBe(false);
   });
+
+  it('exposes the answer result for the text status (not colour alone)', () => {
+    type Opt = { label: string; correct: boolean; chosen: boolean; revealed: boolean };
+    const page = component as unknown as { options: Opt[]; answered: boolean };
+
+    page.options = [
+      { label: 'a bag', correct: true, chosen: false, revealed: false },
+      { label: 'a book', correct: false, chosen: false, revealed: false }
+    ];
+    page.answered = false;
+    expect(component.isAnswered).toBe(false);
+    expect(component.lastAnswerCorrect).toBe(false);
+
+    page.options = [
+      { label: 'a bag', correct: true, chosen: true, revealed: true },
+      { label: 'a book', correct: false, chosen: false, revealed: false }
+    ];
+    page.answered = true;
+    expect(component.isAnswered).toBe(true);
+    expect(component.lastAnswerCorrect).toBe(true);
+
+    page.options = [
+      { label: 'a bag', correct: true, chosen: false, revealed: true },
+      { label: 'a book', correct: false, chosen: true, revealed: true }
+    ];
+    expect(component.lastAnswerCorrect).toBe(false);
+  });
 });

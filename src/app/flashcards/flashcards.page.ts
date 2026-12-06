@@ -11,6 +11,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { ActionSheetController, AlertController, NavController } from '@ionic/angular';
 import { FlashcardService, FlashcardDeck, DeckLevel, PracticeMode } from '../services/flashcard.service';
 import { I18nAngularService } from '../services/i18n.service';
+import { ArcadeVariant, parseArcadeVariant } from '../services/arcade.service';
 import { SettingsService } from '../services/settings.service';
 import { AddWordService } from '../services/add-word.service';
 import { BAND_SLOTS, BANDS, bandOf, lessonAtLevel } from '../maps/explore-plus/lessons/lessons';
@@ -164,6 +165,8 @@ export class FlashcardsPage implements OnInit {
   mode: PracticeMode = 'flip';
   /** Blanks variant from the home page: plus (Blanks+), write (Write+), typed (Write++). */
   blanksStyle: 'plus' | 'write' | 'typed' | null = null;
+  /** Optional Arcade skin (?variant=neon|aurora|legend) forwarded to every level. */
+  arcadeVariant: ArcadeVariant | null = null;
 
   /** Human label for the active mode, shown in the header. */
   get modeLabel(): string {
@@ -171,9 +174,11 @@ export class FlashcardsPage implements OnInit {
     // own pages. The journey-* node modes never route here. Partial map + a
     // sensible fallback covers the whole PracticeMode union.
     if (this.mode === 'blanks') {
-      if (this.blanksStyle === 'plus') return 'Blanks+';
+      if (this.blanksStyle === 'plus') {
+        return this.arcadeVariant === 'neon' ? 'Blanks++' : this.arcadeVariant ? 'Blanks+++' : 'Blanks+';
+      }
       if (this.blanksStyle === 'write') return 'Write+';
-      if (this.blanksStyle === 'typed') return 'Write++';
+      if (this.blanksStyle === 'typed') return this.arcadeVariant === 'legend' ? 'Write+++' : 'Write++';
       return 'Blanks';
     }
     const labels: Partial<Record<PracticeMode, string>> = {
@@ -181,7 +186,8 @@ export class FlashcardsPage implements OnInit {
       'quiz-audio': 'Quiz Audio', 'audio-builder': 'Audio Builder',
       journey: 'Journey', builder: 'Builder', blanks: 'Blanks', learn: 'Learn', mix: 'Mix',
     };
-    return labels[this.mode] ?? 'Flashcards';
+    const suffix = this.arcadeVariant === 'neon' ? '+' : this.arcadeVariant === 'aurora' ? '++' : '';
+    return (labels[this.mode] ?? 'Flashcards') + suffix;
   }
 
   /** Icon for the active mode, matching the homepage mode-grid icons. */
@@ -309,6 +315,7 @@ export class FlashcardsPage implements OnInit {
     }
     const style = this.route.snapshot.queryParamMap.get('style');
     this.blanksStyle = style === 'plus' || style === 'write' || style === 'typed' ? style : null;
+    this.arcadeVariant = parseArcadeVariant(this.route.snapshot.queryParamMap.get('variant'));
 
     try {
       await this.flashcardService.initialize();
@@ -677,12 +684,13 @@ export class FlashcardsPage implements OnInit {
   private async launchMode(deck: FlashcardDeck, level: number) {
     // Pass the level param for real levels AND the admin test level (-1);
     // only quick study (0) omits it so the mode falls back to its queue.
-    const queryParams = level !== 0 ? { level } : undefined;
+    const arcadeParams: Record<string, string> = this.arcadeVariant ? { variant: this.arcadeVariant } : {};
+    const queryParams = level !== 0 ? { ...arcadeParams, level } : arcadeParams;
     // Blanks variants are practice-only: they open at level 0 with a style flag.
     // Keep the level in the URL too, so the exercise can show the lesson name
     // and CEFR badge without changing the level-0 practice selection.
     if (this.mode === 'blanks' && this.blanksStyle) {
-      const params: Record<string, string | number> = { style: this.blanksStyle };
+      const params: Record<string, string | number> = { style: this.blanksStyle, ...arcadeParams };
       if (level !== 0) params['level'] = level;
       this.navCtrl.navigateForward(['/practice/blanks', deck.id], { queryParams: params });
       return;
@@ -709,7 +717,7 @@ export class FlashcardsPage implements OnInit {
     if (!base) return;
     // Match Audio reuses the Match page; the mode param switches it to audio.
     const qp = this.mode === 'match-audio' || this.mode === 'quiz-audio' || this.mode === 'audio-builder'
-      ? { ...(queryParams ?? {}), mode: this.mode }
+      ? { ...queryParams, mode: this.mode }
       : queryParams;
     this.navCtrl.navigateForward([base, deck.id], { queryParams: qp });
   }

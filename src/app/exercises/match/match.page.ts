@@ -17,6 +17,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
 import { FlashcardService, Flashcard, FlashcardDeck, PracticeMode } from '../../services/flashcard.service';
 import { I18nAngularService } from '../../services/i18n.service';
+import { ArcadeService, parseArcadeVariant } from '../../services/arcade.service';
 import { AddWordService } from '../../services/add-word.service';
 import { AudioService } from '../../services/audio.service';
 import { VolumeWarningService } from '../../services/volume-warning.service';
@@ -52,6 +53,7 @@ interface MatchItem {
 })
 export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
   private route = inject(ActivatedRoute);
+  readonly arcade = inject(ArcadeService);
   private router = inject(Router);
   private navCtrl = inject(NavController);
   private flashcardService = inject(FlashcardService);
@@ -178,6 +180,13 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   // Combo: current streak of consecutive correct matches, and the best this run.
   combo = 0;
   bestCombo = 0;
+
+  /**
+   * Result of the last pair, shown as TEXT under the board so a correct or
+   * wrong match is readable and not conveyed by the tile colours alone.
+   * Cleared as soon as the learner starts the next pair.
+   */
+  lastResult: 'correct' | 'wrong' | null = null;
   /** Best combo across runs for this level (persisted). */
   bestComboSaved = 0;
 
@@ -187,6 +196,7 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   private initialRows = 0;
 
   async ngOnInit() {
+    this.arcade.begin(parseArcadeVariant(this.route.snapshot.queryParamMap.get('variant')));
     await this.flashcardService.initialize();
 
     const deckId = this.route.snapshot.paramMap.get('id');
@@ -406,6 +416,12 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   select(item: MatchItem) {
     if (this.locked || item.matched) return;
 
+    // Starting a new selection supersedes the previous pair's text result.
+    if (this.lastResult) {
+      this.lastResult = null;
+      this.cdr.detectChanges();
+    }
+
     if (item.side === 'left') {
       const alreadySelected = this.selectedLeft?.id === item.id && this.selectedLeft.side === item.side;
       if (this.isAudio) {
@@ -453,6 +469,8 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
       this.selectedLeft = null;
       this.selectedRight = null;
       this.solvedPairs++;
+      this.lastResult = 'correct';
+      this.arcade.correct();
 
       // Combo: extend the current streak and track the best this run.
       this.combo++;
@@ -481,9 +499,12 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
       // Wrong pair - flash red then reset. Breaks the combo.
       this.mistakes++;
       this.combo = 0;
+      this.arcade.wrong();
       left.wrong = true;
       right.wrong = true;
       this.locked = true;
+      this.lastResult = 'wrong';
+      this.cdr.detectChanges();
 
       if (this.deck) {
         this.flashcardService.rateFlashcard(this.deck.id, left.id, 'hard');

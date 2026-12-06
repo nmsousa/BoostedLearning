@@ -1,6 +1,6 @@
 import {
   BAND_SLOTS, LESSONS, keyIndex, lessonAtLevel, lessonDeckGroups, lessonPhrases, lessonWordAcceptedAnswers,
-  lessonWordAnswers, lessonWriteItems, lessonWriteWord, englishTokens, levelOfLesson, lessonMatchEnglishLeft,
+  lessonWordAnswers, lessonWriteItems, lessonWriteWord, lessonWriteWords, englishTokens, levelOfLesson, lessonMatchEnglishLeft,
   lessonMatchPairs, lessonQuizOptions, sentenceTokens, toPhrase,
 } from './lessons';
 import { BANDS } from './lesson-types';
@@ -191,6 +191,16 @@ describe('Explore+ lessons content', () => {
     // "one year" / "one o'clock" must not become "a one…".
     const oneYear = LESSONS.flatMap(l => l.words).find(w => w.fr === 'un an');
     expect(lessonWriteWord(oneYear!).en).toBe('one year');
+  });
+
+  it('never repeats a Write+ English prompt in one session', () => {
+    // "un" and "une" both show "a / an": asking both in one session would put
+    // the same question on the board twice, with no way to know which one is
+    // expected. Only one word per visible prompt may be asked.
+    const prompts = lessonWriteWords(1, 30).map(w => stripGlossNotes(w.en).toLowerCase());
+    expect(prompts.length).toBeGreaterThan(0);
+    expect(new Set(prompts).size).toBe(prompts.length);
+    expect(prompts.filter(p => p === 'a / an').length).toBeLessThanOrEqual(1);
   });
 
   it('carries accepted English answers into the lesson deck', () => {

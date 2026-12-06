@@ -1,4 +1,4 @@
-<ion-header [translucent]="true">
+<ion-header [translucent]="true" [attr.data-arcade]="arcade.variant()">
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-button (click)="close()" [attr.aria-label]="'mode.close' | translate">
@@ -12,6 +12,7 @@
       <ng-container *ngIf="!levelTitle">{{ 'mode.titleFlip' | translate }}</ng-container>
     </ion-title>
     <ion-buttons slot="end">
+      <app-arcade-hud></app-arcade-hud>
       <ion-button (click)="openMenu()" [attr.aria-label]="'mode.addWord' | translate">
         <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
       </ion-button>
@@ -20,7 +21,7 @@
   <ion-progress-bar [value]="progress / 100" color="primary"></ion-progress-bar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="flip-content">
+<ion-content [fullscreen]="true" class="flip-content" [attr.data-arcade]="arcade.variant()">
   <!-- Loading: while the session is being prepared (DB load). -->
   <div *ngIf="isLoading" class="mode-loading">
     <ion-spinner name="crescent"></ion-spinner>

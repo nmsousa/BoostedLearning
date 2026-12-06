@@ -174,36 +174,28 @@
   }
   &.shaking { animation: builder-shake 0.4s ease; }
 
-  // The chip being dragged: lifted above the others, follows the finger (its
-  // transform is set inline per frame), and no transition so it tracks 1:1.
-  .slot.dragging {
-    transition: none;
-    z-index: 5;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-    cursor: grabbing;
-    opacity: 0.92;
-    &:active:not(:disabled) { transform: none; } // don't fight the inline transform
+  // The chip being dragged is lifted onto the fixed preview, so its own slot
+  // collapses; the drop ghost then takes its place in the row.
+  .slot.drag-source { display: none; }
+  // Where the dragged chip will land: exactly its size, so the chips after it
+  // shift over and nothing jumps when it is released.
+  .drop-ghost {
+    display: inline-flex; flex: none; box-sizing: border-box;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--ion-color-primary) 16%, transparent);
+    border: 2px solid color-mix(in srgb, var(--ion-color-primary) 42%, transparent);
   }
-
-  // The slot the dragged chip will drop into — a clear insertion marker so you
-  // can see where the word lands before releasing.
-  .slot.drop-target {
-    outline: 2px dashed var(--ion-color-primary);
-    outline-offset: 2px;
-    background: color-mix(in srgb, var(--ion-color-primary) 55%, transparent);
-  }
-  // Chips after the drop point slide right to open a gap; a bar marks the spot.
-  .slot.gap-before {
-    margin-left: 34px;
-    &::before {
-      content: ''; position: absolute; left: -20px; top: -4px; bottom: -4px;
-      width: 4px; border-radius: 2px; background: var(--ion-color-primary);
-    }
-  }
-  .drop-end {
-    display: inline-block; width: 4px; height: 40px; border-radius: 2px;
-    background: var(--ion-color-primary); margin-left: 16px;
-  }
+}
+// The chip under the finger while dragging: fixed at the viewport origin and
+// translated to the pointer, sized exactly like the dragged chip.
+.drag-preview {
+  position: fixed; left: 0; top: 0; z-index: 50;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-sizing: border-box; border-radius: 12px;
+  font-size: 1.05rem; font-weight: 700; line-height: 1;
+  background: var(--ion-color-primary); color: var(--ion-color-primary-contrast);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  pointer-events: none; will-change: transform;
 }
 // Always reserves its line so appearing/disappearing doesn't shift the layout
 // (which pushed the dashed baseline up). `is-hidden` keeps the space.
@@ -230,6 +222,9 @@
   background: var(--ion-color-step-150, #24405f); color: var(--ion-text-color);
   border: 2px solid transparent; cursor: pointer; touch-action: none;
   &:active { transform: scale(0.95); }
+  // Dragged from the bank: the fixed preview follows the finger, so the bank
+  // tile itself is hidden in place (its slot stays reserved).
+  &.dragging { visibility: hidden; }
   // Already placed: stays in its spot, greyed and inert, so the bank never moves.
   &.used { opacity: 0.3; cursor: default; pointer-events: none; }
   // Dragged from the bank: follows the finger above the layout.

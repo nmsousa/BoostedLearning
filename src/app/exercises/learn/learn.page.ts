@@ -25,6 +25,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NavController, ToastController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
 import { FlashcardService, Flashcard, FlashcardDeck } from '../../services/flashcard.service';
 import { I18nAngularService } from '../../services/i18n.service';
+import { ArcadeService, parseArcadeVariant } from '../../services/arcade.service';
 import { SettingsService } from '../../services/settings.service';
 import { AddWordService } from '../../services/add-word.service';
 import { AudioService } from '../../services/audio.service';
@@ -59,6 +60,7 @@ interface LearnCard {
 })
 export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
   private route = inject(ActivatedRoute);
+  readonly arcade = inject(ArcadeService);
   private router = inject(Router);
   private navCtrl = inject(NavController);
   private flashcards = inject(FlashcardService);
@@ -123,6 +125,7 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   ngOnDestroy(): void { this.exitSession(); }
 
   async ngOnInit(): Promise<void> {
+    this.arcade.begin(parseArcadeVariant(this.route.snapshot.queryParamMap.get('variant')));
     await this.flashcards.initialize();
     const deckId = this.route.snapshot.paramMap.get('id');
     this.levelNumber = Number(this.route.snapshot.queryParamMap.get('level') ?? 0);
@@ -198,6 +201,7 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
 
   async next(): Promise<void> {
     if (this.transitioning) return;           // debounce: ignore a quick 2nd tap
+    this.arcade.correct(40);                  // a card learned is progress in Learn
     if (this.isLast) { this.phase = 'done'; this.cdr.detectChanges(); return; }
     this.animateTo(this.index + 1, true);
   }

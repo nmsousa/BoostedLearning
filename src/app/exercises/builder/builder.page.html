@@ -109,31 +109,37 @@
          stay red (with the hint) until you edit; `shaking` replays the shake. -->
     <div class="phrase-slots" [class.shaking]="shaking" #slotsRow>
       <ng-container *ngFor="let w of stage.chosen; let i = index">
+      <!-- The drag ghost: a same-size rectangle where the word will land. It
+           pushes the following chips aside, so on release the chip takes this
+           exact spot and nothing moves. -->
+      <span class="drop-ghost" *ngIf="gapBefore(i)" aria-hidden="true"
+        [style.width.px]="dragWidth" [style.height.px]="dragHeight"></span>
       <!-- A missing word has no block of its own: a yellow "?" ghost where it belongs. -->
       <span class="slot missing" *ngIf="!stage.done && missingAt === i" aria-hidden="true">?</span>
       <button type="button" class="slot"
         [disabled]="stage.done"
-        [class.dragging]="dragIndex === i"
+        [class.drag-source]="dragActive && dragIndex === i"
         [class.order-error]="slotError[i] === 'order'"
         [class.word-error]="slotError[i] === 'word'"
         [class.fail]="slotError[i] === 'fail'"
-        [class.drop-target]="dropIndex === i && dragIndex !== i"
-        [class.gap-before]="gapBefore(i)"
-        [style.transform]="dragIndex === i ? dragTransform : null"
         (pointerdown)="onPointerDown(i, $event)"
         (click)="unpick(i)">{{ label(w) }}</button>
       </ng-container>
-      <!-- Dashed "drop here" placeholder — shown ONLY before the first word is
-           placed (an empty row). As soon as any word is in the row we hide it,
-           so it never looks like "one more word is still required" (which was
-           confusing even right after placing the last word). -->
-      <!-- While dragging a chip, open a gap (and a marker) where it will land. -->
-      <span class="drop-end" *ngIf="gapAtEnd()"></span>
-      <span class="slot empty" *ngIf="!stage.done && stage.chosen.length === 0"
-        [class.drop-target]="dropIndex === 0"></span>
+      <span class="drop-ghost" *ngIf="gapAtEnd()" aria-hidden="true"
+        [style.width.px]="dragWidth" [style.height.px]="dragHeight"></span>
+      <!-- Dashed "drop here" placeholder — ONLY for a still-empty row (the very
+           first word). Once a block is placed it is gone for good; while
+           dragging, the solid ghost above shows exactly where the chip lands. -->
+      <span class="slot empty" *ngIf="!stage.done && stage.chosen.length === 0 && !dragActive"
+        aria-hidden="true"></span>
       <!-- A missing word has no block of its own: show a yellow ghost slot. -->
       <span class="slot missing" *ngIf="!stage.done && missingAt === stage.chosen.length" aria-hidden="true">?</span>
     </div>
+    <!-- The dragged chip itself: lifted out of the row and fixed to the pointer
+         (the inline transform is in viewport coordinates). -->
+    <span class="drag-preview" *ngIf="dragActive && dragSource" aria-hidden="true"
+      [style.width.px]="dragWidth" [style.height.px]="dragHeight"
+      [style.transform]="dragPreviewTransform">{{ dragLabel }}</span>
     <!-- Always in the layout (just invisible when empty) so showing/hiding the
          hint doesn't change the block height and shift the dashed line. -->
     <span class="phrase-hint" [class.is-hidden]="stage.done" [class.is-warn]="warning">
@@ -144,8 +150,7 @@
     <div class="phrase-bank" *ngIf="!stage.done">
       <button type="button" class="bank-word" *ngFor="let w of bank; let i = index"
         [class.used]="isUsed(i)" [disabled]="isUsed(i)"
-        [class.dragging]="dragSource === 'bank' && bankDragIndex === i"
-        [style.transform]="dragSource === 'bank' && bankDragIndex === i ? bankDragTransform : null"
+        [class.dragging]="dragActive && dragSource === 'bank' && bankDragIndex === i"
         (pointerdown)="onBankPointerDown(i, $event)" (click)="pick(w)">{{ label(w) }}</button>
     </div>
 

@@ -17,6 +17,7 @@ import { FlashcardService, FlashcardDeck, Flashcard } from '../../services/flash
 import { SettingsService } from '../../services/settings.service';
 import { AddWordService } from '../../services/add-word.service';
 import { I18nAngularService } from '../../services/i18n.service';
+import { ArcadeService, parseArcadeVariant } from '../../services/arcade.service';
 import { AudioService } from '../../services/audio.service';
 import { FeedbackSoundService } from '../../services/feedback-sound.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
@@ -42,6 +43,7 @@ import {
 })
 export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
   private route = inject(ActivatedRoute);
+  readonly arcade = inject(ArcadeService);
   private router = inject(Router);
   private navCtrl = inject(NavController);
   private flashcards = inject(FlashcardService);
@@ -118,6 +120,7 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
   ionViewWillLeave(): void { this.exitSession(); }
 
   async ngOnInit(): Promise<void> {
+    this.arcade.begin(parseArcadeVariant(this.route.snapshot.queryParamMap.get('variant')));
     await this.flashcards.initialize();
     const deckId = this.route.snapshot.paramMap.get('id');
     this.level = Number(this.route.snapshot.queryParamMap.get('level') ?? 0);
@@ -199,11 +202,30 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
     return [];
   }
   chosenLabel: string | null = null;
+
+  /**
+   * Result of the current item as TEXT, so correctness is readable and not
+   * conveyed by green/red alone. A pair-board counts as correct only when it
+   * was solved with no wrong attempt.
+   */
+  get answerStatus(): 'correct' | 'wrong' | null {
+    const kind = this.item?.kind;
+    if (kind === 'write') return this.writeResult === 'none' ? null : this.writeResult;
+    if (kind === 'builder') return this.builderResult === 'none' ? null : this.builderResult;
+    if (kind === 'match') {
+      if (this.answered) return this.matchMistake ? 'wrong' : 'correct';
+      return this.matchWrong ? 'wrong' : null;
+    }
+    if (!this.answered) return null;
+    const chosen = this.choices.find(o => o.label === this.chosenLabel);
+    return chosen?.correct ? 'correct' : 'wrong';
+  }
+
   chooseOption(opt: MixChoice): void {
     if (this.answered) return;
     this.answered = true;
     this.chosenLabel = opt.label;
-    if (opt.correct) { this.mix.recordCorrect(); this.correctCount++; }
+    if (opt.correct) { this.mix.recordCorrect(); this.correctCount++; this.arcade.correct(); }
     this.cdr.detectChanges();
     this.autoNext(opt.correct);
   }
@@ -246,7 +268,7 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
         if (this.matchItem && this.matchDone.size === this.matchItem.pairs.length) {
           // Board solved: correct only if there were no wrong attempts.
           this.answered = true;
-          if (!this.matchMistake) { this.mix.recordCorrect(); this.correctCount++; }
+          if (!this.matchMistake) { this.mix.recordCorrect(); this.correctCount++; this.arcade.correct(); }
           this.cdr.detectChanges();
           this.autoNext(!this.matchMistake);
           return;
@@ -294,7 +316,7 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
       this.answered = true;
       this.builderResult = 'correct';
       this.feedbackSound.playCorrect();
-      this.mix.recordCorrect(); this.correctCount++;
+      this.mix.recordCorrect(); this.correctCount++; this.arcade.correct();
       this.cdr.detectChanges();
       this.autoNext(true);
     } else {
@@ -318,7 +340,7 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
     this.answered = true;
     this.writeResult = ok ? 'correct' : 'wrong';
     if (ok) this.feedbackSound.playCorrect(); else this.feedbackSound.playWrong();
-    if (ok) { this.mix.recordCorrect(); this.correctCount++; }
+    if (ok) { this.mix.recordCorrect(); this.correctCount++; this.arcade.correct(); }
     this.cdr.detectChanges();
     this.autoNext(ok);
   }
@@ -331,6 +353,7 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
   private autoNext(correct: boolean): void {
     if (!correct) {
       this.wrongCount++;
+      this.arcade.wrong();
       // More than half wrong: stop with an encouraging message (nothing saved).
       if (tooManyMistakes(this.wrongCount, this.total)) {
         setTimeout(() => void this.rules.stopEarly(() => this.leave()), 1300);

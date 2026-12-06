@@ -1,4 +1,4 @@
-<ion-header [translucent]="true">
+<ion-header [translucent]="true" [attr.data-arcade]="arcade.variant()">
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-button (click)="close()" [attr.aria-label]="'mode.close' | translate">
@@ -11,6 +11,7 @@
       <ng-container *ngIf="!levelTitle">{{ (isAudio ? 'mode.titleMatchAudio' : 'mode.titleMatch') | translate }}</ng-container>
     </ion-title>
     <ion-buttons slot="end">
+      <app-arcade-hud></app-arcade-hud>
       <!-- ADMIN: how stars are earned here (admin controls are amber + shield). -->
       <ion-button *ngIf="adminMode" class="admin-ctl" (click)="showRules()" [attr.aria-label]="'admin.rulesTitle' | translate">
         <ion-icon slot="icon-only" name="shield-checkmark-outline"></ion-icon>
@@ -23,7 +24,7 @@
   <ion-progress-bar [value]="progress / 100" color="primary"></ion-progress-bar>
 </ion-header>
 
-<ion-content class="match-content">
+<ion-content class="match-content" [attr.data-arcade]="arcade.variant()">
   <!-- Loading: while the session is being prepared (DB load). -->
   <div *ngIf="isLoading" class="mode-loading">
     <ion-spinner name="crescent"></ion-spinner>
@@ -47,7 +48,15 @@
     </div>
 
     <div class="match-board-wrap">
-    <p class="match-hint">{{ (isAudio ? 'mode.tapAudioThenTranslation' : 'mode.tapWordThenTranslation') | translate }}</p>
+    <!-- The last pair's result as words (the tile colours alone can't tell a
+         colour-blind learner whether the pair was right). -->
+    <p class="match-hint" role="status">
+      <ng-container *ngIf="!lastResult">{{ (isAudio ? 'mode.tapAudioThenTranslation' : 'mode.tapWordThenTranslation') | translate }}</ng-container>
+      <span *ngIf="lastResult" class="answer-status match-result" [class.is-correct]="lastResult === 'correct'" [class.is-wrong]="lastResult === 'wrong'">
+        <ion-icon [name]="lastResult === 'correct' ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
+        {{ (lastResult === 'correct' ? 'feedback.correct' : 'feedback.incorrect') | translate }}
+      </span>
+    </p>
     <div class="match-board" [style.min-height.px]="boardMinHeight">
       <!-- Left column: the word (normal) or a listen tile (audio mode). -->
       <div class="match-col">

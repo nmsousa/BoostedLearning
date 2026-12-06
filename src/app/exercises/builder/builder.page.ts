@@ -699,12 +699,23 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
   bankDragIndex: number | null = null;
   /** Where the drag started — a chosen chip or the word bank. */
   dragSource: 'slot' | 'bank' | null = null;
-  /** Insertion index the drag would land in — drives the drop-target marker. */
+  /** Insertion index the drag would land in — drives the drop ghost. */
   dropIndex: number | null = null;
-  /** Live transform applied to the dragged chip so it follows the finger. */
-  dragTransform: string | null = null;
-  /** Live transform for a bank word being pulled up into the phrase. */
-  bankDragTransform: string | null = null;
+  /** Size of the dragged chip: the drop ghost and the floating preview use it
+   *  so the row opens exactly the space the dropped chip will fill. */
+  dragWidth = 0;
+  dragHeight = 0;
+  /** Label shown by the floating drag preview. */
+  dragLabel = '';
+  /** Top-left of the floating preview, in viewport coordinates. */
+  dragPreviewX = 0;
+  dragPreviewY = 0;
+  /** Where the pointer grabbed the chip, so it doesn't jump when lifted. */
+  private dragOffsetX = 0;
+  private dragOffsetY = 0;
+
+  /** The floating preview sits at (0, 0) fixed and is translated to the pointer. */
+  get dragPreviewTransform(): string { return `translate(${this.dragPreviewX}px, ${this.dragPreviewY}px)`; }
   /** True briefly after a drag so the trailing click doesn't also unpick/pick. */
   private justDragged = false;
 
@@ -713,7 +724,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
 
   private dragStartX = 0;
   private dragStartY = 0;
-  private dragActive = false; // movement passed the start threshold
+  dragActive = false; // movement passed the start threshold (public: template)
   private readonly DRAG_THRESHOLD = 6; // px before a press becomes a drag
   private moveHandler?: (e: PointerEvent) => void;
   private upHandler?: (e: PointerEvent) => void;
@@ -740,8 +751,15 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     this.dropIndex = null;
     this.dragStartX = ev.clientX;
     this.dragStartY = ev.clientY;
-    this.dragTransform = null;
-    this.bankDragTransform = null;
+    // Measure the grabbed chip once: the ghost (and the floating preview) keep
+    // its exact footprint, so the row opens the right amount of space.
+    const el = ev.currentTarget as HTMLElement | null;
+    const rect = el?.getBoundingClientRect();
+    this.dragWidth = Math.round(rect?.width ?? 0);
+    this.dragHeight = Math.round(rect?.height ?? 0);
+    this.dragOffsetX = rect ? ev.clientX - rect.left : 0;
+    this.dragOffsetY = rect ? ev.clientY - rect.top : 0;
+    this.dragLabel = source === 'bank' ? this.label(this.bank[index]) : this.label(this.stage.chosen[index]);
 
     this.moveHandler = (e: PointerEvent) => this.onPointerMove(e);
     this.upHandler = (e: PointerEvent) => this.onPointerUp(e);
@@ -761,20 +779,14 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     }
     ev.preventDefault();
 
-    if (this.dragSource === 'bank') {
-      this.bankDragTransform = `translate(${dx}px, ${dy}px) scale(1.06)`;
-      this.dropIndex = this.insertionIndexAtPoint(ev.clientX, ev.clientY, null);
-      this.cdr.detectChanges();
-      return;
-    }
-
-    // Chosen chip: follows the finger like a bank block. The row stays still and
-    // a drop marker shows the gap; the reorder happens on release (onPointerUp).
-    this.dragTransform = `translate(${dx}px, ${dy}px) scale(1.06)`;
-    const from = this.dragIndex;
-    if (from === null) return;
-    const target = this.insertionIndexAtPoint(ev.clientX, ev.clientY, from);
-    this.dropIndex = target === null ? null : target + (target >= from ? 1 : 0);
+    // The floating preview follows the pointer (translated in viewport space),
+    // while the drop ghost holds the landing spot in the row. `dropIndex` is
+    // always an index among the chips that are still there (the dragged chip is
+    // hidden while dragging), so insertion is a plain splice at that index.
+    this.dragPreviewX = ev.clientX - this.dragOffsetX;
+    this.dragPreviewY = ev.clientY - this.dragOffsetY;
+    this.dropIndex = this.insertionIndexAtPoint(
+      ev.clientX, ev.clientY, this.dragSource === 'slot' ? this.dragIndex : null);
     this.cdr.detectChanges();
   }
 
@@ -795,8 +807,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     this.dragSource = null;
     this.dropIndex = null;
     this.dragActive = false;
-    this.dragTransform = null;
-    this.bankDragTransform = null;
+    this.dragLabel = '';
 
     if (!wasDrag || this.stage.kind !== 'phrase') { this.cdr.detectChanges(); return; }
 
@@ -823,28 +834,26 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
       // Dropped off the word row (drop === null): the block is simply removed
       // and returns to the bank. Otherwise `drop` is a gap in the original row;
       // convert it to an index among the remaining chips.
-      if (drop !== null) chosen.splice(drop > slotAt ? drop - 1 : drop, 0, moved);
+      if (drop !== null) chosen.splice(drop, 0, moved);
       this.stage = { ...this.stage, chosen, done: false };
     }
     this.cdr.detectChanges();
   }
 
-  /** True when a drop gap should open before slot `i` (chip reorder or bank word). */
+  /** True when a drop ghost should open before slot `i` (chip reorder or bank word). */
   gapBefore(i: number): boolean {
-    if (this.dropIndex === null) return false;
+    if (!this.dragActive || this.dropIndex === null || !this.dragSource) return false;
     if (this.dragSource === 'bank') return this.dropIndex === i;
-    if (this.dragSource === 'slot' && this.dragIndex !== null) return this.dropIndex === i && i !== this.dragIndex && i !== this.dragIndex + 1;
-    return false;
+    const from = this.dragIndex;
+    if (from === null || i === from) return false; // the dragged chip is out of the row
+    return this.dropIndex === i - (i > from ? 1 : 0);
   }
 
-  /** True when the gap is at the end of the row (after the last chip). */
+  /** True when the drop ghost is at the end of the row (after the last chip). */
   gapAtEnd(): boolean {
-    if (this.dropIndex === null || this.stage.kind !== 'phrase') return false;
-    const end = this.stage.chosen.length;
-    // An empty row has no chips to sit beside; the dashed square already shows the target.
-    if (end === 0 || this.dropIndex !== end) return false;
-    if (this.dragSource === 'bank') return true;
-    return this.dragSource === 'slot' && this.dragIndex !== end - 1;
+    if (!this.dragActive || this.dropIndex === null || !this.dragSource || this.stage.kind !== 'phrase') return false;
+    const end = this.dragSource === 'slot' ? this.stage.chosen.length - 1 : this.stage.chosen.length;
+    return this.dropIndex === end;
   }
 
   /**

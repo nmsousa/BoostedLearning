@@ -22,6 +22,7 @@ import { AudioService } from '../../services/audio.service';
 import { FeedbackSoundService } from '../../services/feedback-sound.service';
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
+import { ArcadeService, parseArcadeVariant } from '../../services/arcade.service';
 import { AddWordService } from '../../services/add-word.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { VolumeWarningService } from '../../services/volume-warning.service';
@@ -51,6 +52,7 @@ interface QuizOption {
 })
 export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
   private route = inject(ActivatedRoute);
+  readonly arcade = inject(ArcadeService);
   private router = inject(Router);
   private navCtrl = inject(NavController);
   private flashcardService = inject(FlashcardService);
@@ -192,6 +194,16 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
 
   private answered = false;
 
+  /** Exposed to the template: the result line must be readable text, not colour only. */
+  get isAnswered(): boolean {
+    return this.answered;
+  }
+
+  /** Whether the option chosen for the current question was the correct one. */
+  get lastAnswerCorrect(): boolean {
+    return this.options.some(o => o.chosen && o.correct);
+  }
+
   private didSetup = false;
 
   async ngOnInit() { await this.setup(); }
@@ -201,6 +213,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
    *  stuck on a previous, possibly aborted, load. */
   private async setup() {
     this.didSetup = true;
+    this.arcade.begin(parseArcadeVariant(this.route.snapshot.queryParamMap.get('variant')));
     // Reset per-session state so a reused instance starts clean.
     this.isLoading = true;
     this.phase = 'play';
@@ -477,6 +490,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     if (option.correct) {
       this.feedbackSound.playCorrect();
       this.correctCount++;
+      this.arcade.correct();
       // No replay on a correct answer: the word already played when the
       // question loaded, so hearing it again right before the next word is noise.
       if (this.deck) {
@@ -485,6 +499,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     } else {
       this.feedbackSound.playWrong();
       this.mistakes++;
+      this.arcade.wrong();
       this.missedThisLevel.add(this.cards[this.currentIndex].id);
       if (this.deck) {
         this.flashcardService.rateFlashcard(this.deck.id, this.cards[this.currentIndex].id, 'hard');

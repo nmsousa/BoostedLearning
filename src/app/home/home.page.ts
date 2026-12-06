@@ -19,6 +19,7 @@ import { AppUpdateService } from '../services/app-update.service';
 import { ChangelogModalComponent } from '../shared/changelog-modal.component';
 import { LessonEngine } from '../maps/explore-plus/lesson-engine';
 import { KnowledgeBreakdown } from '../../core/knowledge-level';
+import { ARCADE_AURORA, ARCADE_LEGEND, ARCADE_NEON, ArcadeMode } from './arcade-modes';
 
 interface QuickAction {
   id: string;
@@ -54,6 +55,21 @@ export class HomePage implements OnInit {
   private cdr = inject(ChangeDetectorRef);
 
   quickActions: QuickAction[] = [];
+
+  /** Arcade shelves (same base exercises, new game layer). */
+  readonly arcadeNeon = ARCADE_NEON;
+  readonly arcadeAurora = ARCADE_AURORA;
+  readonly arcadeLegend = ARCADE_LEGEND;
+
+  /** "Quiz +" style label built from the existing mode name and its tier. */
+  arcadeName(mode: ArcadeMode): string { return `${this.t(mode.labelKey)}${mode.suffix}`; }
+
+  /** Open the deck list with the Arcade skin attached to every launched level. */
+  startArcade(mode: ArcadeMode): void {
+    const queryParams: Record<string, string> = { mode: mode.practiceMode, variant: mode.variant };
+    if (mode.style) queryParams['style'] = mode.style;
+    void this.router.navigate(['/practice'], { queryParams });
+  }
   courseLanguages: { code: string; name: string }[] = [];
 
   /** Three-bucket breakdown of how well the learner knows their words. */

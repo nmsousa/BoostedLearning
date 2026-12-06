@@ -240,6 +240,84 @@
       </div>
     </section>
 
+    <!-- THE ARCADE: remixed game modes built on the same exercise content. -->
+    <section class="arcade-section" aria-labelledby="arcade-title">
+      <div class="arcade-cabinet">
+        <span class="cabinet-screw tl" aria-hidden="true"></span>
+        <span class="cabinet-screw tr" aria-hidden="true"></span>
+        <span class="cabinet-screw bl" aria-hidden="true"></span>
+        <span class="cabinet-screw br" aria-hidden="true"></span>
+
+        <header class="arcade-marquee">
+          <span class="arcade-kicker"><i aria-hidden="true"></i>{{ 'arcade.kicker' | translate }}</span>
+          <h3 id="arcade-title" class="arcade-title">{{ 'arcade.title' | translate }}</h3>
+          <p class="arcade-sub">{{ 'arcade.subtitle' | translate }}</p>
+          <div class="arcade-ticker" aria-hidden="true">
+            <span>{{ 'arcade.tickerWords' | translate }}</span><b>◆</b><span>{{ 'arcade.tickerRules' | translate }}</span><b>◆</b><span>{{ 'arcade.tickerScore' | translate }}</span><b>◆</b>
+            <span>{{ 'arcade.tickerWords' | translate }}</span><b>◆</b><span>{{ 'arcade.tickerRules' | translate }}</span><b>◆</b><span>{{ 'arcade.tickerScore' | translate }}</span><b>◆</b>
+          </div>
+        </header>
+
+        <div class="arcade-shelf legend-shelf">
+          <div class="arcade-shelf-head">
+            <span class="shelf-dot" aria-hidden="true"></span>
+            <span class="shelf-name">{{ 'arcade.legendName' | translate }}</span>
+            <span class="shelf-tag">{{ 'arcade.legendTag' | translate }}</span>
+          </div>
+          <button type="button" class="arcade-legend-card" *ngFor="let mode of arcadeLegend" (click)="startArcade(mode)">
+            <span class="legend-crown" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><path d="m4 10 6.5 4.8L16 5l5.5 9.8L28 10l-2.4 14H6.4L4 10Z" fill="currentColor"/><path d="M8 27h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <span class="legend-copy">
+              <span class="legend-name">{{ arcadeName(mode) }}</span>
+              <span class="legend-desc">{{ 'arcade.legendBlurb' | translate }}</span>
+            </span>
+            <span class="legend-go">{{ 'arcade.enter' | translate }}<ion-icon name="arrow-forward" aria-hidden="true"></ion-icon></span>
+          </button>
+        </div>
+
+        <div class="arcade-shelf neon-shelf">
+          <div class="arcade-shelf-head">
+            <span class="shelf-dot" aria-hidden="true"></span>
+            <span class="shelf-name">{{ 'arcade.neonName' | translate }}</span>
+            <span class="shelf-tag">{{ 'arcade.neonTag' | translate }}</span>
+          </div>
+          <div class="arcade-rail">
+            <button type="button" class="arcade-card" *ngFor="let mode of arcadeNeon"
+              [style.--mode-accent]="mode.accent" (click)="startArcade(mode)">
+              <span class="arcade-card-top">
+                <span class="arcade-icon"><ion-icon [name]="mode.icon" aria-hidden="true"></ion-icon></span>
+                <span class="arcade-suffix">{{ mode.suffix }}</span>
+              </span>
+              <span class="arcade-card-name">{{ t(mode.labelKey) }}</span>
+              <span class="arcade-card-desc">{{ t(mode.descKey) }}</span>
+              <span class="arcade-card-line" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="arcade-shelf aurora-shelf">
+          <div class="arcade-shelf-head">
+            <span class="shelf-dot" aria-hidden="true"></span>
+            <span class="shelf-name">{{ 'arcade.auroraName' | translate }}</span>
+            <span class="shelf-tag">{{ 'arcade.auroraTag' | translate }}</span>
+          </div>
+          <div class="arcade-rail">
+            <button type="button" class="arcade-card" *ngFor="let mode of arcadeAurora"
+              [style.--mode-accent]="mode.accent" (click)="startArcade(mode)">
+              <span class="arcade-card-top">
+                <span class="arcade-icon"><ion-icon [name]="mode.icon" aria-hidden="true"></ion-icon></span>
+                <span class="arcade-suffix">{{ mode.suffix }}</span>
+              </span>
+              <span class="arcade-card-name">{{ t(mode.labelKey) }}</span>
+              <span class="arcade-card-desc">{{ t(mode.descKey) }}</span>
+              <span class="arcade-card-line" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Journey maps are kept together at the end of the Home page. -->
     <section class="mode-group journeys-section">
       <h3 class="section-title">{{ 'home.groups.journeys' | translate }}</h3>

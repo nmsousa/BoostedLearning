@@ -22,6 +22,7 @@ import { AudioService } from '../../services/audio.service';
 import { FeedbackSoundService } from '../../services/feedback-sound.service';
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
+import { ArcadeService, parseArcadeVariant } from '../../services/arcade.service';
 import { AddWordService } from '../../services/add-word.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
@@ -83,6 +84,7 @@ interface BlankQuestion {
 })
 export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
   private route = inject(ActivatedRoute);
+  readonly arcade = inject(ArcadeService);
   private router = inject(Router);
   private navCtrl = inject(NavController);
   private flashcardService = inject(FlashcardService);
@@ -124,6 +126,22 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
 
   t(key: string, params?: Record<string, string | number>): string {
     return this.i18n.t(key, params);
+  }
+
+  /** Translation key of the mode being played (header fallback + report menu). */
+  get modeNameKey(): string {
+    if (this.style === 'plus') return 'mode.blanksPlusTag';
+    if (this.style === 'write') return 'mode.writePlusTag';
+    if (this.style === 'typed') return 'mode.writePlusPlusTag';
+    return 'mode.titleBlanks';
+  }
+
+  /** Completion headline for the mode being played — never "Blanks" in Write+. */
+  get completeKey(): string {
+    if (this.style === 'plus') return 'mode.blanksPlusComplete';
+    if (this.style === 'write') return 'mode.writePlusComplete';
+    if (this.style === 'typed') return 'mode.writePlusPlusComplete';
+    return 'mode.blanksComplete';
   }
 
   deck: FlashcardDeck | null = null;
@@ -173,7 +191,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
   async openMenu(): Promise<void> {
     await this.addWordService.openModeMenu({
       languageCode: this.deck?.languageCode,
-      modeName: this.t('mode.titleBlanks'),
+      modeName: this.t(this.modeNameKey),
       onAdminComplete: (stars) => this.adminCompleteLevel(stars),
     });
   }
@@ -187,6 +205,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
   }
 
   async ngOnInit(): Promise<void> {
+    this.arcade.begin(parseArcadeVariant(this.route.snapshot.queryParamMap.get('variant')));
     await this.flashcardService.initialize();
 
     const deckId = this.route.snapshot.paramMap.get('id');
@@ -364,10 +383,18 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     phrases = phrases.filter(p => p.blankIndex !== undefined);
 
     const questions: BlankQuestion[] = [];
+    const seen = new Set<string>();
     for (const p of phrases) {
       if (questions.length >= this.MAX_QUESTIONS) break;
+      // One question per sentence: the same sentence must never come up twice
+      // in a session (the generated pools can repeat it).
+      const key = p.target.trim().toLowerCase();
+      if (seen.has(key)) continue;
       const q = this.toQuestion(p, tokens);
-      if (q) questions.push(q);
+      if (q) {
+        seen.add(key);
+        questions.push(q);
+      }
     }
     return this.shuffle(questions);
   }
@@ -513,9 +540,11 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     if (ok) {
       this.feedbackSound.playCorrect();
       this.correctCount++;
+      this.arcade.correct();
     } else {
       this.feedbackSound.playWrong();
       this.mistakes++;
+      this.arcade.wrong();
     }
     this.cdr.detectChanges();
     // Write+ turns Check into Next/Ok and waits for the user; Write++ keeps its
@@ -538,9 +567,11 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     if (option.correct) {
       this.feedbackSound.playCorrect();
       this.correctCount++;
+      this.arcade.correct();
     } else {
       this.feedbackSound.playWrong();
       this.mistakes++;
+      this.arcade.wrong();
     }
 
     this.cdr.detectChanges();

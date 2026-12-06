@@ -83,6 +83,15 @@
   color: var(--ion-color-medium);
   font-size: 0.95rem;
   margin: 0 0 28px;
+
+  // The pair result replaces the instruction text in the same line, so the
+  // board never moves when a correct/wrong message appears.
+  .answer-status {
+    display: inline-flex;
+    margin: 0;
+    vertical-align: middle;
+    font-size: 0.95rem;
+  }
 }
 
 .match-board {

@@ -180,6 +180,13 @@
 
 .wp-answer { margin: 0 0 12px; color: var(--ion-color-danger); }
 
+// The Write++ card is cream "paper": the status must use its own ink tones,
+// because the Ionic success green is too pale on that background.
+.wpp .answer-status {
+  &.is-correct { color: var(--ok); }
+  &.is-wrong { color: var(--bad); }
+}
+
 // ---- Write++ : a French exercise-book page (ruled paper, margin, ink, rubber stamp) ----
 .wpp {
   --paper: #f8f1dc;

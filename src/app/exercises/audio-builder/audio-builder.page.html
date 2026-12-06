@@ -57,6 +57,11 @@
       </button>
     </div>
 
+    <p class="answer-status ab-status" *ngIf="result" [class.is-correct]="result === 'correct'" [class.is-wrong]="result === 'wrong'" role="status">
+      <ion-icon [name]="result === 'correct' ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
+      {{ (result === 'correct' ? 'feedback.correct' : 'feedback.incorrect') | translate }}
+    </p>
+
     <p *ngIf="result" class="ab-answer" [class.correct]="result === 'correct'" [class.wrong]="result === 'wrong'">
       <ion-icon [name]="result === 'correct' ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
       <span>{{ currentPhrase.target }}</span>

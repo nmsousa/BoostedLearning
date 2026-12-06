@@ -2632,7 +2632,12 @@ export class FlashcardService {
     }
     const reviewPart = reviewPool.slice(0, reviewCount);
 
-    return this.shuffleArr([...newPart, ...reviewPart]);
+    // A missed card of this level can be drawn BOTH as a "new" word and as the
+    // review of itself (the final round reviews this level's misses), which
+    // would ask the same word twice in one session. Keep its first appearance.
+    const drawn = new Set(newPart.map(c => c.id));
+    const uniqueReview = reviewPart.filter(c => !drawn.has(c.id));
+    return this.shuffleArr([...newPart, ...uniqueReview]);
   }
 
   // ── Mastery (identity-keyed, for drill/review gating) ──────────────────────

@@ -1,4 +1,4 @@
-<ion-header [translucent]="true">
+<ion-header [translucent]="true" [attr.data-arcade]="arcade.variant()">
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-button (click)="close()" [attr.aria-label]="'mode.close' | translate">
@@ -6,6 +6,7 @@
       </ion-button>
     </ion-buttons>
     <ion-buttons slot="end">
+      <app-arcade-hud></app-arcade-hud>
       <!-- ADMIN: complete this node with a chosen star count. -->
       <ion-button *ngIf="adminMode" class="admin-ctl" (click)="adminComplete()" aria-label="Admin: completar">
         <ion-icon slot="icon-only" name="construct-outline"></ion-icon>
@@ -19,7 +20,7 @@
   <ion-progress-bar *ngIf="phase === 'learning'" [value]="progress / 100" color="primary"></ion-progress-bar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="learn-content">
+<ion-content [fullscreen]="true" class="learn-content" [attr.data-arcade]="arcade.variant()">
   <div *ngIf="isLoading" class="mode-loading"><ion-spinner name="crescent"></ion-spinner></div>
 
   <!-- Teaching: swipe through the cards -->

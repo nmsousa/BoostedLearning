@@ -9,6 +9,7 @@ import type { GeneratedPhrase } from '../../../../core/phrase-builder/phrase-bui
 import { stripNotes } from '../../../../core/phrase-builder/blocks';
 import type { BuildStage } from '../../../../core/phrase-builder/build-run';
 import { englishWithArticle } from '../../../shared/articles';
+import { uniqueByShownGloss } from '../../../shared/gloss-text';
 import { BANDS, type BandDef, type Lesson, type LessonBand, type LessonSentence, type LessonWord } from './lesson-types';
 import { LESSONS_STARTER } from './lessons-starter';
 import { LESSONS_A1 } from './lessons-a1';
@@ -247,10 +248,17 @@ export function lessonWriteWord(w: LessonWord): { fr: string; en: string; accept
   return { fr: w.fr, en, accepted: lessonWordAcceptedAnswers(w) };
 }
 
-/** Up to `max` lesson words for Write+ (the level's lesson, or every lesson at level 0). */
+/**
+ * Up to `max` lesson words for Write+ (the level's lesson, or every lesson at
+ * level 0), one per VISIBLE English prompt.
+ *
+ * Two words can show the same prompt ("un" and "une" both display "a / an");
+ * asking both in one session would repeat the question with no way to tell
+ * which French word is expected. The first word of each prompt is kept.
+ */
 export function lessonWriteWords(level: number, max: number): { fr: string; en: string; accepted: string[] }[] {
   const words = level > 0 ? (lessonAtLevel(level)?.words ?? []) : LESSONS.flatMap(l => l.words);
-  return shuffled(words).slice(0, max).map(lessonWriteWord);
+  return uniqueByShownGloss(shuffled(words).map(lessonWriteWord), w => w.en).slice(0, max);
 }
 
 /** Up to `max` sentences for Write: the French to type + every accepted answer. */
