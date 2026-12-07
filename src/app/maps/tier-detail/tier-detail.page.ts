@@ -1,5 +1,5 @@
 /**
- * Tier Detail Page — the ONE level page shared by Explore and Explore+.
+ * Tier Detail Page — the Explore lesson level page.
  *
  * Tapping a lesson card opens this page for that lesson's level: its words
  * (hidden behind a toggle), the Learn step, and the 8 games. A level is
@@ -7,8 +7,8 @@
  * order); the 2 audio games are optional. A pinned Continue plays
  * the next activity; an optional Flashcards review sits underneath.
  *
- * It runs its own TreeEngine over the shared `tree-v2-<lang>` deck, so progress
- * never drifts from the lists. Exercises launched from here return to THIS page
+ * It runs its own LessonEngine over the shared lesson deck, so progress never
+ * drifts from the Explore list. Exercises launched from here return to THIS page
  * (see journeyBackUrl's 'tier-detail'), and once a finished level comes back it
  * returns to the list so the next thing to do is highlighted there.
  *
@@ -25,12 +25,8 @@ import { FlashcardService } from '../../services/flashcard.service';
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { BackInterceptorService } from '../../services/back-interceptor.service';
-import {
-  JOURNEY_EXPLORE_PLUS_FROM, JOURNEY_TIER_DETAIL_FROM, tierOriginUrl,
-} from '../journey/journey-back';
-import {
-  TreeEngine, type LevelEngine, type TreeNode, type TreeTier, type TreeModeView,
-} from '../tree/tree-engine';
+import { JOURNEY_TIER_DETAIL_FROM, tierOriginUrl } from '../journey/journey-back';
+import type { LevelEngine, TreeNode, TreeTier, TreeModeView } from '../tree/tree-engine';
 import { GAME_GROUPS, GAME_ORDER, modeMinutes } from '../tree/tree-modes';
 import { LessonEngine } from '../explore-plus/lesson-engine';
 import { lookupLessonWord } from '../explore-plus/lessons/lessons';
@@ -57,36 +53,26 @@ export class TierDetailPage implements OnInit, OnDestroy {
   private backInterceptor = inject(BackInterceptorService);
   private injector = inject(Injector);
 
-  /** Which node ('core' or a theme id) and tier this page shows. */
+  /** Which lesson and tier this page shows. */
   nodeId = '';
   tier = 1;
-  /** The list page we came from ('explore-plus'). */
-  origin: string = JOURNEY_EXPLORE_PLUS_FROM;
 
-  /** Explore lessons (the shared engine still supports the legacy origin). */
-  private engine: LevelEngine = this.createEngine(
-    this.route.snapshot.queryParamMap.get('origin') ?? JOURNEY_EXPLORE_PLUS_FROM,
-  );
+  private engine: LevelEngine = this.createEngine();
 
-  private createEngine(origin: string): LevelEngine {
-    const deps = {
+  private createEngine(): LevelEngine {
+    return new LessonEngine({
       flashcards: this.flashcards,
       settings: this.settings,
       nav: this.navCtrl,
       t: (k: string, p?: Record<string, string | number>) => this.i18n.t(k, p),
       from: JOURNEY_TIER_DETAIL_FROM,
       // Launched exercises return to this exact level page.
-      extraQuery: () => ({ tierNode: this.nodeId, tierTier: this.tier, tierOrigin: this.origin }),
-    };
-    return origin === JOURNEY_EXPLORE_PLUS_FROM ? new LessonEngine(deps) : new TreeEngine(deps);
+      extraQuery: () => ({ tierNode: this.nodeId, tierTier: this.tier }),
+    });
   }
 
-  /** True on an Explore+ lesson. */
-  get isLesson(): boolean { return this.engine instanceof LessonEngine; }
-  /** Hero subtitle: "A1 · Lesson 3" for lessons, "Level 3" for Explore. */
-  get heroSub(): string {
-    return this.isLesson ? (this.tierDef?.label ?? '') : this.i18n.t('tree.levelShort', { n: this.tier });
-  }
+  /** Hero subtitle: "A1 · Lesson 3". */
+  get heroSub(): string { return this.tierDef?.label ?? ''; }
 
   isLoading = true;
   node: TreeNode | null = null;
@@ -110,14 +96,14 @@ export class TierDetailPage implements OnInit, OnDestroy {
       grammar: this.tierDef?.grammar ?? '',
       grammarExplanation: this.tierDef?.grammarExplanation ?? '',
       grammarExamples: this.tierDef?.grammarExamples ?? [],
-      grammarPointId: this.isLesson ? (grammarForLesson(this.nodeId)[0]?.id ?? '') : '',
+      grammarPointId: grammarForLesson(this.nodeId)[0]?.id ?? '',
     });
   }
 
   /** The words with their badges (gender + register) and note, for the word sheet. */
   private sheetWords(): SheetWord[] {
     return (this.tierDef?.words ?? []).map(w => {
-      const meta = this.flashcards.isLessonDeckId(this.engine.deckId) ? lookupLessonWord(w.fr) : undefined;
+      const meta = lookupLessonWord(w.fr);
       const rawEn = meta?.en ?? w.en;
       const explicit = meta?.gender ?? null;
       return {
@@ -153,7 +139,7 @@ export class TierDetailPage implements OnInit, OnDestroy {
   private readonly onHardwareBack: () => boolean = () => { this.back(); return true; };
 
   get adminMode(): boolean { return this.engine.adminMode; }
-  get originUrl(): string { return tierOriginUrl(this.origin); }
+  get originUrl(): string { return tierOriginUrl(); }
 
   t(key: string, params?: Record<string, string | number>): string { return this.i18n.t(key, params); }
 
@@ -221,11 +207,9 @@ export class TierDetailPage implements OnInit, OnDestroy {
   // ── Lifecycle ───────────────────────────────────────────────────────────────
   async ngOnInit(): Promise<void> {
     const p = this.route.snapshot.paramMap;
-    this.nodeId = p.get('nodeId') ?? 'core';
-    // parseInt (not Number) so a mangled value like '1?origin=explore-plus' still reads as 1.
+    this.nodeId = p.get('nodeId') ?? '';
+    // parseInt (not Number) so trailing junk still reads as the leading number.
     this.tier = Math.max(1, parseInt(p.get('tier') ?? '1', 10) || 1);
-    this.origin = this.route.snapshot.queryParamMap.get('origin') ?? JOURNEY_EXPLORE_PLUS_FROM;
-    this.engine = this.createEngine(this.origin);
     await this.flashcards.initialize();
     await this.load();
   }

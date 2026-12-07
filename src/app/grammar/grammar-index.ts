@@ -1,5 +1,5 @@
 /**
- * Grammar hub data: every authored Explore+ rule, grouped by CEFR band, in
+ * Grammar hub data: every authored Explore lesson rule, grouped by CEFR band, in
  * curriculum order. Pure data shaping (no Angular) so it can be tested.
  *
  * @module app/grammar

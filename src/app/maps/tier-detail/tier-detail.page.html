@@ -5,7 +5,7 @@
         <ion-icon name="chevron-back" aria-hidden="true"></ion-icon>
       </button>
       <!-- Navigation context only: the lesson title lives in the hero below. -->
-      <h1 class="td-title">{{ isLesson ? heroSub : node?.title }}</h1>
+      <h1 class="td-title">{{ heroSub }}</h1>
  <!-- Grammar: one tap, next to the word list. -->
  <button *ngIf="tierDef?.grammar" type="button" class="td-words-head td-grammar-head"
  (click)="openGrammar()" [attr.aria-label]="'tier.grammarTip' | translate">
@@ -26,11 +26,10 @@
   <div *ngIf="!isLoading && node && tierDef" class="td-body" [style.--hue]="node.hue">
 
     <!-- Content title: which lesson/node, its level, and a check when complete. -->
-    <div class="td-hero" [class.core]="node.id === 'core'" [class.done]="complete">
+    <div class="td-hero" [class.done]="complete">
       <span class="td-hero-emoji" aria-hidden="true">{{ node.emoji }}</span>
       <div class="td-hero-text">
-        <span class="td-hero-title" *ngIf="isLesson">{{ node.title }}</span>
-        <span class="td-hero-sub" *ngIf="!isLesson">{{ heroSub }}</span>
+        <span class="td-hero-title">{{ node.title }}</span>
       </div>
       <ion-icon *ngIf="complete" name="checkmark-circle" class="td-hero-check" aria-hidden="true"></ion-icon>
     </div>

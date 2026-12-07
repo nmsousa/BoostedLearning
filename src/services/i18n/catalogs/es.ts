@@ -365,13 +365,10 @@ export const ES_MESSAGES: MessageCatalog = {
   'home.mode.writePlus.desc': 'Escribe la palabra según su significado',
   'home.mode.writePlusPlus': 'Escritura++',
   'home.mode.writePlusPlus.desc': 'Escribe la palabra en la frase',
-  'home.mode.journey': 'Viaje',
-  'home.mode.journey.desc': 'Mapa de niveles',
   'home.mode.journeyPlus': 'Viaje+',
   'home.mode.journeyPlus.desc': 'Nuevo mapa',
   'home.mode.journeyPP': 'Viaje++',
   'home.mode.journeyPP.desc': 'Mapa pulido',
-  'home.mode.tree.desc': 'Mapa en red',
   'explorePlus.title': 'Explorar',
 
 

@@ -395,13 +395,10 @@ export const EN_MESSAGES: MessageCatalog = {
   'home.mode.writePlus.desc': 'Type the word from its meaning',
   'home.mode.writePlusPlus': 'Write++',
   'home.mode.writePlusPlus.desc': 'Type the missing word in a sentence',
-  'home.mode.journey': 'Journey',
-  'home.mode.journey.desc': 'Level map',
   'home.mode.journeyPlus': 'Journey+',
   'home.mode.journeyPlus.desc': 'New map design',
   'home.mode.journeyPP': 'Journey++',
   'home.mode.journeyPP.desc': 'Polished map',
-  'home.mode.tree.desc': 'Network map',
   'explorePlus.title': 'Explore',
 
 

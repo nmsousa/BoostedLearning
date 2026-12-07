@@ -58,29 +58,13 @@ const routes: Routes = [
     loadChildren: () => import('../maps/journey-plus-plus/journey-plus-plus.module').then(m => m.JourneyPlusPlusPageModule)
   },
   {
-    // Explore — the CEFR lesson path. Old 'explore-plus' links redirect below.
+    // Explore — the CEFR lesson path.
     path: 'explore',
     loadChildren: () => import('../maps/explore-plus/explore-plus.module').then(m => m.ExplorePlusPageModule)
   },
   {
-    // The retired Tree and old Explore pages now resolve to Explore.
-    path: 'tree',
-    redirectTo: 'explore',
-    pathMatch: 'full'
-  },
-  {
-    path: 'tree-plus',
-    redirectTo: 'explore',
-    pathMatch: 'full'
-  },
-  {
-    path: 'explore-plus',
-    redirectTo: 'explore',
-    pathMatch: 'full'
-  },
-  {
-    // The level page used by Explore: one node's level (words, Learn, 8 games
-    // — 6 of them required, the 2 audio games optional). /practice/tier/<core|themeId>/<tier>?origin=…
+    // The level page used by Explore: one lesson's level (words, Learn, 8 games
+    // — 6 of them required, the 2 audio games optional). /practice/tier/<lessonId>/<tier>
     path: 'tier/:nodeId/:tier',
     loadChildren: () => import('../maps/tier-detail/tier-detail.module').then(m => m.TierDetailPageModule)
   },
@@ -102,7 +86,7 @@ const routes: Routes = [
     loadChildren: () => import('../exercises/study/study.module').then(m => m.StudyPageModule)
   },
   {
-    // Learn: the intro step (meaning + grammar/emoji) before the Tree drills.
+    // Learn: the intro step (meaning + grammar/emoji) before the lesson's games.
     path: 'learn/:id',
     loadChildren: () => import('../exercises/learn/learn.module').then(m => m.LearnPageModule)
   },

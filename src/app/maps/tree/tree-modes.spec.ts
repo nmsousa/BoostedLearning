@@ -105,24 +105,22 @@ describe('mode states', () => {
 });
 
 describe('level page return route', () => {
-  it('builds the level page URL for a node + tier + origin', () => {
-    expect(tierDetailUrl('food', 2, 'tree-plus')).toBe('/practice/tier/food/2?origin=tree-plus');
+  it('builds the level page URL for a lesson + tier', () => {
+    expect(tierDetailUrl('st-00', 2)).toBe('/practice/tier/st-00/2');
   });
 
   it('an exercise started from the level page returns to that exact page', () => {
-    const q = convertToParamMap({ from: 'tier-detail', tierNode: 'core', tierTier: '3', tierOrigin: 'explore-plus' });
-    expect(journeyBackUrl(q)).toBe('/practice/tier/core/3?origin=explore-plus');
+    const q = convertToParamMap({ from: 'tier-detail', tierNode: 'st-00', tierTier: '3' });
+    expect(journeyBackUrl(q)).toBe('/practice/tier/st-00/3');
   });
 
   it('falls back to the list if the level details are missing', () => {
-    expect(journeyBackUrl(convertToParamMap({ from: 'tier-detail', tierOrigin: 'explore-plus' }))).toBe('/practice/explore');
     expect(journeyBackUrl(convertToParamMap({ from: 'tier-detail' }))).toBe('/practice/explore');
   });
 
-  it('maps the origin to its list page', () => {
-    expect(tierOriginUrl('explore-plus')).toBe('/practice/explore');
-    expect(tierOriginUrl('tree-plus')).toBe('/practice/explore');
-    expect(tierOriginUrl(null)).toBe('/practice/explore');
+  it('an exercise started from the Explore list returns to the list', () => {
+    expect(journeyBackUrl(convertToParamMap({ from: 'explore' }))).toBe('/practice/explore');
+    expect(tierOriginUrl()).toBe('/practice/explore');
   });
 });
 

@@ -1,10 +1,9 @@
 /**
  * Where a Journey node exercise returns to when it finishes / closes.
  *
- * The classic Journey map, Journey+ and Journey++ all launch the SAME node
- * exercises (journey-flip, journey-quiz, …). The redesigned maps add
- * `?from=<page>` to the node route so the exercise returns to the page that
- * started it.
+ * Journey+ and Journey++ launch the SAME node exercises (journey-flip,
+ * journey-quiz, …). The maps add `?from=<page>` to the node route so the
+ * exercise returns to the page that started it.
  *
  * @module app/maps/journey
  */
@@ -14,24 +13,18 @@ import type { ParamMap } from '@angular/router';
 export const JOURNEY_PLUS_FROM = 'journey-plus';
 /** `from` value passed by Journey++. */
 export const JOURNEY_PLUS_PLUS_FROM = 'journey-plus-plus';
-/** `from` value passed by the legacy Tree map (radial star). */
-export const JOURNEY_TREE_FROM = 'tree';
-/** `from` value passed by the legacy Tree+ / old Explore map. */
-export const JOURNEY_TREE_PLUS_FROM = 'tree-plus';
-/** `from` value passed by the Explore lesson map. */
-export const JOURNEY_EXPLORE_PLUS_FROM = 'explore-plus';
-
-/** `from` value passed by the shared level page (opened from Explore / Explore+). */
+/** `from` value passed by the Explore lesson list. */
+export const EXPLORE_FROM = 'explore';
+/** `from` value passed by the shared level page. */
 export const JOURNEY_TIER_DETAIL_FROM = 'tier-detail';
 
-/** Route of the shared level page for a node + tier (Core 'core' or a theme id).
- *  `origin` is the list page to go back to ('tree-plus' = Explore, 'explore-plus'). */
-export function tierDetailUrl(nodeId: string, tier: number, origin: string): string {
-  return `/practice/tier/${encodeURIComponent(nodeId)}/${tier}?origin=${encodeURIComponent(origin)}`;
+/** Route of the shared level page for a lesson + tier. */
+export function tierDetailUrl(lessonId: string, tier: number): string {
+  return `/practice/tier/${encodeURIComponent(lessonId)}/${tier}`;
 }
 
-/** The list page a level page returns to (Explore by default). */
-export function tierOriginUrl(origin: string | null | undefined): string {
+/** The list page a level page returns to (Explore). */
+export function tierOriginUrl(): string {
   return '/practice/explore';
 }
 
@@ -39,26 +32,21 @@ export function tierOriginUrl(origin: string | null | undefined): string {
 export function journeyBackUrl(query: ParamMap): string {
   switch (query.get('from')) {
     // Launched from the shared level page: come back to that exact level page
-    // (it carries which node/tier/origin it was, as extra query params).
+    // (it carries which lesson/tier it was, as extra query params).
     case JOURNEY_TIER_DETAIL_FROM: {
       const node = query.get('tierNode');
       const tier = Number(query.get('tierTier'));
-      return node && tier > 0
-        ? tierDetailUrl(node, tier, query.get('tierOrigin') ?? JOURNEY_TREE_PLUS_FROM)
-        : tierOriginUrl(query.get('tierOrigin'));
+      return node && tier > 0 ? tierDetailUrl(node, tier) : tierOriginUrl();
     }
     // Practice launcher (/practice/custom) starts every exercise with from=practice.
     case 'practice': return '/practice/custom';
     case JOURNEY_PLUS_FROM: return '/practice/journey-plus';
     case JOURNEY_PLUS_PLUS_FROM: return '/practice/journey-plus-plus';
-    case JOURNEY_TREE_FROM:
-    case JOURNEY_TREE_PLUS_FROM:
-    case JOURNEY_EXPLORE_PLUS_FROM: return '/practice/explore';
+    case EXPLORE_FROM: return '/practice/explore';
     // Mix orchestrator: it passes `mixReturn=/practice/mix/<deckId>` so each
     // sub-exercise returns to the Mix page, which then advances to the next.
     case 'mix': return query.get('mixReturn') ?? '/practice';
-    // The classic Journey map was removed; send any stale/unknown `from`
-    // (and the old 'journey' value) to the practice home instead of a dead route.
+    // Stale/unknown `from` values go to the practice home instead of a dead route.
     default: return '/practice';
   }
 }

@@ -13,7 +13,7 @@ function makeEngine(passed: number[] = [], lang = 'fr') {
       getDeckLevelProgressMap: async () => progress,
     },
     settings: { learningLanguage: () => lang, adminMode: () => false },
-    nav, t: (k: string) => k, from: 'explore-plus',
+    nav, t: (k: string) => k, from: 'explore',
   };
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return { engine: new LessonEngine(deps as any), nav };
@@ -97,7 +97,7 @@ describe('LessonEngine', () => {
     expect(tier.modes[0].state).toBe('active'); // Learn
     engine.launchMode(id, 1, 0);
     expect(nav.navigateForward).toHaveBeenCalledWith(['/practice/learn', 'lesson-fr'], expect.objectContaining({
-      queryParams: expect.objectContaining({ level: 1, mode: 'journey-learn', from: 'explore-plus' }),
+      queryParams: expect.objectContaining({ level: 1, mode: 'journey-learn', from: 'explore' }),
     }));
     expect(engine.nodeById('nope')).toBeNull();
   });

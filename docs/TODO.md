@@ -410,20 +410,22 @@ only resume (or stay stopped) after the user presses Continue. Reading the
 answer and the explanation should not eat into the clock — the time should count
 only while the user is actually answering, not while reviewing the result.
 
-### Rename the Tree+ / tree-plus files to "Explore" (once the name is final)
-Status: **mostly done** — the visible pages are renamed; only internal names remain.
+### Rename the Tree+ / tree-plus files to "Explore"
+Status: **done for the app surface** — only Explore and Journey+/++ remain as map routes.
 
 What has changed:
 - The Tree and Tree+ **pages** are gone from the app and from the Home page.
-  `/practice/tree` and `/practice/tree-plus` redirect to `/practice/explore-plus`.
+  `/practice/tree`, `/practice/tree-plus` and `/practice/explore-plus` no longer
+  exist: `/practice/explore` is the only CEFR lesson path.
 - The CEFR lesson path is shown as **Explore** (header, Home card and i18n).
-- The `tree-plus` `from` tag still exists as a legacy value, but it now
-  resolves to `/practice/explore-plus`.
+- The level page only renders Explore lessons; exercises started from Explore
+  pass a plain `explore` `from` tag, and the old `tree` / `tree-plus` /
+  `explore-plus` tags are gone.
 
 What still uses the old names:
-- The shared engine is still `src/app/maps/tree/tree-engine.ts`, the curriculum
-  is still `src/app/maps/tree/tree-curriculum.ts` (Learn/Quiz/Glossary read it),
-  and the deck prefix is still `tree-v2`.
+- The shared engine types still live in `src/app/maps/tree/tree-engine.ts`, the
+  curriculum is still `src/app/maps/tree/tree-curriculum.ts` (Learn/Quiz/Glossary
+  read it), and the curriculum deck prefix is still `tree-v2`.
 
 Renaming those internals is optional. ⚠️ The deck prefix `tree-v2-<lang>` is a
 STORAGE key — renaming it is a data migration (would orphan existing progress),

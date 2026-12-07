@@ -117,7 +117,7 @@ export interface TreeEngineDeps {
   settings: SettingsService;
   nav: NavController;
   t: TranslateFn;
-  /** Source page tag for the exercise return route (e.g. 'tree' | 'tree-plus'). */
+  /** Source page tag for the exercise return route (e.g. 'explore' | 'tier-detail'). */
   from: string;
   /** Extra query params added to every launched exercise (e.g. so it can return
    *  to the exact level page that started it). Evaluated at launch time. */

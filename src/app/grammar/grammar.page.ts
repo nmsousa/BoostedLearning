@@ -1,5 +1,5 @@
 /**
- * Grammar hub — every grammar point of the Explore+ curriculum in one place.
+ * Grammar hub — every grammar point of the Explore curriculum in one place.
  *
  * Lessons still show their own rule in the lesson sheet, but a learner who
  * wants to look something up should not have to open lessons one by one. The

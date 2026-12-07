@@ -395,13 +395,10 @@ export const PT_MESSAGES: MessageCatalog = {
   'home.mode.writePlus.desc': 'Escreve a palavra a partir do significado',
   'home.mode.writePlusPlus': 'Escrita++',
   'home.mode.writePlusPlus.desc': 'Escreve a palavra numa frase',
-  'home.mode.journey': 'Jornada',
-  'home.mode.journey.desc': 'Mapa de níveis',
   'home.mode.journeyPlus': 'Jornada+',
   'home.mode.journeyPlus.desc': 'Novo mapa',
   'home.mode.journeyPP': 'Jornada++',
   'home.mode.journeyPP.desc': 'Mapa refinado',
-  'home.mode.tree.desc': 'Mapa em rede',
   'explorePlus.title': 'Explorar',
 
 

@@ -38,26 +38,13 @@
   display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 18px; margin-bottom: 14px;
   // A plain title card: it is not clickable, so no outline (outlines mean "tap me" / "next").
   background: var(--td-glass); border: 1px solid var(--td-glass-line);
-  &.core {
-    background:
-      linear-gradient(135deg, rgba(var(--ion-color-primary-rgb), 0.18), rgba(var(--ion-color-primary-rgb), 0.02) 70%),
-      var(--td-glass);
-    border-color: rgba(var(--ion-color-primary-rgb), 0.35);
-  }
 }
 .td-hero-emoji {
   flex: 0 0 auto; width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center;
   font-size: 27px; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.3);
 }
-.td-hero.core .td-hero-emoji { border-radius: 50%; }
-.td-hero.core .td-hero-title { color: var(--td-text); }
-.td-hero.core .td-hero-sub { color: var(--td-muted); background: var(--ion-color-step-100, rgba(0, 0, 0, 0.12)); }
 .td-hero-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .td-hero-title { font-size: 1.25rem; font-weight: 800; line-height: 1.25; color: var(--td-text); overflow-wrap: anywhere; }
-.td-hero-sub {
-  font-size: 0.78rem; color: var(--td-muted); font-weight: 700;
-  padding: 2px 9px; border-radius: 999px; background: var(--ion-color-step-100, rgba(0, 0, 0, 0.12));
-}
 .td-hero-check { flex: 0 0 auto; font-size: 26px; color: var(--td-green); }
 
 // Objective ("You'll be able to…") + chips previewing the target words.
