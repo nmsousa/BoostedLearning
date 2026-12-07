@@ -1,0 +1,162 @@
+<ion-content [fullscreen]="true" [scrollY]="false" class="constellation-page">
+  <div class="night-grain" aria-hidden="true"></div>
+  <div class="star-field" aria-hidden="true"></div>
+
+  <div class="game">
+    <header class="chrome">
+      <button type="button" class="chrome-back" (click)="close()" [attr.aria-label]="'playroom.back' | translate">
+        <ion-icon name="arrow-back"></ion-icon>
+      </button>
+      <div class="wordmark">
+        <span class="wordmark-star">✦</span>
+        <span class="wordmark-name">CONSTELLATION</span>
+        <span class="wordmark-edition">PLAYROOM / 03</span>
+      </div>
+
+      <div class="chrome-meta">
+        <span class="meta-readout"><small>BOARD</small>{{ boardNumber }}</span>
+        <span class="meta-readout"><small>TIME</small>{{ elapsedFormatted }}</span>
+        <span class="combo-chip" *ngIf="combo > 0">
+          <small>{{ 'playroom.constellation.streak' | translate }}</small>
+          <strong>×{{ combo }}</strong>
+        </span>
+      </div>
+    </header>
+
+    <div class="loading-state" *ngIf="phase === 'loading'">
+      <div class="loading-stars" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i></div>
+      <p>{{ 'playroom.loading' | translate }}</p>
+    </div>
+
+    <div class="empty-state" *ngIf="phase !== 'loading' && !totalPairs">
+      <span class="empty-star">✦</span>
+      <h1>{{ 'playroom.noCards' | translate }}</h1>
+      <button type="button" class="chart-btn" (click)="finish()">{{ 'playroom.result.levels' | translate }}</button>
+    </div>
+
+    <ng-container *ngIf="phase !== 'loading' && totalPairs > 0">
+      <main class="sky">
+        <div class="sky-heading">
+          <div class="sky-copy">
+            <p class="sky-kicker"><span></span>{{ 'playroom.constellation.kicker' | translate }}</p>
+            <h1>{{ 'playroom.constellation.rule' | translate }}</h1>
+          </div>
+          <div class="sky-progress">
+            <span class="sky-progress-line"><i [style.width.%]="overallProgress"></i></span>
+            <small>{{ matchedPairs }} / {{ totalPairs }} {{ 'playroom.constellation.pairs' | translate }}</small>
+          </div>
+        </div>
+
+        <section class="chart" #board [class.chart-cleared]="boardCleared"
+          [attr.aria-label]="'playroom.constellation.rule' | translate">
+          <svg class="chart-lines" aria-hidden="true">
+            <line *ngFor="let line of lines; trackBy: trackLine"
+              [attr.x1]="line.x1" [attr.y1]="line.y1"
+              [attr.x2]="line.x2" [attr.y2]="line.y2"></line>
+          </svg>
+
+          <div class="chart-column chart-column-left">
+            <p class="column-label"><span class="label-dot label-dot-target"></span>{{ 'playroom.constellation.targets' | translate }}</p>
+            <button
+              type="button"
+              *ngFor="let node of leftNodes; let i = index"
+              class="star-node star-node-left"
+              [class.node-selected]="isSelected('left', i)"
+              [class.node-matched]="node.matched"
+              [class.node-wrong]="node.wrong"
+              [disabled]="locked || node.matched || phase !== 'play'"
+              (click)="choose('left', i)"
+              [attr.data-pair]="node.pairId"
+              data-side="left"
+              [attr.aria-pressed]="isSelected('left', i)"
+              [attr.aria-label]="node.label + ', target, A' + (i + 1)">
+              <span class="node-order">A{{ i + 1 }}</span>
+              <span class="node-label">{{ node.label }}</span>
+              <span class="node-glyph" aria-hidden="true">✦</span>
+              <span class="node-check" *ngIf="node.matched" aria-hidden="true"><ion-icon name="checkmark"></ion-icon></span>
+            </button>
+          </div>
+
+          <div class="chart-spine" aria-hidden="true">
+            <span class="spine-star">✦</span>
+            <span class="spine-line"></span>
+            <span class="spine-dot"></span>
+          </div>
+
+          <div class="chart-column chart-column-right">
+            <p class="column-label"><span class="label-dot label-dot-meaning"></span>{{ 'playroom.constellation.meanings' | translate }}</p>
+            <button
+              type="button"
+              *ngFor="let node of rightNodes; let i = index"
+              class="star-node star-node-right"
+              [class.node-selected]="isSelected('right', i)"
+              [class.node-matched]="node.matched"
+              [class.node-wrong]="node.wrong"
+              [disabled]="locked || node.matched || phase !== 'play'"
+              (click)="choose('right', i)"
+              [attr.data-pair]="node.pairId"
+              data-side="right"
+              [attr.aria-pressed]="isSelected('right', i)"
+              [attr.aria-label]="node.label + ', meaning, ' + (i + 1)">
+              <span class="node-order">0{{ i + 1 }}</span>
+              <span class="node-label">{{ node.label }}</span>
+              <span class="node-glyph" aria-hidden="true">✦</span>
+              <span class="node-check" *ngIf="node.matched" aria-hidden="true"><ion-icon name="checkmark"></ion-icon></span>
+            </button>
+          </div>
+
+          <div class="clear-banner" *ngIf="boardCleared" role="status">
+            <span class="clear-star">✦</span>
+            <span>{{ 'playroom.constellation.boardClear' | translate }}</span>
+          </div>
+        </section>
+
+        <footer class="sky-footer">
+          <div class="board-pips" aria-hidden="true">
+            <i *ngFor="let b of boardPips" [class.done]="b < boardIndex" [class.now]="b === boardIndex"></i>
+          </div>
+          <p class="key-hint">{{ 'playroom.constellation.keyHint' | translate }}</p>
+          <div class="mistake-chip" *ngIf="mistakes > 0">
+            <span>{{ 'playroom.constellation.misses' | translate }}</span>
+            <strong>{{ mistakes }}</strong>
+          </div>
+        </footer>
+      </main>
+
+      <div class="result-scrim" *ngIf="phase === 'done'">
+        <article class="result-panel" [class.result-fail]="scorePercent < 50 && !isNewBest">
+          <div class="result-sky" aria-hidden="true">
+            <span class="result-star s1">✦</span><span class="result-star s2">✦</span><span class="result-star s3">✦</span>
+            <span class="result-orbit"></span>
+          </div>
+          <p class="result-eyebrow">
+            {{ isNewBest ? ('playroom.result.levelComplete' | translate) : ('playroom.result.title' | translate) }}
+          </p>
+          <h2 class="result-title">{{ 'playroom.constellation.chartComplete' | translate }}</h2>
+          <div class="result-score"><span>{{ scorePercent }}</span><small>%</small></div>
+          <p class="result-caption">{{ 'playroom.constellation.scoreCaption' | translate }}</p>
+          <div class="result-stars" [attr.aria-label]="earnedStars + ' ' + ('playroom.stars' | translate)">
+            <ion-icon *ngFor="let s of stars" name="star" [class.star-on]="s <= earnedStars"></ion-icon>
+          </div>
+          <div class="result-stats">
+            <span><small>{{ 'playroom.constellation.pairs' | translate }}</small>{{ totalPairs }}</span>
+            <span><small>{{ 'playroom.constellation.misses' | translate }}</small>{{ mistakes }}</span>
+            <span><small>{{ 'playroom.constellation.time' | translate }}</small>{{ elapsedFormatted }}</span>
+          </div>
+          <p class="result-best" *ngIf="bestTimeFormatted">
+            {{ 'playroom.constellation.best' | translate }} {{ bestTimeFormatted }}
+          </p>
+          <div class="result-actions">
+            <button type="button" class="chart-btn chart-btn-gold" (click)="scorePercent < 50 && !isNewBest ? retrySession() : playAgain()">
+              {{ (scorePercent < 50 && !isNewBest ? 'playroom.result.retry' : 'playroom.result.again') | translate }}
+              <ion-icon name="refresh"></ion-icon>
+            </button>
+            <button type="button" class="chart-btn chart-btn-ghost" (click)="finish()">
+              {{ 'playroom.result.levels' | translate }}
+            </button>
+          </div>
+        </article>
+      </div>
+    </ng-container>
+  </div>
+</ion-content>

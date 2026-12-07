@@ -62,11 +62,6 @@
       </button>
     </div>
 
-    <p class="answer-status" *ngIf="isAnswered" [class.is-correct]="lastAnswerCorrect" [class.is-wrong]="!lastAnswerCorrect" role="status">
-      <ion-icon [name]="lastAnswerCorrect ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
-      {{ (lastAnswerCorrect ? 'feedback.correct' : 'feedback.incorrect') | translate }}
-    </p>
-
     <button type="button" class="qa-skip" [style.visibility]="canSkipAudio ? 'visible' : 'hidden'" [disabled]="!canSkipAudio" (click)="skipAudioQuestion()">{{ 'mode.cantListen' | translate }}</button>
   </div>
 
@@ -104,10 +99,6 @@
       </button>
     </div>
 
-    <p class="answer-status" *ngIf="isAnswered" [class.is-correct]="lastAnswerCorrect" [class.is-wrong]="!lastAnswerCorrect" role="status">
-      <ion-icon [name]="lastAnswerCorrect ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
-      {{ (lastAnswerCorrect ? 'feedback.correct' : 'feedback.incorrect') | translate }}
-    </p>
   </div>
 
   <!-- Complete phase -->
@@ -140,3 +131,10 @@
     </ion-button>
   </div>
 </ion-content>
+
+<!-- Result sheet: green Next when right, red Ok (+ the correct answer) when wrong. -->
+<app-answer-sheet
+  *ngIf="phase === 'play'"
+  [result]="sheetResult"
+  [answer]="correctLabel"
+  (action)="nextQuestion()"></app-answer-sheet>

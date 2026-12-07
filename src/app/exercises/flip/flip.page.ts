@@ -12,7 +12,8 @@
 import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FlashcardService, Flashcard, FlashcardDeck, FlashcardRating, PracticeMode } from '../../services/flashcard.service';
-import { ToastController, NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
+import { NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
+import { AppDialogService } from '../../services/app-dialog.service';
 import { AudioService } from '../../services/audio.service';
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
@@ -39,7 +40,7 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
   private flashcardService = inject(FlashcardService);
   private audio = inject(AudioService);
   private settings = inject(SettingsService);
-  private toast = inject(ToastController);
+  private toast = inject(AppDialogService);
   private cdr = inject(ChangeDetectorRef);
   private i18n = inject(I18nAngularService);
   private addWordService = inject(AddWordService);
@@ -270,7 +271,7 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
       this.settings.learningLanguage()
     );
     if (!res.ok && res.reason) {
-      const t = await this.toast.create({ message: res.reason, duration: 2500, position: 'bottom' });
+      const t = await this.toast.toast({ message: res.reason, duration: 2500, position: 'bottom' });
       await t.present();
     }
   }

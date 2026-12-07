@@ -48,6 +48,9 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
   private cdr = inject(ChangeDetectorRef);
 
   readonly playing = this.audio.playing;
+  /** Icon animation: which clip is playing, and a counter bumped on every play. */
+  readonly playKind = this.audio.playKind;
+  readonly playSeq = this.audio.playSeq;
 
   isLoading = true;
   phase: Phase = 'play';
@@ -114,8 +117,13 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
     return this.chosen.map(i => this.bank[i]);
   }
 
+  /**
+   * Check is live as soon as ONE word is placed: the sentence may be shorter or
+   * longer than the answer (the missing pronoun, a dropped negation…), so the
+   * learner must be able to submit before the word count matches.
+   */
   get canCheck(): boolean {
-    return !this.result && this.chosen.length === this.targetTokens.length && this.chosen.length > 0;
+    return !this.result && this.chosen.length > 0;
   }
 
   get progress(): number {

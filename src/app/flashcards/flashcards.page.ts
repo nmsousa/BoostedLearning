@@ -8,10 +8,14 @@
 
 import { Component, OnInit, inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { ActionSheetController, AlertController, NavController } from '@ionic/angular';
+import { ActionSheetController, NavController } from '@ionic/angular';
+import { AppDialogService } from '../services/app-dialog.service';
 import { FlashcardService, FlashcardDeck, DeckLevel, PracticeMode } from '../services/flashcard.service';
 import { I18nAngularService } from '../services/i18n.service';
 import { ArcadeVariant, parseArcadeVariant } from '../services/arcade.service';
+import {
+  PLAYROOM_GAME_ICONS, PLAYROOM_GAME_LABELS, PLAYROOM_GAME_MODES, PlayroomGame, parsePlayroomGame,
+} from '../games/playroom-games';
 import { SettingsService } from '../services/settings.service';
 import { AddWordService } from '../services/add-word.service';
 import { BAND_SLOTS, BANDS, bandOf, lessonAtLevel } from '../maps/explore-plus/lessons/lessons';
@@ -36,7 +40,7 @@ export class FlashcardsPage implements OnInit {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private navCtrl = inject(NavController);
-  private alertController = inject(AlertController);
+  private alertController = inject(AppDialogService);
   private actionSheet = inject(ActionSheetController);
   private flashcardService = inject(FlashcardService);
   private i18n = inject(I18nAngularService);
@@ -167,6 +171,12 @@ export class FlashcardsPage implements OnInit {
   blanksStyle: 'plus' | 'write' | 'typed' | null = null;
   /** Optional Arcade skin (?variant=neon|aurora|legend) forwarded to every level. */
   arcadeVariant: ArcadeVariant | null = null;
+  /**
+   * Optional Playroom game (?game=ink-rush|four-corners|constellation). It plays
+   * like its base mode (write/quiz/match) — same levels, stars and unlocks —
+   * but opens the alternate game page instead of the classic exercise.
+   */
+  playroomGame: PlayroomGame | null = null;
 
   /** Human label for the active mode, shown in the header. */
   get modeLabel(): string {
@@ -186,12 +196,14 @@ export class FlashcardsPage implements OnInit {
       'quiz-audio': 'Quiz Audio', 'audio-builder': 'Audio Builder',
       journey: 'Journey', builder: 'Builder', blanks: 'Blanks', learn: 'Learn', mix: 'Mix',
     };
+    if (this.playroomGame) return PLAYROOM_GAME_LABELS[this.playroomGame];
     const suffix = this.arcadeVariant === 'neon' ? '+' : this.arcadeVariant === 'aurora' ? '++' : '';
     return (labels[this.mode] ?? 'Flashcards') + suffix;
   }
 
   /** Icon for the active mode, matching the homepage mode-grid icons. */
   get modeIcon(): string {
+    if (this.playroomGame) return PLAYROOM_GAME_ICONS[this.playroomGame];
     const icons: Partial<Record<PracticeMode, string>> = {
       flip: 'albums-outline', write: 'create-outline', match: 'git-compare-outline',
       'match-audio': 'volume-high-outline',
@@ -204,6 +216,7 @@ export class FlashcardsPage implements OnInit {
 
   /** Icon colour for the active mode — same accent as the homepage cards. */
   get modeIconColor(): string {
+    if (this.playroomGame) return 'warning';
     const colors: Partial<Record<PracticeMode, string>> = {
       flip: 'primary', write: 'secondary', match: 'tertiary', 'match-audio': 'tertiary',
       quiz: 'success', 'quiz-audio': 'success', 'audio-builder': 'tertiary',
@@ -310,9 +323,12 @@ export class FlashcardsPage implements OnInit {
   async ngOnInit() {
     // Mode chosen on the home page; defaults to Flashcards (flip).
     const modeParam = this.route.snapshot.queryParamMap.get('mode') as PracticeMode | null;
-    if (modeParam && ['flip', 'write', 'match', 'match-audio', 'quiz', 'quiz-audio', 'blanks', 'learn', 'mix', 'audio-builder'].includes(modeParam)) {
+    if (modeParam && ['flip', 'write', 'match', 'match-audio', 'quiz', 'quiz-audio', 'blanks', 'learn', 'mix', 'audio-builder', 'builder'].includes(modeParam)) {
       this.mode = modeParam;
     }
+    // The Playroom reuses a base mode's levels/stars, so it overrides 'mode'.
+    this.playroomGame = parsePlayroomGame(this.route.snapshot.queryParamMap.get('game'));
+    if (this.playroomGame) this.mode = PLAYROOM_GAME_MODES[this.playroomGame];
     const style = this.route.snapshot.queryParamMap.get('style');
     this.blanksStyle = style === 'plus' || style === 'write' || style === 'typed' ? style : null;
     this.arcadeVariant = parseArcadeVariant(this.route.snapshot.queryParamMap.get('variant'));
@@ -709,14 +725,21 @@ export class FlashcardsPage implements OnInit {
       quiz: '/practice/quiz',
       'quiz-audio': '/practice/quiz',
       'audio-builder': '/practice/audio-builder',
+      // Builder reuses the block-builder page in its generated-phrases mode.
+      builder: '/practice/sentence-builder',
       blanks: '/practice/blanks',
       learn: '/practice/learn',
       mix: '/practice/mix',
     };
+    // Playroom games have their own pages but share the base mode's progress.
+    if (this.playroomGame) {
+      this.navCtrl.navigateForward([`/practice/play/${this.playroomGame}`, deck.id], { queryParams });
+      return;
+    }
     const base = routes[this.mode];
     if (!base) return;
     // Match Audio reuses the Match page; the mode param switches it to audio.
-    const qp = this.mode === 'match-audio' || this.mode === 'quiz-audio' || this.mode === 'audio-builder'
+    const qp = this.mode === 'match-audio' || this.mode === 'quiz-audio' || this.mode === 'audio-builder' || this.mode === 'builder'
       ? { ...queryParams, mode: this.mode }
       : queryParams;
     this.navCtrl.navigateForward([base, deck.id], { queryParams: qp });

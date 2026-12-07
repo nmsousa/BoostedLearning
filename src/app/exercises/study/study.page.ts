@@ -10,7 +10,8 @@
 
 import { Component, OnInit, OnDestroy, inject, ViewChild, HostListener, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { IonInput, ToastController, ViewDidEnter, ViewWillEnter, ViewWillLeave, NavController } from '@ionic/angular';
+import { IonInput, ViewDidEnter, ViewWillEnter, ViewWillLeave, NavController } from '@ionic/angular';
+import { AppDialogService } from '../../services/app-dialog.service';
 import { Capacitor } from '@capacitor/core';
 import { Keyboard } from '@capacitor/keyboard';
 import { FlashcardService, Flashcard, FlashcardDeck, PracticeMode } from '../../services/flashcard.service';
@@ -74,7 +75,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
   showRules(): void { void this.rules.showRules(accuracyRulesText('Write', this.totalUnique)); }
   private audio = inject(AudioService);
   private feedbackSound = inject(FeedbackSoundService);
-  private toast = inject(ToastController);
+  private toast = inject(AppDialogService);
   private cdr = inject(ChangeDetectorRef);
   /** Audio state for the icon: whether audio is sounding, and a counter that bumps
    *  on EVERY play so the icon replays its sound-wave animation (page-entry
@@ -670,7 +671,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
       this.settings.learningLanguage()
     );
     if (!res.ok && res.reason) {
-      const t = await this.toast.create({ message: res.reason, duration: 2500, position: 'bottom' });
+      const t = await this.toast.toast({ message: res.reason, duration: 2500, position: 'bottom' });
       await t.present();
     }
   }
@@ -774,9 +775,11 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
     this.failedIds.add(this.currentCard.id);
     // More than half of the words wrong: stop with an encouraging message.
     if (tooManyMistakes(this.failedIds.size, this.totalUnique)) {
-      setTimeout(() => void this.rules.stopEarly(() => {
-        this.leaving = true;
-        this.navCtrl.navigateBack(this.backUrl);
+      setTimeout(() => void this.rules.stopEarly({
+        onLeave: () => {
+          this.leaving = true;
+          this.navCtrl.navigateBack(this.backUrl);
+        },
       }), 900);
     }
 

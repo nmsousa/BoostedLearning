@@ -125,7 +125,7 @@
     </ng-container>
 
     <!-- Correct / incorrect as words: the option colours alone are not enough. -->
-    <p class="answer-status" *ngIf="answerStatus as status" [class.is-correct]="status === 'correct'" [class.is-wrong]="status === 'wrong'" role="status">
+    <p class="answer-status" *ngIf="!answered && answerStatus as status" [class.is-correct]="status === 'correct'" [class.is-wrong]="status === 'wrong'" role="status">
       <ion-icon [name]="status === 'correct' ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
       {{ (status === 'correct' ? 'feedback.correct' : 'feedback.incorrect') | translate }}
     </p>
@@ -142,3 +142,10 @@
     <ion-button expand="block" (click)="finish()" class="mix-done-btn">{{ 'mode.done' | translate }}</ion-button>
   </div>
 </ion-content>
+
+<!-- Result sheet: green Next when right, red Ok (+ the correct answer) when wrong. -->
+<app-answer-sheet
+  *ngIf="phase === 'play'"
+  [result]="sheetResult"
+  [answer]="sheetAnswer"
+  (action)="nextItem()"></app-answer-sheet>

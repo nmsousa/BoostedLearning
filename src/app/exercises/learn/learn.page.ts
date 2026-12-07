@@ -22,7 +22,8 @@ import {
   Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy,
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NavController, ToastController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
+import { NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
+import { AppDialogService } from '../../services/app-dialog.service';
 import { FlashcardService, Flashcard, FlashcardDeck } from '../../services/flashcard.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { ArcadeService, parseArcadeVariant } from '../../services/arcade.service';
@@ -68,7 +69,7 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   private settings = inject(SettingsService);
   private addWordService = inject(AddWordService);
   private audio = inject(AudioService);
-  private toast = inject(ToastController);
+  private toast = inject(AppDialogService);
   private cdr = inject(ChangeDetectorRef);
 
   /** True when there is deck progress worth confirming before leaving. */
@@ -186,7 +187,7 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
     // When there's no recording AND no device voice, tell the user why (so a
     // silent tap isn't mistaken for a bug).
     if (!res.ok && res.reason) {
-      const t = await this.toast.create({ message: res.reason, duration: 2500, position: 'bottom' });
+      const t = await this.toast.toast({ message: res.reason, duration: 2500, position: 'bottom' });
       await t.present();
     }
   }

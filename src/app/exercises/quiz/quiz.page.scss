@@ -38,7 +38,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 24px 0 32px;
+  // Bottom room for the result sheet, so it never covers the last option.
+  padding: 24px 0 200px;
   // Constrain + centre so options don't sprawl across a wide desktop window.
   width: 100%;
   max-width: 480px;
@@ -174,7 +175,7 @@
   width: 100%;
   max-width: 520px;
   margin: 0 auto;
-  padding: 10px 0 calc(28px + var(--ion-safe-area-bottom, 0px));
+  padding: 10px 0 calc(200px + var(--ion-safe-area-bottom, 0px));
 }
 
 .qa-head {

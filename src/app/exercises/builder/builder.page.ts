@@ -23,7 +23,7 @@ import { I18nAngularService } from '../../services/i18n.service';
 import { AudioService } from '../../services/audio.service';
 import { SettingsService } from '../../services/settings.service';
 import { AddWordService } from '../../services/add-word.service';
-import { FlashcardService } from '../../services/flashcard.service';
+import { FlashcardService, type PracticeMode } from '../../services/flashcard.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { GameRulesService } from '../../services/game-rules.service';
@@ -106,7 +106,15 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
   /** True when opened as a Journey node (?mode=journey-builder&level=N). */
   journeyMode = false;
   /** Map to return to (classic Journey or Journey+, via ?from=). */
-  private get journeyBack(): string { return journeyBackUrl(this.route.snapshot.queryParamMap); }
+  private get journeyBack(): string { return this.practiceList ? '/practice' : journeyBackUrl(this.route.snapshot.queryParamMap); }
+  /**
+   * True when opened from the Home Builder card (?mode=builder&level=N): the same
+   * generated phrases as the Journey node, but scored under the standalone
+   * 'builder' mode and returning to the level list instead of a Journey map.
+   */
+  private practiceList = false;
+  /** Progress namespace the finished session is saved under. */
+  private get progressMode(): PracticeMode { return this.practiceList ? 'builder' : 'journey-sentence-builder'; }
   private journeyDeckId = '';
   private journeyLevel = 0;
   /** The generated phrases to play through, and our position in them. */
@@ -205,7 +213,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
 
   /** DEV/admin: pass the Journey node with a star count, then return to the map. */
   private async adminCompleteJourney(stars: 0 | 1 | 2 | 3): Promise<void> {
-    await this.flashcards.adminForceComplete(this.journeyDeckId, 'journey-sentence-builder', this.journeyLevel, stars);
+    await this.flashcards.adminForceComplete(this.journeyDeckId, this.progressMode, this.journeyLevel, stars);
     this.leaving = true;
     this.navCtrl.navigateBack(this.journeyBack);
   }
@@ -256,6 +264,24 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     return this.i18n.t(key, params);
   }
 
+  // ── Result sheet (bottom): Correct → green Next, Incorrect → red Ok ─────────
+  get sheetResult(): 'correct' | 'wrong' | null {
+    return this.stage.kind === 'phrase' && this.stage.done ? (this.stage.revealed ? 'wrong' : 'correct') : null;
+  }
+  /** The answer shown when wrong: the phrase in the language being built. */
+  get sheetAnswer(): string | null {
+    const s = this.stage;
+    if (s.kind !== 'phrase' || !s.revealed) return null;
+    return s.phrase.reverse ? this.plainEn(s.phrase.en) : s.phrase.target;
+  }
+  /** Standalone Builder returns to its map when a phrase is done; a correct one says Done. */
+  get sheetActionLabel(): string | null {
+    return !this.journeyMode && this.sheetResult === 'correct' ? this.t('builder.done') : null;
+  }
+  sheetAction(): void {
+    if (this.journeyMode) void this.journeyNext(); else this.backToMap();
+  }
+
   async ngOnInit(): Promise<void> {
     await this.setup();
   }
@@ -286,7 +312,9 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
 
     // Journey Builder node: generate phrases from a skill's words (+ earlier)
     // and play straight through them — no dataset/map.
-    if (this.route.snapshot.queryParamMap.get('mode') === 'journey-sentence-builder') {
+    const startMode = this.route.snapshot.queryParamMap.get('mode');
+    this.practiceList = startMode === 'builder';
+    if (startMode === 'journey-sentence-builder' || this.practiceList) {
       await this.startJourneyBuilder();
       return;
     }
@@ -351,7 +379,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
       // brief async gap before the navigation swaps the page out.
       this.isLoading = true;
       this.cdr.detectChanges();
-      await this.flashcards.saveRoundProgress(deckId, 'journey-sentence-builder', level, 100);
+      await this.flashcards.saveRoundProgress(deckId, this.progressMode, level, 100);
       this.leaving = true;
       this.navCtrl.navigateBack(this.journeyBack);
       return;
@@ -422,7 +450,9 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
       return;
     }
     // All phrases done → pass the node and return to the map.
-    await this.flashcards.saveRoundProgress(this.journeyDeckId, 'journey-sentence-builder', this.journeyLevel, 100);
+    // Journey node: one pass = done. Level list: scored by first-try accuracy.
+    const percent = this.practiceList ? Math.round((this.journeyRun?.progress ?? 1) * 100) : 100;
+    await this.flashcards.saveRoundProgress(this.journeyDeckId, this.progressMode, this.journeyLevel, percent);
     this.leaving = true;
     this.navCtrl.navigateBack(this.journeyBack);
   }

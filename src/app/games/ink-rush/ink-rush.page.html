@@ -1,0 +1,195 @@
+<ion-content [fullscreen]="true" [scrollY]="true" class="ink-scroll ink-page">
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <div class="game">
+    <header class="chrome">
+      <button type="button" class="chrome-back" (click)="close()" [attr.aria-label]="'playroom.back' | translate">
+        <ion-icon name="arrow-back"></ion-icon>
+      </button>
+      <div class="wordmark">
+        <span class="wordmark-dot"></span>
+        <span class="wordmark-name">INK RUSH</span>
+        <span class="wordmark-edition">PLAYROOM / 01</span>
+      </div>
+      <div class="round-track" *ngIf="!quick">
+        <span class="round-track-label">{{ 'playroom.roundOf' | translate:{ round: round, total: totalRounds } }}</span>
+        <span class="round-pips" aria-hidden="true">
+          <i *ngFor="let p of [1,2,3,4,5]" [class.done]="p < round" [class.now]="p === round"></i>
+        </span>
+      </div>
+      <div class="chrome-score" *ngIf="quick"><span>{{ cardNumber }}</span></div>
+    </header>
+
+    <div class="loading-state" *ngIf="phase === 'loading'">
+      <span class="loading-ink"></span>
+      <p>{{ 'playroom.loading' | translate }}</p>
+    </div>
+
+    <div class="empty-state" *ngIf="phase === 'done' && !cards.length">
+      <span class="empty-mark">?</span>
+      <h1>{{ 'playroom.noCards' | translate }}</h1>
+      <button type="button" class="paper-btn" (click)="finish()">{{ 'playroom.result.levels' | translate }}</button>
+    </div>
+
+    <ng-container *ngIf="phase !== 'loading' && cards.length > 0">
+      <main class="board">
+        <aside class="ink-column" aria-hidden="true">
+          <div class="ink-tank">
+            <span class="tank-fill" [style.height.%]="roundProgress"></span>
+            <span class="tank-ticks"></span>
+          </div>
+          <span class="ink-label">INK</span>
+          <span class="ink-index">{{ cardNumber }}</span>
+        </aside>
+
+        <section class="sheet-wrap">
+          <div class="sheet" [class.sheet-correct]="phase === 'correct'" [class.sheet-wrong]="phase === 'wrong'">
+            <div class="sheet-meta">
+              <span>{{ 'playroom.ink.rule' | translate }}</span>
+              <span class="sheet-card-no">CARD {{ cardNumber }}</span>
+            </div>
+
+            <p class="instruction">
+              <span class="instruction-rule" aria-hidden="true"></span>
+              {{ 'exercise.translate' | translate:{ language: languageName } }}
+            </p>
+            <h1 class="prompt">{{ prompt }}</h1>
+
+            <form class="answer-form" (ngSubmit)="submit()" autocomplete="off">
+              <div class="write-row">
+                <span class="write-arrow" aria-hidden="true">→</span>
+                <label class="sr-only" for="ink-answer">{{ 'exercise.typeAnswer' | translate }}</label>
+                <input
+                  #answerInput
+                  id="ink-answer"
+                  class="ink-input"
+                  type="text"
+                  inputmode="text"
+                  autocomplete="off"
+                  autocapitalize="none"
+                  autocorrect="off"
+                  spellcheck="false"
+                  [value]="answer"
+                  (input)="onInput($event)"
+                  [disabled]="phase !== 'play'"
+                  [placeholder]="'playroom.ink.placeholder' | translate"
+                  [attr.aria-label]="'exercise.typeAnswer' | translate"
+                />
+                <button type="submit" class="stamp-button"
+                  [disabled]="phase !== 'play' || !answer.trim()"
+                  [attr.aria-label]="'playroom.ink.stamp' | translate">
+                  <span>{{ 'playroom.ink.stamp' | translate }}</span>
+                  <ion-icon name="arrow-forward"></ion-icon>
+                </button>
+              </div>
+              <div class="write-line" aria-hidden="true">
+                <span class="write-line-fill" [style.width.%]="phase === 'correct' ? 100 : 0"></span>
+              </div>
+            </form>
+
+            <div class="sheet-tools">
+              <button type="button" class="peek-button" (click)="showHint()"
+                [disabled]="phase !== 'play' || hintsExhausted">
+                <ion-icon name="eye-outline"></ion-icon>
+                {{ 'playroom.ink.hint' | translate }}
+                <span class="peek-count" *ngIf="hintStep">{{ hintStep }}</span>
+              </button>
+              <p class="hint-copy" *ngIf="hintText">{{ hintText }}</p>
+              <p class="enter-copy" *ngIf="!hintText">
+                <kbd>ENTER</kbd> {{ 'playroom.ink.stampHint' | translate }}
+              </p>
+            </div>
+
+            <div class="stamp-mark" *ngIf="phase === 'correct' || phase === 'near'" aria-hidden="true">
+              <span class="stamp-mark-ring"></span>
+              <span class="stamp-mark-word">{{ phase === 'correct' ? 'EXACT' : 'CLOSE' }}</span>
+              <span class="stamp-mark-sub">{{ combo > 0 ? 'x' + combo : 'INK' }}</span>
+            </div>
+
+            <div class="feedback" *ngIf="phase === 'correct' || phase === 'near' || phase === 'wrong'"
+              [class.feedback-good]="phase === 'correct'" [class.feedback-near]="phase === 'near'">
+              <div class="feedback-copy">
+                <strong>
+                  {{ phase === 'correct' ? ('playroom.ink.perfect' | translate)
+                     : phase === 'near' ? ('playroom.ink.almost' | translate)
+                     : ('playroom.ink.wrong' | translate) }}
+                </strong>
+                <p *ngIf="phase !== 'correct'">
+                  {{ 'feedback.correctAnswer' | translate:{ answer: feedbackAnswer } }}
+                </p>
+                <p class="feedback-note" *ngIf="feedbackNote">{{ feedbackNote }}</p>
+              </div>
+              <button type="button" class="next-button" (click)="advance()">
+                {{ (isLastCard ? 'playroom.result.seeResults' : 'common.next') | translate }}
+                <ion-icon name="arrow-forward"></ion-icon>
+              </button>
+            </div>
+          </div>
+
+          <div class="paper-clip" aria-hidden="true"></div>
+        </section>
+
+        <aside class="flow-column">
+          <div class="flow-readout">
+            <span class="flow-eyebrow">{{ 'playroom.ink.flow' | translate }}</span>
+            <span class="flow-number">×{{ combo }}</span>
+            <span class="flow-sub">{{ 'playroom.ink.best' | translate }} ×{{ bestCombo }}</span>
+          </div>
+          <div class="flow-bar" aria-hidden="true">
+            <span *ngFor="let i of [1,2,3,4,5]" [class.lit]="i <= combo"></span>
+          </div>
+          <p class="flow-note">{{ 'playroom.ink.flowNote' | translate }}</p>
+          <div class="accuracy-stamp">
+            <span>{{ currentScore }}%</span>
+            <small>{{ 'playroom.result.accuracyShort' | translate }}</small>
+          </div>
+        </aside>
+      </main>
+
+      <div class="mobile-rail" aria-hidden="true">
+        <span class="mobile-rail-fill" [style.width.%]="roundProgress"></span>
+      </div>
+
+      <div class="result-scrim" *ngIf="phase === 'round' || phase === 'done'">
+        <article class="poster" [class.poster-fail]="phase === 'done' && currentScore < 50 && !isNewBest">
+          <span class="poster-tape" aria-hidden="true"></span>
+          <p class="poster-eyebrow">
+            {{ phase === 'round' ? ('playroom.ink.roundDone' | translate)
+               : (isNewBest ? ('playroom.result.levelComplete' | translate) : ('playroom.result.title' | translate)) }}
+          </p>
+          <div class="poster-score">
+            <span class="poster-percent">{{ currentScore }}</span>
+            <span class="poster-unit">%</span>
+          </div>
+          <p class="poster-caption">{{ 'playroom.result.accuracy' | translate }}</p>
+          <div class="poster-stars" [attr.aria-label]="earnedStars + ' ' + ('playroom.stars' | translate)">
+            <ion-icon *ngFor="let s of stars" name="star" [class.star-on]="s <= earnedStars"></ion-icon>
+          </div>
+          <p class="poster-detail">
+            {{ 'playroom.result.correct' | translate:{ n: correctCount, total: cards.length } }}
+            <span aria-hidden="true">·</span>
+            {{ 'playroom.result.combo' | translate }} ×{{ bestCombo }}
+          </p>
+          <div class="poster-actions" *ngIf="phase === 'round'">
+            <button type="button" class="paper-btn paper-btn-dark" (click)="nextRound()">
+              {{ 'playroom.ink.nextRound' | translate }} <ion-icon name="arrow-forward"></ion-icon>
+            </button>
+          </div>
+          <div class="poster-actions" *ngIf="phase === 'done'">
+            <button type="button" class="paper-btn paper-btn-dark"
+              *ngIf="!isNewBest && currentScore < 50 && levelNumber > 0" (click)="retryRound()">
+              {{ 'playroom.result.retry' | translate }} <ion-icon name="refresh"></ion-icon>
+            </button>
+            <button type="button" class="paper-btn paper-btn-dark"
+              *ngIf="isNewBest || currentScore >= 50 || levelNumber <= 0" (click)="playAgain()">
+              {{ 'playroom.result.again' | translate }} <ion-icon name="refresh"></ion-icon>
+            </button>
+            <button type="button" class="paper-btn paper-btn-ghost" (click)="finish()">
+              {{ 'playroom.result.levels' | translate }}
+            </button>
+          </div>
+        </article>
+      </div>
+    </ng-container>
+  </div>
+</ion-content>

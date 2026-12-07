@@ -28,7 +28,7 @@
     <span class="ab-progress-track"><span class="ab-progress-fill" [style.width.%]="progress"></span></span>
 
     <button type="button" class="ab-listen app-audio-btn" [class.playing]="playing()" (click)="play()" [attr.aria-label]="'mode.playPronunciation' | translate">
-      <ion-icon name="volume-high" aria-hidden="true"></ion-icon>
+      <app-audio-play-icon tone="inherit" size="26px" [active]="!!playKind()" [playToken]="playSeq()"></app-audio-play-icon>
       <span>{{ 'xp.listen' | translate }}</span>
     </button>
     <p class="ab-hint">{{ 'audioBuilder.hint' | translate }}</p>
@@ -57,25 +57,12 @@
       </button>
     </div>
 
-    <p class="answer-status ab-status" *ngIf="result" [class.is-correct]="result === 'correct'" [class.is-wrong]="result === 'wrong'" role="status">
-      <ion-icon [name]="result === 'correct' ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
-      {{ (result === 'correct' ? 'feedback.correct' : 'feedback.incorrect') | translate }}
-    </p>
-
-    <p *ngIf="result" class="ab-answer" [class.correct]="result === 'correct'" [class.wrong]="result === 'wrong'">
-      <ion-icon [name]="result === 'correct' ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
-      <span>{{ currentPhrase.target }}</span>
-    </p>
-
     <div class="ab-actions">
       <button *ngIf="!result" type="button" class="ab-primary" [disabled]="!canCheck" (click)="check()">
         {{ 'audioBuilder.check' | translate }}
       </button>
       <button *ngIf="!result && chosen.length > 0" type="button" class="ab-reset" (click)="reset()">
         {{ 'audioBuilder.reset' | translate }}
-      </button>
-      <button *ngIf="result" type="button" class="ab-primary" [class.wrong]="result === 'wrong'" (click)="next()">
-        {{ 'mode.continue' | translate }}
       </button>
     </div>
   </div>
@@ -89,3 +76,11 @@
     <ion-button expand="block" class="ab-done" (click)="done()">{{ 'mode.done' | translate }}</ion-button>
   </div>
 </ion-content>
+
+<!-- Result sheet: green Next when right, red Ok (+ the correct sentence) when wrong. -->
+<app-answer-sheet
+  *ngIf="phase === 'play' && currentPhrase"
+  [result]="result"
+  [answer]="result === 'wrong' ? currentPhrase.target : null"
+  [detail]="result === 'correct' ? currentPhrase.target : null"
+  (action)="next()"></app-answer-sheet>

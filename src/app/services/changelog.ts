@@ -27,6 +27,97 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.9.3',
+    date: '2026-12-07T12:42:43Z',
+    notes: [
+      'Blanks: the option you pick now stays selected after Check instead of clearing.',
+      'Blanks: tap any word of the sentence to hear it and see its translation.',
+      'Blanks: the Listen button is gone — tap the words you want to hear.',
+      'Blanks: the result panel shows the whole sentence with the correct word underlined.',
+      'Blanks: a “Report a problem” button now lives in the result panel, right after you answer. The 3-dots menu is admin-only.',
+      'Blanks: the progress bar starts empty, fills one step per checked exercise, and is green for correct, red for wrong.',
+      'Feedback: dragging the feedback dialog no longer scrolls the page behind it.',
+    ],
+  },
+  {
+    version: '1.9.2',
+    date: '2026-12-07T01:36:21Z',
+    notes: [
+      'Blanks: the sentence no longer flashes the previous answer\'s red or green when you move to the next exercise.',
+      'Blanks: after you check, the option you picked takes the result colour — green when right, red when wrong.',
+      'Blanks: the grey translation line above the answers is gone, and a new Listen button reads the whole sentence aloud so you can hear the word in its context.',
+      'Audio Builder: Check is ready as soon as you place one word, so you can submit a sentence that is shorter than the answer.',
+    ],
+  },
+  {
+    version: '1.9.1',
+    date: '2026-12-07T00:30:23Z',
+    notes: [
+      'Blanks: the progress bar now fills as you check each exercise instead of jumping ahead, so the last exercise counts too — the bar is empty on the first one and turns fully green on the last.',
+    ],
+  },
+  {
+    version: '1.9.0',
+    date: '2026-12-06T23:52:36Z',
+    notes: [
+      'New Playroom on Home: three alternate games that reuse your existing Write, Quiz and Match levels and progress — Ink Rush, Four Corners and Constellation.',
+      'Blanks: a big solid progress bar that turns greener with every exercise, a Check button pinned to the bottom, and the result rising from the bottom in green or red.',
+      'Blanks: the Correct / Incorrect line under the answers is gone — the result shows once, in the bottom panel.',
+      'Blanks: the word you pick no longer sits in a coloured block — the dashed box around it changes colour instead (green when right, red when wrong).',
+    ],
+  },
+  {
+    version: '1.8.6',
+    date: '2026-12-06T23:37:59Z',
+    notes: [
+      'Blanks: the word you pick no longer sits in a coloured block — the dashed box around it changes colour instead (green when right, red when wrong).',
+    ],
+  },
+  {
+    version: '1.8.5',
+    date: '2026-12-06T23:17:56Z',
+    notes: [
+      'Blanks: the Correct / Incorrect line under the answers is gone — the result shows once, in the panel at the bottom.',
+    ],
+  },
+  {
+    version: '1.8.4',
+    date: '2026-12-06T23:03:46Z',
+    notes: [
+      'Blanks: the progress bar is now solid and turns greener with every exercise — the last slice is full green.',
+      'Blanks: the option you choose stays highlighted, and the Check button now sits at the bottom, like Builder. After you Check, the answer rises from the bottom in green (Next) or red (Ok).',
+    ],
+  },
+  {
+    version: '1.8.3',
+    date: '2026-12-06T22:37:30Z',
+    notes: [
+      'Blanks: a big progress bar at the top with one slice per exercise, and the blank is now a dashed box that the word you pick fills in, so you read the whole sentence at once.',
+      'Blanks: choose an option and confirm with Check, like Write. Your pick stays highlighted after Check.',
+      'If a round is stopped because too many answers were wrong, Try again now restarts it on the spot, and a second Leave button takes you back.',
+    ],
+  },
+  {
+    version: '1.8.2',
+    date: '2026-12-06T19:25:31Z',
+    notes: [
+      'Builder now has its own card on Home, next to Audio Builder, with a level list and stars like the other games.',
+      'After you answer, a bar at the bottom says Correct with a green Next button, or Incorrect with the correct answer and a red Ok button. Your answer stays on screen. This works the same in Builder, Quiz, Quiz Audio, Blanks, Write+, Write++, Audio Builder and Mix.',
+      'Buttons now respond when you tap them while the screen is still scrolling.',
+      'Messages and confirmations now open as one full-width panel at the bottom of the screen, instead of small boxes or short pop-up notes.',
+    ],
+  },
+  {
+    version: '1.8.1',
+    date: '2026-12-06T18:05:00Z',
+    notes: [
+      'After the placement test, a full-screen result shows your level on the A1 to B2 scale and where you stand in grammar, vocabulary, reading and listening.',
+      'Match: a tapped word is now selected immediately, and tapping a word is silent. You hear a correct or wrong sound when you finish a pair.',
+      'Quiz: Correct and Incorrect now show larger at the top, and the answer options no longer move when it appears.',
+      'New on Home: the Playroom, with three extra games on your words: Ink Rush (write), Four Corners (quiz) and Constellation (match). They share the same levels and stars as Write, Quiz and Match.',
+    ],
+  },
+  {
     version: '1.8.0',
     date: '2026-12-06T16:08:38Z',
     notes: [

@@ -12,7 +12,8 @@ import {
   AfterViewInit, ChangeDetectionStrategy, Component, HostListener, OnDestroy, OnInit, ViewChild, inject,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { AlertController, IonInput } from '@ionic/angular';
+import { IonInput } from '@ionic/angular';
+import { AppDialogService } from '../services/app-dialog.service';
 import { SessionService } from '../services/session.service';
 import { FeedbackSoundService } from '../services/feedback-sound.service';
 import { ContentService } from '../services/content.service';
@@ -38,7 +39,7 @@ export class SessionPage implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('answerInput') answerInput!: IonInput;
   
   private router = inject(Router);
-  private alertController = inject(AlertController);
+  private alertController = inject(AppDialogService);
   private sessionService = inject(SessionService);
   private feedbackSound = inject(FeedbackSoundService);
   private contentService = inject(ContentService);

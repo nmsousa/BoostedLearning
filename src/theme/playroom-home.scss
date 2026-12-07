@@ -1,0 +1,354 @@
+/*
+ * Home page: The Playroom.
+ * Kept global (like the Arcade cabinet) so the home component stays inside its
+ * style budget. Every selector is scoped to .playroom-section.
+ *
+ * The Playroom is deliberately NOT the Arcade: it is a warm riso-printed
+ * playroom — cream stock, cobalt, coral and chartreuse — sitting above the
+ * black cabinet so the two read as different rooms.
+ */
+
+.playroom-section {
+  --pr-paper: #f3e8d4;
+  --pr-paper-2: #fbf4e6;
+  --pr-ink: #1a1611;
+  --pr-blue: #2b48f5;
+  --pr-coral: #ff5a33;
+  --pr-lime: #d7ee5f;
+  --pr-display: 'Bodoni 72', 'Bodoni MT', Didot, 'Playfair Display', Georgia, serif;
+  --pr-mono: 'Courier New', 'Cascadia Mono', monospace;
+  --pr-narrow: 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', sans-serif;
+
+  position: relative;
+  margin: 0 0 30px;
+  padding: 0;
+  color: var(--pr-ink);
+  font-family: var(--pr-narrow);
+
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(43, 72, 245, 0.14), transparent 58%),
+    radial-gradient(90% 70% at 0% 100%, rgba(255, 90, 51, 0.16), transparent 60%),
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(26, 22, 17, 0.05) 39px 40px),
+    var(--pr-paper);
+  border: 1.5px solid var(--pr-ink);
+  border-radius: 22px;
+  box-shadow: 9px 10px 0 rgba(26, 22, 17, 0.14);
+  overflow: hidden;
+}
+
+/* Paper tooth over the whole room. */
+.playroom-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: radial-gradient(rgba(26, 22, 17, 0.16) 0.65px, transparent 0.85px);
+  background-size: 5px 5px;
+}
+
+.playroom-head {
+  position: relative;
+  z-index: 1;
+  padding: clamp(20px, 4vw, 32px) clamp(18px, 4vw, 34px) clamp(10px, 2vw, 16px);
+}
+
+.playroom-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-family: var(--pr-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pr-blue);
+  span { color: var(--pr-coral); font-size: 12px; }
+}
+
+.playroom-title {
+  margin: 0 0 8px;
+  font-family: var(--pr-display);
+  font-weight: 700;
+  font-size: clamp(38px, 7vw, 66px);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.playroom-sub {
+  margin: 0;
+  max-width: 52ch;
+  font-family: var(--pr-narrow);
+  font-size: clamp(12.5px, 1.4vw, 15px);
+  line-height: 1.45;
+  color: rgba(26, 22, 17, 0.74);
+}
+
+.playroom-stamp {
+  position: absolute;
+  top: clamp(14px, 3vw, 26px);
+  right: clamp(14px, 3vw, 28px);
+  padding: 5px 11px;
+  border: 2px solid var(--pr-coral);
+  color: var(--pr-coral);
+  font-family: var(--pr-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  transform: rotate(6deg);
+  opacity: 0.85;
+}
+
+.playroom-shelf {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.05fr;
+  gap: clamp(10px, 1.4vw, 16px);
+  padding: 0 clamp(14px, 3vw, 26px);
+  align-items: stretch;
+}
+
+.playroom-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 236px;
+  padding: 16px 15px 14px;
+  text-align: left;
+  border: 1.5px solid var(--pr-ink);
+  border-radius: 4px;
+  box-shadow: 5px 5px 0 var(--pr-ink);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+
+  &:hover { transform: translate(-2px, -3px); box-shadow: 7px 8px 0 var(--pr-ink); }
+  &:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--pr-ink); }
+  &:focus-visible { outline: 3px solid var(--pr-blue); outline-offset: 3px; }
+}
+
+.playroom-card-ink {
+  background: var(--pr-paper-2);
+  transform: rotate(-1.1deg);
+  &:hover { transform: translate(-2px, -3px) rotate(-1.1deg); }
+  &:active { transform: translate(2px, 2px) rotate(-1.1deg); }
+}
+
+.playroom-card-corners {
+  background: linear-gradient(160deg, #fff6ea 0%, #ffe9dd 100%);
+  transform: rotate(1deg);
+  margin-top: 14px;
+  &:hover { transform: translate(-2px, -3px) rotate(1deg); }
+  &:active { transform: translate(2px, 2px) rotate(1deg); }
+}
+
+.playroom-card-stars {
+  background: linear-gradient(170deg, #14194e 0%, #0d1236 100%);
+  color: #f6ecd7;
+  box-shadow: 5px 5px 0 var(--pr-blue);
+  transform: rotate(-0.5deg);
+  margin-top: 8px;
+  &:hover { box-shadow: 7px 8px 0 var(--pr-blue); transform: translate(-2px, -3px) rotate(-0.5deg); }
+  &:active { transform: translate(2px, 2px) rotate(-0.5deg); }
+
+  .card-number { color: rgba(246, 236, 215, 0.32); }
+  .card-mode { color: var(--pr-lime); }
+  .card-desc { color: rgba(246, 236, 215, 0.7); }
+  .card-cta { border-color: rgba(246, 236, 215, 0.45); color: #f6ecd7; }
+}
+
+.card-number {
+  font-family: var(--pr-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: rgba(26, 22, 17, 0.42);
+}
+
+.card-mode {
+  font-family: var(--pr-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pr-blue);
+}
+
+.card-name {
+  font-family: var(--pr-display);
+  font-weight: 700;
+  font-size: clamp(20px, 1.9vw, 25px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.card-desc {
+  font-family: var(--pr-narrow);
+  font-size: 12px;
+  line-height: 1.35;
+  color: rgba(26, 22, 17, 0.72);
+  margin-bottom: 2px;
+}
+
+.card-preview {
+  position: relative;
+  display: block;
+  margin-top: auto;
+  margin-bottom: 8px;
+  height: 60px;
+}
+
+.ink-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-bottom: 1.5px solid var(--pr-ink);
+  padding-bottom: 4px;
+
+  .ink-preview-prompt {
+    font-family: var(--pr-display);
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1;
+    color: var(--pr-ink);
+  }
+  .ink-preview-line {
+    position: relative;
+    display: block;
+    height: 12px;
+    i {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 62%;
+      height: 2px;
+      background: var(--pr-blue);
+    }
+  }
+  .ink-preview-seal {
+    position: absolute;
+    right: 0;
+    bottom: 8px;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 2.5px double var(--pr-coral);
+    border-radius: 50%;
+    color: var(--pr-coral);
+    font-family: var(--pr-display);
+    font-size: 20px;
+    transform: rotate(-12deg);
+    background: rgba(251, 244, 230, 0.7);
+  }
+}
+
+.corners-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 3px;
+
+  .cp { display: block; }
+  .cp-1 { background: var(--pr-blue); }
+  .cp-2 { background: var(--pr-coral); }
+  .cp-3 { background: var(--pr-lime); }
+  .cp-4 { background: var(--pr-ink); }
+  .corners-preview-q {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--pr-display);
+    font-weight: 700;
+    font-size: 26px;
+    color: #fff7ea;
+    text-shadow: 1px 1px 0 rgba(26, 22, 17, 0.6);
+    background: rgba(251, 244, 230, 0.78);
+    border: 1px solid rgba(26, 22, 17, 0.28);
+  }
+}
+
+.stars-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f0c14b;
+
+  svg { width: 100%; height: 100%; }
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 4px 0 8px;
+    background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(246, 236, 215, 0.05) 9px 10px);
+    pointer-events: none;
+  }
+  .stars-preview-glyph {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 10px;
+    color: rgba(246, 236, 215, 0.75);
+  }
+}
+
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(26, 22, 17, 0.42);
+  font-family: var(--pr-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--pr-ink);
+  ion-icon { font-size: 11px; transition: transform 0.16s ease; }
+}
+
+.playroom-card:hover .card-cta ion-icon { transform: translateX(3px); }
+
+.playroom-foot {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 12px clamp(18px, 4vw, 34px) clamp(18px, 3vw, 26px);
+  font-family: var(--pr-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  color: rgba(26, 22, 17, 0.55);
+}
+
+@media (max-width: 860px) {
+  .playroom-shelf { grid-template-columns: 1fr 1fr; }
+  .playroom-card-stars { display: none; }
+  .playroom-card { min-height: 220px; }
+}
+
+@media (max-width: 560px) {
+  .playroom-section { border-radius: 18px; box-shadow: 6px 7px 0 rgba(26, 22, 17, 0.14); }
+  .playroom-shelf { grid-template-columns: 1fr; gap: 12px; padding: 0 12px; }
+  .playroom-card,
+  .playroom-card-stars { display: flex; min-height: 0; margin-top: 0; transform: none; }
+  .playroom-card:hover,
+  .playroom-card:active { transform: none; box-shadow: 5px 5px 0 var(--pr-ink); }
+  .playroom-card-stars:hover { box-shadow: 5px 5px 0 var(--pr-blue); }
+  .card-preview { height: 52px; margin-top: 4px; }
+  .playroom-stamp { font-size: 7.5px; padding: 4px 8px; }
+  .playroom-title { font-size: clamp(34px, 11vw, 48px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playroom-card,
+  .playroom-card:hover,
+  .playroom-card:active { transform: none !important; transition: none !important; }
+  .card-cta ion-icon { transition: none !important; }
+}

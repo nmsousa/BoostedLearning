@@ -58,7 +58,7 @@
                 {
                   "type": "anyComponentStyle",
                   "maximumWarning": "4kb",
-                  "maximumError": "16kb"
+                  "maximumError": "18kb"
                 }
               ],
               "fileReplacements": [
@@ -88,7 +88,8 @@
               "buildTarget": "app:build:production"
             },
             "development": {
-              "buildTarget": "app:build:development"
+              "buildTarget": "app:build:development",
+              "prebundle": false
             },
             "ci": {
               "progress": false

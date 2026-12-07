@@ -146,6 +146,41 @@ export function levelVerdict(correct: number, total: number): LevelVerdict {
   return pct >= LEVEL_PASS ? 'provisional' : 'notYet';
 }
 
+export interface SkillLevel {
+  skill: PlacementSkill;
+  /** Highest band where the learner answered a question right (null = below A1). */
+  band: LessonBand | null;
+  /** False when the test drew no question for this skill. */
+  tested: boolean;
+  correct: number;
+  total: number;
+}
+
+/**
+ * Per-skill levels for the end-of-test summary. The test is short (10–12
+ * questions across four skills), so a skill is credited with the highest band
+ * where the learner got a question right: enough to place the learner by
+ * skill without pretending to the precision of the overall estimate.
+ */
+export function skillLevels(
+  answers: readonly PlacementAnswer[],
+  bands: readonly LessonBand[] = courseBands(),
+): SkillLevel[] {
+  const skills: PlacementSkill[] = ['languageUse', 'vocabulary', 'reading', 'listening'];
+  return skills.map(skill => {
+    const at = answers.filter(a => a.item.skill === skill);
+    const right = at.filter(a => a.correct);
+    let band: LessonBand | null = null;
+    for (const a of right) {
+      const b = a.item.band as LessonBand;
+      const i = bands.indexOf(b);
+      if (i < 0) continue;
+      if (band === null || i > bands.indexOf(band)) band = b;
+    }
+    return { skill, band, tested: at.length > 0, correct: right.length, total: at.length };
+  });
+}
+
 /** Per-skill result, for the strengths / to-work-on summary. */
 export function skillBreakdown(answers: readonly PlacementAnswer[]): { strengths: PlacementSkill[]; weaknesses: PlacementSkill[] } {
   const skills: PlacementSkill[] = ['languageUse', 'vocabulary', 'reading', 'listening'];

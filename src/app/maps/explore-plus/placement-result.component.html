@@ -1,0 +1,53 @@
+<ion-header class="ion-no-border pr-head">
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()" [attr.aria-label]="t('common.close')">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="pr-content" [fullscreen]="true">
+  <div class="pr-wrap">
+    <section class="pr-hero">
+      <span class="pr-emoji" aria-hidden="true">🎉</span>
+      <h1 class="pr-title">{{ t('cefr.title') }}</h1>
+      <p class="pr-subtitle">{{ t('cefr.subtitle') }}</p>
+
+      <div class="pr-badge" [attr.aria-label]="overall ?? t('cefr.belowA1')">{{ overall ?? t('cefr.belowA1') }}</div>
+
+      <ol class="pr-scale">
+        <li *ngFor="let l of levels" class="pr-step" [class.is-reached]="reached(overall, l)" [class.is-current]="l === overall">
+          <span class="pr-dot" aria-hidden="true"></span>
+          <span class="pr-step-label">{{ l }}</span>
+        </li>
+      </ol>
+
+      <p class="pr-start" *ngIf="startLesson">{{ t('xp.resultFirst', { lesson: startLesson }) }}</p>
+    </section>
+
+    <h2 class="pr-section">{{ t('cefr.skillsTitle') }}</h2>
+
+    <div class="pr-grid">
+      <article class="pr-skill" *ngFor="let s of skills; let i = index" [style.--i]="i" [class.is-muted]="!s.tested">
+        <div class="pr-skill-head">
+          <ion-icon class="pr-skill-icon" [name]="skillIcon(s.skill)" aria-hidden="true"></ion-icon>
+          <span class="pr-skill-name">{{ skillLabel(s.skill) }}</span>
+          <span class="pr-skill-level" *ngIf="s.tested">{{ s.cefr ?? t('cefr.belowA1') }}</span>
+          <span class="pr-skill-level is-muted" *ngIf="!s.tested">{{ t('cefr.notTested') }}</span>
+        </div>
+        <div class="pr-bars" *ngIf="s.tested" aria-hidden="true">
+          <span *ngFor="let l of levels" class="pr-bar" [class.on]="reached(s.cefr, l)"></span>
+        </div>
+        <p class="pr-can" *ngIf="s.tested">{{ t(canKey(s.cefr)) }}</p>
+      </article>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border pr-foot">
+  <ion-toolbar class="pr-foot-bar">
+    <ion-button expand="block" class="pr-continue" (click)="dismiss()">{{ t('common.continue') }}</ion-button>
+  </ion-toolbar>
+</ion-footer>

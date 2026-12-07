@@ -15,13 +15,13 @@
       <ion-button *ngIf="adminMode && singlePass" class="admin-ctl" (click)="showRules()" [attr.aria-label]="'admin.rulesTitle' | translate">
         <ion-icon slot="icon-only" name="shield-checkmark-outline"></ion-icon>
       </ion-button>
-      <ion-button (click)="openMenu()" [attr.aria-label]="'practice.menu' | translate">
+      <!-- The 3-dots menu is admin-only here: reporting lives in the answer sheet. -->
+      <ion-button *ngIf="adminMode" (click)="openMenu()" [attr.aria-label]="'practice.menu' | translate">
         <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
-  <!-- Write+ keeps only its in-body progress bar (the header one is being retired). -->
-  <ion-progress-bar *ngIf="style !== 'write'" [value]="progress / 100" color="primary"></ion-progress-bar>
+  <!-- The header carries no progress bar: every mode uses the in-body one. -->
 </ion-header>
 
 <ion-content [fullscreen]="true" class="blanks-content" [attr.data-arcade]="arcade.variant()">
@@ -30,18 +30,18 @@
   </div>
 
   <!-- Play phase -->
-  <!-- Classic Blanks: same CEFR placement-test look; tapping an option reveals it and advances. -->
+  <!-- Classic Blanks: same CEFR look; pick an option, then Check reveals the result. -->
   <div *ngIf="!isLoading && phase === 'play' && current && style === 'classic'" class="xp-body xp-test">
     <div class="xp-test-head">
-      <span class="xp-focus-count">{{ currentIndex + 1 }} / {{ total }}</span>
       <span class="xp-focus-band">{{ 'mode.chooseMissingWord' | translate }}</span>
     </div>
-    <span class="xp-progress-track xp-test-bar"><span class="xp-progress-fill" [style.width.%]="progress"></span></span>
+    <div class="bp-dashes" role="progressbar" [attr.aria-valuenow]="filledSlices" aria-valuemin="0" [attr.aria-valuemax]="total">
+      <span *ngFor="let n of slices; let i = index" class="bp-dash" [class.done]="i < filledSlices" [class.is-right]="sliceRight(i)" [class.is-wrong]="sliceWrong(i)"></span>
+    </div>
 
-    <h2 class="xp-test-prompt">
-      <span *ngIf="current.before">{{ current.before }} </span><span class="bp-gap" [class.filled]="chosenLabel" [class.correct]="chosenLabel && chosenCorrect" [class.wrong]="chosenLabel && !chosenCorrect">{{ chosenLabel || '_____' }}</span><span *ngIf="current.after"> {{ current.after }}</span>
+    <h2 class="xp-test-prompt bp-sentence">
+      <app-tap-text *ngIf="current.before" [text]="current.before"></app-tap-text><span class="bp-gap" [class.filled]="chosenLabel" [class.correct]="answered && chosenCorrect" [class.wrong]="answered && !chosenCorrect">{{ chosenLabel }}</span><app-tap-text *ngIf="current.after" [text]="current.after"></app-tap-text>
     </h2>
-    <p class="xp-test-ask bp-gloss">{{ current.gloss }}</p>
 
     <div class="xp-test-options" role="radiogroup">
       <button
@@ -49,32 +49,31 @@
         type="button"
         class="xp-opt"
         role="radio"
+        [class.opt-selected]="opt.chosen && !answered"
+        [class.opt-picked]="opt.chosen"
         [class.opt-right]="opt.revealed && opt.correct"
         [class.opt-wrong]="opt.revealed && opt.chosen && !opt.correct"
         [class.opt-dim]="opt.revealed && !opt.correct && !opt.chosen"
         [attr.aria-checked]="opt.chosen"
-        [disabled]="opt.revealed"
-        (click)="choose(opt)">
+        [disabled]="answered"
+        (click)="pickClassic(opt)">
         <span class="xp-radio" aria-hidden="true"></span>
         <span class="xp-opt-text">{{ opt.label }}</span>
       </button>
     </div>
-    <p class="answer-status" *ngIf="answered" [class.is-correct]="chosenCorrect" [class.is-wrong]="!chosenCorrect" role="status">
-      <ion-icon [name]="chosenCorrect ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
-      {{ (chosenCorrect ? 'feedback.correct' : 'feedback.incorrect') | translate }}
-    </p>
   </div>
 
   <!-- Blanks+ : the CEFR placement-test look (pick one option, then Check). -->
   <div *ngIf="!isLoading && phase === 'play' && current && style === 'plus'" class="xp-body xp-test">
     <div class="xp-test-head">
-      <span class="xp-focus-count">{{ currentIndex + 1 }} / {{ total }}</span>
       <span class="xp-focus-band">{{ levelBadge || ('mode.blanksPlusTag' | translate) }}</span>
     </div>
-    <span class="xp-progress-track xp-test-bar"><span class="xp-progress-fill" [style.width.%]="progress"></span></span>
+    <div class="bp-dashes" role="progressbar" [attr.aria-valuenow]="filledSlices" aria-valuemin="0" [attr.aria-valuemax]="total">
+      <span *ngFor="let n of slices; let i = index" class="bp-dash" [class.done]="i < filledSlices" [class.is-right]="sliceRight(i)" [class.is-wrong]="sliceWrong(i)"></span>
+    </div>
 
-    <h2 class="xp-test-prompt">
-      <span *ngIf="current.before">{{ current.before }} </span><span class="bp-gap">_____</span><span *ngIf="current.after"> {{ current.after }}</span>
+    <h2 class="xp-test-prompt bp-sentence">
+      <app-tap-text *ngIf="current.before" [text]="current.before"></app-tap-text><span class="bp-gap" [class.filled]="selected" [class.correct]="answered && selected?.correct" [class.wrong]="answered && selected && !selected.correct">{{ selected?.label }}</span><app-tap-text *ngIf="current.after" [text]="current.after"></app-tap-text>
     </h2>
     <p class="xp-test-ask">{{ 'mode.chooseMissingWord' | translate }}</p>
 
@@ -84,39 +83,28 @@
         type="button"
         class="xp-opt"
         role="radio"
-        [class.opt-selected]="selected === opt && !answered"
+        [class.opt-selected]="opt.chosen && !answered"
+        [class.opt-picked]="opt.chosen"
         [class.opt-right]="answered && opt.correct"
         [class.opt-wrong]="answered && opt.chosen && !opt.correct"
         [class.opt-dim]="answered && !opt.correct && !opt.chosen"
         [attr.aria-checked]="selected === opt"
         [disabled]="answered"
         (click)="pickPlus(opt)">
+        <span class="xp-radio" aria-hidden="true"></span>
         <span class="xp-opt-text">{{ opt.label }}</span>
       </button>
     </div>
-    <p class="answer-status" *ngIf="answered" [class.is-correct]="chosenCorrect" [class.is-wrong]="!chosenCorrect" role="status">
-      <ion-icon [name]="chosenCorrect ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
-      {{ (chosenCorrect ? 'feedback.correct' : 'feedback.incorrect') | translate }}
-    </p>
-    <button
-      type="button"
-      class="xp-btn primary wide bp-check"
-      [class.right]="answered && chosenCorrect"
-      [class.wrong]="answered && !chosenCorrect"
-      [disabled]="!answered && !selected"
-      (click)="plusAction()">
-      {{ !answered ? ('mode.check' | translate) : (chosenCorrect ? ('common.next' | translate) : ('common.ok' | translate)) }}
-    </button>
-    <p *ngIf="answered" class="xp-test-ask bp-gloss">{{ current.gloss }}</p>
   </div>
 
   <!-- Write+ : type the word for an English meaning (same placement-test look). -->
   <div *ngIf="!isLoading && phase === 'play' && current && style === 'write'" class="xp-body xp-test write-plus">
     <div class="xp-test-head">
-      <span class="xp-focus-count">{{ currentIndex + 1 }} / {{ total }}</span>
       <span class="xp-focus-band">{{ levelBadge || ('mode.writePlusTag' | translate) }}</span>
     </div>
-    <span class="xp-progress-track xp-test-bar"><span class="xp-progress-fill" [style.width.%]="progress"></span></span>
+    <div class="bp-dashes" role="progressbar" [attr.aria-valuenow]="filledSlices" aria-valuemin="0" [attr.aria-valuemax]="total">
+      <span *ngFor="let n of slices; let i = index" class="bp-dash" [class.done]="i < filledSlices" [class.is-right]="sliceRight(i)" [class.is-wrong]="sliceWrong(i)"></span>
+    </div>
 
     <h2 class="xp-test-prompt">{{ current.gloss }}</h2>
     <p class="xp-test-ask">{{ 'mode.typeTheWord' | translate }}</p>
@@ -131,36 +119,25 @@
       (keydown.enter)="submitTyped()"
       [attr.aria-label]="'mode.typeTheWord' | translate"
       autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" />
-    <p class="answer-status" *ngIf="answered" [class.is-correct]="chosenCorrect" [class.is-wrong]="!chosenCorrect" role="status">
-      <ion-icon [name]="chosenCorrect ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
-      {{ (chosenCorrect ? 'feedback.correct' : 'feedback.incorrect') | translate }}
-    </p>
-    <p *ngIf="answered && !chosenCorrect" class="xp-test-ask wp-answer">{{ 'feedback.correctAnswer' | translate:{ answer: current.answer } }}</p>
-    <button
-      type="button"
-      class="xp-btn primary wide wp-check"
-      [class.right]="answered && chosenCorrect"
-      [class.wrong]="answered && !chosenCorrect"
-      [disabled]="!answered && !typedValue.trim()"
-      (click)="writeAction()">
-      {{ !answered ? ('mode.check' | translate) : (chosenCorrect ? ('common.next' | translate) : ('common.ok' | translate)) }}
-    </button>
   </div>
 
   <!-- Write++ : type the missing word inside the sentence (no list to pick from). -->
   <div *ngIf="!isLoading && phase === 'play' && current && style === 'typed'" class="wpp">
     <div class="wpp-top">
-      <span class="xp-focus-count">{{ currentIndex + 1 }} / {{ total }}</span>
       <span class="wpp-tag">{{ levelBadge || ('mode.writePlusPlusTag' | translate) }}</span>
     </div>
-    <span class="xp-progress-track"><span class="xp-progress-fill" [style.width.%]="progress"></span></span>
+    <div class="bp-dashes" role="progressbar" [attr.aria-valuenow]="filledSlices" aria-valuemin="0" [attr.aria-valuemax]="total">
+      <span *ngFor="let n of slices; let i = index" class="bp-dash" [class.done]="i < filledSlices" [class.is-right]="sliceRight(i)" [class.is-wrong]="sliceWrong(i)"></span>
+    </div>
 
     <!-- Keyed on the question index so each new card re-plays its entrance. -->
     <div class="wpp-card" *ngFor="let n of [currentIndex]" [class.is-right]="answered && chosenCorrect" [class.is-wrong]="answered && !chosenCorrect">
       <span *ngIf="answered" class="wpp-stamp" aria-hidden="true"><ion-icon [name]="chosenCorrect ? 'checkmark' : 'close-outline'"></ion-icon></span>
       <p class="wpp-meaning"><ion-icon name="create-outline" aria-hidden="true"></ion-icon>{{ current.gloss }}</p>
       <div class="wpp-sentence">
-        <span *ngIf="current.before" class="part">{{ current.before }}</span>
+        <span *ngIf="current.before" class="part">
+          <app-tap-text [text]="current.before"></app-tap-text>
+        </span>
         <input
           #wppInput
           *ngIf="!answered"
@@ -172,22 +149,16 @@
           [attr.aria-label]="'mode.typeTheMissingWord' | translate"
           autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" />
         <span *ngIf="answered" class="wpp-slot done"
-          [class.right]="chosenCorrect" [class.wrong]="!chosenCorrect">{{ chosenLabel }}</span>
-        <span *ngIf="current.after" class="part">{{ current.after }}</span>
+          [class.right]="answered && chosenCorrect" [class.wrong]="answered && !chosenCorrect">{{ chosenLabel }}</span>
+        <span *ngIf="current.after" class="part">
+          <app-tap-text [text]="current.after"></app-tap-text>
+        </span>
       </div>
-      <p class="answer-status" *ngIf="answered" [class.is-correct]="chosenCorrect" [class.is-wrong]="!chosenCorrect" role="status">
-        <ion-icon [name]="chosenCorrect ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
-        {{ (chosenCorrect ? 'feedback.correct' : 'feedback.incorrect') | translate }}
-      </p>
-      <p *ngIf="answered && !chosenCorrect" class="wpp-answer">{{ 'feedback.correctAnswer' | translate:{ answer: current.answer } }}</p>
     </div>
 
     <div class="wpp-row">
       <button type="button" class="wpp-listen" (click)="playFull()" [attr.aria-label]="'xp.listen' | translate">
         <ion-icon name="volume-high-outline" aria-hidden="true"></ion-icon>
-      </button>
-      <button type="button" class="xp-btn primary wpp-check" [disabled]="answered || !typedValue.trim()" (click)="submitTyped()">
-        {{ 'mode.check' | translate }}
       </button>
     </div>
   </div>
@@ -222,3 +193,25 @@
     </ng-container>
   </div>
 </ion-content>
+
+<!-- Result sheet (pinned to the very bottom, like the Builder): green Next when
+     right, red Ok with the correct answer when wrong. The clicked option stays
+     selected underneath, and the Check button keeps its place. -->
+<app-answer-sheet
+  [result]="sheetResult"
+  [answer]="sheetAnswer"
+  [sentence]="sheetSentence"
+  [canReport]="true"
+  (action)="sheetAction()"
+  (report)="reportExercise()"></app-answer-sheet>
+
+<!-- Action bar: pinned to the bottom (the Builder's pattern) so the Check button
+     sits at a CONSTANT position and never jumps as the options above change. -->
+<ion-footer *ngIf="!isLoading && phase === 'play' && current" class="blanks-footer">
+  <div class="footer-inner">
+    <ion-button expand="block" [disabled]="!canCheck" (click)="check()">
+      {{ 'mode.check' | translate }}
+    </ion-button>
+  </div>
+</ion-footer>
+

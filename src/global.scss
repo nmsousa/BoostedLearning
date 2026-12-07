@@ -40,6 +40,8 @@
 /* Arcade game-mode skins (opt-in via data-arcade). */
 @import './theme/arcade.scss';
 @import './theme/arcade-home.scss';
+/* The Playroom: alternate games (riso print, deliberately not the Arcade). */
+@import './theme/playroom-home.scss';
 
 /**
  * Shared page surfaces
@@ -516,6 +518,15 @@ ion-button.admin-ctl {
 }
 .reduced-motion .tp-popup { transition: none; }
 
+/* CEFR placement result: a page-style, full-screen modal on every device. */
+ion-modal.placement-result-modal {
+  --width: 100%;
+  --height: 100%;
+  --max-width: 100%;
+  --max-height: 100%;
+  --border-radius: 0;
+}
+
 /* Lesson sheets: drag handle sits lower, clear of the top edge. */
 ion-modal.lesson-sheet-modal::part(handle) { top: 14px; }
 
@@ -534,6 +545,116 @@ ion-modal.exit-confirm-sheet::part(content) {
   border-radius: 20px 20px 0 0;
   box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.32);
 }
+
+/* ── App dialogs (AppDialogService) ─────────────────────────────────────────
+   Every confirm, message and prompt: the End Study sheet's look — full width,
+   pinned to the bottom, raised surface, rounded top, handle pill. Auto height
+   (the sheet fits its content, up to 90% of the screen); with the keyboard
+   open the WebView resizes, so the sheet rides up above the keys. */
+ion-modal.app-dialog {
+  --width: 100%;
+  --max-width: 640px;
+  --height: auto;
+  --max-height: 90%;
+  --background: var(--ion-color-light);
+  --border-radius: 20px 20px 0 0;
+  --box-shadow: none;
+  align-items: flex-end;
+}
+ion-modal.app-dialog::part(content) {
+  border: 1px solid rgba(var(--ion-text-color-rgb), 0.16);
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.32);
+}
+ion-modal.app-dialog .ion-page {
+  position: relative;
+  display: block;
+  contain: content;
+}
+.ads-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 90vh;
+  padding: 26px 20px calc(20px + var(--ion-safe-area-bottom, 0px));
+  box-sizing: border-box;
+  color: var(--ion-text-color);
+  /* The sheet owns vertical gestures: whatever it can't scroll itself is
+     swallowed (AppDialogSheetComponent) instead of scrolling the page behind. */
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+.ads-handle {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 36px;
+  height: 5px;
+  margin-left: -18px;
+  border-radius: 3px;
+  background: rgba(var(--ion-text-color-rgb), 0.28);
+}
+.ads-title { margin: 0; font-size: 1.15rem; font-weight: 700; text-align: center; }
+.ads-sub { margin: -4px 0 0; text-align: center; font-weight: 600; color: var(--ion-color-medium); }
+.ads-body { overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 12px; }
+.ads-message { margin: 0; text-align: center; color: var(--ion-color-medium); line-height: 1.4; white-space: pre-line; overflow-wrap: anywhere; }
+.ads-fields { display: flex; flex-direction: column; gap: 10px; }
+.ads-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  border: 1px solid rgba(var(--ion-text-color-rgb), 0.22);
+  border-radius: 12px;
+  background: var(--ion-background-color);
+  color: var(--ion-text-color);
+  font: inherit;
+  font-size: 1rem;
+}
+.ads-input:focus { outline: none; border-color: var(--ion-color-primary); box-shadow: 0 0 0 2px rgba(var(--ion-color-primary-rgb), 0.3); }
+.ads-textarea { min-height: 88px; resize: vertical; }
+.ads-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: rgba(var(--ion-text-color-rgb), 0.05);
+  line-height: 1.3;
+  cursor: pointer;
+  input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--ion-color-primary); }
+}
+.ads-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.ads-btn {
+  min-height: 48px;
+  margin: 0;
+  padding: 10px 16px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  &.is-danger { background: var(--ion-color-danger); color: var(--ion-color-danger-contrast); }
+  &.is-cancel { background: transparent; color: var(--ion-color-primary); border-color: var(--ion-color-primary); }
+  /* Secondary "leave" action of a stop-early sheet: outlined, never highlighted. */
+  &.is-leave-outline {
+    background: transparent;
+    color: var(--ion-color-medium);
+    border-color: var(--ion-color-step-250, rgba(128, 128, 128, 0.45));
+    font-weight: 600;
+  }
+  &:disabled { opacity: 0.6; }
+  &:active { filter: brightness(0.92); }
+  &:focus-visible { outline: 3px solid rgba(var(--ion-color-primary-rgb), 0.5); outline-offset: 2px; }
+}
+/* Admin dialogs keep their amber accent; rules text reads as a left-aligned list. */
+ion-modal.app-dialog.admin-alert .ads-title { color: var(--admin); }
+ion-modal.app-dialog.rules-alert .ads-message { text-align: left; font-size: 0.9rem; line-height: 1.45; }
 
 /* Exit confirm (shared by every exercise mode, incl. Write's study-end-confirm):
    both buttons are centred and compact. Cancel is filled; End is outlined.

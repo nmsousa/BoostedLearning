@@ -143,20 +143,99 @@
 .finish-button { max-width: 320px; width: 100%; min-height: 56px; font-size: 1.125rem; font-weight: 600; }
 
 // ---- Blanks+ / Write+ (CEFR test look) --------------------------------------
+// Breathing room under the toolbar: the exercise starts a little lower so the
+// sentence never sits right against the header.
+.xp-test { padding-top: 24px; }
+
+// The blank in the sentence: the Builder's slot look — the same dashed box. Once
+// the word is in it, only the OUTLINE changes colour (the box keeps its
+// transparent background), so the sentence stays quiet and nothing is hidden
+// behind a heavy chip. The slot keeps one min-height, so the word landing in it
+// never moves the sentence or changes the number of lines.
 .bp-gap {
-  display: inline-block;
-  min-width: 3em;
-  border-bottom: 3px solid var(--xp-next);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--bp-gap-w, 7ch);
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 2px dashed var(--ion-color-step-250, #33465c);
+  border-radius: 12px;
+  background: transparent;
   color: transparent;
+  font-size: 1.05rem;
+  font-weight: 700;
   line-height: 1;
+  vertical-align: middle;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+
+  // The word is in the slot: only the dashed outline takes the accent colour.
+  &.filled {
+    border-color: var(--ion-color-primary);
+    color: var(--xp-text);
+  }
+  &.filled.correct { border-color: var(--ion-color-success); color: var(--xp-green); }
+  &.filled.wrong { border-color: var(--ion-color-danger); color: var(--ion-color-danger); }
 }
 
-.bp-gloss { margin-top: 14px; }
+// The sentence: every word is tappable (app-tap-text) so it can be heard and
+// read in its translation, like the Write mode's prompt. The dashed blank keeps
+// the space it needs beside the words.
+.bp-sentence { line-height: 1.5; }
+.bp-sentence .bp-gap { margin-inline: 0.28em; }
+.bp-sentence > .bp-gap:first-child { margin-inline-start: 0; }
 
-// Write+ hides the header bar and keeps this in-body one, a touch thicker.
-.write-plus .xp-test-bar {
-  height: 10px;
+// Leaving the round never strands its Check button: the play body only exists
+// while a question is on screen.
+
+
+// Footer action bar (the Builder's pattern): the Check button keeps a CONSTANT
+// position at the bottom, and the result rises above it in the answer sheet.
+.blanks-footer {
+  background: var(--ion-background-color);
+  &::before { display: none; } // drop Ionic's default top shadow line
+
+  .footer-inner {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 8px 14px calc(10px + var(--ion-safe-area-bottom, 0px));
+    box-sizing: border-box;
+  }
 }
+
+// Session progress: one SOLID slice per exercise. A slice fills only once its
+// exercise has been CHECKED, and then takes the result's colour — green when
+// the answer was right, red when it was wrong.
+.bp-dashes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  margin: 12px 0 22px;
+}
+// Unfilled slices stay visible against the page background.
+.bp-dash {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 12px;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(148, 171, 214, 0.22);
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+}
+// Filled slices carry the result: green when right, red when wrong.
+.bp-dash.done {
+  background: var(--ion-color-success);
+}
+.bp-dash.done.is-wrong {
+  background: var(--ion-color-danger);
+}
+
+// Write++ keeps the page's ruled-paper look: only the slice size changes, the
+// result colours stay the same green/red.
+.wpp .bp-dashes { margin: 6px 0 14px; gap: 3px; }
+.wpp .bp-dash { height: 8px; border-radius: 2px; }
 
 .wp-input {
   width: 100%;
@@ -178,14 +257,6 @@
   &.wrong { border-color: var(--ion-color-danger); color: var(--ion-color-danger); }
 }
 
-.wp-answer { margin: 0 0 12px; color: var(--ion-color-danger); }
-
-// The Write++ card is cream "paper": the status must use its own ink tones,
-// because the Ionic success green is too pale on that background.
-.wpp .answer-status {
-  &.is-correct { color: var(--ok); }
-  &.is-wrong { color: var(--bad); }
-}
 
 // ---- Write++ : a French exercise-book page (ruled paper, margin, ink, rubber stamp) ----
 .wpp {
@@ -499,10 +570,6 @@
     transition: none !important;
   }
 }
-
-.bp-gap.filled { color: var(--xp-text); border-bottom-color: var(--xp-next); }
-.bp-gap.filled.correct { color: var(--xp-green); border-bottom-color: var(--xp-green); }
-.bp-gap.filled.wrong { color: #ff6b6b; border-bottom-color: #ff6b6b; }
 
 // Toolbar sits above the fullscreen content so back/close and title stay visible.
 ion-header {

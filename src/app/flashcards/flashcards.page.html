@@ -70,6 +70,15 @@
       </button>
     </div>
 
+    <!-- Playroom game banner: only when a game was chosen on Home. -->
+    <div class="playroom-banner" *ngIf="playroomGame">
+      <span class="pb-mark" aria-hidden="true">✦</span>
+      <div class="pb-copy">
+        <strong>{{ modeLabel }}</strong>
+        <span>{{ 'playroom.pickLevel' | translate }}</span>
+      </div>
+    </div>
+
     <!-- Empty state -->
     <div *ngIf="decks.length === 0" class="empty-state">
       <ion-icon name="layers-outline"></ion-icon>

@@ -20,6 +20,7 @@ import { ChangelogModalComponent } from '../shared/changelog-modal.component';
 import { LessonEngine } from '../maps/explore-plus/lesson-engine';
 import { KnowledgeBreakdown } from '../../core/knowledge-level';
 import { ARCADE_AURORA, ARCADE_LEGEND, ARCADE_NEON, ArcadeMode } from './arcade-modes';
+import { PLAYROOM_GAME_MODES, PlayroomGame } from '../games/playroom-games';
 
 interface QuickAction {
   id: string;
@@ -356,8 +357,17 @@ export class HomePage implements OnInit {
    * Open the deck/level list for a chosen practice mode. The flashcards page
    * reads the mode and launches each level directly in that mode.
    */
-  startMode(mode: 'flip' | 'write' | 'match' | 'match-audio' | 'quiz' | 'quiz-audio' | 'blanks' | 'learn' | 'mix' | 'audio-builder'): void {
+  startMode(mode: 'flip' | 'write' | 'match' | 'match-audio' | 'quiz' | 'quiz-audio' | 'blanks' | 'learn' | 'mix' | 'audio-builder' | 'builder'): void {
     this.router.navigate(['/practice'], { queryParams: { mode } });
+  }
+
+  /**
+   * The Playroom — alternate games that reuse an existing mode's levels,
+   * stars and unlocks. Opens the deck/level list filtered to that game.
+   */
+  startPlayroom(game: PlayroomGame): void {
+    const queryParams: Record<string, string> = { mode: PLAYROOM_GAME_MODES[game], game };
+    void this.router.navigate(['/practice'], { queryParams });
   }
 
   /** Blanks (fill-in-the-blank) — French only; opens its level list. */

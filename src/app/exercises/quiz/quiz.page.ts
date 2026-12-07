@@ -16,7 +16,8 @@ import { sameMeaning } from '../../shared/synonyms';
 import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FlashcardService, Flashcard, FlashcardDeck, PracticeMode } from '../../services/flashcard.service';
-import { ToastController, NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
+import { NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
+import { AppDialogService } from '../../services/app-dialog.service';
 import { TapPopupService } from '../../shared/tap-popup.service';
 import { AudioService } from '../../services/audio.service';
 import { FeedbackSoundService } from '../../services/feedback-sound.service';
@@ -65,7 +66,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
   get adminMode(): boolean { return this.settings.adminMode(); }
   /** ADMIN: how stars are earned in this round. */
   showRules(): void { void this.rules.showRules(accuracyRulesText('Quiz', this.cards.length)); }
-  private toast = inject(ToastController);
+  private toast = inject(AppDialogService);
   private cdr = inject(ChangeDetectorRef);
   private i18n = inject(I18nAngularService);
   private addWordService = inject(AddWordService);
@@ -204,6 +205,20 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     return this.options.some(o => o.chosen && o.correct);
   }
 
+  /** True while the stop-early message is coming: no Next/Ok sheet then. */
+  private stopping = false;
+
+  /** Result sheet state: Correct (green Next) / Incorrect (red Ok), once answered. */
+  get sheetResult(): 'correct' | 'wrong' | null {
+    if (!this.answered || this.stopping) return null;
+    return this.lastAnswerCorrect ? 'correct' : 'wrong';
+  }
+
+  /** The correct option's text, shown in the sheet after a wrong answer. */
+  get correctLabel(): string | null {
+    return this.options.find(o => o.correct)?.label ?? null;
+  }
+
   private didSetup = false;
 
   async ngOnInit() { await this.setup(); }
@@ -213,6 +228,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
    *  stuck on a previous, possibly aborted, load. */
   private async setup() {
     this.didSetup = true;
+    this.stopping = false;
     this.arcade.begin(parseArcadeVariant(this.route.snapshot.queryParamMap.get('variant')));
     // Reset per-session state so a reused instance starts clean.
     this.isLoading = true;
@@ -334,7 +350,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
       this.settings.learningLanguage()
     );
     if (!res.ok && res.reason) {
-      const t = await this.toast.create({ message: res.reason, duration: 2500, position: 'bottom' });
+      const t = await this.toast.toast({ message: res.reason, duration: 2500, position: 'bottom' });
       await t.present();
     }
   }
@@ -510,20 +526,24 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
 
     // More than half wrong: stop with an encouraging message (nothing saved).
     if (!option.correct && tooManyMistakes(this.mistakes, this.cards.length)) {
-      setTimeout(() => void this.rules.stopEarly(() => this.leave()), 1700);
+      this.stopping = true;
+      this.cdr.detectChanges();
+      setTimeout(() => void this.rules.stopEarly({ onLeave: () => this.leave() }), 1700);
       return;
     }
+    // The result sheet waits for Next (right) / Ok (wrong): see nextQuestion().
+  }
 
-    // Pause to show the result, then advance.
-    setTimeout(() => {
-      this.currentIndex++;
-      if (this.currentIndex >= this.cards.length) {
-        this.completeSession();
-      } else {
-        this.loadQuestion();
-      }
-      this.cdr.detectChanges();
-    }, option.correct ? 1100 : 1700);
+  /** Move on after the result sheet's Next / Ok. */
+  nextQuestion(): void {
+    if (!this.answered || this.stopping) return;
+    this.currentIndex++;
+    if (this.currentIndex >= this.cards.length) {
+      void this.completeSession();
+    } else {
+      this.loadQuestion();
+    }
+    this.cdr.detectChanges();
   }
 
   private shuffle<T>(arr: T[]): T[] {

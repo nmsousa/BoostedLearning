@@ -14,7 +14,8 @@
 
 import { Component, OnInit, inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ActionSheetController, AlertController, ToastController, ViewWillEnter } from '@ionic/angular';
+import { ActionSheetController, ViewWillEnter } from '@ionic/angular';
+import { AppDialogService } from '../services/app-dialog.service';
 import { FlashcardService, StudiedWord, WordPriority } from '../services/flashcard.service';
 import { SettingsService } from '../services/settings.service';
 import { I18nAngularService } from '../services/i18n.service';
@@ -41,8 +42,8 @@ export class WordsPage implements OnInit, ViewWillEnter {
   private i18n = inject(I18nAngularService);
   private cdr = inject(ChangeDetectorRef);
   private actionSheet = inject(ActionSheetController);
-  private alertCtrl = inject(AlertController);
-  private toastCtrl = inject(ToastController);
+  private alertCtrl = inject(AppDialogService);
+  private toastCtrl = inject(AppDialogService);
   private addWordService = inject(AddWordService);
   private audio = inject(AudioService);
   private practiceLists = inject(PracticeListService);
@@ -391,7 +392,7 @@ export class WordsPage implements OnInit, ViewWillEnter {
       this.router.navigate(['/practice/custom']);
       return;
     }
-    const toast = await this.toastCtrl.create({
+    const toast = await this.toastCtrl.toast({
       message: this.t('words.savedToList', { name: list.name, n: words.length }),
       duration: 3200, position: 'bottom',
       buttons: [{ text: this.t('words.practiceNow'), handler: () => { this.router.navigate(['/practice/custom']); } }],

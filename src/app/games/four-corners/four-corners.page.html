@@ -1,0 +1,140 @@
+<ion-content [fullscreen]="true" [scrollY]="false" class="corners-page">
+  <div class="poster-grain" aria-hidden="true"></div>
+
+  <div class="game">
+    <header class="chrome">
+      <button type="button" class="chrome-back" (click)="close()" [attr.aria-label]="'playroom.back' | translate">
+        <ion-icon name="arrow-back"></ion-icon>
+      </button>
+      <div class="wordmark">
+        <span class="wordmark-block"></span>
+        <span class="wordmark-name">FOUR CORNERS</span>
+        <span class="wordmark-edition">PLAYROOM / 02</span>
+      </div>
+
+      <div class="round-track" *ngIf="!quick">
+        <span class="round-track-label">{{ 'playroom.roundOf' | translate:{ round: round, total: totalRounds } }}</span>
+        <span class="round-pips" aria-hidden="true">
+          <i *ngFor="let p of [1,2,3,4,5]" [class.done]="p < round" [class.now]="p === round"></i>
+        </span>
+      </div>
+      <div class="chrome-combo" *ngIf="combo > 0">
+        <span>{{ 'playroom.four.streak' | translate }}</span>
+        <strong>×{{ combo }}</strong>
+      </div>
+      <div class="chrome-combo chrome-combo-quiet" *ngIf="combo === 0">
+        <span>{{ questionNumber }}</span>
+      </div>
+    </header>
+
+    <div class="loading-state" *ngIf="phase === 'loading'">
+      <div class="loading-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p>{{ 'playroom.loading' | translate }}</p>
+    </div>
+
+    <div class="empty-state" *ngIf="phase !== 'loading' && !cards.length">
+      <span class="empty-corner">4</span>
+      <h1>{{ 'playroom.noCards' | translate }}</h1>
+      <button type="button" class="poster-btn" (click)="finish()">{{ 'playroom.result.levels' | translate }}</button>
+    </div>
+
+    <ng-container *ngIf="phase !== 'loading' && cards.length > 0">
+      <main class="arena" [class.arena-answered]="phase === 'answered'">
+        <section class="prompt-deck">
+          <span class="prompt-index">{{ questionNumber }}</span>
+          <p class="prompt-kicker">
+            <span class="kicker-dot"></span>
+            {{ 'playroom.four.rule' | translate }}
+          </p>
+          <h1 class="prompt">{{ prompt }}</h1>
+          <div class="progress-track" aria-hidden="true">
+            <span [style.width.%]="progress"></span>
+          </div>
+          <p class="prompt-foot">{{ 'playroom.four.pick' | translate }}</p>
+        </section>
+
+        <section class="corners" role="group" [attr.aria-label]="'playroom.four.pick' | translate">
+          <button
+            type="button"
+            *ngFor="let option of options; let i = index"
+            class="corner"
+            [class.corner-1]="i === 0"
+            [class.corner-2]="i === 1"
+            [class.corner-3]="i === 2"
+            [class.corner-4]="i === 3"
+            [class.corner-correct]="isCorrectOption(i)"
+            [class.corner-wrong]="isWrongSelection(i)"
+            [class.corner-dimmed]="phase === 'answered' && !isCorrectOption(i) && !isWrongSelection(i)"
+            [disabled]="phase !== 'play'"
+            (click)="choose(i)"
+            [attr.aria-label]="option.label + ', key ' + (i + 1)">
+            <span class="corner-number">0{{ i + 1 }}</span>
+            <span class="corner-label">{{ option.label }}</span>
+            <span class="corner-key">KEY {{ i + 1 }}</span>
+            <span class="corner-result" *ngIf="isCorrectOption(i)">
+              <ion-icon name="checkmark"></ion-icon>
+            </span>
+            <span class="corner-result corner-result-x" *ngIf="isWrongSelection(i)">
+              <ion-icon name="close"></ion-icon>
+            </span>
+          </button>
+        </section>
+
+        <div class="verdict" *ngIf="phase === 'answered'" [class.verdict-good]="lastCorrect"
+          role="status" aria-live="polite">
+          <span class="verdict-mark">{{ lastCorrect ? '✓' : '×' }}</span>
+          <div class="verdict-copy">
+            <strong>{{ lastCorrect ? ('feedback.correct' | translate) : ('feedback.almost' | translate) }}</strong>
+            <span *ngIf="!lastCorrect">{{ correctLabel }}</span>
+            <span *ngIf="lastCorrect">{{ 'playroom.four.nice' | translate }}</span>
+          </div>
+          <button type="button" class="verdict-next" (click)="advance()">
+            {{ 'common.next' | translate }} <ion-icon name="arrow-forward"></ion-icon>
+          </button>
+        </div>
+
+        <p class="key-help">{{ 'playroom.four.keyHint' | translate }}</p>
+      </main>
+
+      <div class="result-scrim" *ngIf="phase === 'round' || phase === 'done'">
+        <article class="result-poster" [class.result-fail]="phase === 'done' && currentScore < 50 && !isNewBest">
+          <div class="result-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p class="result-eyebrow">
+            {{ phase === 'round' ? ('playroom.four.roundDone' | translate)
+               : (isNewBest ? ('playroom.result.levelComplete' | translate) : ('playroom.result.title' | translate)) }}
+          </p>
+          <div class="result-score">
+            <span>{{ currentScore }}</span><small>%</small>
+          </div>
+          <p class="result-caption">{{ 'playroom.result.accuracy' | translate }}</p>
+          <div class="result-stars" [attr.aria-label]="earnedStars + ' ' + ('playroom.stars' | translate)">
+            <ion-icon *ngFor="let s of stars" name="star" [class.star-on]="s <= earnedStars"></ion-icon>
+          </div>
+          <p class="result-detail">
+            {{ 'playroom.result.correct' | translate:{ n: correctCount, total: cards.length } }}
+            <span>·</span>
+            {{ 'playroom.result.combo' | translate }} ×{{ bestCombo }}
+          </p>
+          <div class="result-actions" *ngIf="phase === 'round'">
+            <button type="button" class="poster-btn poster-btn-dark" (click)="nextRound()">
+              {{ 'playroom.four.nextRound' | translate }} <ion-icon name="arrow-forward"></ion-icon>
+            </button>
+          </div>
+          <div class="result-actions" *ngIf="phase === 'done'">
+            <button type="button" class="poster-btn poster-btn-dark"
+              *ngIf="!isNewBest && currentScore < 50 && levelNumber > 0" (click)="retryRound()">
+              {{ 'playroom.result.retry' | translate }} <ion-icon name="refresh"></ion-icon>
+            </button>
+            <button type="button" class="poster-btn poster-btn-dark"
+              *ngIf="isNewBest || currentScore >= 50 || levelNumber <= 0" (click)="playAgain()">
+              {{ 'playroom.result.again' | translate }} <ion-icon name="refresh"></ion-icon>
+            </button>
+            <button type="button" class="poster-btn poster-btn-ghost" (click)="finish()">
+              {{ 'playroom.result.levels' | translate }}
+            </button>
+          </div>
+        </article>
+      </div>
+    </ng-container>
+  </div>
+</ion-content>

@@ -34,6 +34,13 @@ const routes: Routes = [
     loadChildren: () => import('../exercises/quiz/quiz.module').then(m => m.QuizPageModule)
   },
   {
+    // EXPERIMENTAL: The Playroom — alternate solo games built from scratch
+    // (Ink Rush / Four Corners / Constellation). They reuse the write, quiz
+    // and match progress namespaces, so levels and stars stay in sync.
+    path: 'play',
+    loadChildren: () => import('../games/games.module').then(m => m.GamesModule)
+  },
+  {
     // Blanks mode (fill-in-the-blank: pick the missing word in a sentence).
     // Also serves the Journey 'blanks' node via ?mode=journey-blanks.
     path: 'blanks/:id',

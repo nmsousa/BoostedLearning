@@ -184,6 +184,12 @@
           <span class="mode-desc">{{ 'home.mode.write.desc' | translate }}</span>
         </button>
 
+        <button type="button" class="mode-card builder-plus" (click)="startMode('builder')">
+          <ion-icon name="construct-outline"></ion-icon>
+          <span class="mode-name">{{ 'home.mode.builder' | translate }}</span>
+          <span class="mode-desc">{{ 'home.mode.builder.desc' | translate }}</span>
+        </button>
+
         <button type="button" class="mode-card builder" (click)="startAudioBuilder()">
           <span class="new-badge">{{ 'home.mode.newBadge' | translate }}</span>
           <ion-icon name="construct-outline"></ion-icon>
@@ -238,6 +244,64 @@
           <span class="mode-desc">{{ 'home.mode.flashcards.desc' | translate }}</span>
         </button>
       </div>
+    </section>
+
+    <!-- THE PLAYROOM: alternate games built from scratch on the same words. -->
+    <section class="playroom-section" aria-labelledby="playroom-title">
+      <header class="playroom-head">
+        <p class="playroom-kicker"><span aria-hidden="true">✦</span>{{ 'playroom.kicker' | translate }}</p>
+        <h3 id="playroom-title" class="playroom-title">{{ 'playroom.title' | translate }}</h3>
+        <p class="playroom-sub">{{ 'playroom.subtitle' | translate }}</p>
+        <span class="playroom-stamp" aria-hidden="true">PLAYROOM</span>
+      </header>
+
+      <div class="playroom-shelf">
+        <button type="button" class="playroom-card playroom-card-ink" (click)="startPlayroom('ink-rush')">
+          <span class="card-number" aria-hidden="true">01</span>
+          <span class="card-mode">{{ 'playroom.card.writeMode' | translate }}</span>
+          <span class="card-name">Ink Rush</span>
+          <span class="card-desc">{{ 'playroom.card.inkRush.desc' | translate }}</span>
+          <span class="card-preview ink-preview" aria-hidden="true">
+            <span class="ink-preview-prompt">bonjour</span>
+            <span class="ink-preview-line"><i></i></span>
+            <span class="ink-preview-seal">✓</span>
+          </span>
+          <span class="card-cta">{{ 'playroom.play' | translate }} <ion-icon name="arrow-forward"></ion-icon></span>
+        </button>
+
+        <button type="button" class="playroom-card playroom-card-corners" (click)="startPlayroom('four-corners')">
+          <span class="card-number" aria-hidden="true">02</span>
+          <span class="card-mode">{{ 'playroom.card.quizMode' | translate }}</span>
+          <span class="card-name">Four Corners</span>
+          <span class="card-desc">{{ 'playroom.card.fourCorners.desc' | translate }}</span>
+          <span class="card-preview corners-preview" aria-hidden="true">
+            <i class="cp cp-1"></i><i class="cp cp-2"></i><i class="cp cp-3"></i><i class="cp cp-4"></i>
+            <span class="corners-preview-q">?</span>
+          </span>
+          <span class="card-cta">{{ 'playroom.play' | translate }} <ion-icon name="arrow-forward"></ion-icon></span>
+        </button>
+
+        <button type="button" class="playroom-card playroom-card-stars" (click)="startPlayroom('constellation')">
+          <span class="card-number" aria-hidden="true">03</span>
+          <span class="card-mode">{{ 'playroom.card.matchMode' | translate }}</span>
+          <span class="card-name">Constellation</span>
+          <span class="card-desc">{{ 'playroom.card.constellation.desc' | translate }}</span>
+          <span class="card-preview stars-preview" aria-hidden="true">
+            <svg viewBox="0 0 120 64" fill="none">
+              <path d="M18 20 96 14" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <path d="M14 44 100 50" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <circle cx="18" cy="20" r="3.4" fill="currentColor"/>
+              <circle cx="96" cy="14" r="3.4" fill="currentColor"/>
+              <circle cx="14" cy="44" r="3.4" fill="currentColor"/>
+              <circle cx="100" cy="50" r="3.4" fill="currentColor"/>
+            </svg>
+            <span class="stars-preview-glyph">✦</span>
+          </span>
+          <span class="card-cta">{{ 'playroom.play' | translate }} <ion-icon name="arrow-forward"></ion-icon></span>
+        </button>
+      </div>
+
+      <p class="playroom-foot">{{ 'playroom.foot' | translate }}</p>
     </section>
 
     <!-- THE ARCADE: remixed game modes built on the same exercise content. -->

@@ -20,10 +20,12 @@
 
 import {
   Component, OnInit, OnDestroy, AfterViewInit, inject, ChangeDetectorRef, ChangeDetectionStrategy,
-  ElementRef, NgZone, ViewChild,
+  ElementRef, Injector, NgZone, ViewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { NavController, AlertController, ToastController } from '@ionic/angular';
+import { NavController } from '@ionic/angular';
+import { AppDialogService } from '../../services/app-dialog.service';
+import { ModalController } from '@ionic/angular/lazy';
 import { FlashcardService } from '../../services/flashcard.service';
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
@@ -35,9 +37,10 @@ import { LessonEngine, type LessonCard } from './lesson-engine';
 import { headerCardIndex } from './explore-plus-focus';
 import { BANDS, LESSONS, bandOf, type BandDef, type LessonBand } from './lessons/lessons';
 import {
-  AdaptivePlacement, levelTestQuestions, levelVerdict, skillBreakdown,
+  AdaptivePlacement, levelTestQuestions, levelVerdict, skillBreakdown, skillLevels,
   type LevelVerdict, type PlacementAnswer,
 } from './lessons/placement';
+import { PlacementResultComponent } from './placement-result.component';
 import type { PlacementItem, PlacementSkill } from './lessons/placement-types';
 import { instructionLang, localizePrompt } from './lessons/placement-i18n';
 
@@ -77,11 +80,14 @@ export class ExplorePlusPage implements OnInit, AfterViewInit, OnDestroy {
   private cdr = inject(ChangeDetectorRef);
   private zone = inject(NgZone);
   private navCtrl = inject(NavController);
-  private alertCtrl = inject(AlertController);
-  private toastCtrl = inject(ToastController);
+  private alertCtrl = inject(AppDialogService);
+  private toastCtrl = inject(AppDialogService);
   private backInterceptor = inject(BackInterceptorService);
   private exitConfirm = inject(ExitConfirmService);
   private audio = inject(AudioService);
+  // ModalController is resolved lazily (see Home/Settings): injecting it as a
+  // field of a lazily-loaded page throws NG0201 at construction.
+  private injector = inject(Injector);
 
   @ViewChild('content', { read: ElementRef }) private contentEl?: ElementRef<HTMLIonContentElement>;
   @ViewChild('track') private trackRef?: ElementRef<HTMLElement>;
@@ -331,7 +337,7 @@ export class ExplorePlusPage implements OnInit, AfterViewInit, OnDestroy {
     if (c.state === 'locked') {
       const band = this.testBandFor(c);
       if (band) { await this.offerLevelTest(band); return; }
-      const toast = await this.toastCtrl.create({ message: this.t('xp.lockedHint'), duration: 1800, position: 'bottom' });
+      const toast = await this.toastCtrl.toast({ message: this.t('xp.lockedHint'), duration: 1800, position: 'bottom' });
       await toast.present();
       return;
     }
@@ -486,6 +492,36 @@ export class ExplorePlusPage implements OnInit, AfterViewInit, OnDestroy {
     this.question = null;
     this.view = 'result';
     void this.load(false);
+    // The initial placement ends on a full-screen summary (level + skills);
+    // level tests keep the inline result page.
+    if (this.result?.kind === 'global') void this.presentPlacementResult(this.result);
+  }
+
+  /**
+   * Full-screen result of the initial placement test: the estimated level on
+   * the band scale and where each skill sits, with a one-line "can do" for the
+   * level. Continue goes straight to the lesson to do now.
+   */
+  private async presentPlacementResult(r: TestResult): Promise<void> {
+    const modalCtrl = this.injector.get(ModalController);
+    const modal = await modalCtrl.create({
+      component: PlacementResultComponent,
+      componentProps: {
+        overall: r.band ? r.band.cefr : null,
+        levels: BANDS.map(b => b.cefr),
+        skills: skillLevels(this.answers).map(s => ({
+          skill: s.skill,
+          cefr: s.band ? bandOf(s.band).cefr : null,
+          tested: s.tested,
+        })),
+        hue: r.startBand.hue,
+        startLesson: r.startLesson.title,
+      },
+      cssClass: 'placement-result-modal',
+    });
+    await modal.present();
+    await modal.onDidDismiss();
+    await this.goToLessons();
   }
 
   /** Back to the lessons, on the lesson to do now. */
@@ -519,7 +555,7 @@ export class ExplorePlusPage implements OnInit, AfterViewInit, OnDestroy {
     await this.engine.adminResetProgress();
     await this.load(false);
     this.scrollToCard(0, false);
-    const toast = await this.toastCtrl.create({ message: this.t('explorePlus.resetDone'), duration: 2000, position: 'bottom' });
+    const toast = await this.toastCtrl.toast({ message: this.t('explorePlus.resetDone'), duration: 2000, position: 'bottom' });
     await toast.present();
   }
 

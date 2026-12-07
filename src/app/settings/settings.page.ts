@@ -11,7 +11,7 @@
 
 import { Component, inject, Injector, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
-import { AlertController, ToastController } from '@ionic/angular';
+import { AppDialogService } from '../services/app-dialog.service';
 import { ModalController } from '@ionic/angular/lazy';
 import { Capacitor } from '@capacitor/core';
 import { SettingsService, Theme, ColorTheme, AppLanguage, TextSize, AudioSpeed, AppSettings, FlashcardDirection } from '../services/settings.service';
@@ -30,11 +30,11 @@ import { BUILD_INFO } from '../../build-info';
 })
 export class SettingsPage {
   private router = inject(Router);
-  private alertController = inject(AlertController);
+  private alertController = inject(AppDialogService);
   // ModalController resolved lazily (injecting it as a field throws NG0201 at
   // bootstrap under the lazy IonicModule setup — see HomePage for details).
   private injector = inject(Injector);
-  private toast = inject(ToastController);
+  private toast = inject(AppDialogService);
   private settingsService = inject(SettingsService);
   private i18n = inject(I18nAngularService);
   private flashcardService = inject(FlashcardService);
@@ -119,7 +119,7 @@ export class SettingsPage {
     this.cdr.detectChanges();
 
     const showToast = async (msg: string) => {
-      const t = await this.toast.create({ message: msg, duration: 2500, position: 'bottom' });
+      const t = await this.toast.toast({ message: msg, duration: 2500, position: 'bottom' });
       await t.present();
     };
 
@@ -558,7 +558,7 @@ export class SettingsPage {
     const fileName = `boostionary-custom-cards-${stamp}.json`;
     const saved = await this.saveJsonFile(fileName, result.json);
     if (saved) {
-      const t = await this.toast.create({
+      const t = await this.toast.toast({
         message: `${fileName} (${result.count} cards)`, duration: 2500, position: 'bottom',
       });
       await t.present();
@@ -630,14 +630,14 @@ export class SettingsPage {
   private async confirmDeleteLanguageData(code: string, langName: string): Promise<void> {
     try {
       await this.flashcardService.resetLanguageData(code);
-      const t = await this.toast.create({
+      const t = await this.toast.toast({
         message: this.t('settings.deleteDataDone', { lang: langName }),
         duration: 2500,
         position: 'bottom',
       });
       await t.present();
     } catch {
-      const t = await this.toast.create({
+      const t = await this.toast.toast({
         message: this.t('settings.deleteDataError'),
         duration: 2500,
         position: 'bottom',

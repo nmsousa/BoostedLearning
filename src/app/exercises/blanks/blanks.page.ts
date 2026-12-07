@@ -73,6 +73,8 @@ interface BlankQuestion {
   /** Every typed spelling accepted as correct (Write / Write++). */
   accepted: string[];
   options: BlankOption[];
+  /** Result once the exercise was checked (feeds the progress slices). */
+  correct?: boolean;
 }
 
 @Component({
@@ -158,6 +160,8 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
   @ViewChild('wpInput') private wpInput?: ElementRef<HTMLInputElement>;
   /** Write++ answer slot (same auto-focus). */
   @ViewChild('wppInput') private wppInput?: ElementRef<HTMLInputElement>;
+  /** Deck the session runs on (cached so a restart can rebuild it). */
+  private deckId = '';
   /** Progress namespace: 'blanks' normally, 'journey-blanks' as a Journey node. */
   private mode: PracticeMode = 'blanks';
   private backUrl = '/practice';
@@ -187,11 +191,39 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
   chosenLabel = '';
   chosenCorrect = false;
 
-  /** Open the header menu (report / admin complete). */
+  /**
+   * Start this session again from the first question, with fresh questions and
+   * a cleared score. Used by the stop-early sheet once more than half of the
+   * answers were wrong: the learner gets the round back instead of being sent
+   * away, and can still choose to leave with its secondary button.
+   */
+  async restart(): Promise<boolean> {
+    this.stopping = false;
+    this.questions = [];
+    this.currentIndex = 0;
+    this.correctCount = 0;
+    this.mistakes = 0;
+    this.earnedStars = 0;
+    this.isNewBest = false;
+    this.answered = false;
+    this.selected = null;
+    this.typedValue = '';
+    this.chosenLabel = '';
+    this.chosenCorrect = false;
+    this.isLoading = true;
+    this.phase = 'play';
+    this.cdr.detectChanges();
+    await this.loadSession();
+    return false; // the dialog's handler keeps the round going: nothing to await
+  }
+
+  /** Open the header menu (admin complete). The report action lives in the
+   *  result sheet now (see reportExercise), so the menu no longer offers it. */
   async openMenu(): Promise<void> {
     await this.addWordService.openModeMenu({
       languageCode: this.deck?.languageCode,
       modeName: this.t(this.modeNameKey),
+      hideReport: true,
       onAdminComplete: (stars) => this.adminCompleteLevel(stars),
     });
   }
@@ -208,7 +240,13 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     this.arcade.begin(parseArcadeVariant(this.route.snapshot.queryParamMap.get('variant')));
     await this.flashcardService.initialize();
 
-    const deckId = this.route.snapshot.paramMap.get('id');
+    if (!this.deckId) this.deckId = this.route.snapshot.paramMap.get('id') ?? '';
+    await this.loadSession();
+  }
+
+  /** Read the route into this page's state and build the session's questions.
+   *  Runs on entry and again on a restart (which reuses the same URL). */
+  private async loadSession(): Promise<void> {
     const levelParam = this.route.snapshot.queryParamMap.get('level');
     this.contentLevel = levelParam ? parseInt(levelParam, 10) : 0;
     this.levelNumber = this.contentLevel;
@@ -225,6 +263,8 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
       this.singlePass = true;
     }
 
+    this.stopping = false;
+    const deckId = this.deckId;
     if (!deckId) { this.router.navigateByUrl(this.backUrl); return; }
     this.deck = this.flashcardService.getDeck(deckId);
     if (!this.deck) { this.router.navigateByUrl(this.backUrl); return; }
@@ -488,6 +528,13 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
    return Math.max(longest, this.chosenLabel.length) + 2;
   }
 
+  /** Reserved width (ch) of the dashed blank of the sentence, sized for the
+   * longest option so writing the chosen word in never rewraps the sentence. */
+  get gapWidthCh(): number {
+    const labels = (this.current?.options ?? []).map(o => o.label);
+    return labels.reduce((n, l) => Math.max(n, l.length), 0) + 2;
+  }
+
   /** Write++: width of the inline input, so it has room for a typed word. */
   get typedWidthCh(): number {
     return Math.max(8, this.typedValue.length + 2);
@@ -502,41 +549,143 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     return this.questions.length;
   }
 
+  /** One solid progress slice per exercise of the session (8 → 8 slices). */
+  get slices(): number[] {
+    return Array.from({ length: this.questions.length }, (_, i) => i);
+  }
+
+  /**
+   * How many slices are filled: one per exercise already CHECKED. The bar fills
+   * as you complete exercises (not before), so the first question starts with
+   * an empty bar and the last answer is the one that completes it.
+   */
+  get filledSlices(): number {
+    return this.currentIndex + (this.answered ? 1 : 0);
+  }
+
+  /** Slice i is filled and GREEN: that exercise was answered correctly. */
+  sliceRight(i: number): boolean {
+    return i < this.filledSlices && this.questions[i]?.correct === true;
+  }
+
+  /** Slice i is filled and RED: that exercise was answered wrong. */
+  sliceWrong(i: number): boolean {
+    return i < this.filledSlices && this.questions[i]?.correct === false;
+  }
+
   playFull(): void {
     const full = this.current?.full;
     if (full) void this.audio.playWord(full, undefined, this.settings.learningLanguage());
   }
 
-  /** Blanks+: tap an option to select it (Check confirms). */
+  /**
+   * Picking an option (classic Blanks): only the radio is marked. The word is
+   * written into the dashed slot by Check, so the sentence shows the answer
+   * with the result instead of before it. The pick can be changed until then.
+   */
+  pickClassic(option: BlankOption): void {
+    if (this.answered) return;
+    for (const o of this.current?.options ?? []) o.chosen = o === option;
+    this.chosenLabel = option.label;
+    this.chosenCorrect = option.correct;
+    this.cdr.detectChanges();
+  }
+
+  /** Blanks+: the picked word also sits in the sentence until Check. */
   pickPlus(option: BlankOption): void {
     if (this.answered) return;
+    for (const o of this.current?.options ?? []) o.chosen = o === option;
     this.selected = option;
+    this.cdr.detectChanges();
   }
 
-  confirmPlus(): void {
-    if (this.selected) this.choose(this.selected);
+  /** The footer Check is live as soon as an option (or a typed word) is there. */
+  get canCheck(): boolean {
+    if (this.answered) return false;
+    return this.style === 'write' || this.style === 'typed'
+      ? !!this.typedValue.trim()
+      : !!(this.selected ?? this.current?.options.find(o => o.chosen));
   }
 
-  /** Blanks+ button: Check first, then Next (right) / Ok (wrong) to continue. */
-  plusAction(): void {
-    if (this.answered) { this.advance(); return; }
-    this.confirmPlus();
+  /** Footer button: reveal the result (the sheet shows it), then Next / Ok. */
+  check(): void {
+    if (!this.canCheck) return;
+    if (this.style === 'write' || this.style === 'typed') { this.submitTyped(); return; }
+    const picked = this.selected ?? this.current?.options.find(o => o.chosen);
+    if (picked) this.choose(picked);
   }
 
-  /** Write+ button: Check first, then Next (right) / Ok (wrong) to continue. */
-  writeAction(): void {
-    if (this.answered) { this.advance(); return; }
-    this.submitTyped();
+  // ── Result sheet (bottom): Correct → green Next, Incorrect → red Ok ─────────
+  get sheetResult(): 'correct' | 'wrong' | null {
+    if (!this.answered || this.stopping) return null;
+    return this.chosenCorrect ? 'correct' : 'wrong';
+  }
+
+  /**
+   * True once the learner has pressed the sheet's button: the result has been
+   * read, so the card drops its green/red state right away. The sheet emits its
+   * action while the template still shows the old index, so waiting for
+   * advance() to clear the state would flash a coloured slot/dashes for a frame
+   * between the two change-detection passes.
+   */
+  resultDismissed = false;
+
+  /** The sheet's answer line, shown only when wrong: the key word of the sentence. */
+  get sheetAnswer(): string | null {
+    const q = this.current;
+    if (!q) return null;
+    return q.options.find(o => o.correct)?.label ?? q.answer;
+  }
+
+  /** The full sentence under the answer in the sheet: the key word is
+   *  underlined there, so the answer reads in its sentence. */
+  get sheetSentence(): string | null {
+    return this.current?.full ?? null;
+  }
+
+  /**
+   * Report a problem with the exercise just answered, straight from the result
+   * sheet (it replaces the header menu's report entry). The word, the mode and
+   * the accepted answer travel with the report so it is actionable.
+   */
+  reportExercise(): void {
+    void this.addWordService.reportProblem({
+      languageCode: this.deck?.languageCode,
+      modeName: this.t(this.modeNameKey),
+      currentWord: this.current?.answer ?? null,
+      correctAnswer: this.sheetAnswer,
+      reportContext: 'exercise',
+    });
+  }
+
+  /** Sheet button: Next (right) / Ok (wrong), or the stop-early sheet's Retry. */
+  sheetAction(): void {
+    if (!this.answered || this.stopping) return;
+    // Retire the result in THIS pass, before advance() moves the card.
+    this.resultDismissed = true;
+    this.answered = false;
+    this.chosenLabel = '';
+    this.chosenCorrect = false;
+    this.selected = null;
+    this.typedValue = '';
+    for (const o of this.current?.options ?? []) {
+      o.chosen = false;
+      o.revealed = false;
+    }
+    this.cdr.detectChanges();
+    this.advance();
   }
 
   /** Write / Write++: check the typed text against the accepted spellings. */
   submitTyped(): void {
     const q = this.current;
     if (this.answered || !q || !this.typedValue.trim()) return;
+    this.resultDismissed = false;
     const ok = q.accepted.some(a => normAnswer(a) === normAnswer(this.typedValue));
     this.answered = true;
     this.chosenLabel = this.typedValue.trim();
     this.chosenCorrect = ok;
+    q.correct = ok;
     if (ok) {
       this.feedbackSound.playCorrect();
       this.correctCount++;
@@ -547,14 +696,12 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
       this.arcade.wrong();
     }
     this.cdr.detectChanges();
-    // Write+ turns Check into Next/Ok and waits for the user; Write++ keeps its
-    // short auto-advance.
-    if (this.style !== 'write') setTimeout(() => this.advance(), ok ? 1100 : 2200);
   }
 
   choose(option: BlankOption): void {
     if (this.answered) return;
     this.answered = true;
+    this.resultDismissed = false;
     option.chosen = true;
     const q = this.current;
     if (!q) return;
@@ -563,6 +710,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     // Fill the blank with the chosen word so the full sentence is readable.
     this.chosenLabel = option.label;
     this.chosenCorrect = option.correct;
+    q.correct = option.correct;
 
     if (option.correct) {
       this.feedbackSound.playCorrect();
@@ -578,22 +726,31 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
 
     // Explore / Explore+: more than half wrong stops with an encouraging message.
     if (!option.correct && this.singlePass && tooManyMistakes(this.mistakes, this.questions.length)) {
-      setTimeout(() => void this.rules.stopEarly(() => { void this.finish(); }), 1500);
-      return;
+      this.stopping = true;
+      this.cdr.detectChanges();
+      setTimeout(() => void this.rules.stopEarly({
+        onRetry: () => this.restart(),
+        onLeave: () => { void this.finish(); },
+      }), 1500);
     }
-    // Blanks+ holds the result until the user taps Next/Ok; classic still
-    // advances on its own after a beat (longer on a wrong pick).
-    if (this.style !== 'plus') setTimeout(() => this.advance(), option.correct ? 1100 : 1700);
   }
 
-  /** Move to the next question (or finish) after the answer is shown. */
+  /** True while the stop-early sheet is coming: its buttons take over. */
+  private stopping = false;
+
+  /** Move to the next question (or finish) once the result has been shown. */
   private advance(): void {
     this.currentIndex++;
     this.answered = false;
     this.selected = null;
     this.typedValue = '';
+    // Reset the pick right away, so a re-render can't resurrect the last answer.
     this.chosenLabel = '';
     this.chosenCorrect = false;
+    for (const o of this.current?.options ?? []) {
+      o.chosen = false;
+      o.revealed = false;
+    }
     if (this.currentIndex >= this.questions.length) {
       void this.completeSession();
     } else {

@@ -21,6 +21,7 @@ import { ArcadeService, parseArcadeVariant } from '../../services/arcade.service
 import { AddWordService } from '../../services/add-word.service';
 import { AudioService } from '../../services/audio.service';
 import { VolumeWarningService } from '../../services/volume-warning.service';
+import { FeedbackSoundService } from '../../services/feedback-sound.service';
 import { SettingsService } from '../../services/settings.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
@@ -59,6 +60,7 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   private flashcardService = inject(FlashcardService);
   private cdr = inject(ChangeDetectorRef);
   private volumeWarning = inject(VolumeWarningService);
+  private feedbackSound = inject(FeedbackSoundService);
   private i18n = inject(I18nAngularService);
   private addWordService = inject(AddWordService);
   private audio = inject(AudioService);
@@ -432,17 +434,20 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
           this.playItem(item);
         } else {
           this.selectedLeft = item;
+          // Select first, play second: the tile lights up on the tap itself,
+          // not once the clip has started.
+          this.cdr.detectChanges();
           this.playItem(item);
         }
       } else {
-        // Non-audio: tapping the selected tile deselects it (toggle). Either
-        // way, hearing the word on tap reinforces the pronunciation while you
-        // match (play on select, not on deselect).
+        // Non-audio: tapping the selected tile deselects it (toggle). Selecting
+        // is silent — the sound tells you whether the PAIR was right or wrong.
         this.selectedLeft = alreadySelected ? null : item;
-        if (this.selectedLeft) this.playItem(item);
+        this.cdr.detectChanges();
       }
     } else {
       this.selectedRight = this.selectedRight === item ? null : item;
+      this.cdr.detectChanges();
     }
 
     // When one on each side is picked, evaluate the pair.
@@ -470,6 +475,7 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
       this.selectedRight = null;
       this.solvedPairs++;
       this.lastResult = 'correct';
+      this.feedbackSound.playCorrect();
       this.arcade.correct();
 
       // Combo: extend the current streak and track the best this run.
@@ -504,6 +510,7 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
       right.wrong = true;
       this.locked = true;
       this.lastResult = 'wrong';
+      this.feedbackSound.playWrong();
       this.cdr.detectChanges();
 
       if (this.deck) {
@@ -512,7 +519,7 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
       // More than half wrong: stop with an encouraging message (nothing saved).
       if (tooManyMistakes(this.mistakes, this.totalPairs)) {
         this.stopTimer();
-        setTimeout(() => void this.rules.stopEarly(() => this.leave()), 700);
+        setTimeout(() => void this.rules.stopEarly({ onLeave: () => this.leave() }), 700);
       }
 
       setTimeout(() => {

@@ -149,6 +149,7 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
     );
     this.total = session.items.length;
     this.wrongCount = 0;
+    this.stopping = false;
     this.loadCurrent();
     this.isLoading = false;
     this.cdr.detectChanges();
@@ -356,15 +357,40 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
       this.arcade.wrong();
       // More than half wrong: stop with an encouraging message (nothing saved).
       if (tooManyMistakes(this.wrongCount, this.total)) {
-        setTimeout(() => void this.rules.stopEarly(() => this.leave()), 1300);
+        this.stopping = true;
+        this.cdr.detectChanges();
+        setTimeout(() => void this.rules.stopEarly({ onLeave: () => this.leave() }), 1300);
         return;
       }
     }
-    setTimeout(() => {
-      this.mix.advance();
-      if (!this.mix.currentItem()) { void this.finishSession(); return; }
-      this.loadCurrent();
-    }, correct ? 750 : 1300);
+    // The result sheet waits for Next (right) / Ok (wrong): see nextItem().
+  }
+
+  /** True while the stop-early message is coming: no Next/Ok sheet then. */
+  private stopping = false;
+
+  /** Result sheet state, once the item is answered. */
+  get sheetResult(): 'correct' | 'wrong' | null {
+    return this.answered && !this.stopping ? this.answerStatus : null;
+  }
+
+  /** The correct answer shown in the sheet after a wrong one (where one exists). */
+  get sheetAnswer(): string | null {
+    const item = this.item;
+    if (!item) return null;
+    if (item.kind === 'write') return item.target;
+    if (item.kind === 'quiz' || item.kind === 'audio' || item.kind === 'blank') {
+      return item.choices.find(c => c.correct)?.label ?? null;
+    }
+    return null;
+  }
+
+  /** Move on after the result sheet's Next / Ok. */
+  nextItem(): void {
+    if (!this.answered || this.stopping) return;
+    this.mix.advance();
+    if (!this.mix.currentItem()) { void this.finishSession(); return; }
+    this.loadCurrent();
   }
 
   get progress(): number { return this.total ? (this.index / this.total) * 100 : 0; }

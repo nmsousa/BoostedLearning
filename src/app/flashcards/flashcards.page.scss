@@ -1,3 +1,6 @@
+// Playroom banner (kept in its own file to spare the component style budget).
+@import './playroom-banner.scss';
+
 // Mode title with its icon (matches the homepage mode icons).
 .mode-title {
   display: inline-flex;

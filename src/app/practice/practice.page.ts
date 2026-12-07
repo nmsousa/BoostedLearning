@@ -9,7 +9,8 @@
  */
 import { Component, OnInit, inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
-import { AlertController, NavController, ToastController, ViewWillEnter } from '@ionic/angular';
+import { NavController, ViewWillEnter } from '@ionic/angular';
+import { AppDialogService } from '../services/app-dialog.service';
 import { FlashcardService } from '../services/flashcard.service';
 import { SettingsService } from '../services/settings.service';
 import { I18nAngularService } from '../services/i18n.service';
@@ -38,8 +39,8 @@ export class PracticePage implements OnInit, ViewWillEnter {
   private settings = inject(SettingsService);
   private i18n = inject(I18nAngularService);
   private practiceLists = inject(PracticeListService);
-  private alertCtrl = inject(AlertController);
-  private toastCtrl = inject(ToastController);
+  private alertCtrl = inject(AppDialogService);
+  private toastCtrl = inject(AppDialogService);
   private cdr = inject(ChangeDetectorRef);
 
   isLoading = true;
@@ -132,13 +133,13 @@ export class PracticePage implements OnInit, ViewWillEnter {
     if (!this.selectedSource) return;
     const words = await this.resolveWords(this.selectedSource);
     if (!words.length) {
-      const t = await this.toastCtrl.create({ message: this.t('practice.empty'), duration: 2000, position: 'bottom' });
+      const t = await this.toastCtrl.toast({ message: this.t('practice.empty'), duration: 2000, position: 'bottom' });
       await t.present();
       return;
     }
     const deckId = this.flashcards.registerPracticeDeck(this.lang, words);
     if (!deckId) {
-      const t = await this.toastCtrl.create({ message: this.t('practice.empty'), duration: 2000, position: 'bottom' });
+      const t = await this.toastCtrl.toast({ message: this.t('practice.empty'), duration: 2000, position: 'bottom' });
       await t.present();
       return;
     }

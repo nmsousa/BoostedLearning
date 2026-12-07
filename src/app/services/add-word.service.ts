@@ -9,7 +9,8 @@
  */
 
 import { Injectable, inject } from '@angular/core';
-import { ActionSheetController, AlertController, ToastController } from '@ionic/angular';
+import { ActionSheetController } from '@ionic/angular';
+import { AppDialogService } from './app-dialog.service';
 import { FlashcardService } from './flashcard.service';
 import { SettingsService } from './settings.service';
 import { I18nAngularService } from './i18n.service';
@@ -32,6 +33,11 @@ export interface ModeMenuOptions {
    * options instead.
    */
   reportContext?: 'exercise' | 'generic';
+  /**
+   * Whether to offer "Report a problem" in this menu. Pages that put the report
+   * button in the answer sheet (Blanks family) turn it off here.
+   */
+  hideReport?: boolean;
   /**
    * Whether to offer "Add a new word" in this menu. Off by default: adding a
    * word mid-exercise is out of place, so that action lives on the levels list
@@ -61,8 +67,8 @@ export interface ModeMenuOptions {
   providedIn: 'root',
 })
 export class AddWordService {
-  private alertCtrl = inject(AlertController);
-  private toastCtrl = inject(ToastController);
+  private alertCtrl = inject(AppDialogService);
+  private toastCtrl = inject(AppDialogService);
   private actionSheet = inject(ActionSheetController);
   private flashcards = inject(FlashcardService);
   private settings = inject(SettingsService);
@@ -107,11 +113,13 @@ export class AddWordService {
     }
 
     // Report a problem with the current word/exercise.
-    buttons.push({
-      text: t('feedback.report'),
-      icon: 'flag-outline',
-      handler: () => { this.reportProblem(opts, lang); },
-    });
+    if (!opts.hideReport) {
+      buttons.push({
+        text: t('feedback.report'),
+        icon: 'flag-outline',
+        handler: () => { this.reportProblem(opts, lang); },
+      });
+    }
 
     // Admin shortcut: complete the level with a chosen star count. Gated ONLY
     // by the Admin-mode setting (which is off by default and lives in a
@@ -186,6 +194,7 @@ export class AddWordService {
             { value: 'audioWrong', labelKey: 'feedback.reason.audioWrong' },
             { value: 'audioMissing', labelKey: 'feedback.reason.audioMissing' },
             { value: 'optionsConfusing', labelKey: 'feedback.reason.optionsConfusing' },
+            { value: 'visualBug', labelKey: 'feedback.reason.visualBug' },
             { value: 'other', labelKey: 'feedback.reason.other' },
           ];
 
@@ -323,7 +332,7 @@ export class AddWordService {
   }
 
   private async toast(message: string): Promise<void> {
-    const t = await this.toastCtrl.create({ message, duration: 2200, position: 'bottom' });
+    const t = await this.toastCtrl.toast({ message, duration: 2200, position: 'bottom' });
     await t.present();
   }
 }

@@ -154,30 +154,27 @@
         (pointerdown)="onBankPointerDown(i, $event)" (click)="pick(w)">{{ label(w) }}</button>
     </div>
 
-    <div class="phrase-result" [class.is-fail]="stage.revealed" *ngIf="stage.done">
-      <!-- Just a success check: the built phrase is already shown in the chips
-           above and the English prompt at the top, so neither is repeated. -->
-      <ion-icon *ngIf="!stage.revealed" name="checkmark-circle" color="success"></ion-icon>
-      <ion-icon *ngIf="stage.revealed" name="close-circle" color="danger"></ion-icon>
-      <span class="phrase-correct" *ngIf="!stage.revealed">{{ 'mode.correctLabel' | translate }}</span>
-      <span class="phrase-correct" *ngIf="stage.revealed">{{ 'builder.answerWas' | translate }}</span>
-      <span class="result-nl" *ngIf="stage.revealed">{{ stage.phrase.reverse ? plainEn(stage.phrase.en) : stage.phrase.target }}</span>
-    </div>
+    <!-- The result (Correct / Incorrect + the answer) lives in the bottom sheet
+         below; the blocks above stay exactly where they were. -->
   </div>
 </ion-content>
+
+<!-- Result sheet: pinned to the very bottom. Green Next when right, red Ok when wrong. -->
+<app-answer-sheet
+  [result]="sheetResult"
+  [answer]="sheetAnswer"
+  [actionLabel]="sheetActionLabel"
+  (action)="sheetAction()"></app-answer-sheet>
 
 <!-- Action bar: pinned to the bottom (like the Write mode) so the Check /
      Continue button sits at a CONSTANT position and never jumps as the content
      height above it changes (empty slots vs. full phrase vs. result). -->
-<ion-footer *ngIf="stage.kind === 'phrase'" class="builder-footer">
+<ion-footer *ngIf="stage.kind === 'phrase' && !stage.done" class="builder-footer">
   <div class="footer-inner">
     <!-- Check: validate the arrangement only when the user is ready (the row
          must be full). Nothing turns red until this is pressed. -->
     <ion-button *ngIf="!stage.done" expand="block" [color]="warning ? 'warning' : undefined" [disabled]="!canCheck" (click)="check()">
       {{ (warning ? 'mode.continue' : 'builder.check') | translate }}
     </ion-button>
-    <!-- Journey node: advance through the generated phrases; standalone: back to map. -->
-    <ion-button *ngIf="stage.done && journeyMode" expand="block" [color]="stage.revealed ? 'danger' : 'success'" (click)="journeyNext()">{{ 'mode.continue' | translate }}</ion-button>
-    <ion-button *ngIf="stage.done && !journeyMode" expand="block" [color]="stage.revealed ? 'danger' : 'success'" (click)="backToMap()">{{ 'builder.done' | translate }}</ion-button>
   </div>
 </ion-footer>

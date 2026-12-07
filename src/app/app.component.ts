@@ -12,6 +12,7 @@ import { FlashcardService } from './services/flashcard.service';
 import { BackInterceptorService } from './services/back-interceptor.service';
 import { isHomeRoute, readRememberedRoute, rememberRoute, routeToRestoreOnLaunch } from './services/last-route';
 import { wasActivityRecreated } from './services/session-state';
+import { installTapRescue } from './services/tap-rescue';
 
 @Component({
   selector: 'app-root',
@@ -46,6 +47,10 @@ export class AppComponent {
     // (learner progress and words) rather than evict them under storage
     // pressure. Best effort: a denied or unsupported request is harmless.
     void navigator.storage?.persist?.();
+
+    // A tap that stops a momentum scroll must still press the button it hits
+    // (Android consumes it as "stop scrolling" and sends no click). App-wide.
+    installTapRescue(document);
 
     this.registerIcons();
     this.registerHardwareBackButton();

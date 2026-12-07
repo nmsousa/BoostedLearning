@@ -7,37 +7,58 @@
  * @module app/services
  */
 import { Injectable, inject } from '@angular/core';
-import { AlertController } from '@ionic/angular';
+import { AppDialogService } from './app-dialog.service';
 import { I18nAngularService } from './i18n.service';
 
 @Injectable({ providedIn: 'root' })
 export class GameRulesService {
-  private alerts = inject(AlertController);
+  private alerts = inject(AppDialogService);
   private i18n = inject(I18nAngularService);
   private stopping = false;
 
   /**
-   * Stop the round: an encouraging message, then `leave()` (back to the level
-   * page so the learner can try again). Nothing is saved for a stopped round.
+   * Stop the round: an encouraging sheet with a filled primary action and an
+   * outlined secondary one. Nothing is saved for a stopped round.
+   *
+   * - `leave` (back to the level page) is what the primary button does when
+   *   there is nothing to start over (the default, used by Quiz/Match/Mix/Study).
+   * - `onRetry` makes the primary button start the round again in place;
+   *   `onLeave` then becomes the outlined secondary button.
+   *
    * Safe to call more than once (only one message is shown).
    */
-  async stopEarly(leave: () => void): Promise<void> {
+  async stopEarly(opts: {
+    onLeave: () => void;
+    onRetry?: () => void;
+  }): Promise<void> {
     if (this.stopping) return;
     this.stopping = true;
     try {
+      const retry = opts.onRetry;
       const alert = await this.alerts.create({
         header: this.i18n.t('mode.stopEarlyTitle'),
         message: this.i18n.t('mode.stopEarlyBody'),
         backdropDismiss: false,
-        buttons: [{ text: this.i18n.t('mode.stopEarlyButton'), role: 'confirm' }],
+        buttons: retry
+          ? [
+              { text: this.i18n.t('mode.stopEarlyButton'), role: 'confirm' },
+              // Outlined secondary, like the End session button of a study round.
+              { text: this.i18n.t('mode.stopEarlyLeave'), role: 'leave-outline' },
+            ]
+          : [{ text: this.i18n.t('mode.stopEarlyButton'), role: 'confirm' }],
         cssClass: 'stop-early-alert',
       });
       await alert.present();
-      await alert.onDidDismiss();
+      const { role } = await alert.onDidDismiss();
+      if (retry) {
+        if (role === 'confirm') { retry(); return; }
+        opts.onLeave();
+        return;
+      }
     } finally {
       this.stopping = false;
     }
-    leave();
+    opts.onLeave();
   }
 
   /** ADMIN: show how stars are earned in this round (pre-formatted text). */

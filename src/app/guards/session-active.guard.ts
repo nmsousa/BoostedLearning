@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { ToastController } from '@ionic/angular';
+import { AppDialogService } from '../services/app-dialog.service';
 import { SessionService } from '../services/session.service';
 
 /**
@@ -13,8 +13,8 @@ export const sessionActiveGuard: CanActivateFn = async () => {
   if (session.isActive()) return true;
 
   const router = inject(Router);
-  const toast = inject(ToastController);
-  const t = await toast.create({
+  const toast = inject(AppDialogService);
+  const t = await toast.toast({
     message: 'No active session. Start one from Home.',
     duration: 2500,
     position: 'bottom',

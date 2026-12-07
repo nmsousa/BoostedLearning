@@ -6,7 +6,7 @@ import {
 import { BANDS } from './lesson-types';
 import {
   AdaptivePlacement, BEGINNER_QUESTIONS, GLOBAL_MAX, GLOBAL_MIN, bandPool, courseBands, estimateLevel, levelTestQuestions,
-  levelVerdict, listeningAllowed, skillBreakdown,
+  levelVerdict, listeningAllowed, skillBreakdown, skillLevels,
 } from './placement';
 import { GLOBAL_ITEMS, LEVEL_ITEMS } from './placement-bank';
 import { instructionLang, localizePrompt } from './placement-i18n';
@@ -422,6 +422,21 @@ describe('Explore+ placement tests', () => {
     expect(levelVerdict(5, 8)).toBe('notYet');
     expect(levelVerdict(9, 10)).toBe('strong');
     expect(levelVerdict(7, 10)).toBe('notYet');
+  });
+
+  it('summarises a level per skill for the result screen', () => {
+    const reading = (band: 'a1' | 'b1') => GLOBAL_ITEMS.find(q => q.band === band && q.skill === 'reading')!;
+    const vocab = LEVEL_ITEMS.a2!.find(q => q.skill === 'vocabulary')!;
+    expect(skillLevels([
+      { item: reading('a1'), correct: true },
+      { item: reading('b1'), correct: true },
+      { item: vocab, correct: false },
+    ])).toEqual([
+      { skill: 'languageUse', band: null, tested: false, correct: 0, total: 0 },
+      { skill: 'vocabulary', band: null, tested: true, correct: 0, total: 1 },
+      { skill: 'reading', band: 'b1', tested: true, correct: 2, total: 2 },
+      { skill: 'listening', band: null, tested: false, correct: 0, total: 0 },
+    ]);
   });
 
   it('summarises strengths and points to work on by skill', () => {

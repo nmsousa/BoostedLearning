@@ -3,7 +3,7 @@
 
 .mix-play {
   display: flex; flex-direction: column; gap: 16px;
-  padding: 20px 18px calc(24px + var(--ion-safe-area-bottom, 0px));
+  padding: 20px 18px calc(200px + var(--ion-safe-area-bottom, 0px));
   min-height: 100%;
 }
 .mix-hint { margin: 0; text-align: center; color: var(--app-muted); font-size: 0.9rem; font-weight: 600; }
