@@ -168,7 +168,11 @@
   font-weight: 700;
   line-height: 1;
   vertical-align: middle;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  // No colour transition on PURPOSE: the result colours snap on when the answer
+  // is checked and snap off the moment it is dismissed. A fade would keep the
+  // answered question's frame on screen right next to the new one's dashed box
+  // (it is the frame in place, so the next card shows no re-created element).
+  transition: none;
 
   // The word is in the slot: only the dashed outline takes the accent colour.
   &.filled {
@@ -185,6 +189,9 @@
 .bp-sentence { line-height: 1.5; }
 .bp-sentence .bp-gap { margin-inline: 0.28em; }
 .bp-sentence > .bp-gap:first-child { margin-inline-start: 0; }
+// A closing question/exclamation mark is its own tappable word (see .bp-mark):
+// no space before it, so the sentence reads "... va ?" as "... va?".
+.bp-sentence .bp-mark { margin-inline-start: -0.22em; }
 
 // Leaving the round never strands its Check button: the play body only exists
 // while a question is on screen.
@@ -222,7 +229,9 @@
   border: 0;
   border-radius: 4px;
   background: rgba(148, 171, 214, 0.22);
-  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+  // No fade on the result colours either: once the result is dismissed the slice
+  // goes back to grey at once, so the new question never shows the last one.
+  transition: none;
 }
 // Filled slices carry the result: green when right, red when wrong.
 .bp-dash.done {

@@ -50,11 +50,18 @@
   justify-content: flex-start;
   .xp-opt-text { flex: 1 1 auto; min-width: 0; }
   &.opt-selected { border-color: var(--xp-next); background: rgba(var(--xp-next-rgb), 0.14); }
-  &.opt-selected .xp-radio { border-color: var(--xp-next); box-shadow: inset 0 0 0 4px var(--xp-bg-bot); background: var(--xp-next); }
 }
 .xp-radio {
   flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%;
   border: 2px solid var(--xp-muted);
+  // The inner dot marks the option that WOULD be picked, so it has to be there
+  // while choosing too — not only once the answer is checked. Through the
+  // box-shadow, so filling it after Check just changes the spread.
+  box-shadow: inset 0 0 0 3px var(--xp-muted);
+}
+.xp-opt.opt-selected .xp-radio {
+  border-color: var(--xp-next);
+  box-shadow: inset 0 0 0 6px var(--xp-next);
 }
 // After Check the options are disabled, and the pick must still READ as picked:
 // the chosen radio stays filled, in its result colour (green = right, red =

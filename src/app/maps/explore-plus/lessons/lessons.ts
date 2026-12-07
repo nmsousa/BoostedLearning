@@ -133,23 +133,37 @@ export function lookupLessonWord(fr: string): LessonWord | undefined {
   return undefined;
 }
 
-/** The sentence's words, without punctuation ("Bonjour, madame !" → Bonjour, madame). */
-export function sentenceTokens(fr: string): string[] {
+/**
+ * The sentence's words, without punctuation ("Bonjour, madame !" → Bonjour,
+ * madame). `keepEndMark` leaves the closing "?" / "!" / "…" on the last word
+ * instead of dropping it, so a game can show it as part of the sentence.
+ */
+export function sentenceTokens(fr: string, opts: { keepEndMark?: boolean } = {}): string[] {
   return stripNotes(fr)
     .split(/\s+/)
-    .map((t) => t.replace(/^[«"“(¿¡]+/, '').replace(/[.,!?;:…»"”)]+$/, ''))
+    .map((t) => t
+      .replace(/^[«"“(¿¡]+/, '')
+      .replace(opts.keepEndMark ? /[.,;:»"”)]+$/ : /[.,!?;:…»"”)]+$/, ''))
     .filter((t) => Boolean(t) && !/[()\[\]]/.test(t));
 }
 
-/** Index of the sentence's focus word in its tokens (-1 if missing). */
+/**
+ * Index of the sentence's focus word in its tokens (-1 if missing). The tokens
+ * keep punctuation ("va ?"), so the key is matched without it — otherwise a
+ * question whose key is its last word ("Bonjour, Léa. Ça va ?" → "va") found no
+ * blank at all and never became a question.
+ */
 export function keyIndex(sentence: LessonSentence): number {
-  const k = sentence.key.toLowerCase();
-  return sentenceTokens(sentence.fr).findIndex(t => t.toLowerCase() === k);
+  const k = sentence.key.toLowerCase().replace(/[.,!?;:…]+$/, '');
+  return sentenceTokens(sentence.fr, { keepEndMark: true })
+    .findIndex(t => t.toLowerCase().replace(/[.,!?;:…]+$/, '') === k);
 }
 
 /** An authored sentence in the shape every phrase game already uses. */
 export function toPhrase(sentence: LessonSentence): GeneratedPhrase {
-  const tokens = sentenceTokens(sentence.fr);
+  // Keep the closing mark on the last word (stripped below): the games show the
+  // mark as part of the sentence, and Blanks splits it off to display it.
+  const tokens = sentenceTokens(sentence.fr, { keepEndMark: true });
   const idx = keyIndex(sentence);
   return {
     tokens,

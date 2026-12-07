@@ -36,6 +36,8 @@
   .blank.filled { min-width: 0; padding: 0 6px; border-bottom-width: 3px; transform: none;
     &.correct { color: var(--ion-color-success); border-bottom-color: var(--ion-color-success); }
     &.wrong { color: var(--ion-color-danger); border-bottom-color: var(--ion-color-danger); } }
+  // The sentence's closing mark sits right against the last word.
+  .mark { margin-inline-start: -6px; }
 }
 
 // Match mini-board

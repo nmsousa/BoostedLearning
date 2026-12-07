@@ -6,6 +6,7 @@ import { FeedbackSoundService } from '../../services/feedback-sound.service';
 import { AddWordService } from '../../services/add-word.service';
 import { BlanksPageModule } from './blanks.module';
 import { BlanksPage } from './blanks.page';
+import { LESSONS, toPhrase } from '../../maps/explore-plus/lessons/lessons';
 
 type Opt = { label: string; correct: boolean; chosen: boolean; revealed: boolean };
 type Q = {
@@ -74,9 +75,10 @@ describe('BlanksPage', () => {
   it('colours every filled slice by its result: green when right, red when wrong', () => {
     // No gradient any more: a slice fills only when its exercise is CHECKED, and
     // then it takes the answer's colour.
-    const page = component as unknown as { questions: Q[]; currentIndex: number; answered: boolean };
+    const page = component as unknown as { questions: Q[]; currentIndex: number; answered: boolean; resultDismissed: boolean };
     page.questions = [{ correct: true, options: [] }, { correct: false, options: [] }, { options: [] }];
     page.currentIndex = 0;
+    page.resultDismissed = false;
 
     page.answered = false; // arriving at the first exercise: the bar is empty
     expect(component.sliceRight(0)).toBe(false);
@@ -95,6 +97,30 @@ describe('BlanksPage', () => {
     page.answered = false; // the live exercise has no slice yet
     expect(component.sliceRight(2)).toBe(false);
     expect(component.sliceWrong(2)).toBe(false);
+  });
+
+  it('drops the answered exercise\'s colours the moment its result is dismissed', () => {
+    // Regression: pressing Ok/Next cleared the answer but not the result state,
+    // so for the first frame of the new question the bar still showed the red
+    // slice of the one just answered.
+    const page = component as unknown as { questions: Q[]; currentIndex: number; answered: boolean; resultDismissed: boolean };
+    page.questions = [{ correct: false, options: [] }, { options: [] }];
+    page.currentIndex = 0;
+    page.resultDismissed = false;
+
+    page.answered = true; // checked the first exercise: its slice is red
+    expect(component.filledSlices).toBe(1);
+    expect(component.sliceWrong(0)).toBe(true);
+
+    page.resultDismissed = true; // pressed Ok: nothing of the last one stays on screen
+    expect(component.filledSlices).toBe(0);
+    expect(component.sliceWrong(0)).toBe(false);
+    expect(component.sliceRight(0)).toBe(false);
+
+    page.currentIndex = 1; // the new question
+    page.answered = false;
+    page.resultDismissed = false;
+    expect(component.filledSlices).toBe(1);
   });
 
   it('records each exercise\'s result for the progress bar', () => {
@@ -165,6 +191,51 @@ describe('BlanksPage', () => {
     expect(component.sheetSentence).toBe('Une femme regarde un homme');
   });
 
+  it('keeps the sentence\'s question mark, so "Salut, ça va ?" cannot be answered with Oui', () => {
+    // Regression: the closing "?" lived on the sentence's last word, so the
+    // prompt read "Salut, ça va" — a statement, which made "Oui" (offered as a
+    // distractor) look like an acceptable answer, while the checked sentence
+    // still said "Salut, ça va ?".
+    const sentence = LESSONS.flatMap(l => l.sentences).find(s => s.fr === 'Salut, ça va ?');
+    expect(sentence).toBeTruthy();
+
+    // The authored sentence's tokens keep its closing "?" on the last word —
+    // which is NOT the blank here ("Salut" opens the sentence).
+    const phrase = toPhrase(sentence!);
+    expect(phrase.tokens[phrase.tokens.length - 1]).toContain('?');
+    expect(phrase.blankIndex).toBe(0);
+
+    const build = (component as unknown as {
+      toQuestion(p: unknown, tokens: unknown[]): {
+        before: string; after: string; endMark: string; full: string; tokens: string[];
+      } | null;
+    }).toQuestion.bind(component);
+    const q = build(phrase, []);
+    expect(q).toBeTruthy();
+    expect(q!.endMark).toBe('?');
+    expect(q!.before).toBe('');
+    expect(q!.after).toBe('ça va');
+    expect(q!.tokens.some(t => t.endsWith('?'))).toBe(false);
+    expect(q!.tokens.length).toBe(3);
+    // The checked sentence keeps ONE question mark, never "va ??".
+    expect((q!.full.match(/\?/g) ?? []).length).toBe(1);
+  });
+
+  it('keeps the closing mark of a sentence whose blank is its last word', () => {
+    const build = (component as unknown as {
+      toQuestion(p: unknown, tokens: unknown[]): { before: string; after: string; endMark: string; full: string } | null;
+    }).toQuestion.bind(component);
+    const q = build({
+      tokens: ['Bonne nuit', '!'], blankIndex: 0, target: 'Bonne nuit !',
+      en: 'Good night!', distractors: ['jour', 'soir', 'matin'],
+    }, []);
+    expect(q).toBeTruthy();
+    expect(q!.endMark).toBe('!');
+    // The blank opens the sentence: the mark must never land inside the slot.
+    expect(q!.before).toBe('');
+    expect(q!.after).toBe('');
+    expect(q!.full).toBe('Bonne nuit!');
+  });
   it('reports the exercise from the answer sheet with its word and answer', () => {
     const page = component as unknown as { questions: Q[]; currentIndex: number };
     const options: Opt[] = [

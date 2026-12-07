@@ -66,6 +66,7 @@
         <span *ngIf="chosenLabel" class="blank filled"
           [class.correct]="item.kind === 'blank' && chosenLabel === $any(item).answer" [class.wrong]="item.kind === 'blank' && chosenLabel !== $any(item).answer">{{ chosenLabel }}</span>
         <app-tap-text *ngIf="$any(item).after" class="part" [text]="$any(item).after"></app-tap-text>
+        <span *ngIf="$any(item).endMark" class="part mark"><app-tap-text [text]="$any(item).endMark"></app-tap-text></span>
       </div>
       <p class="mix-gloss">{{ $any(item).gloss }}</p>
       <div class="mix-options">

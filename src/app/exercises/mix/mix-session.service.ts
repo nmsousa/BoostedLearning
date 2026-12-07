@@ -15,6 +15,7 @@
  */
 import { sameMeaning } from '../../shared/synonyms';
 import { optionLabel } from '../../shared/option-case';
+import { endMarkOf, joinSentence, wordsWithoutMark } from '../../shared/sentence-marks';
 import { Injectable } from '@angular/core';
 import type { Flashcard } from '../../services/flashcard.service';
 import {
@@ -39,6 +40,8 @@ export interface MixBlankItem {
   kind: 'blank';
   before: string;
   after: string;
+  /** The sentence's closing mark ("?", "!", "…", or ""), kept by the sentence. */
+  endMark: string;
   gloss: string;             // English hint
   answer: string;
   full: string;              // whole sentence (for audio)
@@ -206,8 +209,13 @@ export class MixSessionService {
     if (!p || p.blankIndex === undefined) return null;
     const idx = p.blankIndex;
     const answer = p.tokens[idx];
-    const before = p.tokens.slice(0, idx).join(' ');
-    const after = p.tokens.slice(idx + 1).join(' ');
+    // The closing mark ends the SENTENCE, not its last word: split it off so
+    // the sentence on screen keeps its "?" (a statement reads as a reply).
+    const beforeTokens = wordsWithoutMark(p.tokens.slice(0, idx));
+    const afterTokens = wordsWithoutMark(p.tokens.slice(idx + 1));
+    const endMark = endMarkOf(p.tokens);
+    const before = beforeTokens.join(' ');
+    const after = afterTokens.join(' ');
     const distractors = (p.distractors ?? []).filter(d => d.toLowerCase() !== answer.toLowerCase());
     if (distractors.length < MixSessionService.OPTIONS - 1) return null;
     // A blank that opens the sentence gives EVERY option the capital the slot
@@ -216,7 +224,12 @@ export class MixSessionService {
     const opensSentence = idx === 0;
     const choices = this.shuffle([answer, ...this.uniqueShuffle(distractors).slice(0, MixSessionService.OPTIONS - 1)])
       .map(label => ({ label: optionLabel(label, opensSentence), correct: label.toLowerCase() === answer.toLowerCase() }));
-    return { kind: 'blank', before, after, gloss: p.en, answer: optionLabel(answer, opensSentence), full: p.target, choices };
+    return {
+      kind: 'blank', before, after, endMark, gloss: p.en,
+      answer: optionLabel(answer, opensSentence),
+      full: joinSentence([...beforeTokens, answer, ...afterTokens], endMark),
+      choices,
+    };
   }
 
   private matchItem(cards: Flashcard[], bestTr: (c: Flashcard) => string): MixMatchItem | null {

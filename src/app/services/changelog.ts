@@ -27,6 +27,18 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.9.4',
+    date: '2026-12-07T14:04:48Z',
+    notes: [
+      'Blanks: the result colours no longer linger — pressing Ok or Next opens the new exercise with a plain dashed box and a clean progress bar.',
+      'Blanks: every option now shows its radio dot while you choose, not only once picked.',
+      'Blanks: a bit more breathing room between the answered sentence and the Ok/Next button.',
+      'Blanks: the “Report a problem” link moved to the top right of the result panel.',
+      'Blanks and Mix: sentences keep their closing “?”, “!” and “…”, so questions no longer look like statements.',
+      'Blanks and Mix: sentences are no longer cut off, and the correct word is highlighted properly in the result panel.',
+    ],
+  },
+  {
     version: '1.9.3',
     date: '2026-12-07T12:42:43Z',
     notes: [

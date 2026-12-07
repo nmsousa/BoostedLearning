@@ -256,6 +256,11 @@ async function handleOta(request: Request, env: Env): Promise<Response> {
 // open issue (with the device/version) instead of opening a duplicate.
 // ===========================================================================
 
+/**
+ * Automatic exception report. The app's `ErrorPayload` nests the stack trace
+ * under `error` and sends the exception's own fields flat, so both shapes are
+ * accepted; older apps may send no fingerprint at all.
+ */
 interface ErrorInfo {
   name?: string;
   message?: string;
@@ -263,16 +268,21 @@ interface ErrorInfo {
   source?: string;
   route?: string;
   fingerprint?: string;
+  /** The app's envelope: the exception lives here. */
+  error?: ErrorInfo;
+  testerName?: string | null;
+  diagnostics?: Diagnostics;
 }
 
 async function handleError(payload: FeedbackPayload, env: Env): Promise<Response> {
-  const err = payload.error ?? {};
-  const fingerprint = clamp(err.fingerprint, 16).replace(/[^a-z0-9]/g, '');
+  const raw = payload.error ?? {};
+  const err: ErrorInfo = raw.error ?? raw;
+  const fingerprint = clamp(raw.fingerprint ?? err.fingerprint, 64).replace(/[^a-z0-9]/gi, '').toLowerCase();
   const message = clamp(err.message, 300);
-  if (!fingerprint || !message) return json({ ok: false, error: 'Invalid error report' }, 422, env);
+  if (!message) return json({ ok: false, error: 'Invalid error report' }, 422, env);
 
-  const d = payload.diagnostics ?? {};
-  const tester = cleanTester(payload.testerName);
+  const d = payload.diagnostics ?? raw.diagnostics ?? {};
+  const tester = cleanTester(payload.testerName ?? raw.testerName);
   const headers = {
     Authorization: `Bearer ${env.GITHUB_TOKEN}`,
     Accept: 'application/vnd.github+json',
@@ -281,10 +291,15 @@ async function handleError(payload: FeedbackPayload, env: Env): Promise<Response
   };
   const gh = `https://api.github.com/repos/${env.GITHUB_REPO}`;
 
-  // Look for an open issue already carrying this fingerprint.
+  // Look for an open issue already carrying this fingerprint (none without one).
   const q = encodeURIComponent(`repo:${env.GITHUB_REPO} is:issue is:open label:auto-error "fp:${fingerprint}" in:body`);
-  const search = await fetch(`https://api.github.com/search/issues?q=${q}&per_page=1`, { headers });
-  const found = search.ok ? ((await search.json()) as { items?: { number: number; html_url: string }[] }).items?.[0] : undefined;
+  // Without a fingerprint there is nothing to group by: always open a new issue.
+  const search = fingerprint
+    ? await fetch(`https://api.github.com/search/issues?q=${q}&per_page=1`, { headers })
+    : null;
+  const found = search?.ok
+    ? ((await search.json()) as { items?: { number: number; html_url: string }[] }).items?.[0]
+    : undefined;
 
   const device = `${clamp(d.manufacturer, 40)} ${clamp(d.model, 60)}`.trim() || 'unknown device';
   const where = `${clamp(d.appVersion, 40)} on ${clamp(d.platform, 20)} ${clamp(d.osVersion, 20)} (${device})`;
@@ -310,9 +325,7 @@ async function handleError(payload: FeedbackPayload, env: Env): Promise<Response
     `${clamp(err.name, 60)}: ${message}`,
     clamp(err.stack, 2000),
     '```',
-    '',
-    `<!-- fp:${fingerprint} -->`,
-    `fp:${fingerprint}`,
+    ...(fingerprint ? ['', `<!-- fp:${fingerprint} -->`, `fp:${fingerprint}`] : []),
   ].join('\n');
 
   const res = await fetch(`${gh}/issues`, {

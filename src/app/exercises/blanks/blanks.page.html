@@ -40,7 +40,7 @@
     </div>
 
     <h2 class="xp-test-prompt bp-sentence">
-      <app-tap-text *ngIf="current.before" [text]="current.before"></app-tap-text><span class="bp-gap" [class.filled]="chosenLabel" [class.correct]="answered && chosenCorrect" [class.wrong]="answered && !chosenCorrect">{{ chosenLabel }}</span><app-tap-text *ngIf="current.after" [text]="current.after"></app-tap-text>
+      <app-tap-text *ngIf="current.before" [text]="current.before"></app-tap-text><span class="bp-gap" [class.filled]="chosenLabel && !resultDismissed" [class.correct]="answered && chosenCorrect" [class.wrong]="answered && !chosenCorrect">{{ chosenLabel }}</span><app-tap-text *ngIf="current.after" [text]="current.after"></app-tap-text><span *ngIf="current.endMark" class="bp-mark"><app-tap-text [text]="current.endMark"></app-tap-text></span>
     </h2>
 
     <div class="xp-test-options" role="radiogroup">
@@ -73,7 +73,7 @@
     </div>
 
     <h2 class="xp-test-prompt bp-sentence">
-      <app-tap-text *ngIf="current.before" [text]="current.before"></app-tap-text><span class="bp-gap" [class.filled]="selected" [class.correct]="answered && selected?.correct" [class.wrong]="answered && selected && !selected.correct">{{ selected?.label }}</span><app-tap-text *ngIf="current.after" [text]="current.after"></app-tap-text>
+      <app-tap-text *ngIf="current.before" [text]="current.before"></app-tap-text><span class="bp-gap" [class.filled]="selected && !resultDismissed" [class.correct]="answered && selected?.correct" [class.wrong]="answered && selected && !selected.correct">{{ selected?.label }}</span><app-tap-text *ngIf="current.after" [text]="current.after"></app-tap-text><span *ngIf="current.endMark" class="bp-mark"><app-tap-text [text]="current.endMark"></app-tap-text></span>
     </h2>
     <p class="xp-test-ask">{{ 'mode.chooseMissingWord' | translate }}</p>
 
@@ -200,7 +200,8 @@
 <app-answer-sheet
   [result]="sheetResult"
   [answer]="sheetAnswer"
-  [sentence]="sheetSentence"
+  [before]="sheetBefore"
+  [after]="sheetAfter"
   [canReport]="true"
   (action)="sheetAction()"
   (report)="reportExercise()"></app-answer-sheet>

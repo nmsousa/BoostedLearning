@@ -233,7 +233,9 @@ describe('Explore+ lessons content', () => {
 
   it('turns a sentence into a phrase the games can play', () => {
     const p = toPhrase({ fr: 'Bonjour, madame !', en: 'Hello, madam!', key: 'Bonjour', wrong: ['Merci', 'Oui', 'Non'], alt: ['Salut, madame !'] });
-    expect(p.tokens).toEqual(['Bonjour', 'madame']);
+    // The closing mark stays on the last word: the sentence keeps it on screen,
+    // and Blanks splits it off to show it beside the words.
+    expect(p.tokens).toEqual(['Bonjour', 'madame', '!']);
     expect(p.target).toBe('Bonjour, madame !');
     expect(p.blankIndex).toBe(0);
     expect(p.distractors).toEqual(['Merci', 'Oui', 'Non']);

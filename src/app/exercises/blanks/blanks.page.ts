@@ -28,6 +28,7 @@ import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { stripGlossNotes } from '../../shared/gloss-text';
 import { optionLabel } from '../../shared/option-case';
+import { endMarkOf, joinSentence, wordsWithoutMark } from '../../shared/sentence-marks';
 import { GameRulesService } from '../../services/game-rules.service';
 import { accuracyRulesText, tooManyMistakes } from '../../shared/star-rules';
 import { BAND_SLOTS, bandOf, lessonAtLevel, lessonPhrases, lessonWriteWords, sentenceTokens } from '../../maps/explore-plus/lessons/lessons';
@@ -64,8 +65,17 @@ interface BlankQuestion {
   before: string;
   /** Tokens after the blank, already joined with spaces. */
   after: string;
-  /** The full sentence (for the result + audio). */
+  /**
+   * The closing mark of the sentence ("?", "!", "…", or ""), split off the
+   * tokens so the sentence on screen keeps it. Without it a question reads as a
+   * statement ("Salut, ça va" looks like a reply, not a question), and an
+   * answer-like option (Oui / Non / Merci) looks acceptable.
+   */
+  endMark: string;
+  /** The full sentence as words + closing mark (for the result + audio). */
   full: string;
+  /** Every word of the sentence in order, including the blank's word. */
+  tokens: string[];
   /** English gloss shown as a hint under the sentence. */
   gloss: string;
   /** The correct missing word. */
@@ -330,7 +340,9 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     return lessonWriteWords(level, this.MAX_QUESTIONS).map(w => ({
       before: '',
       after: '',
+      endMark: '',
       full: w.fr,
+      tokens: sentenceTokens(w.fr),
       gloss: stripGlossNotes(w.en),
       answer: w.fr,
       accepted: w.accepted,
@@ -360,7 +372,9 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
       return {
         before: '',
         after: '',
+        endMark: '',
         full: answer,
+        tokens: [answer],
         gloss: stripGlossNotes(card.translations[0] ?? answer),
         answer,
         accepted: [answer],
@@ -444,15 +458,26 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     const idx = p.blankIndex;
     if (idx === undefined || idx < 0 || idx >= p.tokens.length) return null;
     const answer = p.tokens[idx];
-    const before = p.tokens.slice(0, idx).join(' ');
-    const after = p.tokens.slice(idx + 1).join(' ');
+    // The sentence's closing mark belongs to the sentence, not to the last
+    // word: split it off the end so the prompt shows "Salut, ça va ?" — a
+    // statement without its "?" reads as a reply and invites Oui / Non.
+    const beforeTokens = wordsWithoutMark(p.tokens.slice(0, idx));
+    const afterTokens = wordsWithoutMark(p.tokens.slice(idx + 1));
+    // The mark can ride on ANY word (a sentence whose blank is its last word, or
+    // one that tokenises "va ?" as two), so scan the whole sentence for it.
+    const endMark = endMarkOf(p.tokens);
+
+    // The sentence as it reads, with the answer in the blank.
+    const words = [...beforeTokens, answer, ...afterTokens];
+    const full = joinSentence(words, endMark);
+    const before = beforeTokens.join(' ');
 
     // Authored alternatives (e.g. the masculine form of the same sentence) that
     // differ from the key only at the blank also make their word correct.
-    const alts = (p.accepted ?? []).map(sentenceTokens);
+    const alts = (p.accepted ?? []).map(a => sentenceTokens(a));
     const sameExceptBlank = (a: string[]) =>
-      a.length === p.tokens.length &&
-      a.every((t, i) => i === idx || t.toLowerCase() === p.tokens[i].toLowerCase());
+      a.length === words.length &&
+      a.every((t, i) => i === idx || t.toLowerCase() === words[i].toLowerCase());
     const correctWords = [answer];
     for (const a of alts) {
       if (!sameExceptBlank(a)) continue;
@@ -476,8 +501,10 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     const opensSentence = idx === 0;
     return {
       before,
-      after,
-      full: p.target,
+      after: afterTokens.join(' '),
+      endMark,
+      full,
+      tokens: words,
       gloss: stripGlossNotes(p.en),
       answer,
       accepted: correctWords,
@@ -560,7 +587,11 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
    * an empty bar and the last answer is the one that completes it.
    */
   get filledSlices(): number {
-    return this.currentIndex + (this.answered ? 1 : 0);
+    // A dismissed result stops counting in the same pass the sheet's button is
+    // pressed: the new question opens with the last exercise's slice unfilled
+    // again (it comes back the moment the question is checked), never with a
+    // stale green/red slice.
+    return this.currentIndex + (this.answered && !this.resultDismissed ? 1 : 0);
   }
 
   /** Slice i is filled and GREEN: that exercise was answered correctly. */
@@ -637,8 +668,30 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     return q.options.find(o => o.correct)?.label ?? q.answer;
   }
 
-  /** The full sentence under the answer in the sheet: the key word is
-   *  underlined there, so the answer reads in its sentence. */
+  /**
+   * Sentence shown around the underlined answer in the result sheet: the
+   * answer is the option's own label (a sentence-initial blank capitalised
+   * every option, so it matches what was on screen) and the closing mark is
+   * printed the way this language writes it.
+   */
+  get sheetBefore(): string {
+    return this.current?.before ?? '';
+  }
+
+  get sheetAfter(): string {
+    const q = this.current;
+    if (!q) return '';
+    const mark = this.markSpaced ? ` ${q.endMark}` : q.endMark;
+    return q.after + mark;
+  }
+
+  /** Languages that put a space before "?" and "!": French and Dutch do. */
+  private get markSpaced(): boolean {
+    const code = this.deck?.languageCode ?? this.settings.learningLanguage() ?? '';
+    return code === 'fr' || code === 'nl';
+  }
+
+  /** The full sentence once checked (also what the Listen action reads). */
   get sheetSentence(): string | null {
     return this.current?.full ?? null;
   }

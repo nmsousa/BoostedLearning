@@ -28,21 +28,22 @@ export type AnswerSheetResult = 'correct' | 'wrong';
       <div class="as-head">
         <ion-icon class="as-icon" [name]="result === 'correct' ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
         <span class="as-title">{{ t(result === 'correct' ? 'feedback.correct' : 'feedback.incorrect') }}</span>
+        <!-- Reporting lives in this corner of the sheet (not in the header menu):
+             the learner reports the exercise they just answered. -->
+        <button *ngIf="canReport" type="button" class="as-report" (click)="report.emit()"
+          [attr.aria-label]="t('feedback.report')">
+          <ion-icon name="flag-outline" aria-hidden="true"></ion-icon>
+          <span>{{ t('feedback.report') }}</span>
+        </button>
       </div>
       <p class="as-answer" *ngIf="result === 'wrong' && answer">
         <span class="as-answer-label">{{ t('feedback.correctAnswerLabel') }}</span>
-        <span class="as-answer-text" *ngIf="keyed as k; else plainAnswer"><ng-container *ngIf="k.before">{{ k.before }}&nbsp;</ng-container><span class="as-key">{{ answer }}</span><ng-container *ngIf="k.after">&nbsp;{{ k.after }}</ng-container></span>
+        <span class="as-answer-text" *ngIf="sentenceParts as p; else plainAnswer"><ng-container *ngIf="p.before">{{ p.before }}&nbsp;</ng-container><span class="as-key">{{ answer }}</span><ng-container *ngIf="p.after">&nbsp;{{ p.after }}</ng-container></span>
         <ng-template #plainAnswer><span class="as-answer-text">{{ answer }}</span></ng-template>
       </p>
       <p class="as-detail" *ngIf="detail">{{ detail }}</p>
       <button type="button" class="as-btn" (click)="action.emit()">
         {{ actionLabel || t(result === 'correct' ? 'common.next' : 'common.ok') }}
-      </button>
-      <!-- Reporting lives here (not in the header menu): the learner reports the
-           exercise they just answered, with its word and answer attached. -->
-      <button *ngIf="canReport" type="button" class="as-report" (click)="report.emit()">
-        <ion-icon name="flag-outline" aria-hidden="true"></ion-icon>
-        <span>{{ t('feedback.report') }}</span>
       </button>
     </div>
   `,
@@ -71,6 +72,8 @@ export type AnswerSheetResult = 'correct' | 'wrong';
     .as-sheet.is-wrong { --as-accent: var(--ion-color-danger); }
 
     .as-head { display: flex; align-items: center; gap: 10px; }
+    /* The title takes the free width so the report link sits in the corner. */
+    .as-head .as-title { flex: 1 1 auto; min-width: 0; }
     .as-icon { font-size: 1.9rem; color: var(--as-accent); flex: none; }
     .as-title { font-size: 1.3rem; font-weight: 800; color: var(--as-accent); }
 
@@ -82,28 +85,32 @@ export type AnswerSheetResult = 'correct' | 'wrong';
     .as-key { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
     .as-detail { margin: 0; color: var(--ion-color-medium); overflow-wrap: anywhere; }
 
+    /* Top-right corner of the sheet, level with the title. */
     .as-report {
+      flex: none;
       display: inline-flex;
       align-items: center;
-      align-self: center;
-      gap: 6px;
-      margin-top: 2px;
-      padding: 6px 12px;
+      gap: 5px;
+      margin: -4px -8px -4px 0;
+      padding: 6px 8px;
       border: 0;
       border-radius: 10px;
       background: transparent;
       color: var(--ion-color-medium);
       font: inherit;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       font-weight: 700;
+      white-space: nowrap;
       cursor: pointer;
     }
-    .as-report ion-icon { font-size: 1rem; }
+    .as-report ion-icon { font-size: 0.95rem; }
     .as-report:active { background: rgba(var(--ion-text-color-rgb, 255, 255, 255), 0.1); }
     .as-report:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
+    /* A little air between the answer line and the action button; the sheet's
+       own gap already spaces the rest, so the total is ~22px. */
     .as-btn {
-      margin-top: 6px;
+      margin-top: 14px;
       min-height: 50px;
       border: 0;
       border-radius: 14px;
@@ -141,6 +148,14 @@ export class AnswerSheetComponent implements OnChanges {
    * (Blanks / Write++), so the key word is read in context.
    */
   @Input() sentence: string | null = null;
+  /**
+   * The sentence split around the blank ("" when not split): used as-is, so the
+   * answer shown is the exact option the exercise offered ("va" the slot's
+   * capital included) and a closing mark that the words don't carry ("va ?")
+   * still ends the sentence.
+   */
+  @Input() before: string | null = null;
+  @Input() after: string | null = null;
   /** Off by default: only pages that wire `report` show the report link. */
   @Input() canReport = false;
   /** Overrides the default Next (correct) / Ok (wrong) button label. */
@@ -148,13 +163,17 @@ export class AnswerSheetComponent implements OnChanges {
   @Output() action = new EventEmitter<void>();
   @Output() report = new EventEmitter<void>();
 
-  /** `sentence` split around the answer, or null when it can't be located. */
-  keyed: { before: string; after: string } | null = null;
+  /** The sentence around the underlined answer, or null to show the bare answer. */
+  sentenceParts: { before: string; after: string } | null = null;
 
   private i18n = inject(I18nAngularService);
   t(key: string): string { return this.i18n.t(key); }
 
-  ngOnChanges(): void { this.keyed = splitAround(this.sentence, this.answer); }
+  ngOnChanges(): void {
+    this.sentenceParts = this.before !== null || this.after !== null
+      ? { before: this.before ?? '', after: this.after ?? '' }
+      : splitAround(this.sentence, this.answer);
+  }
 }
 
 /**
