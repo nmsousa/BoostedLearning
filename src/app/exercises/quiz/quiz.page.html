@@ -91,6 +91,7 @@
         *ngFor="let opt of options"
         type="button"
         class="quiz-option"
+        [class.picked]="opt.chosen"
         [class.correct]="opt.revealed && opt.correct"
         [class.wrong]="opt.revealed && opt.chosen && !opt.correct"
         [disabled]="opt.revealed"

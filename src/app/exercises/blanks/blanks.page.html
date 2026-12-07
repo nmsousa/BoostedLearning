@@ -15,13 +15,17 @@
       <ion-button *ngIf="adminMode && singlePass" class="admin-ctl" (click)="showRules()" [attr.aria-label]="'admin.rulesTitle' | translate">
         <ion-icon slot="icon-only" name="shield-checkmark-outline"></ion-icon>
       </ion-button>
-      <!-- The 3-dots menu is admin-only here: reporting lives in the answer sheet. -->
-      <ion-button *ngIf="adminMode" (click)="openMenu()" [attr.aria-label]="'practice.menu' | translate">
-        <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
-      </ion-button>
+      <!-- No 3-dots menu: the only thing it held here was the admin "complete"
+           shortcut, and reporting lives in the answer sheet. -->
     </ion-buttons>
   </ion-toolbar>
-  <!-- The header carries no progress bar: every mode uses the in-body one. -->
+  <!-- Session progress: a slim bar pinned to the bottom of the header, filled
+       slice by slice (green = right, red = wrong) as the exercises are checked. -->
+  <div *ngIf="!isLoading && phase === 'play' && current" class="bp-dashes bp-dashes-header" [class.wpp-dashes]="style === 'typed'" role="progressbar"
+    [attr.aria-valuenow]="filledSlices" aria-valuemin="0" [attr.aria-valuemax]="total"
+    [attr.aria-label]="'mode.progress' | translate">
+    <span *ngFor="let n of slices; let i = index" class="bp-dash" [class.done]="i < filledSlices" [class.is-right]="sliceRight(i)" [class.is-wrong]="sliceWrong(i)"></span>
+  </div>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="blanks-content" [attr.data-arcade]="arcade.variant()">
@@ -32,12 +36,7 @@
   <!-- Play phase -->
   <!-- Classic Blanks: same CEFR look; pick an option, then Check reveals the result. -->
   <div *ngIf="!isLoading && phase === 'play' && current && style === 'classic'" class="xp-body xp-test">
-    <div class="xp-test-head">
-      <span class="xp-focus-band">{{ 'mode.chooseMissingWord' | translate }}</span>
-    </div>
-    <div class="bp-dashes" role="progressbar" [attr.aria-valuenow]="filledSlices" aria-valuemin="0" [attr.aria-valuemax]="total">
-      <span *ngFor="let n of slices; let i = index" class="bp-dash" [class.done]="i < filledSlices" [class.is-right]="sliceRight(i)" [class.is-wrong]="sliceWrong(i)"></span>
-    </div>
+    <span class="xp-focus-band bp-ask">{{ 'mode.chooseMissingWord' | translate }}</span>
 
     <h2 class="xp-test-prompt bp-sentence">
       <app-tap-text *ngIf="current.before" [text]="current.before"></app-tap-text><span class="bp-gap" [class.filled]="chosenLabel && !resultDismissed" [class.correct]="answered && chosenCorrect" [class.wrong]="answered && !chosenCorrect">{{ chosenLabel }}</span><app-tap-text *ngIf="current.after" [text]="current.after"></app-tap-text><span *ngIf="current.endMark" class="bp-mark"><app-tap-text [text]="current.endMark"></app-tap-text></span>
@@ -65,12 +64,7 @@
 
   <!-- Blanks+ : the CEFR placement-test look (pick one option, then Check). -->
   <div *ngIf="!isLoading && phase === 'play' && current && style === 'plus'" class="xp-body xp-test">
-    <div class="xp-test-head">
-      <span class="xp-focus-band">{{ levelBadge || ('mode.blanksPlusTag' | translate) }}</span>
-    </div>
-    <div class="bp-dashes" role="progressbar" [attr.aria-valuenow]="filledSlices" aria-valuemin="0" [attr.aria-valuemax]="total">
-      <span *ngFor="let n of slices; let i = index" class="bp-dash" [class.done]="i < filledSlices" [class.is-right]="sliceRight(i)" [class.is-wrong]="sliceWrong(i)"></span>
-    </div>
+    <span class="xp-focus-band bp-ask">{{ levelBadge || ('mode.blanksPlusTag' | translate) }}</span>
 
     <h2 class="xp-test-prompt bp-sentence">
       <app-tap-text *ngIf="current.before" [text]="current.before"></app-tap-text><span class="bp-gap" [class.filled]="selected && !resultDismissed" [class.correct]="answered && selected?.correct" [class.wrong]="answered && selected && !selected.correct">{{ selected?.label }}</span><app-tap-text *ngIf="current.after" [text]="current.after"></app-tap-text><span *ngIf="current.endMark" class="bp-mark"><app-tap-text [text]="current.endMark"></app-tap-text></span>
@@ -99,12 +93,7 @@
 
   <!-- Write+ : type the word for an English meaning (same placement-test look). -->
   <div *ngIf="!isLoading && phase === 'play' && current && style === 'write'" class="xp-body xp-test write-plus">
-    <div class="xp-test-head">
-      <span class="xp-focus-band">{{ levelBadge || ('mode.writePlusTag' | translate) }}</span>
-    </div>
-    <div class="bp-dashes" role="progressbar" [attr.aria-valuenow]="filledSlices" aria-valuemin="0" [attr.aria-valuemax]="total">
-      <span *ngFor="let n of slices; let i = index" class="bp-dash" [class.done]="i < filledSlices" [class.is-right]="sliceRight(i)" [class.is-wrong]="sliceWrong(i)"></span>
-    </div>
+    <span class="xp-focus-band bp-ask">{{ levelBadge || ('mode.writePlusTag' | translate) }}</span>
 
     <h2 class="xp-test-prompt">{{ current.gloss }}</h2>
     <p class="xp-test-ask">{{ 'mode.typeTheWord' | translate }}</p>
@@ -125,9 +114,6 @@
   <div *ngIf="!isLoading && phase === 'play' && current && style === 'typed'" class="wpp">
     <div class="wpp-top">
       <span class="wpp-tag">{{ levelBadge || ('mode.writePlusPlusTag' | translate) }}</span>
-    </div>
-    <div class="bp-dashes" role="progressbar" [attr.aria-valuenow]="filledSlices" aria-valuemin="0" [attr.aria-valuemax]="total">
-      <span *ngFor="let n of slices; let i = index" class="bp-dash" [class.done]="i < filledSlices" [class.is-right]="sliceRight(i)" [class.is-wrong]="sliceWrong(i)"></span>
     </div>
 
     <!-- Keyed on the question index so each new card re-plays its entrance. -->

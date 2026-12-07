@@ -211,9 +211,23 @@ ion-content[data-arcade] .xp-opt.opt-dim,
 ion-content[data-arcade] .quiz-option.opt-dim {
   opacity: 0.36;
 }
+// Playroom radios: an empty ring while choosing, the accent dot once picked
+// (the same contract as the CEFR options), filled in the hand-drawn style.
 ion-content[data-arcade] .xp-radio {
   border-color: var(--arcade-line-strong);
-  box-shadow: inset 0 0 0 3px var(--arcade-line-strong);
+  box-shadow: inset 0 0 0 0 var(--arcade-accent-ink);
+}
+ion-content[data-arcade] .xp-opt.opt-selected .xp-radio {
+  border-color: var(--arcade-accent-ink);
+  box-shadow: inset 0 0 0 5px var(--arcade-accent-ink);
+}
+ion-content[data-arcade] .xp-opt.opt-picked .xp-radio {
+  border-color: var(--arcade-accent-ink);
+  box-shadow: inset 0 0 0 5px var(--arcade-accent-ink);
+}
+ion-content[data-arcade] .xp-opt.opt-picked.opt-wrong .xp-radio {
+  border-color: var(--arcade-danger);
+  box-shadow: inset 0 0 0 5px var(--arcade-danger);
 }
 ion-content[data-arcade] .xp-opt.opt-right .xp-radio {
   border-color: var(--arcade-accent-ink);

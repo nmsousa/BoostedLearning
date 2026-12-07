@@ -51,32 +51,34 @@
   .xp-opt-text { flex: 1 1 auto; min-width: 0; }
   &.opt-selected { border-color: var(--xp-next); background: rgba(var(--xp-next-rgb), 0.14); }
 }
+// An empty ring until the option is picked: no dot, nothing inside. The inner
+// dot then marks the pick, and it STAYS after Check (opt-selected is dropped
+// once answered, opt-picked is not), so the learner always sees what they
+// tapped. The dot is drawn with the box-shadow inset, so only its spread
+// changes: filling costs no layout, no extra element.
 .xp-radio {
   flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%;
   border: 2px solid var(--xp-muted);
-  // The inner dot marks the option that WOULD be picked, so it has to be there
-  // while choosing too — not only once the answer is checked. Through the
-  // box-shadow, so filling it after Check just changes the spread.
-  box-shadow: inset 0 0 0 3px var(--xp-muted);
+  box-shadow: inset 0 0 0 0 var(--xp-next);
 }
 .xp-opt.opt-selected .xp-radio {
   border-color: var(--xp-next);
-  box-shadow: inset 0 0 0 6px var(--xp-next);
+  box-shadow: inset 0 0 0 5px var(--xp-next);
 }
 // After Check the options are disabled, and the pick must still READ as picked:
 // the chosen radio stays filled, in its result colour (green = right, red =
-// wrong, accent = the pick before it was checked).
+// wrong, accent = the pick while it is being checked).
 .xp-opt.opt-picked .xp-radio {
   border-color: var(--xp-next);
-  box-shadow: inset 0 0 0 6px var(--xp-next);
+  box-shadow: inset 0 0 0 5px var(--xp-next);
 }
 .xp-opt.opt-picked.opt-right .xp-radio {
   border-color: var(--xp-green);
-  box-shadow: inset 0 0 0 6px var(--xp-green);
+  box-shadow: inset 0 0 0 5px var(--xp-green);
 }
 .xp-opt.opt-picked.opt-wrong .xp-radio {
   border-color: var(--ion-color-danger);
-  box-shadow: inset 0 0 0 6px var(--ion-color-danger);
+  box-shadow: inset 0 0 0 5px var(--ion-color-danger);
 }
 .xp-listen {
   display: inline-flex; align-items: center; gap: 8px; margin: -6px 0 16px; padding: 10px 18px;

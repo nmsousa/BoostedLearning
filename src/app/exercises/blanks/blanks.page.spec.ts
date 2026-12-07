@@ -72,6 +72,41 @@ describe('BlanksPage', () => {
     expect(component.filledSlices).toBe(component.slices.length);
   });
 
+  it('draws the progress bar in the header and the instruction under it, with no 3-dots menu', () => {
+    // The bar moved out of the body: one bar, inside the header, above the
+    // content, and the "Choose the missing word" pill sits in the play body.
+    const page = component as unknown as {
+      questions: Q[]; currentIndex: number; isLoading: boolean; phase: string; style: string;
+      cdr: { detectChanges(): void };
+    };
+    const options: Opt[] = [
+      { label: 'un', correct: true, chosen: false, revealed: false },
+      { label: 'une', correct: false, chosen: false, revealed: false },
+    ];
+    page.questions = [{ before: 'Je lis', after: 'livre', full: 'Je lis un livre', options }];
+    page.currentIndex = 0;
+    page.isLoading = false;
+    page.phase = 'play';
+    page.style = 'classic';
+    page.cdr.detectChanges();
+
+    const host: HTMLElement = fixture.nativeElement;
+    const bars = Array.from(host.querySelectorAll('.bp-dashes'));
+    expect(bars.length).toBe(1);
+    expect(bars[0].closest('ion-header')).not.toBeNull();
+    expect(bars[0].getAttribute('role')).toBe('progressbar');
+    // The instruction left the header too, and is no longer a header title.
+    const ask = host.querySelector('.bp-ask');
+    // The test harness has no translation catalog loaded: the key comes back
+    // verbatim, which is all this test needs to locate the label.
+    expect(ask?.textContent?.trim()).toBe('mode.chooseMissingWord');
+    expect(ask?.closest('ion-header')).toBeNull();
+    // The 3-dots menu is gone from the toolbar.
+    const endButtons = Array.from(host.querySelectorAll('ion-toolbar ion-buttons[slot="end"] ion-button'));
+    const labels = endButtons.map(b => b.getAttribute('aria-label') ?? '');
+    expect(labels).not.toContain('practice.menu');
+  });
+
   it('colours every filled slice by its result: green when right, red when wrong', () => {
     // No gradient any more: a slice fills only when its exercise is CHECKED, and
     // then it takes the answer's colour.

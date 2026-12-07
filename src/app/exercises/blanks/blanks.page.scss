@@ -211,6 +211,24 @@
   }
 }
 
+// The instruction ("Choose the missing word") no longer shares the header with
+// the progress bar: it sits in the body, as a compact pill above the sentence.
+.bp-ask {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0 0 16px;
+}
+
+// Session progress lives in the HEADER: a slim row of slices pinned to the
+// bottom of the toolbar, inside the same 480px column as the content so the
+// bar lines up with the sentence below it.
+.bp-dashes-header {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 16px 8px;
+  box-sizing: border-box;
+}
+
 // Session progress: one SOLID slice per exercise. A slice fills only once its
 // exercise has been CHECKED, and then takes the result's colour — green when
 // the answer was right, red when it was wrong.
@@ -219,13 +237,12 @@
   align-items: center;
   gap: 4px;
   width: 100%;
-  margin: 12px 0 22px;
 }
 // Unfilled slices stay visible against the page background.
 .bp-dash {
   flex: 1 1 0;
   min-width: 0;
-  height: 12px;
+  height: 6px;
   border: 0;
   border-radius: 4px;
   background: rgba(148, 171, 214, 0.22);
@@ -241,10 +258,10 @@
   background: var(--ion-color-danger);
 }
 
-// Write++ keeps the page's ruled-paper look: only the slice size changes, the
+// Write++ keeps the page's ruled-paper look: only the slice shape changes, the
 // result colours stay the same green/red.
-.wpp .bp-dashes { margin: 6px 0 14px; gap: 3px; }
-.wpp .bp-dash { height: 8px; border-radius: 2px; }
+.bp-dashes-header.wpp-dashes { gap: 3px; }
+.bp-dashes-header.wpp-dashes .bp-dash { height: 4px; border-radius: 2px; }
 
 .wp-input {
   width: 100%;

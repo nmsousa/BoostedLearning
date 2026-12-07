@@ -256,6 +256,7 @@ export const ES_MESSAGES: MessageCatalog = {
   // Quiz / Write
   'mode.whichTranslation': '¿Cuál traducción es correcta?',
   'mode.chooseMissingWord': 'Elige la palabra que falta',
+  'mode.progress': 'Progreso del ejercicio',
   'mode.playPronunciation': 'Reproducir pronunciación',
   'journey.node.quizAudio': 'Quiz de audio',
   'home.mode.quizAudio': 'Quiz de audio',

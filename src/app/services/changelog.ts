@@ -27,6 +27,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.9.5',
+    date: '2026-12-07T14:47:52Z',
+    notes: [
+      'Blanks: the answer circles are now empty until you pick one — the dot appears on your choice and stays there after Check, so you always see what you tapped.',
+      'Blanks: the progress bar moved into the header, with “Choose the missing word” just below it.',
+      'Blanks: the three-dots menu is gone from the screen.',
+      'Quiz: your picked answer is clearly marked, in green when right and red when wrong.',
+    ],
+  },
+  {
     version: '1.9.4',
     date: '2026-12-07T14:04:48Z',
     notes: [
