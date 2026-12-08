@@ -27,6 +27,14 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.10.3',
+    date: '2026-12-08T21:14:28Z',
+    notes: [
+      'The close (X) button in every game session is back to its original size and tap target, no longer smaller or restyled.',
+      'The session progress bar keeps its place immediately to the right of the X in every mode.',
+    ],
+  },
+  {
     version: '1.10.2',
     date: '2026-12-08T20:53:23Z',
     notes: [

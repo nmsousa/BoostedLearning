@@ -17,55 +17,36 @@ import type { ProgressResult } from './game-progress.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ion-toolbar>
-      <div class="session-head">
-        <ion-button
-          fill="clear"
-          class="session-close"
-          (click)="closed.emit()"
-          [attr.aria-label]="'mode.close' | translate">
+      <!-- The X is a plain toolbar button in the start slot: the exact markup
+           every mode used before the shared header, so it keeps Ionic's own
+           size and tap target. Do not add classes, fill or padding overrides. -->
+      <ion-buttons slot="start">
+        <ion-button (click)="closed.emit()" [attr.aria-label]="'mode.close' | translate">
           <ion-icon slot="icon-only" name="close-outline"></ion-icon>
         </ion-button>
-        @if (showProgress) {
-          <div class="session-progress">
-            <app-game-progress
-              [total]="total"
-              [filled]="filled"
-              [results]="results"
-              [label]="'mode.progress' | translate"></app-game-progress>
-          </div>
-        }
-      </div>
+      </ion-buttons>
+      @if (showProgress) {
+        <!-- Default slot: Ionic wraps it in .toolbar-content (flex: 1), so the
+             bar takes the space to the right of the X. -->
+        <div class="session-progress">
+          <app-game-progress
+            [total]="total"
+            [filled]="filled"
+            [results]="results"
+            [label]="'mode.progress' | translate"></app-game-progress>
+        </div>
+      }
     </ion-toolbar>
   `,
   styles: [`
     :host { display: block; }
 
-    ion-toolbar {
-      --padding-start: 0;
-      --padding-end: 16px;
-      --min-height: 56px;
-    }
-
-    .session-head {
+    .session-progress {
       display: flex;
       align-items: center;
       width: 100%;
       min-width: 0;
-      min-height: 56px;
-    }
-
-    .session-close {
-      flex: 0 0 auto;
-      margin: 0;
-      --padding-start: 8px;
-      --padding-end: 8px;
-    }
-
-    .session-progress {
-      flex: 1 1 auto;
-      min-width: 0;
-      display: flex;
-      align-items: center;
+      padding-inline: 8px 16px;
     }
   `],
 })
