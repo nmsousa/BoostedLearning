@@ -83,4 +83,28 @@ describe('BuildRun', () => {
     expect(run.isReview).toBe(false);
     expect(run.progress).toBe(1);
   });
+
+  it('tracks one display result per planned exercise and updates it on review', () => {
+    const run = new BuildRun(['a', 'b']);
+    expect(run.totalItems).toBe(2);
+    expect(run.filled).toBe(0);
+
+    run.markWrong();
+    run.recordResult('wrong');
+    run.complete();
+    expect(run.filled).toBe(1);
+    expect(run.resultList).toEqual(['wrong', null]);
+
+    run.recordResult('correct');
+    run.complete(); // b right → review of a
+    expect(run.filled).toBe(2);
+    expect(run.resultList).toEqual(['wrong', 'correct']);
+    expect(run.current).toBe('a');
+    expect(run.isReview).toBe(true);
+
+    run.recordResult('correct');
+    run.complete();
+    expect(run.resultList).toEqual(['correct', 'correct']);
+    expect(run.finished).toBe(true);
+  });
 });

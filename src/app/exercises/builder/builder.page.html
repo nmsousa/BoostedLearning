@@ -14,13 +14,15 @@
         <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
-    <ion-title>
+    <!-- A phrase session keeps only the close button: no title or extra
+         buttons, so the progress bar below is the rest of the header. -->
+    <ion-title *ngIf="stage.kind !== 'phrase'">
       <span class="mode-title">
         <ion-icon name="construct-outline" color="tertiary" class="mode-title-icon" aria-hidden="true"></ion-icon>
         <span class="mode-title-text">{{ 'builder.title' | translate }}</span>
       </span>
     </ion-title>
-    <ion-buttons slot="end">
+    <ion-buttons slot="end" *ngIf="stage.kind !== 'phrase'">
       <!-- ADMIN: how stars are earned here (admin controls are amber + shield). -->
       <ion-button *ngIf="adminMode" class="admin-ctl" (click)="showRules()" [attr.aria-label]="'admin.rulesTitle' | translate">
         <ion-icon slot="icon-only" name="shield-checkmark-outline"></ion-icon>
@@ -31,6 +33,7 @@
     *ngIf="journeyMode && stage.kind === 'phrase'"
     [total]="journeyTotal"
     [filled]="journeyFilled"
+    [results]="journeyResults"
     [label]="'mode.progress' | translate"></app-game-progress>
 </ion-header>
 

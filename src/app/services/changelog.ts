@@ -27,6 +27,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.10.1',
+    date: '2026-12-08T20:07:10Z',
+    notes: [
+      'Builder: the header progress bar now turns each exercise green when it is right and red when it is wrong, like Blanks.',
+      'Builder: the bar advances after every exercise instead of every two attempts; a sentence re-asked at the end updates its original slice.',
+      'Builder: during a phrase session the header now shows only the close button and the progress bar — no title, admin shield or extra buttons.',
+    ],
+  },
+  {
     version: '1.10.0',
     date: '2026-12-08T19:31:58Z',
     notes: [

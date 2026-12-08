@@ -32,7 +32,7 @@ import {
   buildTokens, buildTreeTokens, generatePhrases, type GeneratedPhrase,
 } from '../../../core/phrase-builder/phrase-builder';
 import { lessonPhrases, lessonBuildStage, lessonEnglishPool, englishTokens } from '../../maps/explore-plus/lessons/lessons';
-import { BuildRun, planBuildItems, type BuildItem } from '../../../core/phrase-builder/build-run';
+import { BuildRun, planBuildItems, type BuildItem, type BuildResult } from '../../../core/phrase-builder/build-run';
 import { blockLabel, blockTokens, sameBlock } from '../../../core/phrase-builder/blocks';
 import { stripGlossNotes } from '../../shared/gloss-text';
 
@@ -561,6 +561,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     const correct = chosen.length === target.length && target.every((t, i) => this.sameWord(t, chosen[i]));
     if (correct) {
       this.clearWrong();
+      this.journeyRun?.recordResult('correct');
       this.stage = { ...stage, done: true };
       this.completed.add(stage.phrase.id);
       this.saveProgress();
@@ -574,6 +575,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     // A miss keeps the user's own arrangement on screen (red) so they can compare
     // it with the correct phrase revealed below.
     const fail = (): void => {
+      this.journeyRun?.recordResult('wrong');
       this.slotError = chosen.map(() => 'fail');
       this.missingAt = null;
       this.warning = false;
@@ -904,16 +906,16 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
 
   /** True while a failed exercise is re-asked at the end of the journey. */
 
-  /** 0–1 progress bar for the Journey Builder node (the phrase being shown counts once built). */
-  get journeyProgress(): number {
-    return this.journeyRun?.progress ?? 0;
-  }
-  /** Filled slices for the shared header bar (journey mode only). */
+  /** Filled slices: one per planned exercise; a review updates its slice. */
   get journeyFilled(): number {
-    return Math.round(this.journeyProgress * this.journeyPhrases.length);
+    return this.journeyRun?.filled ?? 0;
   }
   get journeyTotal(): number {
-    return this.journeyPhrases.length;
+    return this.journeyRun?.totalItems ?? 0;
+  }
+  /** Green/red per slice; a review updates the slice it belongs to. */
+  get journeyResults(): readonly BuildResult[] {
+    return this.journeyRun?.resultList ?? [];
   }
 
   private shuffle<T>(a: T[]): T[] {

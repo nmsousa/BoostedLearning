@@ -27,6 +27,15 @@ export interface BuildItem {
 /** Share of an exercise's credit granted on a wrong first attempt (the rest is granted on review). */
 export const WRONG_FIRST_CREDIT = 0.5;
 
+/** Display state of one planned exercise (independent of the half-credit score). */
+export type BuildResult = 'correct' | 'wrong' | null;
+
+interface BuildSlot<T> {
+  item: T;
+  /** Position in the original plan; reviews reuse it. */
+  index: number;
+}
+
 /**
  * Items for a session over `count` sentences.
  *  - easy:     every sentence, easier direction.
@@ -60,21 +69,42 @@ export function planBuildItems(
  * half is granted whatever the outcome.
  */
 export class BuildRun<T> {
-  private queue: T[];
+  private queue: BuildSlot<T>[];
   private pos = 0;
-  private review: T[] = [];
+  private review: BuildSlot<T>[] = [];
   private reviewing = false;
   private credit = 0;
   private missed = false;
   private readonly total: number;
+  private readonly results: BuildResult[];
 
   constructor(items: readonly T[]) {
-    this.queue = [...items];
+    this.queue = items.map((item, index) => ({ item, index }));
     this.total = items.length || 1;
+    this.results = items.map(() => null);
   }
 
   /** The exercise on screen, or null once the session is finished. */
-  get current(): T | null { return this.queue[this.pos] ?? null; }
+  get current(): T | null { return this.queue[this.pos]?.item ?? null; }
+
+  /** Number of planned exercises (reviews do not add slices). */
+  get totalItems(): number { return this.results.length; }
+
+  /** One display result per planned exercise, in plan order. */
+  get resultList(): readonly BuildResult[] { return this.results; }
+
+  /** How many planned exercises have been checked (right or wrong). */
+  get filled(): number { return this.results.filter(r => r !== null).length; }
+
+  /**
+   * Record how the current exercise looked when its result was shown. A review
+   * updates the same slot, so a red slice turns green once the retry is right.
+   * This is display-only: scoring still uses the half-credit rules above.
+   */
+  recordResult(result: Exclude<BuildResult, null>): void {
+    const slot = this.queue[this.pos];
+    if (slot) this.results[slot.index] = result;
+  }
 
   /** True while the failed exercises are being re-asked at the end. */
   get isReview(): boolean { return this.reviewing; }
@@ -93,12 +123,13 @@ export class BuildRun<T> {
    * when the session is over. Failed exercises are queued and re-asked once.
    */
   complete(): T | null {
-    if (!this.current) return null;
+    const slot = this.queue[this.pos];
+    if (!slot) return null;
     if (this.reviewing) {
       this.credit += 1 - WRONG_FIRST_CREDIT;
     } else if (this.missed) {
       this.credit += WRONG_FIRST_CREDIT;
-      this.review.push(this.current);
+      this.review.push(slot);
     } else {
       this.credit += 1;
     }

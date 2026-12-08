@@ -73,7 +73,7 @@ export class GameProgressComponent {
   /** How many exercises have been answered/checked so far. */
   @Input() filled = 0;
   /** Optional per-slice result, indexed like the exercises. */
-  @Input() results: ProgressResult[] = [];
+  @Input() results: readonly ProgressResult[] = [];
   /** Accessible name (localized "Progress"). */
   @Input() label = '';
 
