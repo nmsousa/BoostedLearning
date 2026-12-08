@@ -1,28 +1,9 @@
 <ion-header [translucent]="true" [attr.data-arcade]="arcade.variant()">
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-button (click)="close()" [attr.aria-label]="'mode.close' | translate">
-        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-    <ion-title>{{ 'mix.title' | translate }}</ion-title>
-    <ion-buttons slot="end">
-      <app-arcade-hud></app-arcade-hud>
-      <!-- ADMIN: how stars are earned here (admin controls are amber + shield). -->
-      <ion-button *ngIf="adminMode" class="admin-ctl" (click)="showRules()" [attr.aria-label]="'admin.rulesTitle' | translate">
-        <ion-icon slot="icon-only" name="shield-checkmark-outline"></ion-icon>
-      </ion-button>
-      <!-- ADMIN: complete this node with a chosen star count. -->
-      <ion-button *ngIf="adminMode" class="admin-ctl" (click)="adminComplete()" aria-label="Admin: completar">
-        <ion-icon slot="icon-only" name="construct-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-  <app-game-progress
-    *ngIf="phase === 'play'"
+  <app-session-header
+    [showProgress]="phase === 'play'"
     [total]="total"
     [filled]="index"
-    [label]="'mode.progress' | translate"></app-game-progress>
+    (closed)="close()"></app-session-header>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="mix-content" [attr.data-arcade]="arcade.variant()">

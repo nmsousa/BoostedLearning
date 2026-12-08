@@ -1,27 +1,9 @@
 <ion-header [translucent]="true" [attr.data-arcade]="arcade.variant()">
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-button (click)="close()" [attr.aria-label]="'mode.close' | translate">
-        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-    <ion-buttons slot="end">
-      <app-arcade-hud></app-arcade-hud>
-      <!-- ADMIN: complete this node with a chosen star count. -->
-      <ion-button *ngIf="adminMode" class="admin-ctl" (click)="adminComplete()" aria-label="Admin: completar">
-        <ion-icon slot="icon-only" name="construct-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-    <ion-title>
-      <ng-container *ngIf="levelTitle">{{ levelTitle }}</ng-container>
-      <ng-container *ngIf="!levelTitle">{{ 'mode.titleLearn' | translate }}</ng-container>
-    </ion-title>
-  </ion-toolbar>
-  <app-game-progress
-    *ngIf="phase === 'learning'"
+  <app-session-header
+    [showProgress]="phase === 'learning'"
     [total]="cards.length"
     [filled]="index"
-    [label]="'mode.progress' | translate"></app-game-progress>
+    (closed)="close()"></app-session-header>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="learn-content" [attr.data-arcade]="arcade.variant()">

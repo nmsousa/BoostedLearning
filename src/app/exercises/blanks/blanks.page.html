@@ -1,32 +1,10 @@
 <ion-header [translucent]="true" [attr.data-arcade]="arcade.variant()">
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-button (click)="close()" [attr.aria-label]="'mode.close' | translate">
-        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-    <ion-title class="blanks-title">
-      <ng-container *ngIf="levelTitle">{{ levelTitle }}</ng-container>
-      <ng-container *ngIf="!levelTitle">{{ modeNameKey | translate }}</ng-container>
-    </ion-title>
-    <ion-buttons slot="end">
-      <app-arcade-hud></app-arcade-hud>
-      <!-- ADMIN: how stars are earned here (admin controls are amber + shield). -->
-      <ion-button *ngIf="adminMode && singlePass" class="admin-ctl" (click)="showRules()" [attr.aria-label]="'admin.rulesTitle' | translate">
-        <ion-icon slot="icon-only" name="shield-checkmark-outline"></ion-icon>
-      </ion-button>
-      <!-- No 3-dots menu: the only thing it held here was the admin "complete"
-           shortcut, and reporting lives in the answer sheet. -->
-    </ion-buttons>
-  </ion-toolbar>
-  <!-- Session progress: the shared bar, filled slice by slice as the exercises
-       are checked (green = right, red = wrong). -->
-  <app-game-progress
-    *ngIf="!isLoading && phase === 'play' && current"
+  <app-session-header
+    [showProgress]="!isLoading && phase === 'play' && !!current"
     [total]="total"
     [filled]="filledSlices"
     [results]="sliceResults"
-    [label]="'mode.progress' | translate"></app-game-progress>
+    (closed)="close()"></app-session-header>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="blanks-content" [attr.data-arcade]="arcade.variant()">

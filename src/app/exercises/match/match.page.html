@@ -1,28 +1,9 @@
 <ion-header [translucent]="true" [attr.data-arcade]="arcade.variant()">
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-button (click)="close()" [attr.aria-label]="'mode.close' | translate">
-        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-    <!-- Skill name only (the redundant "Level N ·" prefix is dropped). -->
-    <ion-title>
-      <ng-container *ngIf="levelTitle">{{ levelTitle }}</ng-container>
-      <ng-container *ngIf="!levelTitle">{{ (isAudio ? 'mode.titleMatchAudio' : 'mode.titleMatch') | translate }}</ng-container>
-    </ion-title>
-    <ion-buttons slot="end">
-      <app-arcade-hud></app-arcade-hud>
-      <!-- ADMIN: how stars are earned here (admin controls are amber + shield). -->
-      <ion-button *ngIf="adminMode" class="admin-ctl" (click)="showRules()" [attr.aria-label]="'admin.rulesTitle' | translate">
-        <ion-icon slot="icon-only" name="shield-checkmark-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-  <app-game-progress
-    *ngIf="!isLoading && phase === 'play'"
+  <app-session-header
+    [showProgress]="!isLoading && phase === 'play'"
     [total]="progressTotal"
     [filled]="progressSolved"
-    [label]="'mode.progress' | translate"></app-game-progress>
+    (closed)="close()"></app-session-header>
 </ion-header>
 
 <ion-content class="match-content" [attr.data-arcade]="arcade.variant()">

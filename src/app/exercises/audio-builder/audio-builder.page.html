@@ -1,17 +1,10 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-button (click)="close()" [attr.aria-label]="'mode.close' | translate">
-        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-    <ion-title>{{ 'audioBuilder.title' | translate }}</ion-title>
-  </ion-toolbar>
-  <app-game-progress
-    *ngIf="!isLoading && phase === 'play' && total > 0"
+  <app-session-header
+    [showProgress]="!isLoading && phase === 'play' && total > 0"
     [total]="total"
-    [filled]="currentIndex"
-    [label]="'mode.progress' | translate"></app-game-progress>
+    [filled]="currentIndex + (result ? 1 : 0)"
+    [results]="progressResults"
+    (closed)="close()"></app-session-header>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ab-content">

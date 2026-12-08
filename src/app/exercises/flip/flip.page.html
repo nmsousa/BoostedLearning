@@ -1,25 +1,9 @@
 <ion-header [translucent]="true" [attr.data-arcade]="arcade.variant()">
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-button (click)="close()" [attr.aria-label]="'mode.close' | translate">
-        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-    <!-- Skill name only (the redundant "Level N ·" prefix is dropped to save
-         header space). Falls back to the mode name when there's no skill. -->
-    <ion-title>
-      <ng-container *ngIf="levelTitle">{{ levelTitle }}</ng-container>
-      <ng-container *ngIf="!levelTitle">{{ 'mode.titleFlip' | translate }}</ng-container>
-    </ion-title>
-    <ion-buttons slot="end">
-      <app-arcade-hud></app-arcade-hud>
-    </ion-buttons>
-  </ion-toolbar>
-  <app-game-progress
-    *ngIf="!isLoading"
+  <app-session-header
+    [showProgress]="!isLoading && phase === 'card'"
     [total]="cards.length"
     [filled]="currentIndex"
-    [label]="'mode.progress' | translate"></app-game-progress>
+    (closed)="close()"></app-session-header>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="flip-content" [attr.data-arcade]="arcade.variant()">

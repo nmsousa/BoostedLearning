@@ -11,6 +11,9 @@
  * session progress, where a wrong answer earns only half credit for that
  * exercise and the other half is granted once the exercise is re-asked at the
  * end of the session (right or wrong). Each exercise is re-asked at most once.
+ *
+ * The progress bar has one slice per question actually shown, so a re-asked
+ * exercise adds a slice instead of filling the bar before the session ends.
  */
 
 /** Which mix of directions a lesson's session uses. */
@@ -34,6 +37,10 @@ interface BuildSlot<T> {
   item: T;
   /** Position in the original plan; reviews reuse it. */
   index: number;
+  /** Position of this attempt's slice in `results` (reviews get a new one). */
+  resultIndex: number;
+  /** Slice reserved for the review of this exercise, if it will be re-asked. */
+  reviewResultIndex?: number;
 }
 
 /**
@@ -79,7 +86,7 @@ export class BuildRun<T> {
   private readonly results: BuildResult[];
 
   constructor(items: readonly T[]) {
-    this.queue = items.map((item, index) => ({ item, index }));
+    this.queue = items.map((item, index) => ({ item, index, resultIndex: index }));
     this.total = items.length || 1;
     this.results = items.map(() => null);
   }
@@ -87,23 +94,31 @@ export class BuildRun<T> {
   /** The exercise on screen, or null once the session is finished. */
   get current(): T | null { return this.queue[this.pos]?.item ?? null; }
 
-  /** Number of planned exercises (reviews do not add slices). */
+  /** Number of questions shown in the session, including reviews. */
   get totalItems(): number { return this.results.length; }
 
-  /** One display result per planned exercise, in plan order. */
+  /** One display result per question, in the order the questions are played. */
   get resultList(): readonly BuildResult[] { return this.results; }
 
-  /** How many planned exercises have been checked (right or wrong). */
+  /** How many questions have been checked (right or wrong). */
   get filled(): number { return this.results.filter(r => r !== null).length; }
 
   /**
-   * Record how the current exercise looked when its result was shown. A review
-   * updates the same slot, so a red slice turns green once the retry is right.
+   * Record how the current question looked when its result was shown. A review
+   * writes to its own slice, so the bar never fills before the review is played.
    * This is display-only: scoring still uses the half-credit rules above.
    */
   recordResult(result: Exclude<BuildResult, null>): void {
     const slot = this.queue[this.pos];
-    if (slot) this.results[slot.index] = result;
+    if (!slot) return;
+    this.results[slot.resultIndex] = result;
+    // A wrong first attempt will be re-asked, so reserve its slice now. Doing
+    // it here (not only when the review starts) means the bar never fills on
+    // the last answer while a review is still waiting.
+    if (this.missed && !this.reviewing && slot.reviewResultIndex === undefined) {
+      slot.reviewResultIndex = this.results.length;
+      this.results.push(null);
+    }
   }
 
   /** True while the failed exercises are being re-asked at the end. */
@@ -136,7 +151,17 @@ export class BuildRun<T> {
     this.missed = false;
     this.pos++;
     if (this.pos >= this.queue.length && !this.reviewing && this.review.length) {
-      this.queue = this.review;
+      // Every re-ask is another question in this session: give it a new slice
+      // so the bar still has room when the first pass is over.
+      const reviews = this.review;
+      this.queue = reviews.map(slot => {
+        let resultIndex = slot.reviewResultIndex;
+        if (resultIndex === undefined) {
+          resultIndex = this.results.length;
+          this.results.push(null);
+        }
+        return { ...slot, resultIndex };
+      });
       this.review = [];
       this.pos = 0;
       this.reviewing = true;

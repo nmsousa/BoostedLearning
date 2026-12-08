@@ -27,6 +27,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.10.2',
+    date: '2026-12-08T20:53:23Z',
+    notes: [
+      'Every game mode now shares the same session header: the close button sits on the left and the progress bar runs immediately to its right.',
+      'Write, Quiz, Match, Learn, Flashcards, Mix, Builder, Audio Builder, Blanks and the session screen no longer show a title or extra header buttons during play.',
+      'Builder progress has one slice per question in the session, including re-asked sentences, so it can no longer fill before the last exercise.',
+      'Builder, Quiz and Audio Builder fill their slices green for a correct answer and red for a wrong one.',
+    ],
+  },
+  {
     version: '1.10.1',
     date: '2026-12-08T20:07:10Z',
     notes: [

@@ -163,6 +163,8 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
   /** Skill/title of the current level (for the header), if any. */
   get levelTitle(): string { return this.cards[0]?.skill ?? ''; }
   currentIndex = 0;
+  /** Per-question result for the shared header bar (green/red). */
+  progressResults: ('correct' | 'wrong' | null)[] = [];
 
   prompt = '';
   /** Translation shown by the A1 hint (the current card's best meaning). */
@@ -224,6 +226,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     this.currentIndex = 0;
     this.correctCount = 0;
     this.mistakes = 0;
+    this.progressResults = [];
     this.roundInterstitial = false;
     this.cards = [];
     this.cdr.detectChanges();
@@ -318,6 +321,11 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
 
   get total(): number {
     return this.cards.length;
+  }
+
+  /** Checked questions so far, including the one whose result is on screen. */
+  get progressFilled(): number {
+    return this.currentIndex + (this.answered ? 1 : 0);
   }
 
   private get currentCard(): VocabularyCard | null {
@@ -492,6 +500,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     if (this.answered) return;
     this.answered = true;
     option.chosen = true;
+    this.progressResults[this.currentIndex] = option.correct ? 'correct' : 'wrong';
 
     // Reveal correctness on all options.
     for (const o of this.options) o.revealed = true;
@@ -593,6 +602,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     this.currentIndex = 0;
     this.correctCount = 0;
     this.mistakes = 0;
+    this.progressResults = [];
     this.roundInterstitial = false;
     this.phase = 'play';
     if (this.cards.length === 0) { this.completeSession(); return; }

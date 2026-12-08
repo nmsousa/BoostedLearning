@@ -1,28 +1,9 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-button (click)="endStudy()" [attr.aria-label]="'mode.close' | translate">
-        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-    <!-- Skill name only. The round counter (1/5…) is NOT shown: the level
-         list's ring already conveys round progress (how green/full it is). -->
-    <ion-title>
-      <ng-container *ngIf="levelTitle">{{ levelTitle }}</ng-container>
-      <ng-container *ngIf="!levelTitle">{{ 'mode.titleWrite' | translate }}</ng-container>
-    </ion-title>
-    <ion-buttons slot="end">
-      <!-- ADMIN: how stars are earned here (admin controls are amber + shield). -->
-      <ion-button *ngIf="adminMode" class="admin-ctl" (click)="showRules()" [attr.aria-label]="'admin.rulesTitle' | translate">
-        <ion-icon slot="icon-only" name="shield-checkmark-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-  <app-game-progress
-    *ngIf="!isLoading && phase !== 'complete'"
+  <app-session-header
+    [showProgress]="!isLoading && phase !== 'complete'"
     [total]="totalUnique"
     [filled]="completedCount"
-    [label]="'mode.progress' | translate"></app-game-progress>
+    (closed)="endStudy()"></app-session-header>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="study-content">

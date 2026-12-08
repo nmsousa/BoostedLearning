@@ -6,8 +6,8 @@
  * (green for right, red for wrong). Modes that have no per-item result simply
  * leave `results` empty and the slices fill in the neutral accent colour.
  *
- * Lives in the page header (after </ion-toolbar>) so it never covers the
- * exercise, exactly like the bar Blanks introduced.
+ * Lives inside the shared session header, immediately to the right of the X,
+ * so it never covers the exercise.
  *
  * @module app/shared
  */
@@ -39,10 +39,8 @@ export type ProgressResult = 'correct' | 'wrong' | null;
   styles: [`
     :host {
       display: block;
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 0 16px 8px;
-      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
     }
 
     .gp-bar {

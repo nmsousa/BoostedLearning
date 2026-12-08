@@ -1,40 +1,10 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <!-- As a Journey node the Builder is a single-screen exercise (no group/
-           phrase map), so it shows a CLOSE (X) that returns to the Journey map,
-           consistent with the other journey nodes (Match, Quiz, …). Standalone,
-           it keeps the two-level flow: X on the map, ← inside a group/phrase. -->
-      <ion-button *ngIf="journeyMode || stage.kind === 'map'" (click)="close()"
-        [attr.aria-label]="'mode.close' | translate">
-        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
-      </ion-button>
-      <ion-button *ngIf="!journeyMode && stage.kind !== 'map'" (click)="backToMap()"
-        [attr.aria-label]="'common.back' | translate">
-        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-    <!-- A phrase session keeps only the close button: no title or extra
-         buttons, so the progress bar below is the rest of the header. -->
-    <ion-title *ngIf="stage.kind !== 'phrase'">
-      <span class="mode-title">
-        <ion-icon name="construct-outline" color="tertiary" class="mode-title-icon" aria-hidden="true"></ion-icon>
-        <span class="mode-title-text">{{ 'builder.title' | translate }}</span>
-      </span>
-    </ion-title>
-    <ion-buttons slot="end" *ngIf="stage.kind !== 'phrase'">
-      <!-- ADMIN: how stars are earned here (admin controls are amber + shield). -->
-      <ion-button *ngIf="adminMode" class="admin-ctl" (click)="showRules()" [attr.aria-label]="'admin.rulesTitle' | translate">
-        <ion-icon slot="icon-only" name="shield-checkmark-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-  <app-game-progress
-    *ngIf="journeyMode && stage.kind === 'phrase'"
+  <app-session-header
+    [showProgress]="journeyMode && stage.kind === 'phrase'"
     [total]="journeyTotal"
     [filled]="journeyFilled"
     [results]="journeyResults"
-    [label]="'mode.progress' | translate"></app-game-progress>
+    (closed)="close()"></app-session-header>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="builder-content">

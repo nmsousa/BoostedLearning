@@ -64,6 +64,8 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
   bank: string[] = [];
   chosen: number[] = [];
   result: CheckResult = null;
+  /** Per-sentence result for the shared header bar (green/red). */
+  progressResults: CheckResult[] = [];
   cleanCount = 0;
   mistakes = 0;
   earnedStars = 0;
@@ -152,6 +154,7 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
     this.earnedStars = 0;
     this.chosen = [];
     this.result = null;
+    this.progressResults = [];
     this.phrases = [];
     this.bank = [];
     this.cdr.detectChanges();
@@ -292,6 +295,7 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
       this.mistakes++;
       this.feedbackSound.playWrong();
     }
+    this.progressResults[this.currentIndex] = this.result;
     this.cdr.detectChanges();
   }
 

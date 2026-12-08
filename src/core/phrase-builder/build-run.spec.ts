@@ -84,27 +84,36 @@ describe('BuildRun', () => {
     expect(run.progress).toBe(1);
   });
 
-  it('tracks one display result per planned exercise and updates it on review', () => {
+  it('adds a slice for a re-asked exercise so the bar is never full early', () => {
     const run = new BuildRun(['a', 'b']);
     expect(run.totalItems).toBe(2);
     expect(run.filled).toBe(0);
 
     run.markWrong();
     run.recordResult('wrong');
-    run.complete();
+    // The review slice is reserved as soon as the wrong result is recorded, so
+    // the bar already knows about the extra question.
+    expect(run.totalItems).toBe(3);
     expect(run.filled).toBe(1);
-    expect(run.resultList).toEqual(['wrong', null]);
+    expect(run.resultList).toEqual(['wrong', null, null]);
+    run.complete();
 
     run.recordResult('correct');
-    run.complete(); // b right → review of a
+    run.complete(); // b right → a is queued for review
+    expect(run.totalItems).toBe(3);
     expect(run.filled).toBe(2);
-    expect(run.resultList).toEqual(['wrong', 'correct']);
+    expect(run.resultList).toEqual(['wrong', 'correct', null]);
     expect(run.current).toBe('a');
     expect(run.isReview).toBe(true);
 
+    // The first pass filled every original slice, but the review still has an
+    // empty slice of its own, so the bar is not full while more work remains.
+    expect(run.filled).toBeLessThan(run.totalItems);
+
     run.recordResult('correct');
     run.complete();
-    expect(run.resultList).toEqual(['correct', 'correct']);
+    expect(run.resultList).toEqual(['wrong', 'correct', 'correct']);
+    expect(run.filled).toBe(run.totalItems);
     expect(run.finished).toBe(true);
   });
 });
