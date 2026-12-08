@@ -145,7 +145,12 @@ export class AudioService {
       this.playing.set(true);
       return true;
     } catch (err) {
-      console.warn('AudioService: recorded playback failed', err);
+      // Starting a new clip interrupts the previous play() call. That is the
+      // normal way this service stops one sound for another, not a failure, so
+      // it must not fill the console with AbortError warnings.
+      if (!isPlayInterruption(err)) {
+        console.warn('AudioService: recorded playback failed', err);
+      }
       this.playing.set(false);
       return false;
     }
@@ -321,9 +326,18 @@ export class AudioService {
     //    no generated audio yet doesn't show a confusing device-speech message.
     const tts = await this.playTts(text, langCode);
     if (!tts.ok && (!this.tts.isSupported() || !this.tts.hasVoiceFor(LANG_TO_BCP47[langCode] ?? langCode))) {
-      console.warn(`AudioService: no audio for "${text}" (${langCode})`);
+      // No bundled clip and no device voice is a normal state for words that
+      // have not been recorded yet; it is not a warning.
       return { ok: false };
     }
     return tts;
   }
+}
+
+/** True for the expected "play() was interrupted by pause()" AbortError. */
+function isPlayInterruption(err: unknown): boolean {
+  const e = err as { name?: string; message?: string } | null;
+  if (!e) return false;
+  if (e.name === 'AbortError') return true;
+  return /interrupted by a call to pause|play\(\) request was interrupted/i.test(e.message ?? '');
 }

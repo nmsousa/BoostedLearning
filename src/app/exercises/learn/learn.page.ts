@@ -24,7 +24,7 @@ import {
 import { ActivatedRoute, Router } from '@angular/router';
 import { NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
 import { AppDialogService } from '../../services/app-dialog.service';
-import { FlashcardService, Flashcard, FlashcardDeck } from '../../services/flashcard.service';
+import { VocabularyService, VocabularyCard, VocabularyDeck } from '../../services/vocabulary.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { ArcadeService, parseArcadeVariant } from '../../services/arcade.service';
 import { SettingsService } from '../../services/settings.service';
@@ -64,7 +64,7 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   readonly arcade = inject(ArcadeService);
   private router = inject(Router);
   private navCtrl = inject(NavController);
-  private flashcards = inject(FlashcardService);
+  private vocabulary = inject(VocabularyService);
   private i18n = inject(I18nAngularService);
   private settings = inject(SettingsService);
   private addWordService = inject(AddWordService);
@@ -77,7 +77,7 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
     return this.phase === 'learning' && this.index > 0;
   }
 
-  deck: FlashcardDeck | null = null;
+  deck: VocabularyDeck | null = null;
   private levelNumber = 0;
   private backUrl = '/practice';
   /** True when opened as a Tree/Journey node (has ?from=…): completing then
@@ -127,30 +127,32 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
 
   async ngOnInit(): Promise<void> {
     this.arcade.begin(parseArcadeVariant(this.route.snapshot.queryParamMap.get('variant')));
-    await this.flashcards.initialize();
+    await this.vocabulary.initialize();
     const deckId = this.route.snapshot.paramMap.get('id');
     this.levelNumber = Number(this.route.snapshot.queryParamMap.get('level') ?? 0);
     this.isJourneyNode = !!this.route.snapshot.queryParamMap.get('from');
     this.backUrl = journeyBackUrl(this.route.snapshot.queryParamMap);
 
     if (!deckId) { this.leaving = true; this.router.navigateByUrl(this.backUrl); return; }
-    this.deck = this.flashcards.getDeck(deckId);
+    this.deck = this.vocabulary.getDeck(deckId);
     if (!this.deck) { this.leaving = true; this.router.navigateByUrl(this.backUrl); return; }
 
-    const levelCards: Flashcard[] = this.levelNumber > 0
-      ? this.flashcards.getLevelCards(deckId, this.levelNumber)
+    const levelCards: VocabularyCard[] = this.levelNumber > 0
+      ? this.vocabulary.getLevelCards(deckId, this.levelNumber)
       : [];
     this.levelTitle = levelCards[0]?.skill ?? '';
     this.cards = levelCards
       .filter(c => c.text && c.text !== '—')
       .map(c => {
-        const meta = this.flashcards.isLessonDeckId(deckId) ? lookupLessonWord(c.text) : lookupCoreWord(c.text);
+        const meta = this.vocabulary.isLessonDeckId(deckId)
+          ? lookupLessonWord(c.text, c.translations[0])
+          : lookupCoreWord(c.text);
         return {
           // Show the FULL authored form ("le thé") — it matches both the audio
           // clip and the other modes (Flashcards/Write). Consistency of text
           // and audio is required.
           fr: c.text,
-          en: stripGlossNotes(this.flashcards.bestTranslation(c)),
+          en: stripGlossNotes(this.vocabulary.bestTranslation(c)),
           gender: c.gender,
         register: c.register ?? registerOf(meta?.en ?? '') ?? undefined,
           audioUrl: c.audioUrl ?? null,
@@ -230,7 +232,7 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
 
   private async adminFinish(stars: 0 | 1 | 2 | 3): Promise<void> {
     if (this.isJourneyNode && this.deck && this.levelNumber > 0) {
-      await this.flashcards.adminForceComplete(this.deck.id, 'journey-learn', this.levelNumber, stars);
+      await this.vocabulary.adminForceComplete(this.deck.id, 'journey-learn', this.levelNumber, stars);
     }
     this.leave();
   }
@@ -243,7 +245,7 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
    *  mode list) is pure practice and leaves progress untouched. */
   private async complete(): Promise<void> {
     if (this.isJourneyNode && this.deck && this.levelNumber > 0) {
-      try { await this.flashcards.saveRoundProgress(this.deck.id, 'journey-learn', this.levelNumber, 100); }
+      try { await this.vocabulary.saveRoundProgress(this.deck.id, 'journey-learn', this.levelNumber, 100); }
       catch { /* best-effort */ }
     }
     this.leave();

@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { TestBed } from '@angular/core/testing';
-import { FlashcardService } from '../../services/flashcard.service';
+import { VocabularyService } from '../../services/vocabulary.service';
 
 /**
  * Regression test for the "Travel opens Education" bug: the synthetic Tree deck
@@ -9,11 +9,11 @@ import { FlashcardService } from '../../services/flashcard.service';
  * global cross-skill de-dup + empty-skill dropping must NOT apply to tree decks.
  */
 describe('Tree synthetic deck level mapping', () => {
-  let svc: FlashcardService;
+  let svc: VocabularyService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    svc = TestBed.inject(FlashcardService);
+    svc = TestBed.inject(VocabularyService);
   });
 
   it('keeps every skill as its own contiguous level, including shared words', () => {

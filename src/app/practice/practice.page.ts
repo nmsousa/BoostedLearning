@@ -11,7 +11,7 @@ import { Component, OnInit, inject, ChangeDetectorRef, ChangeDetectionStrategy }
 import { Router } from '@angular/router';
 import { NavController, ViewWillEnter } from '@ionic/angular';
 import { AppDialogService } from '../services/app-dialog.service';
-import { FlashcardService } from '../services/flashcard.service';
+import { VocabularyService } from '../services/vocabulary.service';
 import { SettingsService } from '../services/settings.service';
 import { I18nAngularService } from '../services/i18n.service';
 import { PracticeListService, type PracticeList } from '../services/practice-list.service';
@@ -35,7 +35,7 @@ interface ModeOption { id: string; labelKey: string; icon: string; route: string
 export class PracticePage implements OnInit, ViewWillEnter {
   private router = inject(Router);
   private navCtrl = inject(NavController);
-  private flashcards = inject(FlashcardService);
+  private vocabulary = inject(VocabularyService);
   private settings = inject(SettingsService);
   private i18n = inject(I18nAngularService);
   private practiceLists = inject(PracticeListService);
@@ -60,7 +60,7 @@ export class PracticePage implements OnInit, ViewWillEnter {
   t(key: string, params?: Record<string, string | number>): string { return this.i18n.t(key, params); }
 
   async ngOnInit(): Promise<void> {
-    await this.flashcards.initialize();
+    await this.vocabulary.initialize();
     await this.practiceLists.init();
     await this.buildSources();
   }
@@ -73,7 +73,7 @@ export class PracticePage implements OnInit, ViewWillEnter {
   private get lang(): string { return this.settings.learningLanguage(); }
 
   private async buildSources(): Promise<void> {
-    const studied = this.flashcards.getStudiedWords(this.lang);
+    const studied = this.vocabulary.getStudiedWords(this.lang);
     const mistakes = studied.filter(w => w.mastery === 'red' || w.mastery === 'yellow');
 
     const lists: Source[] = this.practiceLists.listsFor(this.lang)
@@ -122,7 +122,7 @@ export class PracticePage implements OnInit, ViewWillEnter {
       const list = await this.practiceLists.getList(s.id);
       return list?.words ?? [];
     }
-    const studied = this.flashcards.getStudiedWords(this.lang);
+    const studied = this.vocabulary.getStudiedWords(this.lang);
     if (s.kind === 'mistakes') {
       return studied.filter(w => w.mastery === 'red' || w.mastery === 'yellow').map(w => w.text);
     }
@@ -137,7 +137,7 @@ export class PracticePage implements OnInit, ViewWillEnter {
       await t.present();
       return;
     }
-    const deckId = this.flashcards.registerPracticeDeck(this.lang, words);
+    const deckId = this.vocabulary.registerPracticeDeck(this.lang, words);
     if (!deckId) {
       const t = await this.toastCtrl.toast({ message: this.t('practice.empty'), duration: 2000, position: 'bottom' });
       await t.present();

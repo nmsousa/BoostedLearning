@@ -18,7 +18,7 @@ export type TextSize = 'small' | 'medium' | 'large';
 export type AudioSpeed = 0.75 | 1.0; // Slow | Normal
 
 /**
- * Flashcard typing direction:
+ * Typing direction for vocabulary practice:
  * - 'target-only': always type in the language being learned (default)
  * - 'mixed': mix of target-language and English prompts
  */

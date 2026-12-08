@@ -26,7 +26,7 @@ import { Router } from '@angular/router';
 import { NavController } from '@ionic/angular';
 import { AppDialogService } from '../../services/app-dialog.service';
 import { ModalController } from '@ionic/angular/lazy';
-import { FlashcardService } from '../../services/flashcard.service';
+import { VocabularyService } from '../../services/vocabulary.service';
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { BackInterceptorService } from '../../services/back-interceptor.service';
@@ -74,7 +74,7 @@ interface TestResult {
 })
 export class ExplorePlusPage implements OnInit, AfterViewInit, OnDestroy {
   private router = inject(Router);
-  private flashcards = inject(FlashcardService);
+  private vocabulary = inject(VocabularyService);
   private settings = inject(SettingsService);
   private i18n = inject(I18nAngularService);
   private cdr = inject(ChangeDetectorRef);
@@ -94,7 +94,7 @@ export class ExplorePlusPage implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('focusBar') private focusBarRef?: ElementRef<HTMLElement>;
 
   readonly engine = new LessonEngine({
-    flashcards: this.flashcards,
+    vocabulary: this.vocabulary,
     settings: this.settings,
     nav: this.navCtrl,
     t: (k, p) => this.i18n.t(k, p),
@@ -128,7 +128,7 @@ export class ExplorePlusPage implements OnInit, AfterViewInit, OnDestroy {
   skillLabel(sk: PlacementSkill): string { return this.t(`xp.skill.${sk}`); }
 
   async ngOnInit(): Promise<void> {
-    await this.flashcards.initialize();
+    await this.vocabulary.initialize();
     await this.load(true);
   }
 

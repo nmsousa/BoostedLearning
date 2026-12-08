@@ -50,7 +50,7 @@ export const LESSONS_B2: Lesson[] = [
       s('Cependant, je préfère attendre encore un peu.', 'However, I would rather wait a little longer.', 'Cependant', ['Malgré', 'Car', 'Donc']),
       s('Nous devons nuancer nos propos.', 'We must qualify what we say.', 'nuancer', ['nuance', 'nuancé', 'nuançons']),
       s('Même si le prix baisse, je n’achèterai pas.', 'Even if the price drops, I will not buy it.', 'baisse', ['baissera', 'baissait', 'baisser']),
-      s('Cet avantage compense l’inconvénient.', 'This advantage makes up for the drawback.', 'l’inconvénient', ['avantage', 'objectif', 'résultat']),
+      s('Cet avantage compense l’inconvénient.', 'This advantage makes up for the drawback.', 'l’inconvénient', ['avantages', 'objectif', 'résultat']),
       s('La ville est bruyante ; pourtant, j’y vis très bien.', 'The city is noisy; yet I live there very well.', 'pourtant', ['malgré', 'donc', 'car']),
     ],
   },

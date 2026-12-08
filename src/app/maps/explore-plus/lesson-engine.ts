@@ -21,7 +21,7 @@ import {
 } from '../tree/tree-modes';
 import type { LevelEngine, TreeEngineDeps, TreeModeView, TreeNode, TreeTier } from '../tree/tree-engine';
 import { BANDS, LESSONS, bandOf, levelOfLesson, lessonDeckGroups, type BandDef, type Lesson, type LessonBand } from './lessons/lessons';
-import type { FlashcardService } from '../../services/flashcard.service';
+import type { VocabularyService } from '../../services/vocabulary.service';
 
 export type LessonState = 'done' | 'active' | 'locked';
 
@@ -65,9 +65,9 @@ export class LessonEngine implements LevelEngine {
    * by pages that read deck data (home "Your words", Practice) so the words
    * exist after a cold start, not only once the Explore page has opened.
    */
-  static ensureDecks(flashcards: FlashcardService): void {
+  static ensureDecks(vocabulary: VocabularyService): void {
     for (const lang of LessonEngine.LANGS) {
-      flashcards.registerTreeDeck(lang, lessonDeckGroups(), LessonEngine.DECK_PREFIX);
+      vocabulary.registerTreeDeck(lang, lessonDeckGroups(), LessonEngine.DECK_PREFIX);
     }
   }
 
@@ -82,9 +82,9 @@ export class LessonEngine implements LevelEngine {
     this.readStart();
     if (!LessonEngine.LANGS.includes(lang)) { this.deckId = ''; this.passedModes.clear(); return; }
 
-    this.deckId = this.deps.flashcards.registerTreeDeck(lang, lessonDeckGroups(), LessonEngine.DECK_PREFIX);
+    this.deckId = this.deps.vocabulary.registerTreeDeck(lang, lessonDeckGroups(), LessonEngine.DECK_PREFIX);
 
-    const progress = await this.deps.flashcards.getDeckLevelProgressMap(this.deckId);
+    const progress = await this.deps.vocabulary.getDeckLevelProgressMap(this.deckId);
     this.passedModes = new Set<string>();
     LESSONS.forEach((_l, i) => {
       const level = this.levelAt(i);
@@ -291,7 +291,7 @@ grammarExamples: lesson.grammarExamples,
   /** Admin: wipe all Explore+ progress and the placement start. */
   async adminResetProgress(): Promise<void> {
     if (!this.adminMode || !this.deckId) return;
-    await this.deps.flashcards.resetDeckProgress(this.deckId);
+    await this.deps.vocabulary.resetDeckProgress(this.deckId);
     try {
       localStorage.removeItem(LessonEngine.START_KEY);
       localStorage.removeItem(LessonEngine.OPEN_BAND_KEY);
@@ -300,10 +300,10 @@ grammarExamples: lesson.grammarExamples,
   }
 
   private async passMode(level: number, mode: string): Promise<void> {
-    const n = Math.max(1, this.deps.flashcards.getLevelCards(this.deckId, level).length);
+    const n = Math.max(1, this.deps.vocabulary.getLevelCards(this.deckId, level).length);
     try {
-      await this.deps.flashcards.saveLevelProgress(
-        this.deckId, mode as Parameters<FlashcardService['saveLevelProgress']>[1], level, n, n,
+      await this.deps.vocabulary.saveLevelProgress(
+        this.deckId, mode as Parameters<VocabularyService['saveLevelProgress']>[1], level, n, n,
       );
     } catch { /* best-effort */ }
   }

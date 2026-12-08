@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NavController } from '@ionic/angular';
-import { Flashcard, FlashcardDeck, FlashcardService } from '../../services/flashcard.service';
+import { VocabularyCard, VocabularyDeck, VocabularyService } from '../../services/vocabulary.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { FeedbackSoundService } from '../../services/feedback-sound.service';
 import { ExerciseSessionBase } from '../../exercises/exercise-session.base';
@@ -33,19 +33,19 @@ export class InkRushPage extends ExerciseSessionBase implements OnInit, OnDestro
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly navCtrl = inject(NavController);
-  private readonly flashcards = inject(FlashcardService);
+  private readonly vocabulary = inject(VocabularyService);
   private readonly i18n = inject(I18nAngularService);
   private readonly feedbackSound = inject(FeedbackSoundService);
   private readonly cdr = inject(ChangeDetectorRef);
 
-  deck: FlashcardDeck | null = null;
+  deck: VocabularyDeck | null = null;
   levelNumber = 0;
   round = 1;
   totalRounds = 5;
   roundsCompleted = 0;
   phase: Phase = 'loading';
 
-  cards: Flashcard[] = [];
+  cards: VocabularyCard[] = [];
   index = 0;
   answer = '';
   prompt = '';
@@ -103,34 +103,34 @@ export class InkRushPage extends ExerciseSessionBase implements OnInit, OnDestro
   }
 
   private async setup(): Promise<void> {
-    await this.flashcards.initialize();
+    await this.vocabulary.initialize();
     const deckId = this.route.snapshot.paramMap.get('id');
     this.levelNumber = parseLevelParam(this.route.snapshot.queryParamMap.get('level'));
     this.quick = this.levelNumber <= 0;
     this.totalRounds = this.quick ? 1 : 5;
 
     if (!deckId) { this.goBack(); return; }
-    this.deck = this.flashcards.getDeck(deckId) ?? null;
+    this.deck = this.vocabulary.getDeck(deckId) ?? null;
     if (!this.deck) { this.goBack(); return; }
     this.languageName = this.languageLabel(this.deck.languageCode);
 
-    if (!this.quick && !await this.flashcards.isLevelUnlocked(deckId, 'write', this.levelNumber)) {
+    if (!this.quick && !await this.vocabulary.isLevelUnlocked(deckId, 'write', this.levelNumber)) {
       this.goBack();
       return;
     }
 
     if (this.levelNumber < 0) {
-      this.cards = this.flashcards.getTestLevelCards(deckId);
+      this.cards = this.vocabulary.getTestLevelCards(deckId);
       this.totalRounds = 1;
       this.round = 1;
     } else if (this.quick) {
-      this.cards = this.flashcards.playableCards(this.flashcards.getStudyCards(deckId, 20));
+      this.cards = this.vocabulary.playableCards(this.vocabulary.getStudyCards(deckId, 20));
       this.round = 1;
     } else {
-      this.roundsCompleted = await this.flashcards.getRoundsCompleted(deckId, 'write', this.levelNumber);
+      this.roundsCompleted = await this.vocabulary.getRoundsCompleted(deckId, 'write', this.levelNumber);
       this.round = Math.min(this.totalRounds, this.roundsCompleted + 1);
-      this.cards = this.flashcards.playableCards(
-        this.flashcards.getRoundCards(deckId, this.levelNumber, this.round, [...this.missedThisLevel]),
+      this.cards = this.vocabulary.playableCards(
+        this.vocabulary.getRoundCards(deckId, this.levelNumber, this.round, [...this.missedThisLevel]),
       );
     }
 
@@ -172,8 +172,8 @@ export class InkRushPage extends ExerciseSessionBase implements OnInit, OnDestro
     this.focusInput();
   }
 
-  private promptFor(card: Flashcard): string {
-    return this.flashcards.bestTranslation(card).trim();
+  private promptFor(card: VocabularyCard): string {
+    return this.vocabulary.bestTranslation(card).trim();
   }
 
   private focusInput(): void {
@@ -231,7 +231,7 @@ export class InkRushPage extends ExerciseSessionBase implements OnInit, OnDestro
       this.feedbackNote = this.noteFor(result.matched ?? '');
       this.phase = 'wrong';
       this.feedbackSound.playWrong();
-      void this.flashcards.recordAttempt(this.deck!.id, card.id, false);
+      void this.vocabulary.recordAttempt(this.deck!.id, card.id, false);
     } else {
       const perfect = result.grade === 'exact' && !this.usedHint;
       this.feedbackAnswer = result.matched || this.validAnswers[0] || card.text;
@@ -242,13 +242,13 @@ export class InkRushPage extends ExerciseSessionBase implements OnInit, OnDestro
         this.bestCombo = Math.max(this.bestCombo, this.combo);
         this.phase = 'correct';
         this.feedbackSound.playCorrect();
-        void this.flashcards.recordAttempt(this.deck!.id, card.id, true);
+        void this.vocabulary.recordAttempt(this.deck!.id, card.id, true);
       } else {
         this.combo = 0;
         this.missedThisLevel.add(card.id);
         this.phase = 'near';
         this.feedbackSound.playCorrect();
-        void this.flashcards.recordAttempt(this.deck!.id, card.id, false);
+        void this.vocabulary.recordAttempt(this.deck!.id, card.id, false);
       }
     }
 
@@ -280,7 +280,7 @@ export class InkRushPage extends ExerciseSessionBase implements OnInit, OnDestro
     this.phase = 'done';
 
     if (!this.quick && this.deck && this.levelNumber > 0) {
-      const result = await this.flashcards.saveRoundProgress(
+      const result = await this.vocabulary.saveRoundProgress(
         this.deck.id, 'write', this.levelNumber, score, undefined, this.bestCombo,
       );
       this.roundsCompleted = result.roundsCompleted;
@@ -290,7 +290,7 @@ export class InkRushPage extends ExerciseSessionBase implements OnInit, OnDestro
         this.phase = 'round';
       }
     } else {
-      this.earnedStars = this.flashcards.calculateStars(score);
+      this.earnedStars = this.vocabulary.calculateStars(score);
     }
     this.cdr.detectChanges();
   }
@@ -298,8 +298,8 @@ export class InkRushPage extends ExerciseSessionBase implements OnInit, OnDestro
   nextRound(): void {
     if (!this.deck) return;
     this.round = Math.min(this.totalRounds, this.roundsCompleted + 1);
-    this.cards = this.flashcards.playableCards(
-      this.flashcards.getRoundCards(this.deck.id, this.levelNumber, this.round, [...this.missedThisLevel]),
+    this.cards = this.vocabulary.playableCards(
+      this.vocabulary.getRoundCards(this.deck.id, this.levelNumber, this.round, [...this.missedThisLevel]),
     ).filter(card => this.promptFor(card).length > 0);
     if (this.cards.length === 0) { this.phase = 'done'; return; }
     this.beginRound();
@@ -307,8 +307,8 @@ export class InkRushPage extends ExerciseSessionBase implements OnInit, OnDestro
 
   retryRound(): void {
     if (!this.deck) return;
-    this.cards = this.flashcards.playableCards(
-      this.flashcards.getRoundCards(this.deck.id, this.levelNumber, this.round, [...this.missedThisLevel]),
+    this.cards = this.vocabulary.playableCards(
+      this.vocabulary.getRoundCards(this.deck.id, this.levelNumber, this.round, [...this.missedThisLevel]),
     ).filter(card => this.promptFor(card).length > 0);
     if (this.cards.length === 0) { this.phase = 'done'; return; }
     this.beginRound();

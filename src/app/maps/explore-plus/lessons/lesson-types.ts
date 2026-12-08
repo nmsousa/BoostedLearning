@@ -61,6 +61,17 @@ export interface LessonSentence {
   wrong: [string, string, string];
   /** Complete alternative French answers accepted by Write. */
   alt?: string[];
+  /**
+   * Set to false when the sentence has no single determinate word for a
+   * multiple-choice blank, because every word of its class fits (greetings,
+   * days, clock times…). The sentence stays available to Write and to the
+   * build/matching games, which do not offer options; Blanks and Mix skip it.
+   */
+  blank?: false;
+  /** Source file, attached by `withSourceRefs` for the content studio only. */
+  __file?: string;
+  /** 1-based source line, attached by `withSourceRefs` for the content studio only. */
+  __line?: number;
 }
 
 export interface Lesson {
@@ -106,4 +117,15 @@ export function s(
   fr: string, en: string, key: string, wrong: [string, string, string], alt?: string[],
 ): LessonSentence {
   return alt ? { fr, en, key, wrong, alt } : { fr, en, key, wrong };
+}
+
+/**
+ * A model sentence: taught and translatable, but never a multiple-choice blank.
+ * Use it when the blank could be filled by every word of the same class ("il est
+ * ___ heures" with huit / neuf / dix), so a wrong option would also be right.
+ */
+export function model(
+  fr: string, en: string, key: string, wrong: [string, string, string], alt?: string[],
+): LessonSentence {
+  return { ...s(fr, en, key, wrong, alt), blank: false };
 }

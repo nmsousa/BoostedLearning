@@ -106,7 +106,7 @@ describe('Exercise Modules', () => {
     });
   });
   
-  describe('Flashcard Exercise', () => {
+  describe('VocabularyCard Exercise', () => {
     it('should create valid flashcard instance', () => {
       const flashcard = createFlashcardExercise();
       expect(flashcard.type).toBe('flashcard');

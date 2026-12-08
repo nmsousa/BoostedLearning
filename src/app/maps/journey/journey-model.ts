@@ -8,7 +8,7 @@
  *
  * @module app/maps/journey
  */
-import type { DeckLevel, PracticeMode } from '../../services/flashcard.service';
+import type { DeckLevel, PracticeMode } from '../../services/vocabulary.service';
 import type { LevelProgressEntity } from '../../../persistence/database';
 
 /** Activity types of a chapter, in play order. */

@@ -16,11 +16,15 @@ import { LESSONS_A1 } from './lessons-a1';
 import { LESSONS_A2 } from './lessons-a2';
 import { LESSONS_B1 } from './lessons-b1';
 import { LESSONS_B2 } from './lessons-b2';
+import { withSourceRefs } from './lesson-source';
 
 export * from './lesson-types';
 
-/** Every lesson in learning order (band by band). */
-export const LESSONS: readonly Lesson[] = [...LESSONS_STARTER, ...LESSONS_A1, ...LESSONS_A2, ...LESSONS_B1, ...LESSONS_B2];
+/**
+ * Every lesson in learning order (band by band). Each sentence also carries the
+ * file and line it was authored on (see lesson-source.ts); games ignore it.
+ */
+export const LESSONS: readonly Lesson[] = withSourceRefs([...LESSONS_STARTER, ...LESSONS_A1, ...LESSONS_A2, ...LESSONS_B1, ...LESSONS_B2]);
 
 /**
  * Fixed deck layout: each band owns BAND_SLOTS levels (A1 → 1–40, A2 → 41–80,
@@ -123,14 +127,30 @@ export function lessonDeckGroups(): { skill: string; words: LessonDeckWord[] }[]
   });
 }
 
-/** Word metadata (note / icon) by French text, for the Learn cards. */
-export function lookupLessonWord(fr: string): LessonWord | undefined {
+/**
+ * Word metadata (note / icon) by French text for the Learn cards.
+ *
+ * The same French form can be taught in more than one lesson ("un" is the
+ * article in the first lesson and the number one in Numbers and age). When the
+ * card's English meaning is given, prefer the entry that teaches that meaning,
+ * so a card never borrows another lesson's note or icon.
+ */
+export function lookupLessonWord(fr: string, en?: string): LessonWord | undefined {
   const k = fr.trim().toLowerCase();
+  const meaning = en?.trim().toLowerCase();
+  const matches: LessonWord[] = [];
   for (const l of LESSONS) {
-    const w = l.words.find(x => x.fr.toLowerCase() === k);
-    if (w) return w;
+    for (const w of l.words) if (w.fr.toLowerCase() === k) matches.push(w);
   }
-  return undefined;
+  if (matches.length === 0) return undefined;
+  if (!meaning) return matches[0];
+  const same = matches.find(w => w.en.trim().toLowerCase() === meaning);
+  if (same) return same;
+  const related = matches.find(w => {
+    const e = w.en.trim().toLowerCase();
+    return e.includes(meaning) || meaning.includes(e);
+  });
+  return related ?? matches[0];
 }
 
 /**
@@ -169,9 +189,12 @@ export function toPhrase(sentence: LessonSentence): GeneratedPhrase {
     tokens,
     target: sentence.fr,
     en: sentence.en,
-    ...(idx >= 0 ? { blankIndex: idx } : {}),
+    // A model sentence (blank: false) has no determinate answer, so it never
+    // reaches Blanks or Mix: both skip phrases without a blankIndex.
+    ...(idx >= 0 && sentence.blank !== false ? { blankIndex: idx } : {}),
     distractors: [...sentence.wrong],
     accepted: [sentence.fr, ...(sentence.alt ?? [])],
+    ...(sentence.__file && sentence.__line ? { source: { file: sentence.__file, line: sentence.__line } } : {}),
   };
 }
 

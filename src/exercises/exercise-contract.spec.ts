@@ -30,7 +30,7 @@ import { SkillDimension, ExerciseType } from '../core/types';
 function createStubContract(overrides?: Partial<ExerciseContract>): ExerciseContract {
   return {
     type: 'flashcard' as ExerciseType,
-    name: 'Flashcard',
+    name: 'VocabularyCard',
     description: 'Basic flashcard exercise',
     objective: 'vocabulary',
     applicableSkillDimensions: ['receptive_vocabulary', 'productive_vocabulary'] as SkillDimension[],

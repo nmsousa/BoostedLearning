@@ -22,7 +22,7 @@
  */
 
 import type { NavController } from '@ionic/angular';
-import type { FlashcardService } from '../../services/flashcard.service';
+import type { VocabularyService } from '../../services/vocabulary.service';
 import type { SettingsService } from '../../services/settings.service';
 import {
   CORE_TIERS, THEME_DEFS, TREE_CONFIG, TREE_LAYOUT, coreLevelOf, themeLevelOf, type CoreWord,
@@ -113,7 +113,7 @@ export interface LevelEngine {
 }
 
 export interface TreeEngineDeps {
-  flashcards: FlashcardService;
+  vocabulary: VocabularyService;
   settings: SettingsService;
   nav: NavController;
   t: TranslateFn;
@@ -161,9 +161,9 @@ export class TreeEngine implements LevelEngine {
     this.skillLevels = new Map(order.map(o => [o.skill, o.level]));
 
     const groups = order.map(o => ({ skill: o.skill, words: this.wordsForSkill(o).map(w => ({ fr: w.fr, en: w.en })) }));
-    this.deckId = this.deps.flashcards.registerTreeDeck(lang, groups, TreeEngine.DECK_PREFIX);
+    this.deckId = this.deps.vocabulary.registerTreeDeck(lang, groups, TreeEngine.DECK_PREFIX);
 
-    const progress = await this.deps.flashcards.getDeckLevelProgressMap(this.deckId);
+    const progress = await this.deps.vocabulary.getDeckLevelProgressMap(this.deckId);
     this.passedModes = new Set<string>();
     for (const [, level] of this.skillLevels) {
       for (const m of TREE_MODES) {
@@ -431,7 +431,7 @@ export class TreeEngine implements LevelEngine {
    */
   async adminResetProgress(): Promise<void> {
     if (!this.adminMode || !this.deckId) return;
-    await this.deps.flashcards.resetDeckProgress(this.deckId);
+    await this.deps.vocabulary.resetDeckProgress(this.deckId);
   }
 
   private async adminPassTier(level: number): Promise<void> {
@@ -439,11 +439,11 @@ export class TreeEngine implements LevelEngine {
   }
 
   private async passLevelMode(level: number, mode: string): Promise<void> {
-    const cards = this.deps.flashcards.getLevelCards(this.deckId, level);
+    const cards = this.deps.vocabulary.getLevelCards(this.deckId, level);
     const n = Math.max(1, cards.length);
     try {
-      await this.deps.flashcards.saveLevelProgress(
-        this.deckId, mode as Parameters<FlashcardService['saveLevelProgress']>[1], level, n, n,
+      await this.deps.vocabulary.saveLevelProgress(
+        this.deckId, mode as Parameters<VocabularyService['saveLevelProgress']>[1], level, n, n,
       );
     } catch { /* best-effort */ }
   }

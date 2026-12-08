@@ -1,5 +1,5 @@
 /**
- * Flashcard Service - Quizlet-style spaced repetition
+ * Vocabulary service — decks, levels and spaced repetition
  * 
  * Manages vocabulary decks with two sources:
  * 1. Bundled decks (JSON files in assets) - shared with all users
@@ -64,7 +64,7 @@ export function isJourneyNodeMode(mode: PracticeMode): boolean {
 /**
  * A single flashcard with learning stats
  */
-export interface Flashcard {
+export interface VocabularyCard {
   id: string;
   deckId: string;
   text: string;
@@ -190,7 +190,7 @@ export interface StudiedWord {
   /** Mastery bucket derived from `recent` (replaces the old accuracy %). */
   mastery: WordMastery;
   /** Recorded pronunciation clip, when the source card has one. The Words page
-   *  prefers this over TTS so playback matches the Flashcard modes. */
+   *  prefers this over TTS so playback matches the practice modes. */
   audioUrl?: string;
   /** true = a word the user added themselves (not part of the app's decks).
    *  The Words page lists these after the app's words, with a "Custom" badge. */
@@ -210,7 +210,7 @@ export function customCardAddedAt(id: string): number | undefined {
 /**
  * A deck of flashcards
  */
-export interface FlashcardDeck {
+export interface VocabularyDeck {
   id: string;
   name: string;
   languageCode: string;
@@ -218,7 +218,7 @@ export interface FlashcardDeck {
   isBundled: boolean;  // true = came with app, false = user imported
   createdAt: string;
   updatedAt: string;
-  cards: Flashcard[];
+  cards: VocabularyCard[];
 }
 
 /**
@@ -310,8 +310,8 @@ const LANGUAGE_NAMES: Record<string, string> = {
 @Injectable({
   providedIn: 'root',
 })
-export class FlashcardService {
-  private decksSignal = signal<FlashcardDeck[]>([]);
+export class VocabularyService {
+  private decksSignal = signal<VocabularyDeck[]>([]);
   private initialized = false;
   /**
    * Bundled offline pronunciation audio, loaded from
@@ -376,7 +376,7 @@ export class FlashcardService {
       // Do not mark initialized: a transient IndexedDB failure (e.g. the database
       // still closing from a killed process) would otherwise leave the decks empty
       // for the whole session. The next initialize() call retries.
-      console.error('[FlashcardService] Failed to load decks, will retry:', e);
+      console.error('[VocabularyService] Failed to load decks, will retry:', e);
       return false;
     }
   }
@@ -384,15 +384,15 @@ export class FlashcardService {
   /**
    * Load bundled decks from JSON files in assets
    */
-  private async loadBundledDecks(): Promise<FlashcardDeck[]> {
-    const decks: FlashcardDeck[] = [];
+  private async loadBundledDecks(): Promise<VocabularyDeck[]> {
+    const decks: VocabularyDeck[] = [];
     
     for (const path of BUNDLED_DECKS) {
       try {
         const json = await firstValueFrom(this.http.get<BundledDeckJson>(path));
         if (!json) continue;
         
-        const deck: FlashcardDeck = {
+        const deck: VocabularyDeck = {
           id: json.id,
           name: json.name,
           languageCode: json.languageCode,
@@ -459,9 +459,9 @@ export class FlashcardService {
   /**
    * Load user-imported decks from IndexedDB
    */
-  private async loadUserDecks(): Promise<FlashcardDeck[]> {
+  private async loadUserDecks(): Promise<VocabularyDeck[]> {
     const deckEntities = await this.db.flashcardDecks.toArray();
-    const decks: FlashcardDeck[] = [];
+    const decks: VocabularyDeck[] = [];
     
     for (const deckEntity of deckEntities) {
       const cardEntities = await this.db.flashcards
@@ -503,7 +503,7 @@ export class FlashcardService {
   /**
    * Load progress for bundled deck cards from IndexedDB
    */
-  private async loadProgress(decks: FlashcardDeck[]): Promise<void> {
+  private async loadProgress(decks: VocabularyDeck[]): Promise<void> {
     for (const deck of decks) {
       if (!deck.isBundled) continue;
 
@@ -536,7 +536,7 @@ export class FlashcardService {
   /**
    * Save card progress to IndexedDB
    */
-  private async saveCardProgress(card: Flashcard): Promise<void> {
+  private async saveCardProgress(card: VocabularyCard): Promise<void> {
     // Preserve any existing creation timestamp (set when a manual card is
     // first created) so we don't overwrite it on every progress update.
     const existing = await this.db.flashcards.get(card.id);
@@ -615,7 +615,7 @@ export class FlashcardService {
         continue;
       }
       
-      const card: Flashcard = {
+      const card: VocabularyCard = {
         id: `card-${Date.now()}-${imported}`,
         deckId: deck.id,
         text: lexeme.text,
@@ -723,7 +723,7 @@ export class FlashcardService {
       updatedAt: now,
     });
 
-    const deck: FlashcardDeck = {
+    const deck: VocabularyDeck = {
       id: deckId,
       name,
       languageCode: langCode,
@@ -772,7 +772,7 @@ export class FlashcardService {
     translations: string[],
     languageCode: string = 'nl',
     deckName: string = 'My Cards'
-  ): Promise<{ card: Flashcard; isDuplicate: boolean } | null> {
+  ): Promise<{ card: VocabularyCard; isDuplicate: boolean } | null> {
     await this.initialize();
 
     const cleanText = text.trim();
@@ -813,7 +813,7 @@ export class FlashcardService {
       };
     }
 
-    const card: Flashcard = {
+    const card: VocabularyCard = {
       id: `card-custom-${Date.now()}`,
       deckId: deck.id,
       text: cleanText,
@@ -870,7 +870,7 @@ export class FlashcardService {
   /**
    * Get all manually-added (custom) cards across every deck.
    */
-  getCustomCards(): Flashcard[] {
+  getCustomCards(): VocabularyCard[] {
     return this.decksSignal()
       .flatMap(d => d.cards)
       .filter(c => c.isCustom);
@@ -907,14 +907,14 @@ export class FlashcardService {
   /**
    * Get a deck by ID
    */
-  getDeck(deckId: string): FlashcardDeck | null {
+  getDeck(deckId: string): VocabularyDeck | null {
     return this.decksSignal().find(d => d.id === deckId) ?? null;
   }
 
   /**
    * Get all decks
    */
-  getAllDecks(): FlashcardDeck[] {
+  getAllDecks(): VocabularyDeck[] {
     return this.decksSignal();
   }
 
@@ -944,7 +944,7 @@ export class FlashcardService {
     // Tree words also exist there with an audioUrl, so they play a clip instead
     // of relying on device TTS (which may have no voice for the language).
     const audioByText = this.recordingIndexFor(languageCode);
-    const cards: Flashcard[] = [];
+    const cards: VocabularyCard[] = [];
     groups.forEach((g, gi) => {
       g.words.forEach((w, wi) => {
         cards.push({
@@ -974,11 +974,11 @@ export class FlashcardService {
           lastSeen: null,
           nextReview: null,
           streak: 0,
-        } as Flashcard);
+        } as VocabularyCard);
       });
     });
 
-    const deck: FlashcardDeck = {
+    const deck: VocabularyDeck = {
       id: deckId,
       name: 'Tree',
       languageCode,
@@ -1038,7 +1038,7 @@ export class FlashcardService {
       this.invalidateDedupe(deckId);
       this.decksSignal.update(list => [...list]);
     } catch (e) {
-      console.warn(`[FlashcardService] Could not restore progress for ${deckId}`, e);
+      console.warn(`[VocabularyService] Could not restore progress for ${deckId}`, e);
     }
   }
 
@@ -1075,7 +1075,7 @@ export class FlashcardService {
     if (!wanted.length) return null;
 
     // Index the language's REAL cards by normalized text (skip transient decks).
-    const byText = new Map<string, Flashcard>();
+    const byText = new Map<string, VocabularyCard>();
     for (const deck of this.decksSignal()) {
       if (deck.languageCode !== languageCode) continue;
       if (this.isPracticeDeckId(deck.id)) continue;
@@ -1086,7 +1086,7 @@ export class FlashcardService {
     }
 
     const deckId = `practice-${languageCode}`;
-    const cards: Flashcard[] = [];
+    const cards: VocabularyCard[] = [];
     wanted.forEach((text, i) => {
       const src = byText.get(this.audioKey(text));
       if (!src) return; // can't build a card without translations
@@ -1104,11 +1104,11 @@ export class FlashcardService {
         lastSeen: null,
         nextReview: null,
         streak: 0,
-      } as Flashcard);
+      } as VocabularyCard);
     });
     if (!cards.length) return null;
 
-    const deck: FlashcardDeck = {
+    const deck: VocabularyDeck = {
       id: deckId,
       name: 'Practice',
       languageCode,
@@ -1224,7 +1224,7 @@ export class FlashcardService {
   /**
    * Get cards for a study session, prioritizing cards that need practice
    */
-  getStudyCards(deckId: string, maxCards: number = 20): Flashcard[] {
+  getStudyCards(deckId: string, maxCards: number = 20): VocabularyCard[] {
     const deck = this.getDeck(deckId);
     if (!deck) return [];
     
@@ -1274,7 +1274,7 @@ export class FlashcardService {
   }
 
   /** Append a graded result to a card's rolling last-3 history (oldest→newest). */
-  private pushRecentResult(card: Flashcard, result: WordResult): void {
+  private pushRecentResult(card: VocabularyCard, result: WordResult): void {
     const next = [...(card.recentResults ?? []), result];
     card.recentResults = next.slice(-3);
   }
@@ -1494,7 +1494,7 @@ export class FlashcardService {
   private fsrsEngine = fsrs();
 
   /** Parse a card's stored FSRS state, or create a fresh one. */
-  private getFsrsState(card: Flashcard): FsrsCard {
+  private getFsrsState(card: VocabularyCard): FsrsCard {
     if (card.fsrs) {
       try {
         const parsed = JSON.parse(card.fsrs);
@@ -1519,7 +1519,7 @@ export class FlashcardService {
    * The least-known cards naturally surface most often because failing a card
    * (hard) gives it a near-immediate due date via FSRS.
    */
-  getFlashcardQueue(deckId: string, maxCards: number = 20): Flashcard[] {
+  getPracticeQueue(deckId: string, maxCards: number = 20): VocabularyCard[] {
     const cards = this.getDedupedCards(deckId);
     if (cards.length === 0) return [];
 
@@ -1567,7 +1567,7 @@ export class FlashcardService {
       d => !languageCode || d.languageCode === languageCode
     );
 
-    const toSave: Flashcard[] = [];
+    const toSave: VocabularyCard[] = [];
     const touchedDecks = new Set<string>();
     for (const deck of decks) {
       for (const card of deck.cards) {
@@ -1766,7 +1766,7 @@ export class FlashcardService {
    * content with deliberate glosses ("the (m.)", "my (f.)"), so the curated
    * fixes for scraped course data never apply to them.
    */
-  private curatedTranslation(card: Flashcard): string | undefined {
+  private curatedTranslation(card: VocabularyCard): string | undefined {
     if (this.isTreeDeckId(card.deckId)) return undefined;
     const langCode = this.getDeck(card.deckId)?.languageCode ?? '';
     return this.CURATED_TRANSLATIONS[langCode]?.[card.text.trim().toLowerCase()];
@@ -1782,13 +1782,13 @@ export class FlashcardService {
    *   4. Else the first non-junk option (an -ing/"'t" word that IS the meaning).
    *   5. Else the shortest raw option.
    */
-  bestTranslation(card: Flashcard): string {
+  bestTranslation(card: VocabularyCard): string {
     // Never show two options joined by " / ": keep the first (the tap popup lists the rest).
     const pick = this.pickTranslation(card);
     return englishAlternatives(pick)[0] ?? pick;
   }
 
-  private pickTranslation(card: Flashcard): string {
+  private pickTranslation(card: VocabularyCard): string {
     const curated = this.curatedTranslation(card);
     if (curated) return curated;
 
@@ -1820,7 +1820,7 @@ export class FlashcardService {
    * abbreviations) and de-duplicates case-insensitively, keeping source order.
    * If a curated override exists it is placed first. Capped at `max`.
    */
-  displayTranslations(card: Flashcard, max = 4): string[] {
+  displayTranslations(card: VocabularyCard, max = 4): string[] {
     const out: string[] = [];
     const seen = new Set<string>();
     const add = (s: string) => {
@@ -1849,7 +1849,7 @@ export class FlashcardService {
    * (e.g. Dutch "water" = English "water"). Such cards make trivial or
    * ambiguous questions in the matching/quiz modes.
    */
-  isSameInBothLanguages(card: Flashcard): boolean {
+  isSameInBothLanguages(card: VocabularyCard): boolean {
     const norm = (s: string) => s.trim().toLowerCase();
     const word = norm(card.text);
     const translation = norm(this.bestTranslation(card));
@@ -1877,7 +1877,7 @@ export class FlashcardService {
 
   /** True for the admin-only test level. */
   isTestLevel(levelNumber: number): boolean {
-    return levelNumber === FlashcardService.TEST_LEVEL;
+    return levelNumber === VocabularyService.TEST_LEVEL;
   }
 
   /**
@@ -1885,8 +1885,8 @@ export class FlashcardService {
    * deck's `cards` array and are never saved, so recordAttempt (which looks a
    * card up by id in the deck) naturally no-ops on them.
    */
-  getTestLevelCards(deckId: string): Flashcard[] {
-    return FlashcardService.TEST_WORDS.map(w => ({
+  getTestLevelCards(deckId: string): VocabularyCard[] {
+    return VocabularyService.TEST_WORDS.map(w => ({
       id: `test-${w}`,
       deckId,
       text: w,
@@ -1906,7 +1906,7 @@ export class FlashcardService {
    * excludes cards identical in both languages. Centralized here so every mode (and every future
    * language) applies the same content rules.
    */
-  playableCards(cards: Flashcard[]): Flashcard[] {
+  playableCards(cards: VocabularyCard[]): VocabularyCard[] {
     return cards.filter(c => !this.isSameInBothLanguages(c));
   }
 
@@ -1931,7 +1931,7 @@ export class FlashcardService {
    * Your Words list. (Replaced an earlier streak-based rule that could call a
    * word with a poor overall record "known" after a few lucky answers.)
    */
-  private levelForCard(card: Flashcard): KnowledgeLevel {
+  private levelForCard(card: VocabularyCard): KnowledgeLevel {
     const correct = card.correctCount ?? 0;
     const incorrect = card.incorrectCount ?? 0;
     const seen = correct + incorrect;
@@ -1959,7 +1959,7 @@ export class FlashcardService {
    * mediumCount fall into "learning" unless they also have a clean "know".
    * See docs/LEVEL-ALGORITHM.md §6b.
    */
-  private flipKnowledgeBucket(card: Flashcard): KnowledgeLevel {
+  private flipKnowledgeBucket(card: VocabularyCard): KnowledgeLevel {
     const know = card.correctCount ?? 0;
     const dont = card.incorrectCount ?? 0;
 
@@ -1983,7 +1983,7 @@ export class FlashcardService {
     // deck so the breakdown reflects the latest ratings without rebuilding the
     // (expensive) cached structure. Falls back to the snapshot if not found.
     const deck = this.getDeck(deckId);
-    const liveById = new Map<string, Flashcard>();
+    const liveById = new Map<string, VocabularyCard>();
     if (deck) for (const c of deck.cards) liveById.set(c.id, c);
 
     const out = { total: cards.length, learning: 0, familiar: 0, known: 0, neverStudied: 0 };
@@ -1996,7 +1996,7 @@ export class FlashcardService {
   }
 
   /** Whether a card has been practiced at least once (any mode). */
-  private hasBeenStudied(card: Flashcard): boolean {
+  private hasBeenStudied(card: VocabularyCard): boolean {
     return card.lastSeen !== null || card.correctCount > 0 || card.incorrectCount > 0;
   }
 
@@ -2016,11 +2016,11 @@ export class FlashcardService {
    * "know it" there flips it green in its level (rateFlashcard clears the red).
    * De-duped by prompt; weakest-first ordering.
    */
-  getUnknownCards(deckId: string, max = 20): Flashcard[] {
+  getUnknownCards(deckId: string, max = 20): VocabularyCard[] {
     const deck = this.getDeck(deckId);
     if (!deck) return [];
     const seen = new Set<string>();
-    const unknown: Flashcard[] = [];
+    const unknown: VocabularyCard[] = [];
     for (const card of deck.cards) {
       if (!this.hasBeenStudied(card)) continue;
       if (this.flipKnowledgeBucket(card) !== 'learning') continue;
@@ -2175,7 +2175,7 @@ export class FlashcardService {
    * many times per render, so caching avoids repeatedly grouping thousands of
    * cards (which made the Match deck list slow on large courses).
    */
-  private dedupeCache = new Map<string, { cards: Flashcard[]; result: Flashcard[] }>();
+  private dedupeCache = new Map<string, { cards: VocabularyCard[]; result: VocabularyCard[] }>();
 
   /**
    * Memo of skill-grouped levels per deck, keyed on the deck's `cards` array
@@ -2185,7 +2185,7 @@ export class FlashcardService {
    * every getLevelCards/getLevelKnowledge call, freezing the UI when returning
    * to the list. Invalidated alongside dedupeCache.
    */
-  private skillLevelsCache = new Map<string, { cards: Flashcard[]; result: Flashcard[][] }>();
+  private skillLevelsCache = new Map<string, { cards: VocabularyCard[]; result: VocabularyCard[][] }>();
 
   /** Clear the deduped-cards + skill-levels memos (all decks, or one). Call
    *  after adding/importing/removing cards so the grouped list is rebuilt. */
@@ -2200,7 +2200,7 @@ export class FlashcardService {
   }
 
   /** Primary-translation key for grouping a card by its English prompt. */
-  private promptKeyOf(c: Flashcard): string {
+  private promptKeyOf(c: VocabularyCard): string {
     return this.normalizeKey(c.translations[0] ?? '');
   }
 
@@ -2210,7 +2210,7 @@ export class FlashcardService {
    * building so that, e.g., the English "your" accepts BOTH "ta" and "ton"
    * (French), not just whichever card happens to be shown.
    */
-  private buildFormsByPrompt(cards: Flashcard[]): Map<string, string[]> {
+  private buildFormsByPrompt(cards: VocabularyCard[]): Map<string, string[]> {
     const formsByPrompt = new Map<string, string[]>();
     const addForm = (key: string, word: string) => {
       const forms = formsByPrompt.get(key) ?? [];
@@ -2241,7 +2241,7 @@ export class FlashcardService {
    * De-duplicated case/accent-insensitively; the card's own text stays first so
    * it is what the app reveals as "the answer".
    */
-  private mergeAcceptedForms(card: Flashcard, fromDeck: string[] | undefined): string[] {
+  private mergeAcceptedForms(card: VocabularyCard, fromDeck: string[] | undefined): string[] {
     const out: string[] = [];
     const seen = new Set<string>();
     for (const form of [...(card.acceptedForms ?? []), ...(fromDeck ?? [card.text])]) {
@@ -2253,7 +2253,7 @@ export class FlashcardService {
     return out.length ? out : [card.text];
   }
 
-  getDedupedCards(deckId: string): Flashcard[] {
+  getDedupedCards(deckId: string): VocabularyCard[] {
     const deck = this.getDeck(deckId);
     if (!deck) return [];
 
@@ -2266,12 +2266,12 @@ export class FlashcardService {
     // prompt is translations[0] of its first card. For every card in the
     // group we accept its word, plus words from other cards whose translation
     // list contains that same prompt word (synonyms like we/wij, ta/ton).
-    const keyOf = (c: Flashcard) => this.promptKeyOf(c);
+    const keyOf = (c: VocabularyCard) => this.promptKeyOf(c);
     const formsByPrompt = this.buildFormsByPrompt(deck.cards);
 
     // Keep only the first card per prompt, attaching all accepted forms.
     const seen = new Set<string>();
-    const result: Flashcard[] = [];
+    const result: VocabularyCard[] = [];
     for (const card of deck.cards) {
       const key = keyOf(card);
       if (seen.has(key)) continue;
@@ -2295,7 +2295,7 @@ export class FlashcardService {
    * level. Used when a deck has skills (e.g. French). Falls back to empty when
    * the deck has no skills.
    */
-  private getSkillLevels(deckId: string): Flashcard[][] {
+  private getSkillLevels(deckId: string): VocabularyCard[][] {
     const deck = this.getDeck(deckId);
     if (!deck) return [];
 
@@ -2313,7 +2313,7 @@ export class FlashcardService {
 
     // Bucket the raw cards by skill first (keeping document order within each
     // skill), so we can then walk the skills in skillOrder and de-duplicate.
-    const raw = new Map<string, { order: number; cards: Flashcard[] }>();
+    const raw = new Map<string, { order: number; cards: VocabularyCard[] }>();
     for (const card of deck.cards) {
       const skill = card.skill ?? 'Uncategorized';
       const order = card.skillOrder ?? 9999;
@@ -2335,7 +2335,7 @@ export class FlashcardService {
     const result = [...raw.values()]
       .sort((a, b) => a.order - b.order)
       .map(g => {
-        const cards: Flashcard[] = [];
+        const cards: VocabularyCard[] = [];
         const localSeen = new Set<string>();
         for (const card of g.cards) {
           const key = this.promptKeyOf(card);
@@ -2452,7 +2452,7 @@ export class FlashcardService {
   /**
    * Get cards for a specific level
    */
-  getLevelCards(deckId: string, levelNumber: number): Flashcard[] {
+  getLevelCards(deckId: string, levelNumber: number): VocabularyCard[] {
     // Skill-based decks: level N = the Nth skill's cards (course order).
     if (this.deckHasSkills(deckId)) {
       return this.getSkillLevels(deckId)[levelNumber - 1] ?? [];
@@ -2480,7 +2480,7 @@ export class FlashcardService {
    * changing the level/star system (the level's own words are always included,
    * so passing stays as easy as before).
    */
-  getMatchSessionCards(deckId: string, levelNumber: number): Flashcard[] {
+  getMatchSessionCards(deckId: string, levelNumber: number): VocabularyCard[] {
     const levelCards = this.getLevelCards(deckId, levelNumber);
     if (levelNumber <= 1) return levelCards; // no earlier levels to review
     // Tree decks: earlier deck levels are NOT "earlier lessons" (the layout
@@ -2491,7 +2491,7 @@ export class FlashcardService {
     const levelIds = new Set(levelCards.map(c => c.id));
 
     // Gather words from all earlier levels.
-    const earlier: Flashcard[] = [];
+    const earlier: VocabularyCard[] = [];
     for (let n = 1; n < levelNumber; n++) {
       for (const c of this.getLevelCards(deckId, n)) {
         if (!levelIds.has(c.id)) earlier.push(c);
@@ -2499,7 +2499,7 @@ export class FlashcardService {
     }
 
     // Weakness score: higher = weaker (prioritized). Unseen words are neutral.
-    const weakness = (c: Flashcard): number => {
+    const weakness = (c: VocabularyCard): number => {
       const correct = c.correctCount ?? 0;
       const wrong = c.incorrectCount ?? 0;
       const seen = correct + wrong;
@@ -2600,7 +2600,7 @@ export class FlashcardService {
     levelNumber: number,
     round: number,
     missedThisLevel: string[] = []
-  ): Flashcard[] {
+  ): VocabularyCard[] {
     // Exclude words hidden from practice (getLevelCards returns the fixed set).
     const levelCards = this.getLevelCards(deckId, levelNumber);
     if (levelCards.length === 0) return [];
@@ -2619,7 +2619,7 @@ export class FlashcardService {
 
     // Review pool: earlier-level words, worst-first. On the final round, bias
     // to words missed in THIS level first.
-    let reviewPool: Flashcard[] = [];
+    let reviewPool: VocabularyCard[] = [];
     if (reviewCount > 0) {
       const earlier = this.getReviewPool(deckId, levelNumber);
       if (r === this.ROUNDS_PER_LEVEL && missedThisLevel.length > 0) {
@@ -2693,7 +2693,7 @@ export class FlashcardService {
   }
 
   /** Earlier-level words ordered worst-first (weakest accuracy). */
-  private getReviewPool(deckId: string, levelNumber: number): Flashcard[] {
+  private getReviewPool(deckId: string, levelNumber: number): VocabularyCard[] {
     const deck = this.getDeck(deckId);
     if (!deck || levelNumber <= 1) return [];
     // Tree decks: other levels are fixed curriculum slots (unlearned tiers,
@@ -2703,7 +2703,7 @@ export class FlashcardService {
     const levelIds = new Set(this.getLevelCards(deckId, levelNumber).map(c => c.id));
     // Candidate review = everything not in the current level.
     const candidates = deduped.filter(c => !levelIds.has(c.id));
-    const weakness = (c: Flashcard) => {
+    const weakness = (c: VocabularyCard) => {
       const seen = c.correctCount + c.incorrectCount;
       return seen === 0 ? 0.5 : c.incorrectCount / seen;
     };

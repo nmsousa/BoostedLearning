@@ -1,6 +1,6 @@
 import { englishWithArticle, genderFromNote, genderOf } from './articles';
 import { MixSessionService } from '../exercises/mix/mix-session.service';
-import type { Flashcard } from '../services/flashcard.service';
+import type { VocabularyCard } from '../services/vocabulary.service';
 
 describe('article rule', () => {
   it('adds the matching English article and drops the gender note', () => {
@@ -38,7 +38,7 @@ describe('article rule', () => {
 
 describe('Mix progressive difficulty', () => {
   const card = (correctCount: number, streak: number, last?: 'correct' | 'incorrect') =>
-    ({ correctCount, streak, recentResults: last ? [last] : [] }) as unknown as Flashcard;
+    ({ correctCount, streak, recentResults: last ? [last] : [] }) as unknown as VocabularyCard;
 
   it('starts with recognition for new words and moves to Write when well practised', () => {
     expect(MixSessionService.levelStage([card(0, 0), card(1, 1)])).toBe(0);

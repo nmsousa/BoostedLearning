@@ -25,12 +25,13 @@
       <ion-button *ngIf="adminMode" class="admin-ctl" (click)="showRules()" [attr.aria-label]="'admin.rulesTitle' | translate">
         <ion-icon slot="icon-only" name="shield-checkmark-outline"></ion-icon>
       </ion-button>
-      <ion-button (click)="openMenu()" [attr.aria-label]="'practice.menu' | translate">
-        <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
-      </ion-button>
     </ion-buttons>
   </ion-toolbar>
-  <ion-progress-bar *ngIf="journeyMode && stage.kind === 'phrase'" [value]="journeyProgress" color="primary"></ion-progress-bar>
+  <app-game-progress
+    *ngIf="journeyMode && stage.kind === 'phrase'"
+    [total]="journeyTotal"
+    [filled]="journeyFilled"
+    [label]="'mode.progress' | translate"></app-game-progress>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="builder-content">
@@ -164,7 +165,9 @@
   [result]="sheetResult"
   [answer]="sheetAnswer"
   [actionLabel]="sheetActionLabel"
-  (action)="sheetAction()"></app-answer-sheet>
+  [canReport]="true"
+  (action)="sheetAction()"
+  (report)="reportExercise()"></app-answer-sheet>
 
 <!-- Action bar: pinned to the bottom (like the Write mode) so the Check /
      Continue button sits at a CONSTANT position and never jumps as the content

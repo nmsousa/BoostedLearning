@@ -78,6 +78,8 @@ export interface GeneratedPhrase {
   distractors?: string[];
   /** Every accepted typed answer (authored lesson sentences); default [target]. */
   accepted?: string[];
+  /** Where an authored lesson sentence lives, for the content studio; never shown in a game. */
+  source?: { file: string; line: number };
 }
 
 /** Options for `generatePhrases`. */
@@ -92,7 +94,7 @@ export interface GenerateOptions {
   seed?: number;
 }
 
-/** A raw card the generator consumes (subset of the app's Flashcard). */
+/** A raw card the generator consumes (subset of the app's VocabularyCard). */
 export interface SourceCard {
   text: string;
   translations: string[];
@@ -325,7 +327,7 @@ export function generatePhrases(
  * Generate "type the phrase" cards for the Tree Write mode: short phrases the
  * learner types (e.g. "le médecin" for "the doctor"), drawn from the current
  * level's words combined with earlier Core/theme words (the `earlier` pool).
- * Each returned card is shaped like a normal Flashcard — `text` is the target
+ * Each returned card is shaped like a normal VocabularyCard — `text` is the target
  * phrase to type, `translations[0]` the English prompt — so it flows through
  * the existing Write validator unchanged.
  *

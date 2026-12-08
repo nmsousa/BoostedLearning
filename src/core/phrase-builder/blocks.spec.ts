@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { blockWord, blockTokens, stripNotes } from './blocks';
+import { blockLabel, blockWord, blockTokens, sameBlock, stripNotes } from './blocks';
 
 describe('blockWord', () => {
   it('strips trailing sentence punctuation', () => {
@@ -25,6 +25,21 @@ describe('blockTokens', () => {
 
   it('drops notes that belong to a word', () => {
     expect(blockTokens(['your', '(formal)', 'word)', 'house'])).toEqual(['your', 'house']);
+  });
+});
+
+describe('blockLabel', () => {
+  it('removes the capital that only marks the sentence start', () => {
+    expect(blockLabel('Un')).toBe('un');
+    expect(blockLabel('café')).toBe('café');
+  });
+});
+
+describe('sameBlock', () => {
+  it('treats case variants as the same block', () => {
+    expect(sameBlock('Un', 'un')).toBe(true);
+    expect(sameBlock('a', 'A')).toBe(true);
+    expect(sameBlock('un', 'une')).toBe(false);
   });
 });
 

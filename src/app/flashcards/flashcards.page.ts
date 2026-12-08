@@ -8,16 +8,15 @@
 
 import { Component, OnInit, inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { ActionSheetController, NavController } from '@ionic/angular';
+import { NavController } from '@ionic/angular';
 import { AppDialogService } from '../services/app-dialog.service';
-import { FlashcardService, FlashcardDeck, DeckLevel, PracticeMode } from '../services/flashcard.service';
+import { VocabularyService, VocabularyDeck, DeckLevel, PracticeMode } from '../services/vocabulary.service';
 import { I18nAngularService } from '../services/i18n.service';
 import { ArcadeVariant, parseArcadeVariant } from '../services/arcade.service';
 import {
   PLAYROOM_GAME_ICONS, PLAYROOM_GAME_LABELS, PLAYROOM_GAME_MODES, PlayroomGame, parsePlayroomGame,
 } from '../games/playroom-games';
 import { SettingsService } from '../services/settings.service';
-import { AddWordService } from '../services/add-word.service';
 import { BAND_SLOTS, BANDS, bandOf, lessonAtLevel } from '../maps/explore-plus/lessons/lessons';
 import { LessonEngine } from '../maps/explore-plus/lesson-engine';
 
@@ -41,11 +40,9 @@ export class FlashcardsPage implements OnInit {
   private route = inject(ActivatedRoute);
   private navCtrl = inject(NavController);
   private alertController = inject(AppDialogService);
-  private actionSheet = inject(ActionSheetController);
-  private flashcardService = inject(FlashcardService);
+  private vocabularyService = inject(VocabularyService);
   private i18n = inject(I18nAngularService);
   private settings = inject(SettingsService);
-  private addWordService = inject(AddWordService);
   private cdr = inject(ChangeDetectorRef);
 
   // ── Header language flag (mirrors the homepage selector) ───────────────────
@@ -64,7 +61,7 @@ export class FlashcardsPage implements OnInit {
   }
 
   private refreshLanguages(): void {
-    this.availableLanguages = this.flashcardService
+    this.availableLanguages = this.vocabularyService
       .getAvailableLanguages()
       .map(l => ({ ...l, flagUrl: this.flagUrl(l.code) }));
   }
@@ -96,67 +93,10 @@ export class FlashcardsPage implements OnInit {
     // rendered an empty list until a manual refresh.
     this.isLoading = true;
     this.cdr.detectChanges();
-    await this.flashcardService.initialize();
+    await this.vocabularyService.initialize();
     await this.loadDecks();
     this.isLoading = false;
     this.cdr.detectChanges();
-  }
-
-  /**
-   * Header "⋮" menu for the deck list: add a word, and (when there's a custom
-   * deck) choose the deck ordering. Keeps the list uncluttered.
-   */
-  async openMenu(): Promise<void> {
-    const buttons: any[] = [];
-
-    // "Add a new word" now lives on the "Your words" screen (vocabulary
-    // management), so it's intentionally NOT offered here any more.
-
-    // Quick study: practice the whole deck with no level/stars. Targets the
-    // first (current-language) deck.
-    const quickDeck = this.decks[0];
-    if (quickDeck) {
-      buttons.push({
-        text: this.t('practice.quickStudy'),
-        icon: 'flash-outline',
-        handler: () => { void this.startQuickStudy(quickDeck); },
-      });
-    }
-
-    if (this.hasCustomDecks()) {
-      buttons.push(
-        {
-          text: this.t('practice.order.builtinFirst') + (this.deckOrder === 'builtinFirst' ? '  ✓' : ''),
-          icon: 'albums-outline',
-          handler: () => this.setDeckOrder('builtinFirst'),
-        },
-        {
-          text: this.t('practice.order.customFirst') + (this.deckOrder === 'customFirst' ? '  ✓' : ''),
-          icon: 'person-outline',
-          handler: () => this.setDeckOrder('customFirst'),
-        }
-      );
-    }
-
-    // Report a problem — available on the levels list too (no specific word
-    // here, so the feedback form uses the generic intro).
-    buttons.push({
-      text: this.t('feedback.report'),
-      icon: 'flag-outline',
-      handler: () => {
-        void this.addWordService.reportProblem({
-          languageCode: this.settings.learningLanguage(),
-          modeName: this.modeLabel,
-          reportContext: 'generic',
-        });
-      },
-    });
-
-    buttons.push({ text: this.t('common.cancel'), icon: 'close-outline', role: 'cancel' });
-
-    // Reuse the shared menu styling (tightened icon↔label gap, aligned Cancel).
-    const sheet = await this.actionSheet.create({ buttons, cssClass: 'mode-menu-sheet' });
-    await sheet.present();
   }
 
   /** Reload decks + levels after a change (e.g. a word was added). */
@@ -226,7 +166,7 @@ export class FlashcardsPage implements OnInit {
     return colors[this.mode] ?? 'primary';
   }
 
-  decks: FlashcardDeck[] = [];
+  decks: VocabularyDeck[] = [];
   /** Practice list source: Explore lessons or Duolingo (Duome) decks. Persisted. */
   contentSource: ContentSource = this.loadContentSource();
   private static readonly SOURCE_KEY = 'boosted-learning-content-source';
@@ -277,22 +217,9 @@ export class FlashcardsPage implements OnInit {
     return 'builtinFirst';
   }
 
-  setDeckOrder(order: DeckOrder): void {
-    this.deckOrder = order;
-    try {
-      localStorage.setItem(FlashcardsPage.ORDER_KEY, order);
-    } catch {
-      // Ignore storage errors.
-    }
-    this.sortDecks();
-    // Called from the header action sheet (outside template event binding),
-    // so explicitly mark the view for update under OnPush.
-    this.cdr.detectChanges();
-  }
-
   /** Order decks by the current preference (stable within each group). */
   private sortDecks(): void {
-    const rank = (d: FlashcardDeck) =>
+    const rank = (d: VocabularyDeck) =>
       this.deckOrder === 'customFirst'
         ? (d.isBundled ? 1 : 0)
         : (d.isBundled ? 0 : 1);
@@ -334,7 +261,7 @@ export class FlashcardsPage implements OnInit {
     this.arcadeVariant = parseArcadeVariant(this.route.snapshot.queryParamMap.get('variant'));
 
     try {
-      await this.flashcardService.initialize();
+      await this.vocabularyService.initialize();
       await this.loadDecks();
     } catch (e) {
       console.error('[FlashcardsPage] Error during init:', e);
@@ -349,14 +276,14 @@ export class FlashcardsPage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    await this.flashcardService.initialize();
+    await this.vocabularyService.initialize();
     await this.loadDecks();
     this.cdr.detectChanges();
   }
 
   async loadDecks() {
     // Recompute which level is "current" / its knowledge breakdown on every load.
-    LessonEngine.ensureDecks(this.flashcardService);
+    LessonEngine.ensureDecks(this.vocabularyService);
     this.currentLevelCache.clear();
     this.knowledgeCache.clear();
     this.unknownCountCache.clear();
@@ -366,12 +293,12 @@ export class FlashcardsPage implements OnInit {
     // Show only decks for the currently-selected learning language. User-added
     // decks (no languageCode match) and the selected language's bundled deck.
     const lang = this.settings.learningLanguage();
-    const all = this.flashcardService.getAllDecks();
+    const all = this.vocabularyService.getAllDecks();
     const langDecks = all.filter(d => d.languageCode === lang);
     // Explore = authored lesson deck; Duolingo = every other (non-curriculum) deck.
     this.decks = langDecks.filter(d => this.contentSource === 'explore'
-      ? this.flashcardService.isLessonDeckId(d.id)
-      : !this.flashcardService.isTreeDeckId(d.id));
+      ? this.vocabularyService.isLessonDeckId(d.id)
+      : !this.vocabularyService.isTreeDeckId(d.id));
     // Fallback: if nothing matches (e.g. a user deck with a different code),
     // show everything so the screen isn't empty.
     if (langDecks.length === 0) this.decks = all;
@@ -385,17 +312,17 @@ export class FlashcardsPage implements OnInit {
     // tick for every deck).
     this.deckStats.clear();
     for (const deck of this.decks) {
-      let levels = await this.flashcardService.getDeckLevels(deck.id, this.mode);
+      let levels = await this.vocabularyService.getDeckLevels(deck.id, this.mode);
       // Explore lesson deck: one row per real lesson slot (placeholders hidden),
       // all unlocked so every lesson can be tried from any practice mode.
-      if (this.flashcardService.isLessonDeckId(deck.id)) {
+      if (this.vocabularyService.isLessonDeckId(deck.id)) {
         levels = levels.filter(l => !!lessonAtLevel(l.levelNumber)).map(l => ({ ...l, isUnlocked: true }));
       }
 
       // Header stats reflect the REAL levels only (exclude the test row below).
       const totalStars = levels.reduce((sum, l) => sum + l.bestStars, 0);
       this.deckStats.set(deck.id, {
-        uniqueCount: this.flashcardService.getDedupedCards(deck.id).length,
+        uniqueCount: this.vocabularyService.getDedupedCards(deck.id).length,
         levelCount: levels.length,
         customCount: deck.cards.filter(c => c.isCustom).length,
         totalStars,
@@ -404,7 +331,7 @@ export class FlashcardsPage implements OnInit {
 
       // TEMPORARY: admin-only "Level 0" test level at the top of the list. It's
       // a synthetic, always-unlocked row (2 fixed words) for quick testing; see
-      // FlashcardService test-level block. Numbered -1 internally, shown as 0.
+      // VocabularyService test-level block. Numbered -1 internally, shown as 0.
       if (this.isAdmin) {
         levels.unshift(this.testLevelRow());
       }
@@ -422,11 +349,11 @@ export class FlashcardsPage implements OnInit {
   }>();
 
   /** Stable identity for *ngFor so Angular doesn't rebuild rows each tick. */
-  trackByDeckId = (_: number, deck: FlashcardDeck) => deck.id;
+  trackByDeckId = (_: number, deck: VocabularyDeck) => deck.id;
   trackByLevelNumber = (_: number, level: DeckLevel) => level.levelNumber;
 
-  getDeckStats(deck: FlashcardDeck) {
-    return this.flashcardService.getDeckStats(deck.id);
+  getDeckStats(deck: VocabularyDeck) {
+    return this.vocabularyService.getDeckStats(deck.id);
   }
 
   /** True if any shown deck is user-added (so the Built-in badge is meaningful). */
@@ -473,7 +400,7 @@ export class FlashcardsPage implements OnInit {
   levelKnowledge(deckId: string, level: DeckLevel) {
     const key = `${deckId}:${level.levelNumber}`;
     if (!this.knowledgeCache.has(key)) {
-      this.knowledgeCache.set(key, this.flashcardService.getLevelKnowledge(deckId, level.levelNumber));
+      this.knowledgeCache.set(key, this.vocabularyService.getLevelKnowledge(deckId, level.levelNumber));
     }
     return this.knowledgeCache.get(key)!;
   }
@@ -483,13 +410,13 @@ export class FlashcardsPage implements OnInit {
   private unknownCountCache = new Map<string, number>();
   unknownCount(deckId: string): number {
     if (!this.unknownCountCache.has(deckId)) {
-      this.unknownCountCache.set(deckId, this.flashcardService.countUnknownCards(deckId));
+      this.unknownCountCache.set(deckId, this.vocabularyService.countUnknownCards(deckId));
     }
     return this.unknownCountCache.get(deckId)!;
   }
 
   /** Launch the "practice the words I don't know" session (flip over red cards). */
-  startUnknowns(deck: FlashcardDeck): void {
+  startUnknowns(deck: VocabularyDeck): void {
     this.navCtrl.navigateForward(['/practice/flip', deck.id], { queryParams: { mode: 'unknowns' } });
   }
 
@@ -539,10 +466,10 @@ export class FlashcardsPage implements OnInit {
 
   /** TEMPORARY: a synthetic "Level 0" row for the admin test level. Always
    *  unlocked, no stars/rounds; the modes recognise its sentinel level number
-   *  (FlashcardService.TEST_LEVEL) and load 2 fixed words. */
+   *  (VocabularyService.TEST_LEVEL) and load 2 fixed words. */
   private testLevelRow(): DeckLevel {
     return {
-      levelNumber: FlashcardService.TEST_LEVEL,
+      levelNumber: VocabularyService.TEST_LEVEL,
       startIndex: 0,
       endIndex: 0,
       cardCount: 2,
@@ -560,7 +487,7 @@ export class FlashcardsPage implements OnInit {
   }
 
   isLessonDeck(deckId: string): boolean {
-    return this.flashcardService.isLessonDeckId(deckId);
+    return this.vocabularyService.isLessonDeckId(deckId);
   }
 
   /** Explore lesson shown by a lesson-deck row (level number = lesson slot). */
@@ -665,13 +592,13 @@ export class FlashcardsPage implements OnInit {
   }
 
   /** Number of manually-added cards in a deck (drives the "custom" badge). */
-  getCustomCardCount(deck: FlashcardDeck): number {
+  getCustomCardCount(deck: VocabularyDeck): number {
     return deck.cards.filter(c => c.isCustom).length;
   }
 
   /** Number of unique prompts in a deck (after collapsing shared prompts). */
-  getUniqueCardCount(deck: FlashcardDeck): number {
-    return this.flashcardService.getDedupedCards(deck.id).length;
+  getUniqueCardCount(deck: VocabularyDeck): number {
+    return this.vocabularyService.getDedupedCards(deck.id).length;
   }
 
   getMaxStars(deckId: string): number {
@@ -683,21 +610,16 @@ export class FlashcardsPage implements OnInit {
     this.router.navigate(['/settings']);
   }
 
-  async startLevel(deck: FlashcardDeck, level: DeckLevel) {
+  async startLevel(deck: VocabularyDeck, level: DeckLevel) {
     if (!level.isUnlocked) return;
     await this.launchMode(deck, level.levelNumber);
-  }
-
-  async startQuickStudy(deck: FlashcardDeck) {
-    // Quick study without level restrictions.
-    await this.launchMode(deck, 0);
   }
 
   /**
    * Launch the currently-selected practice mode for a deck/level.
    * level 0 = no level filter (quick study); level -1 = admin test level.
    */
-  private async launchMode(deck: FlashcardDeck, level: number) {
+  private async launchMode(deck: VocabularyDeck, level: number) {
     // Pass the level param for real levels AND the admin test level (-1);
     // only quick study (0) omits it so the mode falls back to its queue.
     const arcadeParams: Record<string, string> = this.arcadeVariant ? { variant: this.arcadeVariant } : {};
@@ -745,7 +667,7 @@ export class FlashcardsPage implements OnInit {
     this.navCtrl.navigateForward([base, deck.id], { queryParams: qp });
   }
 
-  async confirmDeleteDeck(deck: FlashcardDeck) {
+  async confirmDeleteDeck(deck: VocabularyDeck) {
     const alert = await this.alertController.create({
       header: 'Delete Deck',
       message: `Are you sure you want to delete "${deck.name}" with ${deck.cards.length} cards? This cannot be undone.`,
@@ -758,7 +680,7 @@ export class FlashcardsPage implements OnInit {
           text: 'Delete',
           role: 'destructive',
           handler: async () => {
-            await this.flashcardService.deleteDeck(deck.id);
+            await this.vocabularyService.deleteDeck(deck.id);
             await this.loadDecks();
             this.cdr.detectChanges();
           },
@@ -768,7 +690,7 @@ export class FlashcardsPage implements OnInit {
     await alert.present();
   }
 
-  async confirmResetProgress(deck: FlashcardDeck) {
+  async confirmResetProgress(deck: VocabularyDeck) {
     const alert = await this.alertController.create({
       header: 'Reset Progress',
       message: `Reset all progress for "${deck.name}"? Your cards will remain but all stats and stars will be cleared.`,
@@ -781,7 +703,7 @@ export class FlashcardsPage implements OnInit {
           text: 'Reset',
           role: 'destructive',
           handler: async () => {
-            await this.flashcardService.resetDeckProgress(deck.id);
+            await this.vocabularyService.resetDeckProgress(deck.id);
             await this.loadDecks();
             this.cdr.detectChanges();
           },

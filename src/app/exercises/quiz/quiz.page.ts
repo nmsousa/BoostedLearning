@@ -15,7 +15,7 @@ import { englishAlternatives } from '../../shared/articles';
 import { sameMeaning } from '../../shared/synonyms';
 import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { FlashcardService, Flashcard, FlashcardDeck, PracticeMode } from '../../services/flashcard.service';
+import { VocabularyService, VocabularyCard, VocabularyDeck, PracticeMode } from '../../services/vocabulary.service';
 import { NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
 import { AppDialogService } from '../../services/app-dialog.service';
 import { TapPopupService } from '../../shared/tap-popup.service';
@@ -56,7 +56,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
   readonly arcade = inject(ArcadeService);
   private router = inject(Router);
   private navCtrl = inject(NavController);
-  private flashcardService = inject(FlashcardService);
+  private vocabularyService = inject(VocabularyService);
   private audio = inject(AudioService);
   private feedbackSound = inject(FeedbackSoundService);
   private settings = inject(SettingsService);
@@ -108,34 +108,19 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     return this.i18n.t(key, params);
   }
 
-  /** Open the header menu: add a word. */
-  async openMenu(): Promise<void> {
-    await this.addWordService.openModeMenu({
+  /** Report the word just answered (the answer sheet is the only entry). */
+  reportExercise(): void {
+    void this.addWordService.reportProblem({
       languageCode: this.deck?.languageCode,
-      currentWord: this.currentCard?.text ?? null,
-      correctAnswer: this.currentCard ? this.flashcardService.bestTranslation(this.currentCard) : null,
       modeName: this.t('mode.titleQuiz'),
-      showAutoPlayToggle: true,
-      onAdminComplete: (stars) => this.adminCompleteLevel(stars, false),
-      onAdminCompleteAll: this.singlePass ? undefined : (stars) => this.adminCompleteLevel(stars, true),
+      currentWord: this.currentCard?.text ?? null,
+      correctAnswer: this.correctLabel,
+      reportContext: 'exercise',
     });
   }
 
-  /** DEV-only: finish the level with a chosen star count (one round, or all 5). */
-  private async adminCompleteLevel(stars: 0 | 1 | 2 | 3, allRounds: boolean): Promise<void> {
-    if (this.levelNumber > 0 && this.deck) {
-      if (allRounds) {
-        await this.flashcardService.adminForceCompleteAllRounds(this.deck.id, this.mode, this.levelNumber, stars);
-      } else {
-        await this.flashcardService.adminForceComplete(this.deck.id, this.mode, this.levelNumber, stars);
-      }
-    }
-    this.leaving = true;
-    this.navCtrl.navigateBack(this.backUrl);
-  }
-
   /** After hiding the current word, move to the next question. */
-  deck: FlashcardDeck | null = null;
+  deck: VocabularyDeck | null = null;
   levelNumber = 0;
   /** Progress namespace: 'quiz' normally, 'journey-quiz' as a Journey node. */
   private mode: PracticeMode = 'quiz';
@@ -160,7 +145,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
 
   /** True when this session is an Explore+ lesson (deck + authored level). */
   private get isLessonLevel(): boolean {
-    return this.levelNumber > 0 && !!this.deck && this.flashcardService.isLessonDeckId(this.deck.id);
+    return this.levelNumber > 0 && !!this.deck && this.vocabularyService.isLessonDeckId(this.deck.id);
   }
 
   /** Quiz Audio (Journey node): the word is only heard; options are words. */
@@ -174,7 +159,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
   }
 
   // Cards for the session and progress through them.
-  private cards: Flashcard[] = [];
+  private cards: VocabularyCard[] = [];
   /** Skill/title of the current level (for the header), if any. */
   get levelTitle(): string { return this.cards[0]?.skill ?? ''; }
   currentIndex = 0;
@@ -243,7 +228,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     this.cards = [];
     this.cdr.detectChanges();
 
-    await this.flashcardService.initialize();
+    await this.vocabularyService.initialize();
 
     const deckId = this.route.snapshot.paramMap.get('id');
     const levelParam = this.route.snapshot.queryParamMap.get('level');
@@ -267,22 +252,22 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
       return;
     }
 
-    this.deck = this.flashcardService.getDeck(deckId);
+    this.deck = this.vocabularyService.getDeck(deckId);
     if (!this.deck) {
       this.router.navigateByUrl(this.backUrl);
       return;
     }
 
-    let cards: Flashcard[];
+    let cards: VocabularyCard[];
     // TEMPORARY: admin test level — 2 fixed words, one pass, no persistence.
     // Skip playableCards (it strips identical-in-both-languages words, which
     // these test words are) so the 2 cards actually reach the board.
-    if (this.flashcardService.isTestLevel(this.levelNumber)) {
+    if (this.vocabularyService.isTestLevel(this.levelNumber)) {
       this.singlePass = true;
       this.totalRounds = 1;
       this.round = 1;
       this.roundsCompleted = 0;
-      this.cards = this.flashcardService.getTestLevelCards(deckId);
+      this.cards = this.vocabularyService.getTestLevelCards(deckId);
       if (this.cards.length === 0) { this.phase = 'complete'; }
       else { this.loadQuestion(); }
       this.isLoading = false;
@@ -290,7 +275,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
       return;
     }
     if (this.levelNumber > 0) {
-      const isUnlocked = await this.flashcardService.isLevelUnlocked(deckId, this.mode, this.levelNumber);
+      const isUnlocked = await this.vocabularyService.isLevelUnlocked(deckId, this.mode, this.levelNumber);
       if (!isUnlocked) {
         this.router.navigateByUrl(this.backUrl);
         return;
@@ -299,19 +284,19 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
         this.totalRounds = 1;
         this.round = 1;
         this.roundsCompleted = 0;
-        cards = this.flashcardService.getRoundCards(deckId, this.levelNumber, 1);
+        cards = this.vocabularyService.getRoundCards(deckId, this.levelNumber, 1);
       } else {
-        this.roundsCompleted = await this.flashcardService.getRoundsCompleted(deckId, this.mode, this.levelNumber);
+        this.roundsCompleted = await this.vocabularyService.getRoundsCompleted(deckId, this.mode, this.levelNumber);
         this.round = Math.min(this.totalRounds, this.roundsCompleted + 1);
-        cards = this.flashcardService.getRoundCards(deckId, this.levelNumber, this.round);
+        cards = this.vocabularyService.getRoundCards(deckId, this.levelNumber, this.round);
       }
     } else {
-      cards = this.flashcardService.getFlashcardQueue(deckId, 20);
+      cards = this.vocabularyService.getPracticeQueue(deckId, 20);
     }
 
     // Exclude cards identical in both languages (the prompt word would also be
     // one of the options, making the question trivial).
-    cards = this.flashcardService.playableCards(cards);
+    cards = this.vocabularyService.playableCards(cards);
 
     this.cards = this.shuffle(cards);
 
@@ -335,7 +320,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     return this.cards.length;
   }
 
-  private get currentCard(): Flashcard | null {
+  private get currentCard(): VocabularyCard | null {
     return this.cards[this.currentIndex] ?? null;
   }
 
@@ -364,7 +349,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
 
     if (this.audioMode) { this.loadAudioQuestion(card.text.trim()); return; }
 
-    const correctLabel = this.flashcardService.bestTranslation(card);
+    const correctLabel = this.vocabularyService.bestTranslation(card);
     this.translation = stripGlossNotes(correctLabel);
     const promptLower = card.text.trim().toLowerCase();
     // Every valid meaning of this word (incl. synonyms like hello / hi / good morning):
@@ -379,9 +364,9 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     // notes differ ("which (m. sg.)" / "which (f. sg.)") would become the same
     // visible label. Never offer such a card as a distractor.
     const shownCorrect = stripGlossNotes(correctLabel).toLowerCase();
-    const usable = (cards: Flashcard[]): string[] => cards
+    const usable = (cards: VocabularyCard[]): string[] => cards
       .filter(c => c.id !== card.id)
-      .map(c => this.flashcardService.bestTranslation(c))
+      .map(c => this.vocabularyService.bestTranslation(c))
       .filter(t => {
         const tl = t.trim().toLowerCase();
         return tl && tl !== '—' && tl !== correctLabel.toLowerCase() && tl !== promptLower
@@ -398,11 +383,11 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     let distractors: string[];
     // Explore+ lessons: the lesson itself is the topic (its own words).
     const topicLevels = !this.deck ? []
-      : this.flashcardService.isLessonDeckId(this.deck.id) ? [this.levelNumber]
-      : this.flashcardService.isTreeDeckId(this.deck.id) ? topicLevelsUpTo(this.levelNumber) : [];
+      : this.vocabularyService.isLessonDeckId(this.deck.id) ? [this.levelNumber]
+      : this.vocabularyService.isTreeDeckId(this.deck.id) ? topicLevelsUpTo(this.levelNumber) : [];
     if (this.deck && topicLevels.length > 0) {
       const deckId = this.deck.id;
-      const topicPool = usable(topicLevels.flatMap(n => this.flashcardService.getLevelCards(deckId, n)));
+      const topicPool = usable(topicLevels.flatMap(n => this.vocabularyService.getLevelCards(deckId, n)));
       distractors = this.pickDistractors(topicPool, correctLabel, need);
       if (distractors.length < need) {
         const rest = pool.filter(t => !distractors.includes(t));
@@ -468,7 +453,15 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
    * the nearest counts, so we always return `n` options even in small decks.
    */
   private pickDistractors(pool: string[], correctLabel: string, n: number): string[] {
-    const unique = [...new Set(pool)];
+    // De-duplicate by the label the learner actually sees, ignoring case: the
+    // same word must never be offered twice ("Un" and "un" are one option).
+    const seen = new Set<string>();
+    const unique = pool.filter(s => {
+      const key = stripGlossNotes(s).trim().toLocaleLowerCase();
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
     const target = this.wordCount(correctLabel);
 
     // Group by |wordCount - target| so exact matches come first (distance 0),
@@ -510,7 +503,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
       // No replay on a correct answer: the word already played when the
       // question loaded, so hearing it again right before the next word is noise.
       if (this.deck) {
-        this.flashcardService.rateFlashcard(this.deck.id, this.cards[this.currentIndex].id, 'easy');
+        this.vocabularyService.rateFlashcard(this.deck.id, this.cards[this.currentIndex].id, 'easy');
       }
     } else {
       this.feedbackSound.playWrong();
@@ -518,7 +511,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
       this.arcade.wrong();
       this.missedThisLevel.add(this.cards[this.currentIndex].id);
       if (this.deck) {
-        this.flashcardService.rateFlashcard(this.deck.id, this.cards[this.currentIndex].id, 'hard');
+        this.vocabularyService.rateFlashcard(this.deck.id, this.cards[this.currentIndex].id, 'hard');
       }
     }
 
@@ -561,12 +554,12 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
 
     if (this.levelNumber <= 0 || !this.deck) {
       this.phase = 'complete';
-      this.earnedStars = this.flashcardService.calculateStars(scorePercent);
+      this.earnedStars = this.vocabularyService.calculateStars(scorePercent);
       this.cdr.detectChanges();
       return;
     }
 
-    const result = await this.flashcardService.saveRoundProgress(
+    const result = await this.vocabularyService.saveRoundProgress(
       this.deck.id, this.mode, this.levelNumber, scorePercent
     );
     this.roundsCompleted = result.roundsCompleted;
@@ -592,10 +585,10 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
   nextRound(): void {
     if (!this.deck) return;
     this.round = Math.min(this.totalRounds, this.roundsCompleted + 1);
-    let cards = this.flashcardService.getRoundCards(
+    let cards = this.vocabularyService.getRoundCards(
       this.deck.id, this.levelNumber, this.round, [...this.missedThisLevel]
     );
-    cards = this.flashcardService.playableCards(cards);
+    cards = this.vocabularyService.playableCards(cards);
     this.cards = this.shuffle(cards);
     this.currentIndex = 0;
     this.correctCount = 0;

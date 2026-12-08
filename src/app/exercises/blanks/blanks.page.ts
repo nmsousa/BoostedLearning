@@ -17,7 +17,7 @@
 import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy, ElementRef, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
-import { FlashcardService, Flashcard, FlashcardDeck, PracticeMode } from '../../services/flashcard.service';
+import { VocabularyService, VocabularyCard, VocabularyDeck, PracticeMode } from '../../services/vocabulary.service';
 import { AudioService } from '../../services/audio.service';
 import { FeedbackSoundService } from '../../services/feedback-sound.service';
 import { SettingsService } from '../../services/settings.service';
@@ -99,7 +99,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
   readonly arcade = inject(ArcadeService);
   private router = inject(Router);
   private navCtrl = inject(NavController);
-  private flashcardService = inject(FlashcardService);
+  private vocabularyService = inject(VocabularyService);
   private audio = inject(AudioService);
   private feedbackSound = inject(FeedbackSoundService);
   private settings = inject(SettingsService);
@@ -156,7 +156,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     return 'mode.blanksComplete';
   }
 
-  deck: FlashcardDeck | null = null;
+  deck: VocabularyDeck | null = null;
   levelNumber = 0;
   /** Level whose content is shown; stays > 0 for practice styles, which use 0 for progress. */
   private contentLevel = 0;
@@ -227,28 +227,9 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     return false; // the dialog's handler keeps the round going: nothing to await
   }
 
-  /** Open the header menu (admin complete). The report action lives in the
-   *  result sheet now (see reportExercise), so the menu no longer offers it. */
-  async openMenu(): Promise<void> {
-    await this.addWordService.openModeMenu({
-      languageCode: this.deck?.languageCode,
-      modeName: this.t(this.modeNameKey),
-      hideReport: true,
-      onAdminComplete: (stars) => this.adminCompleteLevel(stars),
-    });
-  }
-
-  private async adminCompleteLevel(stars: 0 | 1 | 2 | 3): Promise<void> {
-    if (this.levelNumber > 0 && this.deck) {
-      await this.flashcardService.adminForceComplete(this.deck.id, this.mode, this.levelNumber, stars);
-    }
-    this.leaving = true;
-    this.navCtrl.navigateBack(this.backUrl);
-  }
-
   async ngOnInit(): Promise<void> {
     this.arcade.begin(parseArcadeVariant(this.route.snapshot.queryParamMap.get('variant')));
-    await this.flashcardService.initialize();
+    await this.vocabularyService.initialize();
 
     if (!this.deckId) this.deckId = this.route.snapshot.paramMap.get('id') ?? '';
     await this.loadSession();
@@ -276,7 +257,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     this.stopping = false;
     const deckId = this.deckId;
     if (!deckId) { this.router.navigateByUrl(this.backUrl); return; }
-    this.deck = this.flashcardService.getDeck(deckId);
+    this.deck = this.vocabularyService.getDeck(deckId);
     if (!this.deck) { this.router.navigateByUrl(this.backUrl); return; }
     // Explore lessons: the lesson name is the page title, while the head badge
     // keeps the CEFR band and lesson number. Blanks+/Write+ are practice-only,
@@ -292,7 +273,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     // TEMPORARY: admin test level — the phrase-builder can't make sentences
     // from "wifi"/"internet", so build 2 trivial one-word questions directly.
     // No persistence (completeSession is guarded by levelNumber > 0).
-    if (this.flashcardService.isTestLevel(this.contentLevel)) {
+    if (this.vocabularyService.isTestLevel(this.contentLevel)) {
       this.levelTitle = 'Level 0 (test)';
       this.levelBadge = 'Level 0 (test)';
       this.questions = this.buildTestQuestions(deckId);
@@ -303,10 +284,10 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     }
 
     if (this.levelNumber > 0) {
-      const isUnlocked = await this.flashcardService.isLevelUnlocked(deckId, this.mode, this.levelNumber);
+      const isUnlocked = await this.vocabularyService.isLevelUnlocked(deckId, this.mode, this.levelNumber);
       if (!isUnlocked) { this.router.navigateByUrl(this.backUrl); return; }
       if (!this.levelTitle) {
-        this.levelTitle = this.flashcardService.getLevelCards(deckId, this.levelNumber)[0]?.skill ?? '';
+        this.levelTitle = this.vocabularyService.getLevelCards(deckId, this.levelNumber)[0]?.skill ?? '';
       }
     }
 
@@ -319,7 +300,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     // friendly empty complete screen.
     if (this.questions.length === 0) {
       if (this.mode === 'journey-blanks' && this.levelNumber > 0) {
-        await this.flashcardService.saveRoundProgress(deckId, this.mode, this.levelNumber, 100);
+        await this.vocabularyService.saveRoundProgress(deckId, this.mode, this.levelNumber, 100);
         this.leaving = true;
         this.navCtrl.navigateBack(this.backUrl);
         return;
@@ -357,7 +338,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
    * from the deck's other translations.
    */
   private buildTestQuestions(deckId: string): BlankQuestion[] {
-    const testCards = this.flashcardService.getTestLevelCards(deckId);
+    const testCards = this.vocabularyService.getTestLevelCards(deckId);
     // Distractor pool: other words from the deck (clean, de-duplicated).
     const pool = Array.from(new Set(
       (this.deck?.cards ?? [])
@@ -406,28 +387,28 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
   private buildQuestions(deckId: string, level: number): BlankQuestion[] {
     const toSrc = (c: { text: string; translations: string[] }) => ({ text: c.text, translations: c.translations });
     const current = (level > 0
-      ? this.flashcardService.getLevelCards(deckId, level)
-      : this.flashcardService.getFlashcardQueue(deckId, 20)).map(toSrc);
+      ? this.vocabularyService.getLevelCards(deckId, level)
+      : this.vocabularyService.getPracticeQueue(deckId, 20)).map(toSrc);
     const earlier: { text: string; translations: string[] }[] = [];
     for (let n = 1; n < level; n++) {
-      for (const c of this.flashcardService.getLevelCards(deckId, n)) earlier.push(toSrc(c));
+      for (const c of this.vocabularyService.getLevelCards(deckId, n)) earlier.push(toSrc(c));
     }
 
     const lang = this.builderLang();
     let tokens: BuilderToken[];
     let phrases: GeneratedPhrase[];
-    if (this.flashcardService.isLessonDeckId(deckId)) {
+    if (this.vocabularyService.isLessonDeckId(deckId)) {
       // Explore+ lessons: the lesson's AUTHORED sentences (nothing generated).
       tokens = [];
       phrases = lessonPhrases(level, this.MAX_QUESTIONS * 2);
-    } else if (this.flashcardService.isTreeDeckId(deckId)) {
+    } else if (this.vocabularyService.isTreeDeckId(deckId)) {
       // Explore: the v2 generator over this level + the levels in ?pool=.
       const poolParam = this.route.snapshot.queryParamMap.get('pool');
       const earlierLevels = poolParam
         ? [...new Set(poolParam.split(',').map(x => Number(x.trim())))].filter(n => Number.isInteger(n) && n > 0 && n !== level)
         : [];
       const pooled: { text: string; translations: string[] }[] = [];
-      for (const n of earlierLevels) for (const c of this.flashcardService.getLevelCards(deckId, n)) pooled.push(toSrc(c));
+      for (const n of earlierLevels) for (const c of this.vocabularyService.getLevelCards(deckId, n)) pooled.push(toSrc(c));
       tokens = buildTreeTokens(current, pooled);
       phrases = generatePhrases(tokens, this.MAX_QUESTIONS * 2, 'fr', { engine: 'v2', seed: 1 + Math.floor(Math.random() * 1e6) });
     } else {
@@ -489,8 +470,10 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     // another correct sentence; otherwise fall back to same-category words.
     const need = this.OPTION_COUNT - correctWords.length;
     const own = (p.distractors ?? []).filter(d => !isCorrectWord(d));
-    const distractors = own.length >= need
-      ? this.shuffle([...new Set(own)]).slice(0, need)
+    // One option per word: "Un" and "un" must never both appear.
+    const distinctOwn = [...new Map(own.map(d => [d.toLocaleLowerCase(), d])).values()];
+    const distractors = distinctOwn.length >= need
+      ? this.shuffle(distinctOwn).slice(0, need)
       : this.pickDistractors(tokens, answer, p.blankCategory, need).filter(d => !isCorrectWord(d));
     if (distractors.length < need) return null; // not enough plausible options
 
@@ -592,6 +575,11 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     // again (it comes back the moment the question is checked), never with a
     // stale green/red slice.
     return this.currentIndex + (this.answered && !this.resultDismissed ? 1 : 0);
+  }
+
+  /** Per-slice result for the shared header progress bar. */
+  get sliceResults(): ('correct' | 'wrong' | null)[] {
+    return this.questions.map(q => q.correct === true ? 'correct' : q.correct === false ? 'wrong' : null);
   }
 
   /** Slice i is filled and GREEN: that exercise was answered correctly. */
@@ -828,7 +816,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
 
     if (this.levelNumber <= 0 || !this.deck) {
       this.phase = 'complete';
-      this.earnedStars = this.flashcardService.calculateStars(scorePercent);
+      this.earnedStars = this.vocabularyService.calculateStars(scorePercent);
       this.cdr.detectChanges();
       return;
     }
@@ -836,7 +824,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     // Journey node has no real fail bar beyond the shared 70%; save a single
     // pass. Standalone saves one round (the mode isn't 5-round like quiz here —
     // it's a one-session accuracy score, which is enough for stars/display).
-    const result = await this.flashcardService.saveRoundProgress(
+    const result = await this.vocabularyService.saveRoundProgress(
       this.deck.id, this.mode, this.levelNumber, scorePercent
     );
     this.earnedStars = result.stars;

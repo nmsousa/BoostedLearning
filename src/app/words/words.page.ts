@@ -16,7 +16,7 @@ import { Component, OnInit, inject, ChangeDetectorRef, ChangeDetectionStrategy }
 import { ActivatedRoute, Router } from '@angular/router';
 import { ActionSheetController, ViewWillEnter } from '@ionic/angular';
 import { AppDialogService } from '../services/app-dialog.service';
-import { FlashcardService, StudiedWord, WordPriority } from '../services/flashcard.service';
+import { VocabularyService, StudiedWord, WordPriority } from '../services/vocabulary.service';
 import { SettingsService } from '../services/settings.service';
 import { I18nAngularService } from '../services/i18n.service';
 import { AddWordService } from '../services/add-word.service';
@@ -37,7 +37,7 @@ type SortKey = 'needsPractice' | 'mostSeen' | 'leastSeen' | 'accuracyHigh' | 'ac
 export class WordsPage implements OnInit, ViewWillEnter {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
-  private flashcards = inject(FlashcardService);
+  private vocabulary = inject(VocabularyService);
   private settings = inject(SettingsService);
   private i18n = inject(I18nAngularService);
   private cdr = inject(ChangeDetectorRef);
@@ -95,7 +95,7 @@ export class WordsPage implements OnInit, ViewWillEnter {
   cameFromPractice = false;
 
   async ngOnInit() {
-    await this.flashcards.initialize();
+    await this.vocabulary.initialize();
     // Preload the offline-audio manifest so the admin source badge (green =
     // Duolingo clip) is accurate on first paint.
     await this.audio.preloadLocalAudio(this.settings.learningLanguage());
@@ -123,7 +123,7 @@ export class WordsPage implements OnInit, ViewWillEnter {
   private dataVersion = 0;
 
   private reload(): void {
-    this.allWords = this.flashcards.getStudiedWords(this.settings.learningLanguage(), { explorePlusOnly: true });
+    this.allWords = this.vocabulary.getStudiedWords(this.settings.learningLanguage(), { explorePlusOnly: true });
     this.dataVersion++;
     this.isLoading = false;
     this.cdr.detectChanges();
@@ -262,7 +262,7 @@ export class WordsPage implements OnInit, ViewWillEnter {
   playWord(w: StudiedWord, event: Event): void {
     event.stopPropagation();
     this.playingText = w.text;
-    // Prefer the recorded clip (same as the Flashcard modes); fall back to TTS.
+    // Prefer the recorded clip (same as the practice modes); fall back to TTS.
     void this.audio.playWord(w.text, w.audioUrl, this.settings.learningLanguage());
   }
 
@@ -307,7 +307,7 @@ export class WordsPage implements OnInit, ViewWillEnter {
   }
 
   private async setPriority(w: StudiedWord, priority: WordPriority) {
-    await this.flashcards.setWordPriority(w.text, priority, this.settings.learningLanguage());
+    await this.vocabulary.setWordPriority(w.text, priority, this.settings.learningLanguage());
     this.reload();
   }
 

@@ -15,10 +15,9 @@ import { sameMeaning } from '../../shared/synonyms';
 import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
-import { FlashcardService, Flashcard, FlashcardDeck, PracticeMode } from '../../services/flashcard.service';
+import { VocabularyService, VocabularyCard, VocabularyDeck, PracticeMode } from '../../services/vocabulary.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { ArcadeService, parseArcadeVariant } from '../../services/arcade.service';
-import { AddWordService } from '../../services/add-word.service';
 import { AudioService } from '../../services/audio.service';
 import { VolumeWarningService } from '../../services/volume-warning.service';
 import { FeedbackSoundService } from '../../services/feedback-sound.service';
@@ -57,12 +56,11 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   readonly arcade = inject(ArcadeService);
   private router = inject(Router);
   private navCtrl = inject(NavController);
-  private flashcardService = inject(FlashcardService);
+  private vocabularyService = inject(VocabularyService);
   private cdr = inject(ChangeDetectorRef);
   private volumeWarning = inject(VolumeWarningService);
   private feedbackSound = inject(FeedbackSoundService);
   private i18n = inject(I18nAngularService);
-  private addWordService = inject(AddWordService);
   private audio = inject(AudioService);
   /** Audio state for the play icons: which kind is playing, and a counter that
    *  bumps on EVERY play so the icon replays its sound-wave animation. */
@@ -104,34 +102,7 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
     return this.i18n.t(key, params);
   }
 
-  /** Open the header menu. Match has no single "current word", so only the
-   *  add-word action is offered. */
-  async openMenu(): Promise<void> {
-    await this.addWordService.openModeMenu({
-      languageCode: this.deck?.languageCode,
-      modeName: this.t('mode.titleMatch'),
-      onAdminComplete: (stars) => this.adminCompleteLevel(stars, false),
-      // Match counts each board as one of 5 rounds → offer "complete all 5"
-      // for standalone play (not as a journey single-pass node).
-      onAdminCompleteAll: (this.mode === 'journey-match' || this.mode === 'journey-match-audio')
-        ? undefined : (stars) => this.adminCompleteLevel(stars, true),
-    });
-  }
-
-  /** DEV-only: finish the level with a chosen star count (one round, or all 5). */
-  private async adminCompleteLevel(stars: 0 | 1 | 2 | 3, allRounds: boolean): Promise<void> {
-    if (this.levelNumber > 0 && this.deck) {
-      if (allRounds) {
-        await this.flashcardService.adminForceCompleteAllRounds(this.deck.id, this.mode, this.levelNumber, stars);
-      } else {
-        await this.flashcardService.adminForceComplete(this.deck.id, this.mode, this.levelNumber, stars);
-      }
-    }
-    this.leaving = true;
-    this.navCtrl.navigateBack(this.backUrl);
-  }
-
-  deck: FlashcardDeck | null = null;
+  deck: VocabularyDeck | null = null;
   levelNumber = 0;
   /** Progress namespace: 'match'/'journey-match', or the audio variants. */
   private mode: PracticeMode = 'match';
@@ -149,7 +120,7 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   private visiblePairs = 5;
 
   // Words not yet placed on the board.
-  private queue: Flashcard[] = [];
+  private queue: VocabularyCard[] = [];
   private totalPairs = 0;
   private solvedPairs = 0;
 
@@ -199,7 +170,7 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
 
   async ngOnInit() {
     this.arcade.begin(parseArcadeVariant(this.route.snapshot.queryParamMap.get('variant')));
-    await this.flashcardService.initialize();
+    await this.vocabularyService.initialize();
 
     const deckId = this.route.snapshot.paramMap.get('id');
     const levelParam = this.route.snapshot.queryParamMap.get('level');
@@ -216,7 +187,7 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
       this.mode = 'match-audio';
     }
     this.isAudio = this.mode === 'match-audio' || this.mode === 'journey-match-audio';
-    const isLessonDeck = this.flashcardService.isLessonDeckId(deckId);
+    const isLessonDeck = this.vocabularyService.isLessonDeckId(deckId);
     this.englishLeft = !this.isAudio && this.levelNumber > 0
       && isLessonDeck && lessonMatchEnglishLeft(this.levelNumber);
     this.visiblePairs = isLessonDeck && this.levelNumber > 0
@@ -228,42 +199,42 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
       return;
     }
 
-    this.deck = this.flashcardService.getDeck(deckId);
+    this.deck = this.vocabularyService.getDeck(deckId);
     if (!this.deck) {
       this.router.navigateByUrl(this.backUrl);
       return;
     }
 
-    let cards: Flashcard[];
+    let cards: VocabularyCard[];
     // TEMPORARY: admin test level — 2 fixed words, no persistence. Skip
     // playableCards (it strips identical-in-both-languages words).
-    if (this.flashcardService.isTestLevel(this.levelNumber)) {
+    if (this.vocabularyService.isTestLevel(this.levelNumber)) {
       this.levelTitle = 'Level 0 (test)';
-      cards = this.flashcardService.getTestLevelCards(deckId);
+      cards = this.vocabularyService.getTestLevelCards(deckId);
     } else {
       if (this.levelNumber > 0) {
-        const isUnlocked = await this.flashcardService.isLevelUnlocked(deckId, this.mode, this.levelNumber);
+        const isUnlocked = await this.vocabularyService.isLevelUnlocked(deckId, this.mode, this.levelNumber);
         if (!isUnlocked) {
           this.router.navigateByUrl(this.backUrl);
           return;
         }
         // Match uses a longer session: the level's words + weak words from
         // earlier levels (for bigger combos and review).
-        cards = this.flashcardService.getMatchSessionCards(deckId, this.levelNumber);
+        cards = this.vocabularyService.getMatchSessionCards(deckId, this.levelNumber);
         // Title from the level's OWN cards (the session mixes in review words).
-        this.levelTitle = this.flashcardService.getLevelCards(deckId, this.levelNumber)[0]?.skill ?? '';
+        this.levelTitle = this.vocabularyService.getLevelCards(deckId, this.levelNumber)[0]?.skill ?? '';
       } else {
-        cards = this.flashcardService.getFlashcardQueue(deckId, 20);
+        cards = this.vocabularyService.getPracticeQueue(deckId, 20);
       }
 
       // Exclude cards identical in both languages (e.g. "water" = "water"):
       // they make a trivial/ambiguous match and look like duplicate tiles.
-      cards = this.flashcardService.playableCards(cards);
+      cards = this.vocabularyService.playableCards(cards);
     }
 
     // Two words whose shown English is identical ("which" for lequel and
     // lesquels) would be indistinguishable tiles: keep the first of each label.
-    cards = uniqueByShownGloss(cards, c => this.flashcardService.bestTranslation(c));
+    cards = uniqueByShownGloss(cards, c => this.vocabularyService.bestTranslation(c));
 
     this.queue = this.shuffle(cards);
     this.totalPairs = this.queue.length;
@@ -316,12 +287,16 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
     return (this.solvedPairs / this.totalPairs) * 100;
   }
 
+  /** Shared header progress: one slice per pair. */
+  get progressTotal(): number { return this.totalPairs; }
+  get progressSolved(): number { return this.solvedPairs; }
+
   /** Build the two tiles (left + right) for one card. In audio mode the left
    *  tile hides the word and plays its audio; the right stays the translation.
    *  In an English-left session the sides are swapped (no synonym check then). */
-  private makePair(card: Flashcard): { left: MatchItem; right: MatchItem } {
+  private makePair(card: VocabularyCard): { left: MatchItem; right: MatchItem } {
     if (this.englishLeft) {
-      const english = this.flashcardService.bestTranslation(card);
+      const english = this.vocabularyService.bestTranslation(card);
       return {
         left: { id: card.id, label: stripGlossNotes(english), side: 'left', matched: false, wrong: false },
         right: { id: card.id, label: card.text, side: 'right', matched: false, wrong: false },
@@ -331,9 +306,9 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
       left: {
         id: card.id, label: card.text, side: 'left', matched: false, wrong: false,
         audioText: card.text, audioUrl: card.audioUrl,
-        meanings: [this.flashcardService.bestTranslation(card), ...card.translations.flatMap(x => englishAlternatives(x))],
+        meanings: [this.vocabularyService.bestTranslation(card), ...card.translations.flatMap(x => englishAlternatives(x))],
       },
-      right: { id: card.id, label: stripGlossNotes(this.flashcardService.bestTranslation(card)), side: 'right', matched: false, wrong: false },
+      right: { id: card.id, label: stripGlossNotes(this.vocabularyService.bestTranslation(card)), side: 'right', matched: false, wrong: false },
     };
   }
 
@@ -484,7 +459,7 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
 
       // Record a positive attempt for scheduling.
       if (this.deck) {
-        this.flashcardService.rateFlashcard(this.deck.id, matchedId, 'easy');
+        this.vocabularyService.rateFlashcard(this.deck.id, matchedId, 'easy');
       }
 
       // Do NOT lock on a correct match — the matched tiles are already gray
@@ -514,7 +489,7 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
       this.cdr.detectChanges();
 
       if (this.deck) {
-        this.flashcardService.rateFlashcard(this.deck.id, left.id, 'hard');
+        this.vocabularyService.rateFlashcard(this.deck.id, left.id, 'hard');
       }
       // More than half wrong: stop with an encouraging message (nothing saved).
       if (tooManyMistakes(this.mistakes, this.totalPairs)) {
@@ -579,7 +554,7 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
       // 5-round model: each Match playthrough counts as one round toward the 5.
       // (Match keeps its single-board session per round for now; the circle on
       // the levels list fills as rounds accumulate.)
-      const result = await this.flashcardService.saveRoundProgress(
+      const result = await this.vocabularyService.saveRoundProgress(
         this.deck.id,
         this.mode,
         this.levelNumber,
@@ -593,7 +568,7 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
       this.bestTimeSeconds = result.bestTimeSeconds ?? this.elapsedSeconds;
       this.bestComboSaved = Math.max(result.bestCombo ?? 0, this.bestCombo);
     } else {
-      this.earnedStars = this.flashcardService.calculateStars(scorePercent);
+      this.earnedStars = this.vocabularyService.calculateStars(scorePercent);
       this.bestTimeSeconds = this.elapsedSeconds;
       this.bestComboSaved = this.bestCombo;
     }

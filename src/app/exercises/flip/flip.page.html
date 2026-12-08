@@ -13,12 +13,13 @@
     </ion-title>
     <ion-buttons slot="end">
       <app-arcade-hud></app-arcade-hud>
-      <ion-button (click)="openMenu()" [attr.aria-label]="'mode.addWord' | translate">
-        <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
-      </ion-button>
     </ion-buttons>
   </ion-toolbar>
-  <ion-progress-bar [value]="progress / 100" color="primary"></ion-progress-bar>
+  <app-game-progress
+    *ngIf="!isLoading"
+    [total]="cards.length"
+    [filled]="currentIndex"
+    [label]="'mode.progress' | translate"></app-game-progress>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="flip-content" [attr.data-arcade]="arcade.variant()">

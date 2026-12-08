@@ -1,6 +1,6 @@
 {
   "name": "boosted-learning",
-  "version": "1.9.5",
+  "version": "1.10.0",
   "description": "An Ionic project",
   "author": "BoostedLearning",
   "scripts": {
@@ -15,6 +15,11 @@
     "test": "ng test --watch=false",
     "test:watch": "ng test",
     "test:core": "ng test --watch=false --include=src/core",
+    "content:check": "node scripts/content-check.mjs",
+    "content:source": "node scripts/content-source-map.mjs",
+    "content:pack": "node scripts/export-review-pack.mjs",
+    "content:studio": "node tools/content-studio/server.mjs --open",
+    "content:studio:ci": "node tools/content-studio/server.mjs",
     "lint": "ng lint"
   },
   "private": true,

@@ -11,7 +11,7 @@
 import { Injectable, inject } from '@angular/core';
 import { ActionSheetController } from '@ionic/angular';
 import { AppDialogService } from './app-dialog.service';
-import { FlashcardService } from './flashcard.service';
+import { VocabularyService } from './vocabulary.service';
 import { SettingsService } from './settings.service';
 import { I18nAngularService } from './i18n.service';
 import { FeedbackService } from './feedback.service';
@@ -33,34 +33,6 @@ export interface ModeMenuOptions {
    * options instead.
    */
   reportContext?: 'exercise' | 'generic';
-  /**
-   * Whether to offer "Report a problem" in this menu. Pages that put the report
-   * button in the answer sheet (Blanks family) turn it off here.
-   */
-  hideReport?: boolean;
-  /**
-   * Whether to offer "Add a new word" in this menu. Off by default: adding a
-   * word mid-exercise is out of place, so that action lives on the levels list
-   * page instead. Only the in-game menus use this service, hence the default.
-   */
-  allowAddWord?: boolean;
-  /**
-   * DEV-only: when provided (and admin mode is on), an "Admin" entry is offered
-   * that completes the current level with the chosen star count, skipping play.
-   * For the flip/journey single-pass modes this fills the level in one go; for
-   * 5-round modes it fills ONE round.
-   */
-  onAdminComplete?: (stars: 0 | 1 | 2 | 3) => void;
-  /**
-   * DEV-only: for 5-round modes (write/quiz/match), an extra "complete all 5
-   * rounds" entry. Omit for flip / single-pass journey nodes (no rounds).
-   */
-  onAdminCompleteAll?: (stars: 0 | 1 | 2 | 3) => void;
-  /**
-   * When true, the menu offers an "auto-play audio on correct" toggle that
-   * flips the persisted `autoPlayAudio` setting. Used by Write/Quiz.
-   */
-  showAutoPlayToggle?: boolean;
 }
 
 @Injectable({
@@ -70,7 +42,7 @@ export class AddWordService {
   private alertCtrl = inject(AppDialogService);
   private toastCtrl = inject(AppDialogService);
   private actionSheet = inject(ActionSheetController);
-  private flashcards = inject(FlashcardService);
+  private vocabulary = inject(VocabularyService);
   private settings = inject(SettingsService);
   private i18n = inject(I18nAngularService);
   private feedback = inject(FeedbackService);
@@ -80,72 +52,6 @@ export class AddWordService {
     const key = `langName.${code}`;
     const name = this.i18n.t(key);
     return name === key ? code.toUpperCase() : name;
-  }
-
-  /**
-   * Open the in-exercise header menu (the 3-dots action): report a problem. "Add a new word" is intentionally NOT here —
-   * it belongs on the levels-list page, not mid-game — unless a caller opts in
-   * via `allowAddWord`.
-   */
-  async openModeMenu(opts: ModeMenuOptions = {}): Promise<void> {
-    const lang = opts.languageCode ?? this.settings.learningLanguage();
-    const t = (k: string, p?: Record<string, string | number>) => this.i18n.t(k, p);
-
-    const buttons: any[] = [];
-
-    // Auto-play audio toggle (Write/Quiz): reflects + flips the persisted
-    // setting, so the label shows the CURRENT state.
-    if (opts.showAutoPlayToggle) {
-      const on = this.settings.autoPlayAudio();
-      buttons.push({
-        text: on ? t('mode.autoPlayOn') : t('mode.autoPlayOff'),
-        icon: on ? 'volume-high-outline' : 'volume-mute-outline',
-        handler: () => { this.settings.updateSetting('autoPlayAudio', !on); },
-      });
-    }
-
-    if (opts.allowAddWord) {
-      buttons.push({
-        text: t('mode.addWord'),
-        icon: 'add-circle-outline',
-        handler: () => { this.promptAddWord(lang); },
-      });
-    }
-
-    // Report a problem with the current word/exercise.
-    if (!opts.hideReport) {
-      buttons.push({
-        text: t('feedback.report'),
-        icon: 'flag-outline',
-        handler: () => { this.reportProblem(opts, lang); },
-      });
-    }
-
-    // Admin shortcut: complete the level with a chosen star count. Gated ONLY
-    // by the Admin-mode setting (which is off by default and lives in a
-    // discreet Settings section), so it also works in production builds for
-    // on-device testing.
-    if (this.settings.adminMode() && opts.onAdminComplete) {
-      // 5-round modes get "complete 1 round" (the existing behaviour); modes
-      // that pass a complete-all callback also get "complete 5 rounds".
-      buttons.push({
-        text: opts.onAdminCompleteAll ? 'Admin: completar 1 ronda' : 'Admin: completar nível',
-        icon: 'construct-outline',
-        handler: () => { this.promptAdminComplete(opts.onAdminComplete!); },
-      });
-      if (opts.onAdminCompleteAll) {
-        buttons.push({
-          text: 'Admin: completar 5 rondas (nível)',
-          icon: 'construct-outline',
-          handler: () => { this.promptAdminComplete(opts.onAdminCompleteAll!, 'Admin · completar 5 rondas com…'); },
-        });
-      }
-    }
-
-    buttons.push({ text: t('common.cancel'), icon: 'close-outline', role: 'cancel' });
-
-    const sheet = await this.actionSheet.create({ buttons, cssClass: 'mode-menu-sheet' });
-    await sheet.present();
   }
 
   /** DEV-only: pick a star rating, then run the callback. */
@@ -317,7 +223,7 @@ export class AddWordService {
       return false;
     }
 
-    const result = await this.flashcards.addManualCard(text, translations, lang);
+    const result = await this.vocabulary.addManualCard(text, translations, lang);
     if (!result) {
       await this.toast(this.i18n.t('mode.addFailedToast'));
       return false;

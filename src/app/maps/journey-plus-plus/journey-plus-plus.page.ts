@@ -31,7 +31,7 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { NavController } from '@ionic/angular';
-import { FlashcardService, FlashcardDeck } from '../../services/flashcard.service';
+import { VocabularyService, VocabularyDeck } from '../../services/vocabulary.service';
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { BackInterceptorService } from '../../services/back-interceptor.service';
@@ -81,7 +81,7 @@ interface LanguageOption { code: string; name: string; flagUrl: string }
 })
 export class JourneyPlusPlusPage implements OnInit, AfterViewInit, OnDestroy {
   private router = inject(Router);
-  private flashcards = inject(FlashcardService);
+  private vocabulary = inject(VocabularyService);
   private settings = inject(SettingsService);
   private i18n = inject(I18nAngularService);
   private cdr = inject(ChangeDetectorRef);
@@ -128,7 +128,7 @@ export class JourneyPlusPlusPage implements OnInit, AfterViewInit, OnDestroy {
    *  chapter. Keeps a spinner overlay over the (already rendered) content so
    *  the reposition isn't visible. */
   switchingLanguage = false;
-  deck: FlashcardDeck | null = null;
+  deck: VocabularyDeck | null = null;
   chapters: JourneyChapter[] = [];
   /** Index of the chapter in progress (first unlocked, not complete). */
   currentIndex = 0;
@@ -207,7 +207,7 @@ export class JourneyPlusPlusPage implements OnInit, AfterViewInit, OnDestroy {
 
   // ── Lifecycle ───────────────────────────────────────────────────────────────
   async ngOnInit(): Promise<void> {
-    await this.flashcards.initialize();
+    await this.vocabulary.initialize();
     await this.load(true);
   }
 
@@ -265,13 +265,13 @@ export class JourneyPlusPlusPage implements OnInit, AfterViewInit, OnDestroy {
 
   // ── Data ────────────────────────────────────────────────────────────────────
   private async load(initial: boolean, returning = false, languageSwitch = false): Promise<void> {
-    this.availableLanguages = this.flashcards
+    this.availableLanguages = this.vocabulary
       .getAvailableLanguages()
       .map(l => ({ ...l, flagUrl: this.flagUrl(l.code) }));
 
     const lang = this.settings.learningLanguage();
-    const decks = this.flashcards.getAllDecks().filter(d => d.languageCode === lang);
-    this.deck = decks[0] ?? this.flashcards.getAllDecks()[0] ?? null;
+    const decks = this.vocabulary.getAllDecks().filter(d => d.languageCode === lang);
+    this.deck = decks[0] ?? this.vocabulary.getAllDecks()[0] ?? null;
     if (!this.deck) {
       this.chapters = [];
       this.mapChapters = [];
@@ -280,8 +280,8 @@ export class JourneyPlusPlusPage implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
 
-    const levels = await this.flashcards.getDeckLevels(this.deck.id, 'journey-flip');
-    const progress = await this.flashcards.getDeckLevelProgressMap(this.deck.id);
+    const levels = await this.vocabulary.getDeckLevels(this.deck.id, 'journey-flip');
+    const progress = await this.vocabulary.getDeckLevelProgressMap(this.deck.id);
     this.chapters = buildJourneyChapters(levels, progress, this.deck.languageCode === 'fr');
 
     const found = this.chapters.findIndex(c => c.unlocked && !c.complete);
@@ -354,7 +354,7 @@ export class JourneyPlusPlusPage implements OnInit, AfterViewInit, OnDestroy {
     // "render at old position → scroll to current" flash).
     this.switchingLanguage = true;
     this.cdr.detectChanges();
-    await this.flashcards.initialize();
+    await this.vocabulary.initialize();
     await this.load(true, false, true);
   }
 
@@ -524,21 +524,21 @@ export class JourneyPlusPlusPage implements OnInit, AfterViewInit, OnDestroy {
       if (stop.node.type === 'flip') {
         // Flip scores on correct/total; 100% → 3★. Also set every level card to
         // "known" so the underlying knowledge matches a real clear.
-        for (const card of this.flashcards.getLevelCards(deckId, level)) {
-          await this.flashcards.adminSetFlipKnowledge(deckId, card.id, 'known');
+        for (const card of this.vocabulary.getLevelCards(deckId, level)) {
+          await this.vocabulary.adminSetFlipKnowledge(deckId, card.id, 'known');
         }
-        await this.flashcards.saveLevelProgress(deckId, mode, level, cardCount, cardCount);
+        await this.vocabulary.saveLevelProgress(deckId, mode, level, cardCount, cardCount);
       } else if (stop.node.type === 'match') {
         // Match scores on time + combo: fill all 5 rounds with 100%, a good
         // (fast) time and a full combo.
         const goodTime = Math.max(5, cardCount * 2);
         for (let guard = 0; guard < 5; guard++) {
-          const res = await this.flashcards.saveRoundProgress(deckId, mode, level, 100, goodTime, cardCount);
+          const res = await this.vocabulary.saveRoundProgress(deckId, mode, level, 100, goodTime, cardCount);
           if (res.levelComplete) break;
         }
       } else {
         // quiz / write / builder / blanks: 3★ across all 5 rounds.
-        await this.flashcards.adminForceCompleteAllRounds(deckId, mode, level, 3);
+        await this.vocabulary.adminForceCompleteAllRounds(deckId, mode, level, 3);
       }
     } catch { /* best-effort admin shortcut */ }
 

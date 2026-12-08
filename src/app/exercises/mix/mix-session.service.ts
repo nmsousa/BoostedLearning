@@ -16,8 +16,9 @@
 import { sameMeaning } from '../../shared/synonyms';
 import { optionLabel } from '../../shared/option-case';
 import { endMarkOf, joinSentence, wordsWithoutMark } from '../../shared/sentence-marks';
+import { blockLabel, blockTokens } from '../../../core/phrase-builder/blocks';
 import { Injectable } from '@angular/core';
-import type { Flashcard } from '../../services/flashcard.service';
+import type { VocabularyCard } from '../../services/vocabulary.service';
 import {
   buildTreeTokens, generatePhrases, type GeneratedPhrase, type SourceCard,
 } from '../../../core/phrase-builder/phrase-builder';
@@ -102,7 +103,7 @@ export class MixSessionService {
   };
 
   /** A word's familiarity: 0 new, 1 practised, 2 well practised. */
-  static familiarity(c: Flashcard): 0 | 1 | 2 {
+  static familiarity(c: VocabularyCard): 0 | 1 | 2 {
     const recent = c.recentResults ?? [];
     const lastWrong = recent[recent.length - 1] === 'incorrect';
     if (c.correctCount >= 5 && c.streak >= 3 && !lastWrong) return 2;
@@ -111,7 +112,7 @@ export class MixSessionService {
   }
 
   /** The level's stage from the average word familiarity (≥0.75 guided, ≥1.5 independent). */
-  static levelStage(cards: Flashcard[]): 0 | 1 | 2 {
+  static levelStage(cards: VocabularyCard[]): 0 | 1 | 2 {
     if (!cards.length) return 0;
     const avg = cards.reduce((s, c) => s + MixSessionService.familiarity(c), 0) / cards.length;
     return avg >= 1.5 ? 2 : avg >= 0.75 ? 1 : 0;
@@ -136,10 +137,10 @@ export class MixSessionService {
   start(
     deckId: string,
     level: number,
-    cards: Flashcard[],
+    cards: VocabularyCard[],
     current: SourceCard[],
     earlier: SourceCard[],
-    bestTr: (c: Flashcard) => string,
+    bestTr: (c: VocabularyCard) => string,
     /** Authored sentences (Explore+ lessons); when given, nothing is generated. */
     authored?: GeneratedPhrase[],
   ): MixSession {
@@ -191,7 +192,7 @@ export class MixSessionService {
 
   // ── Item generators ─────────────────────────────────────────────────────────
 
-  private quizItem(cards: Flashcard[], bestTr: (c: Flashcard) => string, audio: boolean, promptPool: Flashcard[] = cards): MixQuizItem | null {
+  private quizItem(cards: VocabularyCard[], bestTr: (c: VocabularyCard) => string, audio: boolean, promptPool: VocabularyCard[] = cards): MixQuizItem | null {
     if (cards.length < 2) return null;
     const card = this.pick(promptPool.length ? promptPool : cards);
     const correct = bestTr(card);
@@ -201,7 +202,8 @@ export class MixSessionService {
       .filter(t => t && t !== '—' && t.toLowerCase() !== correct.toLowerCase()
         && !sameMeaning(t, correct) && !card.translations.some(x => sameMeaning(x, t)));
     const distractors = this.uniqueShuffle(pool).slice(0, MixSessionService.OPTIONS - 1);
-    const choices = this.shuffle([correct, ...distractors]).map(label => ({ label, correct: label === correct }));
+    const choices = this.uniqueShuffle([correct, ...distractors])
+      .map(label => ({ label, correct: label.toLowerCase() === correct.toLowerCase() }));
     return { kind: audio ? 'audio' : 'quiz', prompt: card.text, audioUrl: card.audioUrl ?? null, choices };
   }
 
@@ -232,7 +234,7 @@ export class MixSessionService {
     };
   }
 
-  private matchItem(cards: Flashcard[], bestTr: (c: Flashcard) => string): MixMatchItem | null {
+  private matchItem(cards: VocabularyCard[], bestTr: (c: VocabularyCard) => string): MixMatchItem | null {
     const usable = this.uniqueByText(cards).filter(c => {
       const en = bestTr(c);
       return en && en !== '—' && en.toLowerCase() !== c.text.toLowerCase();
@@ -245,12 +247,22 @@ export class MixSessionService {
 
   private builderItem(p: GeneratedPhrase | undefined): MixBuilderItem | null {
     if (!p || p.tokens.length < 2) return null;
-    const distractors = (p.distractors ?? []).slice(0, 2);
-    const bank = this.shuffle([...p.tokens, ...distractors]);
-    return { kind: 'builder', gloss: p.en, tokens: p.tokens, bank, target: p.target };
+    // Blocks have no position, so a sentence-initial capital never travels with
+    // a block: "Un café, un livre." must not offer both "Un" and "un".
+    const tokens = blockTokens(p.tokens).map(blockLabel);
+    const seen = new Set(tokens.map(t => t.toLocaleLowerCase()));
+    const distractors: string[] = [];
+    for (const word of blockTokens(p.distractors ?? []).map(blockLabel)) {
+      const key = word.toLocaleLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      distractors.push(word);
+    }
+    const bank = this.shuffle([...tokens, ...distractors.slice(0, 2)]);
+    return { kind: 'builder', gloss: p.en, tokens, bank, target: p.target };
   }
 
-  private writeItem(p: GeneratedPhrase | null, cards: Flashcard[], bestTr: (c: Flashcard) => string): MixWriteItem | null {
+  private writeItem(p: GeneratedPhrase | null, cards: VocabularyCard[], bestTr: (c: VocabularyCard) => string): MixWriteItem | null {
     if (p && p.tokens.length >= 2) {
       return { kind: 'write', gloss: p.en, accepted: p.accepted ?? [p.target], target: p.target };
     }
@@ -272,10 +284,21 @@ export class MixSessionService {
     for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
     return r;
   }
-  private uniqueShuffle(a: string[]): string[] { return this.shuffle([...new Set(a)]); }
+  /** Unique ignoring case: "Un" and "un" are the same answer option. */
+  private uniqueShuffle(a: string[]): string[] {
+    const seen = new Set<string>();
+    const out: string[] = [];
+    for (const s of a) {
+      const key = s.toLocaleLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(s);
+    }
+    return this.shuffle(out);
+  }
   private uniqueShuffle2<T>(a: T[]): T[] { return this.shuffle(a); }
-  private uniqueByText(cards: Flashcard[]): Flashcard[] {
-    const seen = new Set<string>(); const out: Flashcard[] = [];
+  private uniqueByText(cards: VocabularyCard[]): VocabularyCard[] {
+    const seen = new Set<string>(); const out: VocabularyCard[] = [];
     for (const c of cards) { const k = c.text.toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(c); } }
     return out;
   }

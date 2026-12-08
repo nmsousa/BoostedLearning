@@ -14,8 +14,11 @@
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
-  <!-- Progress bar -->
-  <ion-progress-bar [value]="progress / 100" color="primary"></ion-progress-bar>
+  <!-- Progress bar (shared with every game mode) -->
+  <app-game-progress
+    [total]="totalItems"
+    [filled]="currentIndex"
+    [label]="'mode.progress' | translate"></app-game-progress>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="session-content">

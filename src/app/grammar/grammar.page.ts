@@ -13,7 +13,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { I18nAngularService } from '../services/i18n.service';
-import { FlashcardService } from '../services/flashcard.service';
+import { VocabularyService } from '../services/vocabulary.service';
 import { SettingsService } from '../services/settings.service';
 import { LessonEngine } from '../maps/explore-plus/lesson-engine';
 import { LESSONS, lessonDeckGroups, levelOfLesson } from '../maps/explore-plus/lessons/lessons';
@@ -34,7 +34,7 @@ export class GrammarPage implements OnInit {
   private route = inject(ActivatedRoute);
   private i18n = inject(I18nAngularService);
   private cdr = inject(ChangeDetectorRef);
-  private flashcards = inject(FlashcardService);
+  private vocabulary = inject(VocabularyService);
   private settings = inject(SettingsService);
 
   query = '';
@@ -72,8 +72,8 @@ export class GrammarPage implements OnInit {
   private async loadRecent(): Promise<void> {
     const lang = this.settings.learningLanguage();
     if (!LessonEngine.LANGS.includes(lang)) return;
-    const deckId = this.flashcards.registerTreeDeck(lang, lessonDeckGroups(), LessonEngine.DECK_PREFIX);
-    const progress = await this.flashcards.getDeckLevelProgressMap(deckId);
+    const deckId = this.vocabulary.registerTreeDeck(lang, lessonDeckGroups(), LessonEngine.DECK_PREFIX);
+    const progress = await this.vocabulary.getDeckLevelProgressMap(deckId);
     const completed = new Set<string>();
     for (const lesson of LESSONS) {
       const level = levelOfLesson(lesson.id);

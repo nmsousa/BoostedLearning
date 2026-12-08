@@ -13,7 +13,7 @@
  *
  * @module app/maps/tree
  */
-import type { PracticeMode } from '../../services/flashcard.service';
+import type { PracticeMode } from '../../services/vocabulary.service';
 
 export interface TreeModeDef {
   /** Stable id / order key. */

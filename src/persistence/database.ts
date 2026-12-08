@@ -28,7 +28,7 @@ import type {
 } from './entities';
 
 /**
- * Flashcard entities for Quizlet-style practice
+ * VocabularyCard entities for Quizlet-style practice
  */
 export interface FlashcardEntity {
   id: string;
@@ -150,7 +150,7 @@ export class BoostedLearningDatabase extends Dexie {
   achievements!: Table<AchievementEntity, string>;
   learnerProfile!: Table<LearnerProfileEntity, string>;
 
-  // Flashcard tables (Quizlet-style practice)
+  // VocabularyCard tables (Quizlet-style practice)
   flashcardDecks!: Table<FlashcardDeckEntity, string>;
   flashcards!: Table<FlashcardEntity, string>;
   levelProgress!: Table<LevelProgressEntity, string>;

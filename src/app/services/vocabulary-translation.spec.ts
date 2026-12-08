@@ -1,5 +1,5 @@
 /**
- * Tests for FlashcardService.bestTranslation — picking a clean English
+ * Tests for VocabularyService.bestTranslation — picking a clean English
  * translation to display, instead of the unreliable translations[0] from the
  * imported Duolingo/duome data.
  *
@@ -8,12 +8,12 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { FlashcardService, Flashcard, FlashcardDeck } from './flashcard.service';
+import { VocabularyService, VocabularyCard, VocabularyDeck } from './vocabulary.service';
 
 const NL_DECK = 'deck-nl';
 const FR_DECK = 'deck-fr';
 
-function card(text: string, translations: string[], deckId = NL_DECK): Flashcard {
+function card(text: string, translations: string[], deckId = NL_DECK): VocabularyCard {
   return {
     id: 't-' + text,
     deckId,
@@ -28,8 +28,8 @@ function card(text: string, translations: string[], deckId = NL_DECK): Flashcard
 }
 
 /** Register minimal decks so language-scoped curated lookups resolve. */
-function seedDecks(svc: FlashcardService): void {
-  const mk = (id: string, languageCode: string): FlashcardDeck => ({
+function seedDecks(svc: VocabularyService): void {
+  const mk = (id: string, languageCode: string): VocabularyDeck => ({
     id,
     name: id,
     languageCode,
@@ -39,15 +39,15 @@ function seedDecks(svc: FlashcardService): void {
     cards: [],
   });
   // Reach the private signal in tests to seed decks.
-  (svc as unknown as { decksSignal: { set: (d: FlashcardDeck[]) => void } })
+  (svc as unknown as { decksSignal: { set: (d: VocabularyDeck[]) => void } })
     .decksSignal.set([mk(NL_DECK, 'nl'), mk(FR_DECK, 'fr')]);
 }
 
-describe('FlashcardService.bestTranslation', () => {
-  let svc: FlashcardService;
+describe('VocabularyService.bestTranslation', () => {
+  let svc: VocabularyService;
 
   beforeEach(() => {
-    svc = new FlashcardService(null as never);
+    svc = new VocabularyService(null as never);
     seedDecks(svc);
   });
 
@@ -90,11 +90,11 @@ describe('FlashcardService.bestTranslation', () => {
   });
 });
 
-describe('FlashcardService.isSameInBothLanguages / playableCards', () => {
-  let svc: FlashcardService;
+describe('VocabularyService.isSameInBothLanguages / playableCards', () => {
+  let svc: VocabularyService;
 
   beforeEach(() => {
-    svc = new FlashcardService(null as never);
+    svc = new VocabularyService(null as never);
     seedDecks(svc);
   });
 

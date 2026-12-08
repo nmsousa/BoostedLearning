@@ -11,18 +11,19 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
-import { Flashcard, FlashcardDeck, FlashcardService, PracticeMode } from '../../services/flashcard.service';
+import { VocabularyCard, VocabularyDeck, VocabularyService, PracticeMode } from '../../services/vocabulary.service';
 import { AudioService } from '../../services/audio.service';
 import { FeedbackSoundService } from '../../services/feedback-sound.service';
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
+import { AddWordService } from '../../services/add-word.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 import {
   buildTokens, buildTreeTokens, generatePhrases, type GeneratedPhrase,
 } from '../../../core/phrase-builder/phrase-builder';
+import { blockLabel, blockTokens, sameBlock } from '../../../core/phrase-builder/blocks';
 import { lessonPhrases } from '../../maps/explore-plus/lessons/lessons';
-import { blockTokens } from '../../../core/phrase-builder/blocks';
 import { buildAudioBank } from '../../../core/phrase-builder/audio-bank';
 import { starsFromPercent } from '../../shared/star-rules';
 
@@ -40,10 +41,11 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private navCtrl = inject(NavController);
-  private flashcards = inject(FlashcardService);
+  private vocabulary = inject(VocabularyService);
   private audio = inject(AudioService);
   private feedbackSound = inject(FeedbackSoundService);
   private settings = inject(SettingsService);
+  private addWordService = inject(AddWordService);
   private i18n = inject(I18nAngularService);
   private cdr = inject(ChangeDetectorRef);
 
@@ -54,7 +56,7 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
 
   isLoading = true;
   phase: Phase = 'play';
-  deck: FlashcardDeck | null = null;
+  deck: VocabularyDeck | null = null;
   level = 0;
   langCode = 'fr';
   phrases: GeneratedPhrase[] = [];
@@ -110,7 +112,7 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
   }
 
   get targetTokens(): string[] {
-    return this.currentPhrase ? blockTokens(this.currentPhrase.tokens) : [];
+    return this.currentPhrase ? blockTokens(this.currentPhrase.tokens).map(blockLabel) : [];
   }
 
   get chosenWords(): string[] {
@@ -154,7 +156,7 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
     this.bank = [];
     this.cdr.detectChanges();
 
-    await this.flashcards.initialize();
+    await this.vocabulary.initialize();
     this.langCode = this.settings.learningLanguage();
 
     const deckId = this.route.snapshot.paramMap.get('id');
@@ -176,7 +178,7 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
       return;
     }
 
-    this.deck = this.flashcards.getDeck(deckId);
+    this.deck = this.vocabulary.getDeck(deckId);
     if (!this.deck) {
       this.leaving = true;
       this.router.navigateByUrl(this.backUrl);
@@ -184,7 +186,7 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
     }
 
     if (!this.journeyMode && this.level > 0) {
-      const unlocked = await this.flashcards.isLevelUnlocked(deckId, this.mode, this.level);
+      const unlocked = await this.vocabulary.isLevelUnlocked(deckId, this.mode, this.level);
       if (!unlocked) {
         this.leaving = true;
         this.navCtrl.navigateBack(this.backUrl);
@@ -211,16 +213,16 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
    */
   private buildPhrases(deckId: string, level: number): GeneratedPhrase[] {
     const current = this.cardsForLevel(deckId, level);
-    if (this.flashcards.isLessonDeckId(deckId)) {
+    if (this.vocabulary.isLessonDeckId(deckId)) {
       return lessonPhrases(level, 5);
     }
     const earlierLevels = level > 0
       ? Array.from({ length: Math.max(0, level - 1) }, (_v, i) => i + 1)
       : [];
-    const earlier: Flashcard[] = [];
-    for (const n of earlierLevels) earlier.push(...this.flashcards.getLevelCards(deckId, n));
+    const earlier: VocabularyCard[] = [];
+    for (const n of earlierLevels) earlier.push(...this.vocabulary.getLevelCards(deckId, n));
 
-    if (this.flashcards.isTreeDeckId(deckId)) {
+    if (this.vocabulary.isTreeDeckId(deckId)) {
       const tokens = buildTreeTokens(current, earlier);
       return generatePhrases(tokens, 5, this.langCode === 'nl' ? 'nl' : 'fr', {
         engine: 'v2',
@@ -232,9 +234,9 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
   }
 
   /** Level cards, or the quick-study queue when the list launched level 0. */
-  private cardsForLevel(deckId: string, level: number): Flashcard[] {
-    if (level > 0) return this.flashcards.getLevelCards(deckId, level);
-    return this.flashcards.getFlashcardQueue(deckId, 20);
+  private cardsForLevel(deckId: string, level: number): VocabularyCard[] {
+    if (level > 0) return this.vocabulary.getLevelCards(deckId, level);
+    return this.vocabulary.getPracticeQueue(deckId, 20);
   }
 
   /** Load the current phrase into the blocks/bank, and hear it immediately. */
@@ -247,7 +249,7 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
     const pool = phrase.distractors?.length
       ? phrase.distractors
       : this.phrases.flatMap(p => blockTokens(p.tokens));
-    this.bank = buildAudioBank(tokens, pool);
+    this.bank = buildAudioBank(tokens, blockTokens(pool).map(blockLabel));
     // Each new sentence is read once; the Listen button replays it. Cancel any
     // pending read so leaving or moving on cannot play over the next screen.
     this.clearAutoPlay();
@@ -280,7 +282,7 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
     if (!this.canCheck) return;
     const target = this.targetTokens;
     const answer = this.chosenWords;
-    const correct = answer.length === target.length && target.every((t, i) => t === answer[i]);
+    const correct = answer.length === target.length && target.every((t, i) => sameBlock(t, answer[i]));
     if (correct) {
       this.result = 'correct';
       this.cleanCount++;
@@ -303,6 +305,17 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
     this.openPhrase();
   }
 
+  /** Report the sentence just answered (the sheet is the only report entry). */
+  reportExercise(): void {
+    void this.addWordService.reportProblem({
+      languageCode: this.langCode,
+      modeName: this.t('audioBuilder.title'),
+      currentWord: this.currentPhrase?.target ?? null,
+      correctAnswer: this.currentPhrase?.target ?? null,
+      reportContext: 'exercise',
+    });
+  }
+
   private async finish(): Promise<void> {
     this.phase = 'complete';
     this.finished = true;
@@ -310,9 +323,9 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
     if (!this.saved && this.deck) {
       this.saved = true;
       if (this.journeyMode) {
-        await this.flashcards.saveRoundProgress(this.deck.id, 'journey-builder', this.level, 100);
+        await this.vocabulary.saveRoundProgress(this.deck.id, 'journey-builder', this.level, 100);
       } else if (this.level > 0) {
-        await this.flashcards.saveRoundProgress(this.deck.id, 'audio-builder', this.level, this.scorePercent);
+        await this.vocabulary.saveRoundProgress(this.deck.id, 'audio-builder', this.level, this.scorePercent);
       }
     }
     this.cdr.detectChanges();

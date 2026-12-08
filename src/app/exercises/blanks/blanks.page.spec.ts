@@ -91,10 +91,10 @@ describe('BlanksPage', () => {
     page.cdr.detectChanges();
 
     const host: HTMLElement = fixture.nativeElement;
-    const bars = Array.from(host.querySelectorAll('.bp-dashes'));
+    const bars = Array.from(host.querySelectorAll('app-game-progress'));
     expect(bars.length).toBe(1);
     expect(bars[0].closest('ion-header')).not.toBeNull();
-    expect(bars[0].getAttribute('role')).toBe('progressbar');
+    expect(bars[0].querySelector('[role="progressbar"]')).not.toBeNull();
     // The instruction left the header too, and is no longer a header title.
     const ask = host.querySelector('.bp-ask');
     // The test harness has no translation catalog loaded: the key comes back

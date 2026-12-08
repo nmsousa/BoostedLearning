@@ -4,7 +4,7 @@
  * Match) — so it reads and writes the same progress namespace, levels, stars
  * and unlocks — while using a completely different board and interaction.
  */
-import { PracticeMode } from '../services/flashcard.service';
+import { PracticeMode } from '../services/vocabulary.service';
 
 export type PlayroomGame = 'ink-rush' | 'four-corners' | 'constellation';
 

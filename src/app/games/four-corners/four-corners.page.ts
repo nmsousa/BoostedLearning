@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NavController } from '@ionic/angular';
-import { Flashcard, FlashcardDeck, FlashcardService } from '../../services/flashcard.service';
+import { VocabularyCard, VocabularyDeck, VocabularyService } from '../../services/vocabulary.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { FeedbackSoundService } from '../../services/feedback-sound.service';
 import { ExerciseSessionBase } from '../../exercises/exercise-session.base';
@@ -37,12 +37,12 @@ export class FourCornersPage extends ExerciseSessionBase implements OnInit, OnDe
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly navCtrl = inject(NavController);
-  private readonly flashcards = inject(FlashcardService);
+  private readonly vocabulary = inject(VocabularyService);
   private readonly i18n = inject(I18nAngularService);
   private readonly feedbackSound = inject(FeedbackSoundService);
   private readonly cdr = inject(ChangeDetectorRef);
 
-  deck: FlashcardDeck | null = null;
+  deck: VocabularyDeck | null = null;
   levelNumber = 0;
   round = 1;
   totalRounds = 5;
@@ -50,7 +50,7 @@ export class FourCornersPage extends ExerciseSessionBase implements OnInit, OnDe
   quick = false;
   phase: Phase = 'loading';
 
-  cards: Flashcard[] = [];
+  cards: VocabularyCard[] = [];
   index = 0;
   prompt = '';
   options: CornerOption[] = [];
@@ -92,37 +92,37 @@ export class FourCornersPage extends ExerciseSessionBase implements OnInit, OnDe
   close(): void { this.confirmExit(); }
 
   private async setup(): Promise<void> {
-    await this.flashcards.initialize();
+    await this.vocabulary.initialize();
     const deckId = this.route.snapshot.paramMap.get('id');
     this.levelNumber = parseLevelParam(this.route.snapshot.queryParamMap.get('level'));
     this.quick = this.levelNumber <= 0;
     this.totalRounds = this.quick ? 1 : 5;
 
     if (!deckId) { this.goBack(); return; }
-    this.deck = this.flashcards.getDeck(deckId) ?? null;
+    this.deck = this.vocabulary.getDeck(deckId) ?? null;
     if (!this.deck) { this.goBack(); return; }
 
-    if (!this.quick && !await this.flashcards.isLevelUnlocked(deckId, 'quiz', this.levelNumber)) {
+    if (!this.quick && !await this.vocabulary.isLevelUnlocked(deckId, 'quiz', this.levelNumber)) {
       this.goBack();
       return;
     }
 
     if (this.levelNumber < 0) {
-      this.cards = this.flashcards.getTestLevelCards(deckId);
+      this.cards = this.vocabulary.getTestLevelCards(deckId);
       this.totalRounds = 1;
       this.round = 1;
     } else if (this.quick) {
-      this.cards = this.flashcards.playableCards(this.flashcards.getStudyCards(deckId, 20));
+      this.cards = this.vocabulary.playableCards(this.vocabulary.getStudyCards(deckId, 20));
       this.round = 1;
     } else {
-      this.roundsCompleted = await this.flashcards.getRoundsCompleted(deckId, 'quiz', this.levelNumber);
+      this.roundsCompleted = await this.vocabulary.getRoundsCompleted(deckId, 'quiz', this.levelNumber);
       this.round = Math.min(this.totalRounds, this.roundsCompleted + 1);
-      this.cards = this.flashcards.playableCards(
-        this.flashcards.getRoundCards(deckId, this.levelNumber, this.round, [...this.missedThisLevel]),
+      this.cards = this.vocabulary.playableCards(
+        this.vocabulary.getRoundCards(deckId, this.levelNumber, this.round, [...this.missedThisLevel]),
       );
     }
 
-    this.cards = shuffle(this.cards).filter(card => this.flashcards.bestTranslation(card).trim().length > 0);
+    this.cards = shuffle(this.cards).filter(card => this.vocabulary.bestTranslation(card).trim().length > 0);
     if (this.cards.length === 0) { this.phase = 'done'; this.cdr.detectChanges(); return; }
     this.beginRound();
   }
@@ -150,15 +150,15 @@ export class FourCornersPage extends ExerciseSessionBase implements OnInit, OnDe
     this.cdr.detectChanges();
   }
 
-  private buildOptions(card: Flashcard): CornerOption[] {
-    const correctLabel = stripGlossNotes(this.flashcards.bestTranslation(card));
+  private buildOptions(card: VocabularyCard): CornerOption[] {
+    const correctLabel = stripGlossNotes(this.vocabulary.bestTranslation(card));
     const validMeanings = [correctLabel, ...card.translations.flatMap(t => englishAlternatives(t))];
     const promptLower = card.text.trim().toLowerCase();
     const shownCorrect = correctLabel.toLowerCase();
 
-    const usable = (cards: Flashcard[]): string[] => cards
+    const usable = (cards: VocabularyCard[]): string[] => cards
       .filter(c => c.id !== card.id)
-      .map(c => stripGlossNotes(this.flashcards.bestTranslation(c)))
+      .map(c => stripGlossNotes(this.vocabulary.bestTranslation(c)))
       .filter(t => {
         const lower = t.trim().toLowerCase();
         return lower.length > 0
@@ -171,13 +171,13 @@ export class FourCornersPage extends ExerciseSessionBase implements OnInit, OnDe
     const deckPool = usable(this.deck?.cards ?? []);
     let topicPool: string[] = [];
     if (this.deck) {
-      const levels = this.flashcards.isLessonDeckId(this.deck.id)
+      const levels = this.vocabulary.isLessonDeckId(this.deck.id)
         ? [this.levelNumber]
-        : this.flashcards.isTreeDeckId(this.deck.id)
+        : this.vocabulary.isTreeDeckId(this.deck.id)
           ? Array.from({ length: Math.max(1, this.levelNumber) }, (_, i) => i + 1)
           : [];
       if (levels.length) {
-        topicPool = usable(levels.flatMap(n => this.flashcards.getLevelCards(this.deck!.id, n)));
+        topicPool = usable(levels.flatMap(n => this.vocabulary.getLevelCards(this.deck!.id, n)));
       }
     }
 
@@ -203,13 +203,13 @@ export class FourCornersPage extends ExerciseSessionBase implements OnInit, OnDe
       this.combo++;
       this.bestCombo = Math.max(this.bestCombo, this.combo);
       this.feedbackSound.playCorrect();
-      void this.flashcards.recordAttempt(this.deck!.id, card.id, true);
+      void this.vocabulary.recordAttempt(this.deck!.id, card.id, true);
     } else {
       this.mistakes++;
       this.combo = 0;
       this.missedThisLevel.add(card.id);
       this.feedbackSound.playWrong();
-      void this.flashcards.recordAttempt(this.deck!.id, card.id, false);
+      void this.vocabulary.recordAttempt(this.deck!.id, card.id, false);
     }
     this.cdr.detectChanges();
     this.timer = setTimeout(() => this.advance(), this.lastCorrect ? 950 : 1600);
@@ -229,7 +229,7 @@ export class FourCornersPage extends ExerciseSessionBase implements OnInit, OnDe
     this.phase = 'done';
 
     if (!this.quick && this.deck && this.levelNumber > 0) {
-      const result = await this.flashcards.saveRoundProgress(
+      const result = await this.vocabulary.saveRoundProgress(
         this.deck.id, 'quiz', this.levelNumber, score, undefined, this.bestCombo,
       );
       this.roundsCompleted = result.roundsCompleted;
@@ -237,7 +237,7 @@ export class FourCornersPage extends ExerciseSessionBase implements OnInit, OnDe
       this.isNewBest = result.levelComplete;
       if (score >= 50 && !result.levelComplete && this.round < this.totalRounds) this.phase = 'round';
     } else {
-      this.earnedStars = this.flashcards.calculateStars(score);
+      this.earnedStars = this.vocabulary.calculateStars(score);
     }
     this.cdr.detectChanges();
   }
@@ -245,18 +245,18 @@ export class FourCornersPage extends ExerciseSessionBase implements OnInit, OnDe
   nextRound(): void {
     if (!this.deck) return;
     this.round = Math.min(this.totalRounds, this.roundsCompleted + 1);
-    this.cards = shuffle(this.flashcards.playableCards(
-      this.flashcards.getRoundCards(this.deck.id, this.levelNumber, this.round, [...this.missedThisLevel]),
-    )).filter(card => this.flashcards.bestTranslation(card).trim().length > 0);
+    this.cards = shuffle(this.vocabulary.playableCards(
+      this.vocabulary.getRoundCards(this.deck.id, this.levelNumber, this.round, [...this.missedThisLevel]),
+    )).filter(card => this.vocabulary.bestTranslation(card).trim().length > 0);
     if (this.cards.length === 0) { this.phase = 'done'; return; }
     this.beginRound();
   }
 
   retryRound(): void {
     if (!this.deck) return;
-    this.cards = shuffle(this.flashcards.playableCards(
-      this.flashcards.getRoundCards(this.deck.id, this.levelNumber, this.round, [...this.missedThisLevel]),
-    )).filter(card => this.flashcards.bestTranslation(card).trim().length > 0);
+    this.cards = shuffle(this.vocabulary.playableCards(
+      this.vocabulary.getRoundCards(this.deck.id, this.levelNumber, this.round, [...this.missedThisLevel]),
+    )).filter(card => this.vocabulary.bestTranslation(card).trim().length > 0);
     if (this.cards.length === 0) { this.phase = 'done'; return; }
     this.beginRound();
   }

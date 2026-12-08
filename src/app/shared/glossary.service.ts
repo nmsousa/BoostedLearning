@@ -13,7 +13,7 @@
  * French only for now (the lessons are French); other languages get no glosses.
  */
 import { Injectable, inject } from '@angular/core';
-import { FlashcardService } from '../services/flashcard.service';
+import { VocabularyService } from '../services/vocabulary.service';
 import type { Glossary, GlossSegment } from './glossary';
 import { authoredFrenchGlossary } from './glossary-data';
 
@@ -28,7 +28,7 @@ function cleanDeckMeanings(text: string, translations: readonly string[]): strin
 
 @Injectable({ providedIn: 'root' })
 export class GlossaryService {
-  private flashcards = inject(FlashcardService);
+  private vocabulary = inject(VocabularyService);
   private cache = new Map<string, Glossary>();
 
   /** True when this language has tap-to-translate. */
@@ -39,7 +39,7 @@ export class GlossaryService {
     const cached = this.cache.get(lang);
     if (cached) return cached;
     const g = authoredFrenchGlossary();
-    const deck = this.flashcards.languageCards(lang);
+    const deck = this.vocabulary.languageCards(lang);
     g.add(deck.flatMap(c => {
       const en = cleanDeckMeanings(c.text, c.translations);
       return en.length ? [{ fr: c.text, en: en.join(' / ') }] : [];

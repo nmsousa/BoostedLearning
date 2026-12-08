@@ -1,7 +1,7 @@
 import {
   BAND_SLOTS, LESSONS, keyIndex, lessonAtLevel, lessonDeckGroups, lessonPhrases, lessonWordAcceptedAnswers,
   lessonWordAnswers, lessonWriteItems, lessonWriteWord, lessonWriteWords, englishTokens, levelOfLesson, lessonMatchEnglishLeft,
-  lessonMatchPairs, lessonQuizOptions, sentenceTokens, toPhrase,
+  lessonMatchPairs, lessonQuizOptions, sentenceTokens, toPhrase, lookupLessonWord,
 } from './lessons';
 import { BANDS } from './lesson-types';
 import {
@@ -448,5 +448,20 @@ describe('Explore+ placement tests', () => {
       { item: r1, correct: true }, { item: r2, correct: true }, { item: l1, correct: false }, { item: l2, correct: false },
     ]);
     expect(out).toEqual({ strengths: ['reading'], weaknesses: ['listening'] });
+  });
+});
+
+describe('lookupLessonWord', () => {
+  it('picks the entry that teaches the card’s meaning, not the first homograph', () => {
+    // "un" is the article in the first lesson and the number one in Numbers and age.
+    const number = lookupLessonWord('un', 'one');
+    expect(number?.en).toBe('one');
+    expect(number?.icon).toBe('1️⃣');
+    expect(number?.note).toBeUndefined();
+
+    const article = lookupLessonWord('un', 'a / an');
+    expect(article?.note).toContain('masculine');
+    // The article is not the number one: no digit keycap on its card.
+    expect(article?.icon).toBeUndefined();
   });
 });

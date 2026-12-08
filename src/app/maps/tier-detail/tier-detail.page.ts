@@ -21,7 +21,7 @@ import {
 import { ActivatedRoute } from '@angular/router';
 import { NavController } from '@ionic/angular';
 import { ModalController } from '@ionic/angular/lazy';
-import { FlashcardService } from '../../services/flashcard.service';
+import { VocabularyService } from '../../services/vocabulary.service';
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { BackInterceptorService } from '../../services/back-interceptor.service';
@@ -46,7 +46,7 @@ import { genderFromNote, genderOf } from '../../shared/articles';
 export class TierDetailPage implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);
   private navCtrl = inject(NavController);
-  private flashcards = inject(FlashcardService);
+  private vocabulary = inject(VocabularyService);
   private settings = inject(SettingsService);
   private i18n = inject(I18nAngularService);
   private cdr = inject(ChangeDetectorRef);
@@ -61,7 +61,7 @@ export class TierDetailPage implements OnInit, OnDestroy {
 
   private createEngine(): LevelEngine {
     return new LessonEngine({
-      flashcards: this.flashcards,
+      vocabulary: this.vocabulary,
       settings: this.settings,
       nav: this.navCtrl,
       t: (k: string, p?: Record<string, string | number>) => this.i18n.t(k, p),
@@ -103,7 +103,7 @@ export class TierDetailPage implements OnInit, OnDestroy {
   /** The words with their badges (gender + register) and note, for the word sheet. */
   private sheetWords(): SheetWord[] {
     return (this.tierDef?.words ?? []).map(w => {
-      const meta = lookupLessonWord(w.fr);
+      const meta = lookupLessonWord(w.fr, w.en);
       const rawEn = meta?.en ?? w.en;
       const explicit = meta?.gender ?? null;
       return {
@@ -210,7 +210,7 @@ export class TierDetailPage implements OnInit, OnDestroy {
     this.nodeId = p.get('nodeId') ?? '';
     // parseInt (not Number) so trailing junk still reads as the leading number.
     this.tier = Math.max(1, parseInt(p.get('tier') ?? '1', 10) || 1);
-    await this.flashcards.initialize();
+    await this.vocabulary.initialize();
     await this.load();
   }
 

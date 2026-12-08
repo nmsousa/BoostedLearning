@@ -24,7 +24,7 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { NavController } from '@ionic/angular';
-import { FlashcardService, FlashcardDeck } from '../../services/flashcard.service';
+import { VocabularyService, VocabularyDeck } from '../../services/vocabulary.service';
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { BackInterceptorService } from '../../services/back-interceptor.service';
@@ -66,7 +66,7 @@ interface LanguageOption { code: string; name: string; flagUrl: string }
 export class JourneyPlusPage implements OnInit, AfterViewInit, OnDestroy {
   private router = inject(Router);
   private navCtrl = inject(NavController);
-  private flashcards = inject(FlashcardService);
+  private vocabulary = inject(VocabularyService);
   private settings = inject(SettingsService);
   private i18n = inject(I18nAngularService);
   private cdr = inject(ChangeDetectorRef);
@@ -102,7 +102,7 @@ export class JourneyPlusPage implements OnInit, AfterViewInit, OnDestroy {
   private static readonly BUILDER_SECONDS = 180;
 
   isLoading = true;
-  deck: FlashcardDeck | null = null;
+  deck: VocabularyDeck | null = null;
   chapters: JourneyChapter[] = [];
   /** First unlocked, not-yet-complete chapter (where the learner is). */
   currentIndex = 0;
@@ -157,7 +157,7 @@ export class JourneyPlusPage implements OnInit, AfterViewInit, OnDestroy {
 
   // ── Lifecycle ───────────────────────────────────────────────────────────────
   async ngOnInit(): Promise<void> {
-    await this.flashcards.initialize();
+    await this.vocabulary.initialize();
     await this.load(true);
   }
 
@@ -206,13 +206,13 @@ export class JourneyPlusPage implements OnInit, AfterViewInit, OnDestroy {
 
   // ── Data ────────────────────────────────────────────────────────────────────
   private async load(initial: boolean, returning = false): Promise<void> {
-    this.availableLanguages = this.flashcards
+    this.availableLanguages = this.vocabulary
       .getAvailableLanguages()
       .map(l => ({ ...l, flagUrl: this.flagUrl(l.code) }));
 
     const lang = this.settings.learningLanguage();
-    const decks = this.flashcards.getAllDecks().filter(d => d.languageCode === lang);
-    this.deck = decks[0] ?? this.flashcards.getAllDecks()[0] ?? null;
+    const decks = this.vocabulary.getAllDecks().filter(d => d.languageCode === lang);
+    this.deck = decks[0] ?? this.vocabulary.getAllDecks()[0] ?? null;
     if (!this.deck) {
       this.chapters = [];
       this.isLoading = false;
@@ -220,8 +220,8 @@ export class JourneyPlusPage implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
 
-    const levels = await this.flashcards.getDeckLevels(this.deck.id, 'journey-flip');
-    const progress = await this.flashcards.getDeckLevelProgressMap(this.deck.id);
+    const levels = await this.vocabulary.getDeckLevels(this.deck.id, 'journey-flip');
+    const progress = await this.vocabulary.getDeckLevelProgressMap(this.deck.id);
     this.chapters = buildJourneyChapters(levels, progress, this.deck.languageCode === 'fr');
 
     const prevCurrent = this.currentIndex;
@@ -253,7 +253,7 @@ export class JourneyPlusPage implements OnInit, AfterViewInit, OnDestroy {
     this.isLoading = true;
     this.scrolledOnce = false;
     this.cdr.detectChanges();
-    await this.flashcards.initialize();
+    await this.vocabulary.initialize();
     await this.load(true);
   }
 

@@ -16,7 +16,7 @@ import { ModalController } from '@ionic/angular/lazy';
 import { Capacitor } from '@capacitor/core';
 import { SettingsService, Theme, ColorTheme, AppLanguage, TextSize, AudioSpeed, AppSettings, FlashcardDirection } from '../services/settings.service';
 import { I18nAngularService } from '../services/i18n.service';
-import { FlashcardService, DuolingoResponse, DuolingoLexeme } from '../services/flashcard.service';
+import { VocabularyService, DuolingoResponse, DuolingoLexeme } from '../services/vocabulary.service';
 import { AppUpdateService } from '../services/app-update.service';
 import { DUOME_COURSES } from '../services/duome-courses';
 import { ChangelogModalComponent } from '../shared/changelog-modal.component';
@@ -37,7 +37,7 @@ export class SettingsPage {
   private toast = inject(AppDialogService);
   private settingsService = inject(SettingsService);
   private i18n = inject(I18nAngularService);
-  private flashcardService = inject(FlashcardService);
+  private vocabularyService = inject(VocabularyService);
   private appUpdate = inject(AppUpdateService);
   private cdr = inject(ChangeDetectorRef);
 
@@ -298,7 +298,7 @@ export class SettingsPage {
   // ============================================
 
   get customCardCount(): number {
-    return this.flashcardService.getCustomCards().length;
+    return this.vocabularyService.getCustomCards().length;
   }
 
   // --- Import from Duolingo ---
@@ -379,7 +379,7 @@ export class SettingsPage {
       // The language name is deduced from the page automatically. Guard with a
       // timeout so a stuck request fails with a clear message.
       const result = await this.withTimeout(
-        this.flashcardService.importFromDuomeUrl(url, target),
+        this.vocabularyService.importFromDuomeUrl(url, target),
         30000
       );
       // Switch to the newly-imported language so it shows immediately, and
@@ -425,7 +425,7 @@ export class SettingsPage {
         this.importError = 'Invalid format. Expected Duolingo "learned-lexemes" response(s) with a learnedLexemes list.';
         return;
       }
-      const result = await this.flashcardService.importFromDuolingo(
+      const result = await this.vocabularyService.importFromDuolingo(
         lexemes,
         this.importDeckName,
         this.importLanguage
@@ -521,7 +521,7 @@ export class SettingsPage {
       return;
     }
 
-    const result = await this.flashcardService.addManualCard(text, translations);
+    const result = await this.vocabularyService.addManualCard(text, translations);
     if (!result) {
       this.manualError = 'Could not create the card. Check your input.';
       return;
@@ -542,7 +542,7 @@ export class SettingsPage {
 
   // --- Export custom cards ---
   async exportCustomCards() {
-    const result = this.flashcardService.exportCustomCards();
+    const result = this.vocabularyService.exportCustomCards();
     if (!result) {
       const alert = await this.alertController.create({
         header: 'Nothing to Export',
@@ -629,7 +629,7 @@ export class SettingsPage {
   /** Perform the deletion and toast the outcome. */
   private async confirmDeleteLanguageData(code: string, langName: string): Promise<void> {
     try {
-      await this.flashcardService.resetLanguageData(code);
+      await this.vocabularyService.resetLanguageData(code);
       const t = await this.toast.toast({
         message: this.t('settings.deleteDataDone', { lang: langName }),
         duration: 2500,

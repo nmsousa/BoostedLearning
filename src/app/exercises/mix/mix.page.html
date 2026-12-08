@@ -18,7 +18,11 @@
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
-  <ion-progress-bar *ngIf="phase === 'play'" [value]="progress / 100" color="primary"></ion-progress-bar>
+  <app-game-progress
+    *ngIf="phase === 'play'"
+    [total]="total"
+    [filled]="index"
+    [label]="'mode.progress' | translate"></app-game-progress>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="mix-content" [attr.data-arcade]="arcade.variant()">
@@ -125,11 +129,6 @@
       </ion-button>
     </ng-container>
 
-    <!-- Correct / incorrect as words: the option colours alone are not enough. -->
-    <p class="answer-status" *ngIf="!answered && answerStatus as status" [class.is-correct]="status === 'correct'" [class.is-wrong]="status === 'wrong'" role="status">
-      <ion-icon [name]="status === 'correct' ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
-      {{ (status === 'correct' ? 'feedback.correct' : 'feedback.incorrect') | translate }}
-    </p>
   </div>
 
   <!-- Recap -->
@@ -149,4 +148,6 @@
   *ngIf="phase === 'play'"
   [result]="sheetResult"
   [answer]="sheetAnswer"
-  (action)="nextItem()"></app-answer-sheet>
+  [canReport]="true"
+  (action)="nextItem()"
+  (report)="reportExercise()"></app-answer-sheet>

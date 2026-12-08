@@ -8,7 +8,7 @@ import { SettingsService } from './services/settings.service';
 import { AppUpdateService } from './services/app-update.service';
 import { FeedbackService } from './services/feedback.service';
 import { ErrorReporterService } from './services/error-reporter.service';
-import { FlashcardService } from './services/flashcard.service';
+import { VocabularyService } from './services/vocabulary.service';
 import { BackInterceptorService } from './services/back-interceptor.service';
 import { isHomeRoute, readRememberedRoute, rememberRoute, routeToRestoreOnLaunch } from './services/last-route';
 import { wasActivityRecreated } from './services/session-state';
@@ -26,7 +26,7 @@ export class AppComponent {
   private settings = inject(SettingsService);
   private appUpdate = inject(AppUpdateService);
   private feedback = inject(FeedbackService);
-  private flashcards = inject(FlashcardService);
+  private vocabulary = inject(VocabularyService);
   private backInterceptor = inject(BackInterceptorService);
   private router = inject(Router);
   private errorReporter = inject(ErrorReporterService);
@@ -41,7 +41,7 @@ export class AppComponent {
     // overlaps the splash/startup instead of stalling the first mode the user
     // opens. initialize() is idempotent + shares one in-flight promise, so the
     // pages that also await it just join this same load.
-    void this.flashcards.initialize();
+    void this.vocabulary.initialize();
 
     // Ask the browser/WebView to keep this app's IndexedDB and localStorage
     // (learner progress and words) rather than evict them under storage

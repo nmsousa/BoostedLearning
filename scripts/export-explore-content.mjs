@@ -109,6 +109,7 @@ Every Explore+ lesson, as shipped in \`src/app/maps/explore-plus/lessons/\`
 - Word **English** is bare ("coffee"); the app shows "the coffee". l’ / les nouns carry "(m.)" / "(f.)".
 - Sentence **Focus** is the word blanked in Blanks; **Wrong** are its 3 wrong options (also extra Builder tiles).
 - **Also accepted** are other correct answers for Write.
+- A **Focus** followed by \*(model)\* marks a *model sentence* (\`model(...)\`): it has no single determinate word, so it is practised in Write, Build and Match but never offered as a multiple-choice blank.
 
 `;
 let xw = 0, xs = 0;
@@ -121,7 +122,7 @@ for (const band of xp.BANDS) {
     xmd += `### ${band.cefr} · Lesson ${i + 1} — ${l.icon} ${esc(l.title)} (\`${l.id}\`)\n\n**Goal:** ${esc(l.goal)}\n\n**Grammar:** ${esc(l.grammar)}\n\n`;
     xmd += wordTable(l.words, true) + '\n\n';
     xmd += '| French | English | Focus | Wrong | Also accepted |\n|---|---|---|---|---|\n';
-    xmd += l.sentences.map((x) => `| ${esc(x.fr)} | ${esc(x.en)} | ${esc(x.key)} | ${esc(x.wrong.join(', '))} | ${esc((x.alt ?? []).join(' / '))} |`).join('\n') + '\n\n';
+    xmd += l.sentences.map((x) => `| ${esc(x.fr)} | ${esc(x.en)} | ${esc(x.key)}${x.blank === false ? ' *(model)*' : ''} | ${esc(x.wrong.join(', '))} | ${esc((x.alt ?? []).join(' / '))} |`).join('\n') + '\n\n';
   });
 }
 xmd += `---\n\nTotals: ${xp.LESSONS.length} lessons, ${xw} words, ${xs} sentences.\n`;

@@ -33,6 +33,21 @@ export function blockWord(word: string): string {
     .replace(LEADING_JUNK, '');
 }
 
+/**
+ * The label a block shows. A block has no position, so a capital that only
+ * exists because the word opened the sentence must not travel with it: "Un"
+ * and "un" in "Un café, un livre" would otherwise look like two different
+ * words. Proper nouns keep their capital because they are authored capitalised.
+ */
+export function blockLabel(word: string): string {
+  return word ? word.charAt(0).toLocaleLowerCase() + word.slice(1) : word;
+}
+
+/** Blocks are the same word regardless of case: "Un" and "un" are one token. */
+export function sameBlock(a: string, b: string): boolean {
+  return a.toLocaleLowerCase() === b.toLocaleLowerCase();
+}
+
 /** Strip punctuation from every block, dropping empties and note fragments. */
 export function blockTokens(words: readonly string[]): string[] {
   return words

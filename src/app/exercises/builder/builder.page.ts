@@ -17,13 +17,13 @@
 import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy, ViewChild, ElementRef } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ActionSheetController, NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
+import { NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
 import { firstValueFrom } from 'rxjs';
 import { I18nAngularService } from '../../services/i18n.service';
 import { AudioService } from '../../services/audio.service';
 import { SettingsService } from '../../services/settings.service';
 import { AddWordService } from '../../services/add-word.service';
-import { FlashcardService, type PracticeMode } from '../../services/flashcard.service';
+import { VocabularyService, type PracticeMode } from '../../services/vocabulary.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { GameRulesService } from '../../services/game-rules.service';
@@ -33,7 +33,7 @@ import {
 } from '../../../core/phrase-builder/phrase-builder';
 import { lessonPhrases, lessonBuildStage, lessonEnglishPool, englishTokens } from '../../maps/explore-plus/lessons/lessons';
 import { BuildRun, planBuildItems, type BuildItem } from '../../../core/phrase-builder/build-run';
-import { blockTokens } from '../../../core/phrase-builder/blocks';
+import { blockLabel, blockTokens, sameBlock } from '../../../core/phrase-builder/blocks';
 import { stripGlossNotes } from '../../shared/gloss-text';
 
 interface BuilderWord { text: string; translations: string[]; article?: string; lemma?: string; }
@@ -75,8 +75,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
   /** ADMIN: how this activity is completed. */
   showRules(): void { void this.rules.showRules(builderRulesText('Builder', this.journeyPhrases.length)); }
   private addWordService = inject(AddWordService);
-  private flashcards = inject(FlashcardService);
-  private actionSheet = inject(ActionSheetController);
+  private vocabulary = inject(VocabularyService);
   private cdr = inject(ChangeDetectorRef);
 
   ngOnDestroy(): void { this.exitSession(); }
@@ -175,56 +174,19 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     this.cdr.detectChanges();
   }
 
-  /**
-   * Header "⋮" menu: a problem report (Report / Cancel), tagged with a FIXED
-   * ENGLISH screen name so GitHub issues stay consistent across app languages.
-   */
-  async openMenu(): Promise<void> {
-    const sheet = await this.actionSheet.create({
-      cssClass: 'mode-menu-sheet',   // shared tightened icon↔label gap
-      buttons: [
-        {
-          text: this.i18n.t('feedback.report'),
-          icon: 'flag-outline',
-          handler: () => {
-            void this.addWordService.reportProblem({
-              languageCode: this.langCode,
-              modeName: 'Builder',
-              reportContext: 'generic',
-            });
-          },
-        },
-        ...(this.settings.adminMode() ? [{
-          text: this.journeyMode ? 'Admin: completar nível' : 'Admin: completar tudo',
-          icon: 'construct-outline',
-          handler: () => {
-            if (this.journeyMode) {
-              void this.addWordService.promptAdminComplete(stars => { void this.adminCompleteJourney(stars); });
-            } else {
-              this.adminCompleteAll();
-            }
-          },
-        }] : []),
-        { text: this.i18n.t('common.cancel'), icon: 'close-outline', role: 'cancel' },
-      ],
+  /** Report the phrase just answered (the answer sheet is the only entry). */
+  reportExercise(): void {
+    const s = this.stage;
+    const target = s.kind === 'phrase'
+      ? (s.phrase.reverse ? this.plainEn(s.phrase.en) : s.phrase.target)
+      : null;
+    void this.addWordService.reportProblem({
+      languageCode: this.langCode,
+      modeName: 'Builder',
+      currentWord: target,
+      correctAnswer: target,
+      reportContext: 'exercise',
     });
-    await sheet.present();
-  }
-
-  /** DEV/admin: pass the Journey node with a star count, then return to the map. */
-  private async adminCompleteJourney(stars: 0 | 1 | 2 | 3): Promise<void> {
-    await this.flashcards.adminForceComplete(this.journeyDeckId, this.progressMode, this.journeyLevel, stars);
-    this.leaving = true;
-    this.navCtrl.navigateBack(this.journeyBack);
-  }
-
-  /** DEV/admin: mark every group and phrase of the standalone Builder done. */
-  private adminCompleteAll(): void {
-    for (const g of this.data?.groups ?? []) this.completed.add(g.id);
-    for (const p of this.data?.phrases ?? []) this.completed.add(p.id);
-    this.saveProgress();
-    this.stage = { kind: 'map' };
-    this.cdr.detectChanges();
   }
 
   data: BuilderData | null = null;
@@ -334,7 +296,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
    * node auto-passes so the chapter isn't blocked.
    */
   private async startJourneyBuilder(): Promise<void> {
-    await this.flashcards.initialize();
+    await this.vocabulary.initialize();
     this.journeyMode = true;
     this.langCode = this.settings.learningLanguage();
     const deckId = this.route.snapshot.paramMap.get('id') ?? '';
@@ -343,22 +305,22 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     this.journeyLevel = level;
 
     const toSrc = (c: { text: string; translations: string[] }) => ({ text: c.text, translations: c.translations });
-    const current = this.flashcards.getLevelCards(deckId, level).map(toSrc);
+    const current = this.vocabulary.getLevelCards(deckId, level).map(toSrc);
     // Earlier words to combine with: the explicit `pool` levels when the
     // caller provides them (the Tree's fixed-slot layout, where "earlier deck
     // levels" aren't earlier lessons), else every level before this one.
     const earlierLevels = this.poolLevels(level) ?? Array.from({ length: Math.max(0, level - 1) }, (_v, i) => i + 1);
     const earlier: { text: string; translations: string[] }[] = [];
     for (const n of earlierLevels) {
-      for (const c of this.flashcards.getLevelCards(deckId, n)) earlier.push(toSrc(c));
+      for (const c of this.vocabulary.getLevelCards(deckId, n)) earlier.push(toSrc(c));
     }
 
-    if (this.flashcards.isLessonDeckId(deckId)) {
+    if (this.vocabulary.isLessonDeckId(deckId)) {
       // Explore+ lessons: the lesson's AUTHORED sentences (never generated).
       this.journeyPhrases = lessonPhrases(level, 5);
       this.journeyWordPool = [];
       this.journeyEnglishPool = lessonEnglishPool(level);
-    } else if (this.flashcards.isTreeDeckId(deckId)) {
+    } else if (this.vocabulary.isTreeDeckId(deckId)) {
       // Tree: authored nouns with articles + Core chunks → the v2 generator
       // (real phrases like "un professeur et un élève"). A random seed varies
       // the phrases between sessions.
@@ -379,13 +341,13 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
       // brief async gap before the navigation swaps the page out.
       this.isLoading = true;
       this.cdr.detectChanges();
-      await this.flashcards.saveRoundProgress(deckId, this.progressMode, level, 100);
+      await this.vocabulary.saveRoundProgress(deckId, this.progressMode, level, 100);
       this.leaving = true;
       this.navCtrl.navigateBack(this.journeyBack);
       return;
     }
 
-    const stage = this.flashcards.isLessonDeckId(deckId) ? lessonBuildStage(level) : 'hard';
+    const stage = this.vocabulary.isLessonDeckId(deckId) ? lessonBuildStage(level) : 'hard';
     this.journeyRun = new BuildRun(planBuildItems(this.journeyPhrases.length, stage));
     this.isLoading = false;
     this.openJourneyPhrase();
@@ -409,8 +371,8 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     if (!item) return;
     const p = this.journeyPhrases[item.index];
     const phrase: BuilderPhrase = item.reverse
-      ? { id: `journey-${item.index}-en`, unlockAfter: [], target: p.target, en: p.en, tokens: blockTokens(englishTokens(p.en)), reverse: true }
-      : { id: `journey-${item.index}`, unlockAfter: [], target: p.target, en: p.en, tokens: blockTokens(p.tokens) };
+      ? { id: `journey-${item.index}-en`, unlockAfter: [], target: p.target, en: p.en, tokens: blockTokens(englishTokens(p.en)).map(blockLabel), reverse: true }
+      : { id: `journey-${item.index}`, unlockAfter: [], target: p.target, en: p.en, tokens: blockTokens(p.tokens).map(blockLabel) };
     this.clearWrong();
     // v2 phrases bring their own distractors (chosen so they never form a
     // second correct answer); legacy phrases draw from the chapter's words.
@@ -433,7 +395,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     const inPhrase = new Set(tokens.map(t => t.toLowerCase()));
     const seen = new Set(tokens.map(t => t.toLowerCase()));
     const candidates: string[] = [];
-    for (const w of this.shuffle(blockTokens(pool))) {
+    for (const w of this.shuffle(blockTokens(pool).map(blockLabel))) {
       const key = w.toLowerCase();
       if (inPhrase.has(key) || seen.has(key)) continue;
       seen.add(key);
@@ -452,7 +414,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     // All phrases done → pass the node and return to the map.
     // Journey node: one pass = done. Level list: scored by first-try accuracy.
     const percent = this.practiceList ? Math.round((this.journeyRun?.progress ?? 1) * 100) : 100;
-    await this.flashcards.saveRoundProgress(this.journeyDeckId, this.progressMode, this.journeyLevel, percent);
+    await this.vocabulary.saveRoundProgress(this.journeyDeckId, this.progressMode, this.journeyLevel, percent);
     this.leaving = true;
     this.navCtrl.navigateBack(this.journeyBack);
   }
@@ -541,8 +503,10 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     const pool = (this.data?.groups ?? [])
       .flatMap(g => g.words.map(w => w.text))
       .filter(w => w && !/\s/.test(w));
-    this.bank = this.buildBank(phrase.tokens, pool);
-    this.stage = { kind: 'phrase', phrase, chosen: [], done: false };
+    const tokens = blockTokens(phrase.tokens).map(blockLabel);
+    const normalised: BuilderPhrase = { ...phrase, tokens };
+    this.bank = this.buildBank(tokens, pool);
+    this.stage = { kind: 'phrase', phrase: normalised, chosen: [], done: false };
     this.cdr.detectChanges();
   }
 
@@ -569,10 +533,10 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
    *  that appears twice in the bank is used first-come, first-served. */
   isUsed(i: number): boolean {
     if (this.stage.kind !== 'phrase') return false;
-    const w = this.bank[i];
-    const placed = this.stage.chosen.filter(c => c === w).length;
+    const w = this.bank[i].toLocaleLowerCase();
+    const placed = this.stage.chosen.filter(c => c.toLocaleLowerCase() === w).length;
     let rank = 0;
-    for (let k = 0; k < i; k++) if (this.bank[k] === w) rank++;
+    for (let k = 0; k < i; k++) if (this.bank[k].toLocaleLowerCase() === w) rank++;
     return rank < placed;
   }
 
@@ -594,7 +558,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     if (stage.kind !== 'phrase' || stage.done || stage.chosen.length === 0) return;
     const target = stage.phrase.tokens;
     const chosen = stage.chosen;
-    const correct = chosen.length === target.length && target.every((t, i) => t === chosen[i]);
+    const correct = chosen.length === target.length && target.every((t, i) => this.sameWord(t, chosen[i]));
     if (correct) {
       this.clearWrong();
       this.stage = { ...stage, done: true };
@@ -641,7 +605,7 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     let extra = false;
     if (sameWords) {
       const wrong: number[] = [];
-      for (let i = 0; i < chosen.length; i++) if (chosen[i] !== target[i]) wrong.push(i);
+      for (let i = 0; i < chosen.length; i++) if (!this.sameWord(chosen[i], target[i])) wrong.push(i);
       if (wrong.length === 2) {
         wrong.forEach(i => (marks[i] = 'order'));
         order = true;
@@ -682,25 +646,34 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     this.cdr.detectChanges();
   }
 
+  /** Words compare case-insensitively: "Un" and "un" are the same block. */
+  private sameWord(a: string, b: string): boolean {
+    return sameBlock(a, b);
+  }
+
   /** True when both lists hold exactly the same words in the same order. */
   private sameSequence(a: readonly string[], b: readonly string[]): boolean {
-    return a.length === b.length && a.every((w, i) => w === b[i]);
+    return a.length === b.length && a.every((w, i) => this.sameWord(w, b[i]));
   }
 
   /** Block text: every block starts lowercase so the first one doesn't stand out. */
   label(w: string): string {
-    return w.charAt(0).toLocaleLowerCase() + w.slice(1);
+    return blockLabel(w);
   }
 
   /** True when both lists hold the same words (in any order). */
   private sameMultiset(a: readonly string[], b: readonly string[]): boolean {
     if (a.length !== b.length) return false;
     const counts = new Map<string, number>();
-    for (const w of a) counts.set(w, (counts.get(w) ?? 0) + 1);
+    for (const w of a) {
+      const key = w.toLocaleLowerCase();
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
     for (const w of b) {
-      const n = counts.get(w) ?? 0;
+      const key = w.toLocaleLowerCase();
+      const n = counts.get(key) ?? 0;
       if (!n) return false;
-      counts.set(w, n - 1);
+      counts.set(key, n - 1);
     }
     return true;
   }
@@ -934,6 +907,13 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
   /** 0–1 progress bar for the Journey Builder node (the phrase being shown counts once built). */
   get journeyProgress(): number {
     return this.journeyRun?.progress ?? 0;
+  }
+  /** Filled slices for the shared header bar (journey mode only). */
+  get journeyFilled(): number {
+    return Math.round(this.journeyProgress * this.journeyPhrases.length);
+  }
+  get journeyTotal(): number {
+    return this.journeyPhrases.length;
   }
 
   private shuffle<T>(a: T[]): T[] {

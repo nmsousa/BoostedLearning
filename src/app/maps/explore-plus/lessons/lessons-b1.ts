@@ -48,7 +48,7 @@ export const LESSONS_B1: Lesson[] = [
       s('Qu’est-ce qui se passe ? Tu as l’air inquiet.', 'What’s going on? You look worried.', 'passe', ['passé', 'passait', 'passer']),
       s('Il m’a raconté son voyage au Maroc.', 'He told me about his trip to Morocco.', 'raconté', ['racontait', 'raconter', 'raconte']),
       s('J’ai un bon souvenir de cette journée.', 'I have a good memory of that day.', 'souvenir', ['histoire', 'projet', 'voyage']),
-      s('Nous étions fatigués, alors nous sommes rentrés tôt.', 'We were tired, so we went home early.', 'étions', ['sommes', 'serons', 'étaient']),
+      s('Nous étions fatigués, alors nous sommes rentrés tôt.', 'We were tired, so we went home early.', 'étions', ['étiez', 'serons', 'étaient']),
       s('Soudain, la lumière s’est éteinte.', 'Suddenly, the light went out.', 'éteinte', ['éteint', 'éteindre', 'éteignait']),
       s('Raconte-moi ce qui s’est passé à la fête.', 'Tell me what happened at the party.', 'fête', ['histoire', 'souvenir', 'projet']),
     ],

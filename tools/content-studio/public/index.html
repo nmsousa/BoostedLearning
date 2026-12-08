@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boostionary Content Studio</title>
+<link rel="stylesheet" href="/style.css?v=__V__">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">◆</span>
+    <div>
+      <h1>Content Studio</h1>
+      <p>Explore+ · French · local only</p>
+    </div>
+  </div>
+  <div class="status" id="status">
+    <span class="dot" id="status-dot"></span>
+    <span id="status-text">Waiting for a scan…</span>
+  </div>
+  <div class="actions">
+    <button id="rescan" class="btn primary" type="button">Rescan</button>
+  </div>
+</header>
+
+<nav class="section-tabs" id="section-tabs" role="tablist" aria-label="Studio section">
+  <button type="button" data-section="audit" class="on">Audit</button>
+  <button type="button" data-section="write">Write</button>
+</nav>
+
+<main>
+  <section id="section-audit">
+    <section class="overview" aria-label="Overview">
+      <div class="tiles" id="tiles"></div>
+    </section>
+
+    <section class="filters" aria-label="Filters">
+      <label class="search">
+        <span>Search</span>
+        <input id="f-search" type="search" placeholder="sentence, focus word, option, lesson…" autocomplete="off">
+      </label>
+      <label><span>Rule</span><select id="f-rule"></select></label>
+      <label><span>Severity</span><select id="f-severity"></select></label>
+      <label><span>Band</span><select id="f-band"></select></label>
+      <label><span>Lesson</span><select id="f-lesson"></select></label>
+      <label><span>Mode</span><select id="f-mode"></select></label>
+      <label class="check"><input id="f-hide-models" type="checkbox"> Hide model sentences</label>
+      <button id="f-reset" class="btn ghost" type="button">Reset</button>
+    </section>
+
+    <section class="board">
+      <div class="list-pane">
+        <div class="list-head">
+          <h2 id="list-title">Rows</h2>
+          <div class="view-toggle" role="tablist" aria-label="Row source">
+            <button type="button" data-view="issues" class="on">Findings</button>
+            <button type="button" data-view="sentences">All sentences</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="grid">
+            <thead>
+              <tr><th class="c-sev">Severity</th><th>Sentence</th><th class="c-lesson">Lesson</th><th class="c-mode">Modes</th><th class="c-rule">Rule</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p class="empty" id="empty" hidden>Nothing matches these filters.</p>
+        </div>
+      </div>
+      <aside class="detail-pane" id="detail">
+        <p class="empty">Select a row to inspect it.</p>
+      </aside>
+    </section>
+  </section>
+
+  <section id="section-write" hidden>
+    <p class="hint">Drafts only: nothing is written to the lesson files. Paste the draft, then run <code>npm run content:check</code>.</p>
+    <div id="composer"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span id="foot-revision">—</span>
+  <span>rules: <code>docs/CONTENT-AUDIT-RULES.md</code></span>
+  <span id="foot-time">—</span>
+</footer>
+
+<script src="/app.js?v=__V__" type="module"></script>
+</body>
+</html>

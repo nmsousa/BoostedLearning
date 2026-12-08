@@ -17,7 +17,11 @@
       <ng-container *ngIf="!levelTitle">{{ 'mode.titleLearn' | translate }}</ng-container>
     </ion-title>
   </ion-toolbar>
-  <ion-progress-bar *ngIf="phase === 'learning'" [value]="progress / 100" color="primary"></ion-progress-bar>
+  <app-game-progress
+    *ngIf="phase === 'learning'"
+    [total]="cards.length"
+    [filled]="index"
+    [label]="'mode.progress' | translate"></app-game-progress>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="learn-content" [attr.data-arcade]="arcade.variant()">

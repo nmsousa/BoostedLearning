@@ -13,7 +13,7 @@ import { ContentService } from '../services/content.service';
 import { SessionService } from '../services/session.service';
 import { SettingsService } from '../services/settings.service';
 import { I18nAngularService } from '../services/i18n.service';
-import { FlashcardService } from '../services/flashcard.service';
+import { VocabularyService } from '../services/vocabulary.service';
 import { AddWordService } from '../services/add-word.service';
 import { AppUpdateService } from '../services/app-update.service';
 import { ChangelogModalComponent } from '../shared/changelog-modal.component';
@@ -43,7 +43,7 @@ export class HomePage implements OnInit {
   private session = inject(SessionService);
   private settings = inject(SettingsService);
   private i18n = inject(I18nAngularService);
-  private flashcards = inject(FlashcardService);
+  private vocabulary = inject(VocabularyService);
   private addWordService = inject(AddWordService);
   private appUpdate = inject(AppUpdateService);
   // NOTE: We do NOT inject ModalController as a constructor field. Under this
@@ -106,7 +106,7 @@ export class HomePage implements OnInit {
   }
 
   private refreshLanguages(): void {
-    this.availableLanguages = this.flashcards
+    this.availableLanguages = this.vocabulary
       .getAvailableLanguages()
       .map(l => ({ ...l, flagUrl: this.flagUrl(l.code) }));
   }
@@ -160,7 +160,7 @@ export class HomePage implements OnInit {
   selectLanguage(code: string): void {
     this.settings.updateSetting('learningLanguage', code);
     // Refresh the breakdown so it reflects the newly-selected language.
-    this.knowledge = this.flashcards.getKnowledgeBreakdown(code, { explorePlusOnly: true });
+    this.knowledge = this.vocabulary.getKnowledgeBreakdown(code, { explorePlusOnly: true });
     this.cdr.detectChanges();
   }
 
@@ -176,9 +176,9 @@ export class HomePage implements OnInit {
     // until an app restart.
     effect(() => {
       // Depend on the decks signal + the learning-language signal.
-      const decks = this.flashcards.decks();
+      const decks = this.vocabulary.decks();
       const lang = this.settings.learningLanguage();
-      this.knowledge = this.flashcards.getKnowledgeBreakdown(lang, { explorePlusOnly: true });
+      this.knowledge = this.vocabulary.getKnowledgeBreakdown(lang, { explorePlusOnly: true });
       // Only mark ready once the decks are actually loaded. Flipping wordsReady
       // true on the constructor's first effect run (before initialize() loads
       // any deck) skipped the skeleton and showed an empty card that then
@@ -191,15 +191,15 @@ export class HomePage implements OnInit {
   }
 
   async ngOnInit(): Promise<void> {
-    // Flashcard data drives the "Your words" breakdown. Guard the whole thing
+    // Vocabulary data drives the "Your words" breakdown. Guard the whole thing
     // so a slow/failed DB init on a fresh install can't leave the dashboard
     // half-rendered (the "Your words" card was sometimes blank on first open).
     try {
-      await this.flashcards.initialize();
+      await this.vocabulary.initialize();
     } catch (e) {
       console.error('[HomePage] flashcard init failed:', e);
     }
-    LessonEngine.ensureDecks(this.flashcards);
+    LessonEngine.ensureDecks(this.vocabulary);
     await this.content.initialize().catch(() => undefined);
     this.refreshLanguages();
     this.loadDashboardData();
@@ -240,13 +240,13 @@ export class HomePage implements OnInit {
   /** Recompute when returning to the home tab (e.g. after play or an import). */
   async ionViewWillEnter(): Promise<void> {
     try {
-      await this.flashcards.initialize();
+      await this.vocabulary.initialize();
     } catch (e) {
       console.error('[HomePage] flashcard init failed:', e);
     }
-    LessonEngine.ensureDecks(this.flashcards);
+    LessonEngine.ensureDecks(this.vocabulary);
     this.refreshLanguages();
-    this.knowledge = this.flashcards.getKnowledgeBreakdown(this.settings.learningLanguage(), { explorePlusOnly: true });
+    this.knowledge = this.vocabulary.getKnowledgeBreakdown(this.settings.learningLanguage(), { explorePlusOnly: true });
     this.wordsReady = true;
     this.cdr.detectChanges();
   }
@@ -257,7 +257,7 @@ export class HomePage implements OnInit {
    * even if the DB init resolved just after the initial change detection.
    */
   ionViewDidEnter(): void {
-    this.knowledge = this.flashcards.getKnowledgeBreakdown(this.settings.learningLanguage(), { explorePlusOnly: true });
+    this.knowledge = this.vocabulary.getKnowledgeBreakdown(this.settings.learningLanguage(), { explorePlusOnly: true });
     this.cdr.detectChanges();
   }
 
@@ -269,7 +269,7 @@ export class HomePage implements OnInit {
     }));
 
     // Knowledge breakdown (Learning / Familiar / Known) for the selected language.
-    this.knowledge = this.flashcards.getKnowledgeBreakdown(this.settings.learningLanguage(), { explorePlusOnly: true });
+    this.knowledge = this.vocabulary.getKnowledgeBreakdown(this.settings.learningLanguage(), { explorePlusOnly: true });
 
     // Build quick actions
     this.quickActions = this.buildQuickActions();

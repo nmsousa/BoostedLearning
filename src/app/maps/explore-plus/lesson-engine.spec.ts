@@ -8,7 +8,7 @@ function makeEngine(passed: number[] = [], lang = 'fr') {
   for (const i of passed) for (const m of TREE_MODES) progress.set(`${m.mode}-${i + 1}`, { bestStars: 3, bestScore: 100 });
   const nav = { navigateForward: vi.fn() };
   const deps = {
-    flashcards: {
+    vocabulary: {
       registerTreeDeck: (l: string, _g: unknown, prefix: string) => `${prefix}-${l}`,
       getDeckLevelProgressMap: async () => progress,
     },

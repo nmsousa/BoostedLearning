@@ -1,5 +1,5 @@
 /**
- * Flashcards (flip) Page - classic spaced-repetition flashcards.
+ * Flashcards (flip) Page - classic spaced-repetition vocabulary.
  *
  * Shows a Dutch word; the user taps to flip and reveal the English
  * translation, then self-rates with three options (sad / neutral / cool).
@@ -11,14 +11,13 @@
 
 import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { FlashcardService, Flashcard, FlashcardDeck, FlashcardRating, PracticeMode } from '../../services/flashcard.service';
+import { VocabularyService, VocabularyCard, VocabularyDeck, FlashcardRating, PracticeMode } from '../../services/vocabulary.service';
 import { NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
 import { AppDialogService } from '../../services/app-dialog.service';
 import { AudioService } from '../../services/audio.service';
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { ArcadeService, parseArcadeVariant } from '../../services/arcade.service';
-import { AddWordService } from '../../services/add-word.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { stripGlossNotes } from '../../shared/gloss-text';
@@ -37,13 +36,12 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
   readonly arcade = inject(ArcadeService);
   private router = inject(Router);
   private navCtrl = inject(NavController);
-  private flashcardService = inject(FlashcardService);
+  private vocabularyService = inject(VocabularyService);
   private audio = inject(AudioService);
   private settings = inject(SettingsService);
   private toast = inject(AppDialogService);
   private cdr = inject(ChangeDetectorRef);
   private i18n = inject(I18nAngularService);
-  private addWordService = inject(AddWordService);
 
   /** True when the user has already worked through cards worth confirming. */
   protected get hasProgress(): boolean {
@@ -70,62 +68,15 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     return this.i18n.t(key, params);
   }
 
-  /** Open the header menu: add a word. */
-  async openMenu(): Promise<void> {
-    await this.addWordService.openModeMenu({
-      languageCode: this.deck?.languageCode,
-      currentWord: this.currentCard?.text ?? null,
-      correctAnswer: this.currentCard ? this.flashcardService.bestTranslation(this.currentCard) : null,
-      modeName: this.t('mode.titleFlip'),
-      // Admin shortcut: finish the session now. Like the other modes it writes
-      // progress/stars, and (flip-specific) it also gives each would-be-played
-      // card a RANDOM self-rating so the knowledge breakdown looks played.
-      onAdminComplete: (stars) => this.adminCompleteLevel(stars),
-    });
-  }
-
-  /**
-   * DEV-only: finish the Flashcards session immediately with a chosen star
-   * count. Flashcards is self-rated, so the rating applied to each remaining
-   * card MUST match the chosen stars (3★ = "know it" everywhere, 0★ = "don't
-   * know"), otherwise the knowledge breakdown contradicts the choice. Earlier
-   * this used a random rating, which made 3★ still lower the green count.
-   */
-  private async adminCompleteLevel(stars: 0 | 1 | 2 | 3): Promise<void> {
-    if (!this.deck) {
-      this.leaving = true;
-      this.router.navigateByUrl(this.backUrl, { replaceUrl: true });
-      return;
-    }
-
-    // Stars → knowledge bucket, applied as a clean SET (not accumulate) so the
-    // action is idempotent: 3★ marks every word "know it" the same way each
-    // time, 0★ "don't know", 1–2★ "so-so".
-    const bucket: 'known' | 'familiar' | 'learning' =
-      stars >= 3 ? 'known' : stars === 0 ? 'learning' : 'familiar';
-
-    for (let i = this.currentIndex; i < this.cards.length; i++) {
-      await this.flashcardService.adminSetFlipKnowledge(this.deck.id, this.cards[i].id, bucket);
-    }
-
-    // Persist the chosen star rating for the level (if this is a level session).
-    if (this.levelNumber > 0) {
-      await this.flashcardService.adminForceComplete(this.deck.id, this.mode, this.levelNumber, stars);
-    }
-
-    this.leaving = true;
-    this.navCtrl.navigateBack(this.backUrl);
-  }
-
   /** After hiding the current word, advance to the next card. */
-  deck: FlashcardDeck | null = null;
+  deck: VocabularyDeck | null = null;
   levelNumber = 0;
   /** Progress namespace: 'flip' normally, 'journey-flip' as a Journey node. */
   private mode: PracticeMode = 'flip';
   /** Where the X / finish returns to. */
   private backUrl = '/practice';
 
-  cards: Flashcard[] = [];
+  cards: VocabularyCard[] = [];
   /** Skill/title of the current level (for the header), if any. */
   /** True for the "practice the words I don't know" session (?mode=unknowns). */
   unknownsMode = false;
@@ -158,7 +109,7 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
 
   async ngOnInit() {
     this.arcade.begin(parseArcadeVariant(this.route.snapshot.queryParamMap.get('variant')));
-    await this.flashcardService.initialize();
+    await this.vocabularyService.initialize();
 
     const deckId = this.route.snapshot.paramMap.get('id');
     const levelParam = this.route.snapshot.queryParamMap.get('level');
@@ -181,7 +132,7 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
       return;
     }
 
-    this.deck = this.flashcardService.getDeck(deckId);
+    this.deck = this.vocabularyService.getDeck(deckId);
     if (!this.deck) {
       this.leaving = true;
       this.router.navigateByUrl(this.backUrl);
@@ -189,21 +140,21 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     }
 
     // Pull cards: unknowns session, a specific level, or an urgency queue.
-    if (this.flashcardService.isTestLevel(this.levelNumber)) {
+    if (this.vocabularyService.isTestLevel(this.levelNumber)) {
       // TEMPORARY: admin test level — 2 fixed words, no persistence.
-      this.cards = this.flashcardService.getTestLevelCards(deckId);
+      this.cards = this.vocabularyService.getTestLevelCards(deckId);
     } else if (this.unknownsMode) {
-      this.cards = this.flashcardService.getUnknownCards(deckId, 20);
+      this.cards = this.vocabularyService.getUnknownCards(deckId, 20);
     } else if (this.levelNumber > 0) {
-      const isUnlocked = await this.flashcardService.isLevelUnlocked(deckId, this.mode, this.levelNumber);
+      const isUnlocked = await this.vocabularyService.isLevelUnlocked(deckId, this.mode, this.levelNumber);
       if (!isUnlocked) {
         this.leaving = true;
         this.router.navigateByUrl(this.backUrl);
         return;
       }
-      this.cards = this.flashcardService.getLevelCards(deckId, this.levelNumber);
+      this.cards = this.vocabularyService.getLevelCards(deckId, this.levelNumber);
     } else {
-      this.cards = this.flashcardService.getFlashcardQueue(deckId, 20);
+      this.cards = this.vocabularyService.getPracticeQueue(deckId, 20);
     }
 
     if (this.cards.length === 0) {
@@ -214,7 +165,7 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     this.cdr.detectChanges();
   }
 
-  get currentCard(): Flashcard | null {
+  get currentCard(): VocabularyCard | null {
     return this.cards[this.currentIndex] ?? null;
   }
 
@@ -234,8 +185,8 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     const c = this.currentCard;
     if (!c) return '';
     // Authored (Explore / Explore+) cards show ONE meaning; the others live in the tap popup.
-    if (this.flashcardService.isTreeDeckId(this.deck?.id)) return stripGlossNotes(this.flashcardService.bestTranslation(c));
-    return this.flashcardService.displayTranslations(c, 4).map(stripGlossNotes).join(', ');
+    if (this.vocabularyService.isTreeDeckId(this.deck?.id)) return stripGlossNotes(this.vocabularyService.bestTranslation(c));
+    return this.vocabularyService.displayTranslations(c, 4).map(stripGlossNotes).join(', ');
   }
 
   /** Localized display name of the learning language (front-of-card tag). */
@@ -288,7 +239,7 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     else { this.ratedEasy++; this.arcade.correct(); }
 
     // Persist the rating immediately; the visual swipe runs in parallel.
-    await this.flashcardService.rateFlashcard(this.deck.id, card.id, rating);
+    await this.vocabularyService.rateFlashcard(this.deck.id, card.id, rating);
 
     // Swipe direction mirrors the rating: hard=left, easy=right, so-so=down.
     this.exitDirection = rating === 'hard' ? 'left' : rating === 'easy' ? 'right' : 'down';
@@ -336,7 +287,7 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
       // through all cards passes the node — record at least the pass line.
       const effectivePct = this.mode === 'journey-flip' ? Math.max(scorePercent, 70) : scorePercent;
       const effectiveCorrect = Math.round((effectivePct / 100) * total);
-      const result = await this.flashcardService.saveLevelProgress(
+      const result = await this.vocabularyService.saveLevelProgress(
         this.deck.id,
         this.mode,
         this.levelNumber,
@@ -346,7 +297,7 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
       this.earnedStars = result.stars;
       this.isNewBest = result.isNewBest;
     } else {
-      this.earnedStars = this.flashcardService.calculateStars(scorePercent);
+      this.earnedStars = this.vocabularyService.calculateStars(scorePercent);
     }
 
     this.cdr.detectChanges();

@@ -219,50 +219,6 @@
   margin: 0 0 16px;
 }
 
-// Session progress lives in the HEADER: a slim row of slices pinned to the
-// bottom of the toolbar, inside the same 480px column as the content so the
-// bar lines up with the sentence below it.
-.bp-dashes-header {
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 0 16px 8px;
-  box-sizing: border-box;
-}
-
-// Session progress: one SOLID slice per exercise. A slice fills only once its
-// exercise has been CHECKED, and then takes the result's colour — green when
-// the answer was right, red when it was wrong.
-.bp-dashes {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  width: 100%;
-}
-// Unfilled slices stay visible against the page background.
-.bp-dash {
-  flex: 1 1 0;
-  min-width: 0;
-  height: 6px;
-  border: 0;
-  border-radius: 4px;
-  background: rgba(148, 171, 214, 0.22);
-  // No fade on the result colours either: once the result is dismissed the slice
-  // goes back to grey at once, so the new question never shows the last one.
-  transition: none;
-}
-// Filled slices carry the result: green when right, red when wrong.
-.bp-dash.done {
-  background: var(--ion-color-success);
-}
-.bp-dash.done.is-wrong {
-  background: var(--ion-color-danger);
-}
-
-// Write++ keeps the page's ruled-paper look: only the slice shape changes, the
-// result colours stay the same green/red.
-.bp-dashes-header.wpp-dashes { gap: 3px; }
-.bp-dashes-header.wpp-dashes .bp-dash { height: 4px; border-radius: 2px; }
-
 .wp-input {
   width: 100%;
   box-sizing: border-box;

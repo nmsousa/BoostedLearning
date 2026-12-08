@@ -27,6 +27,19 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.10.0',
+    date: '2026-12-08T19:31:58Z',
+    notes: [
+      'Every game mode now uses the same progress bar in the header and the same bottom answer sheet.',
+      'Report a problem is available from the bottom sheet in Blanks, Quiz, Builder, Mix and Audio Builder.',
+      'The three-dot menu and its extra actions are gone from game screens.',
+      'Builder and Audio Builder no longer show a capitalised duplicate block or reject the right answer because of letter case.',
+      'Audio playback no longer fills the console with false “play interrupted” warnings or missing-audio messages.',
+      'Explore Numbers: clearer notes for zéro and six, and article cards no longer show the number-one icon or article hints.',
+      'Explore: greetings and other sentences without one correct blank are no longer used for multiple-choice questions; they remain in Write, Builder and Match.',
+    ],
+  },
+  {
     version: '1.9.5',
     date: '2026-12-07T14:47:52Z',
     notes: [

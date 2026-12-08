@@ -19,13 +19,14 @@
            shortcut, and reporting lives in the answer sheet. -->
     </ion-buttons>
   </ion-toolbar>
-  <!-- Session progress: a slim bar pinned to the bottom of the header, filled
-       slice by slice (green = right, red = wrong) as the exercises are checked. -->
-  <div *ngIf="!isLoading && phase === 'play' && current" class="bp-dashes bp-dashes-header" [class.wpp-dashes]="style === 'typed'" role="progressbar"
-    [attr.aria-valuenow]="filledSlices" aria-valuemin="0" [attr.aria-valuemax]="total"
-    [attr.aria-label]="'mode.progress' | translate">
-    <span *ngFor="let n of slices; let i = index" class="bp-dash" [class.done]="i < filledSlices" [class.is-right]="sliceRight(i)" [class.is-wrong]="sliceWrong(i)"></span>
-  </div>
+  <!-- Session progress: the shared bar, filled slice by slice as the exercises
+       are checked (green = right, red = wrong). -->
+  <app-game-progress
+    *ngIf="!isLoading && phase === 'play' && current"
+    [total]="total"
+    [filled]="filledSlices"
+    [results]="sliceResults"
+    [label]="'mode.progress' | translate"></app-game-progress>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="blanks-content" [attr.data-arcade]="arcade.variant()">

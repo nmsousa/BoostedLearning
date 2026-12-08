@@ -201,7 +201,7 @@ export const FR_MESSAGES: MessageCatalog = {
   'settings.courseWords': '{name} ({words} mots)',
   'settings.urlField': 'URL (généré automatiquement, modifiable)',
 
-  // Flashcard modes
+  // VocabularyCard modes
   'mode.titleFlip': 'Cartes',
   'mode.titleMatch': 'Associer',
   'mode.titleMatchAudio': 'Associer audio',

@@ -13,7 +13,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
-import { FlashcardService, FlashcardDeck, Flashcard } from '../../services/flashcard.service';
+import { VocabularyService, VocabularyDeck, VocabularyCard } from '../../services/vocabulary.service';
 import { SettingsService } from '../../services/settings.service';
 import { AddWordService } from '../../services/add-word.service';
 import { I18nAngularService } from '../../services/i18n.service';
@@ -28,6 +28,7 @@ import { lessonPhrases } from '../../maps/explore-plus/lessons/lessons';
 import { GameRulesService } from '../../services/game-rules.service';
 import { accuracyRulesText, tooManyMistakes } from '../../shared/star-rules';
 import { stripGlossNotes } from '../../shared/gloss-text';
+import { sameBlock } from '../../../core/phrase-builder/blocks';
 import {
   MixSessionService, type MixItem, type MixChoice,
   type MixMatchItem, type MixBuilderItem,
@@ -46,7 +47,7 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
   readonly arcade = inject(ArcadeService);
   private router = inject(Router);
   private navCtrl = inject(NavController);
-  private flashcards = inject(FlashcardService);
+  private vocabulary = inject(VocabularyService);
   private settings = inject(SettingsService);
   private addWordService = inject(AddWordService);
   private rules = inject(GameRulesService);
@@ -60,7 +61,7 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
   private mix = inject(MixSessionService);
   private cdr = inject(ChangeDetectorRef);
 
-  private deck: FlashcardDeck | null = null;
+  private deck: VocabularyDeck | null = null;
   private level = 0;
   private backUrl = '/practice?mode=mix';
 
@@ -121,31 +122,31 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
 
   async ngOnInit(): Promise<void> {
     this.arcade.begin(parseArcadeVariant(this.route.snapshot.queryParamMap.get('variant')));
-    await this.flashcards.initialize();
+    await this.vocabulary.initialize();
     const deckId = this.route.snapshot.paramMap.get('id');
     this.level = Number(this.route.snapshot.queryParamMap.get('level') ?? 0);
     if (!deckId) { this.router.navigate(['/practice']); return; }
-    this.deck = this.flashcards.getDeck(deckId);
+    this.deck = this.vocabulary.getDeck(deckId);
     if (!this.deck) { this.router.navigate(['/practice']); return; }
     const from = this.route.snapshot.queryParamMap.get('from');
     this.backUrl = from ? journeyBackUrl(this.route.snapshot.queryParamMap) : '/practice?mode=mix';
 
     // Source cards for the session.
-    const cards: Flashcard[] = this.level > 0
-      ? this.flashcards.getLevelCards(deckId, this.level)
-      : this.flashcards.getFlashcardQueue(deckId, 20);
-    const toSrc = (c: Flashcard): SourceCard => ({ text: c.text, translations: c.translations });
+    const cards: VocabularyCard[] = this.level > 0
+      ? this.vocabulary.getLevelCards(deckId, this.level)
+      : this.vocabulary.getPracticeQueue(deckId, 20);
+    const toSrc = (c: VocabularyCard): SourceCard => ({ text: c.text, translations: c.translations });
     const current = cards.map(toSrc);
     const earlier: SourceCard[] = [];
     for (let n = 1; n < this.level; n++) {
-      for (const c of this.flashcards.getLevelCards(deckId, n)) earlier.push(toSrc(c));
+      for (const c of this.vocabulary.getLevelCards(deckId, n)) earlier.push(toSrc(c));
     }
 
     const session = this.mix.start(
       deckId, this.level, cards, current, earlier,
-      (c) => this.flashcards.bestTranslation(c),
+      (c) => this.vocabulary.bestTranslation(c),
       // Explore+ lessons use their authored sentences.
-      this.flashcards.isLessonDeckId(deckId) ? lessonPhrases(this.level) : undefined,
+      this.vocabulary.isLessonDeckId(deckId) ? lessonPhrases(this.level) : undefined,
     );
     this.total = session.items.length;
     this.wrongCount = 0;
@@ -312,7 +313,7 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
     const b = this.builderItem;
     if (!b || this.answered) return;
     const correct = this.builderChosen.length === b.tokens.length
-      && b.tokens.every((tk, k) => tk === this.builderChosen[k]);
+      && b.tokens.every((tk, k) => sameBlock(tk, this.builderChosen[k]));
     if (correct) {
       this.answered = true;
       this.builderResult = 'correct';
@@ -395,12 +396,23 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
 
   get progress(): number { return this.total ? (this.index / this.total) * 100 : 0; }
 
+  /** Report the item just answered (the answer sheet is the only report entry). */
+  reportExercise(): void {
+    void this.addWordService.reportProblem({
+      languageCode: this.deck?.languageCode,
+      modeName: this.t('mix.title'),
+      currentWord: this.sheetAnswer ?? (this.item?.kind === 'quiz' || this.item?.kind === 'audio' ? this.item.prompt : null),
+      correctAnswer: this.sheetAnswer,
+      reportContext: 'exercise',
+    });
+  }
+
   private async finishSession(): Promise<void> {
     this.phase = 'done';
     const pct = this.total > 0 ? Math.round((this.correctCount / this.total) * 100) : 0;
-    this.earnedStars = this.flashcards.calculateStars(pct);
+    this.earnedStars = this.vocabulary.calculateStars(pct);
     if (this.deck && this.level > 0) {
-      try { await this.flashcards.saveRoundProgress(this.deck.id, 'journey-mix', this.level, pct); }
+      try { await this.vocabulary.saveRoundProgress(this.deck.id, 'journey-mix', this.level, pct); }
       catch { /* best-effort */ }
     }
     this.mix.clear();
@@ -414,7 +426,7 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
 
   private async adminFinish(stars: 0 | 1 | 2 | 3): Promise<void> {
     if (this.deck && this.level > 0) {
-      await this.flashcards.adminForceComplete(this.deck.id, 'journey-mix', this.level, stars);
+      await this.vocabulary.adminForceComplete(this.deck.id, 'journey-mix', this.level, stars);
     }
     this.leave();
   }

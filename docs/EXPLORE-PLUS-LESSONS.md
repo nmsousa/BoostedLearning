@@ -6,6 +6,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 - Word **English** is bare ("coffee"); the app shows "the coffee". l’ / les nouns carry "(m.)" / "(f.)".
 - Sentence **Focus** is the word blanked in Blanks; **Wrong** are its 3 wrong options (also extra Builder tiles).
 - **Also accepted** are other correct answers for Write.
+- A **Focus** followed by *(model)* marks a *model sentence* (`model(...)`): it has no single determinate word, so it is practised in Write, Build and Match but never offered as a multiple-choice blank.
 
 ## A1
 
@@ -17,8 +18,8 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 
 | French | English | Note | Icon |
 |---|---|---|---|
-| un | a / an (masculine) | Use before a masculine noun: un livre. | 1️⃣ |
-| une | a / an (feminine) | Use before a feminine noun: une maison. | 1️⃣ |
+| un | a / an (masculine) | Use before a masculine noun: un livre. |  |
+| une | a / an (feminine) | Use before a feminine noun: une maison. |  |
 | un livre | book | Masculine noun. | 📘 |
 | une maison | house | Feminine noun. | 🏠 |
 | un café | coffee | Masculine noun. | ☕ |
@@ -100,24 +101,24 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 |---|---|---|---|---|
 | Bonjour, madame ! | Hello, madam! | Bonjour | Merci, Oui, Non |  |
 | Salut, ça va ? | Hi, how are you? | Salut | Merci, Non, Oui |  |
-| Bonsoir, monsieur. | Good evening, sir. | Bonsoir | Bonjour, Merci, Salut |  |
+| Bonsoir, monsieur. | Good evening, sir. | Bonsoir *(model)* | Bonjour, Merci, Salut |  |
 | Merci beaucoup ! | Thank you very much! | Merci | Bonsoir, Salut, Non |  |
 | De rien ! | You’re welcome! | rien | merci, bonjour, monsieur |  |
 | Au revoir, madame ! | Goodbye, madam! | revoir | merci, salut, oui |  |
-| Bonne journée, monsieur. | Have a good day, sir. | journée | soirée, nuit, bonjour |  |
+| Bonne journée, monsieur. | Have a good day, sir. | journée *(model)* | soirée, nuit, bonjour |  |
 | Bonne nuit, Léa. | Good night, Léa. | nuit | journée, soirée, bonjour |  |
 | Ça va, merci. | I’m okay, thank you. | merci | bonsoir, salut, non |  |
 | Un café, s’il vous plaît. | A coffee, please. | plaît | merci, bonjour, salut | Un café, s’il te plaît. |
-| Oui, merci. | Yes, thank you. | Oui | Non, Salut, Bonsoir |  |
-| Non, merci. | No, thank you. | Non | Oui, Salut, Madame |  |
-| Bonjour, monsieur ! | Hello, sir! | Bonjour | Bonsoir, Salut, Merci |  |
-| Bonsoir, madame. | Good evening, madam. | Bonsoir | Bonjour, Salut, Non |  |
+| Oui, merci. | Yes, thank you. | Oui *(model)* | Non, Salut, Bonsoir |  |
+| Non, merci. | No, thank you. | Non *(model)* | Oui, Salut, Madame |  |
+| Bonjour, monsieur ! | Hello, sir! | Bonjour *(model)* | Bonsoir, Salut, Merci |  |
+| Bonsoir, madame. | Good evening, madam. | Bonsoir *(model)* | Bonjour, Salut, Non |  |
 | Salut, Léa ! | Hi, Léa! | Salut | Bonjour, Merci, Oui |  |
 | Bonne soirée, madame. | Have a good evening, madam. | soirée | journée, nuit, bonjour |  |
 | Bonne journée, Alex ! | Have a good day, Alex! | journée | soirée, nuit, merci |  |
-| Bonne nuit, monsieur. | Good night, sir. | nuit | soirée, journée, bonsoir |  |
+| Bonne nuit, monsieur. | Good night, sir. | nuit *(model)* | soirée, journée, bonsoir |  |
 | À bientôt, Léa ! | See you soon, Léa! | bientôt | revoir, merci, oui |  |
-| Merci beaucoup, monsieur. | Thank you very much, sir. | beaucoup | merci, bonjour, salut |  |
+| Merci beaucoup, monsieur. | Thank you very much, sir. | beaucoup | très, trop, peu |  |
 | De rien, madame. | You’re welcome, madam. | rien | merci, bonjour, oui |  |
 | Un café, s’il te plaît. | A coffee, please. | plaît | merci, bonjour, salut | Un café, s’il vous plaît. |
 | Ça va, madame ? | Are you okay, madam? | va | oui, merci, non |  |
@@ -142,7 +143,8 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | vous vous appelez | you are called | Polite form of ‘your name is’. Use vous to be polite or when addressing several people. | 🧑‍🤝‍🧑 |
 | comment | how / what | Used in questions. | ❓ |
 | le prénom | first name |  | 🔤 |
-| le nom de famille | family name / surname |  | 📛 |
+| le nom | surname |  | 📛 |
+| le nom de famille | family name |  | 📛 |
 | enchanté | nice to meet you | Feminine form: enchantée; the final e is not pronounced. | 🤝 |
 | je suis | I am | Present tense of être. | 🙋 |
 | tu es | you’re | Present tense of être. | 👤 |
@@ -163,19 +165,19 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Je ne comprends pas. | I don’t understand. | comprends | comprend, comprenez, comprenons |  |
 | Répétez, s’il vous plaît. | Please repeat. | Répétez | Merci, Bonjour, Salut |  |
 | Comment ça s’écrit ? | How do you spell it? | s’écrit | parle, appelle, habite |  |
-| Enchanté, monsieur. | Nice to meet you, sir. | Enchanté | Pardon, Merci, Bonsoir |  |
+| Enchanté, monsieur. | Nice to meet you, sir. | Enchanté *(model)* | Pardon, Merci, Bonsoir |  |
 | Excusez-moi, madame. | Excuse me, madam. | Excusez-moi | Merci, Salut, Enchanté |  |
 | Je suis Marc. | I am Marc. | suis | es, êtes, est |  |
 | Tu es Léa ? | Are you Léa? | es | suis, est, êtes |  |
 | Vous êtes monsieur Martin ? | Are you Mr Martin? | êtes | suis, es, sommes |  |
-| Je m’appelle Marc. | My name is Marc. | m’appelle | t’appelles, appelez, suis |  |
-| Je m’appelle Sophie Martin. | My name is Sophie Martin. | m’appelle | t’appelles, appelons, suis |  |
+| Je m’appelle Marc. | My name is Marc. | m’appelle | t’appelles, appelez, s’appelle |  |
+| Je m’appelle Sophie Martin. | My name is Sophie Martin. | m’appelle | t’appelles, appelons, s’appelle |  |
 | Le prénom, s’il vous plaît ? | The first name, please? | prénom | nom, famille, Pardon |  |
 | Pardon, madame ? | Sorry, madam? | Pardon | Merci, Excusez, Enchanté |  |
 | Pardon, je ne comprends pas. | Sorry, I don’t understand. | comprends | comprend, comprenez, comprenons |  |
 | Je ne comprends pas, monsieur. | I don’t understand, sir. | pas | non, oui, rien |  |
 | Répétez, monsieur, s’il vous plaît. | Please repeat, sir. | Répétez | Merci, Pardon, Enchanté |  |
-| Excusez-moi, monsieur. | Excuse me, sir. | Excusez-moi | Merci, Bonsoir, Salut |  |
+| Excusez-moi, monsieur. | Excuse me, sir. | Excusez-moi *(model)* | Merci, Bonsoir, Salut |  |
 | Comment ça s’écrit, monsieur ? | How is it spelt, sir? | s’écrit | parle, appelle, habite |  |
 | Enchanté, Marc. | Nice to meet you, Marc. | Enchanté | Pardon, Merci, Bonsoir |  |
 | Tu t’appelles Alex ? | Your name is Alex? | t’appelles | m’appelle, appelez, suis |  |
@@ -184,7 +186,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Tu es madame Dupont ? | Are you Mrs Dupont? | es | suis, êtes, est |  |
 | Oui, je comprends, merci. | Yes, I understand, thank you. | comprends | comprend, comprenez, comprenons |  |
 | Comment ça s’écrit, Léa ? | How do you spell it, Léa? | s’écrit | parle, appelle, habite |  |
-| Excusez-moi, Léa. | Excuse me, Léa. | Excusez-moi | Merci, Bonsoir, Salut |  |
+| Excusez-moi, Léa. | Excuse me, Léa. | Excusez-moi *(model)* | Merci, Bonsoir, Salut |  |
 
 ### A1 · Lesson 4 — 🧩 Pronouns, être and c’est (`st-02b`)
 
@@ -195,7 +197,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | French | English | Note | Icon |
 |---|---|---|---|
 | nous sommes | we are | Use nous for “we”. | 🤝 |
-| ils sont | they are (masculine or mixed) | Use ils for a group of men or mixed people. | 👫 |
+| ils sont | they are | Masculine or mixed plural: men, or men and women. | 👫 |
 | elles sont | they are (feminine) | Use elles for a group of women. | 👭 |
 | il est | he is | Also used for “it”. | 👦 |
 | elle est | she is | Also used for “it”. | 👧 |
@@ -301,7 +303,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Les tables sont ici. | The tables are here. | Les | Le, La, Des |  |
 | Les chaises sont ici. | The chairs are here. | Les | Le, La, Des |  |
 | Voici le téléphone. | Here is the phone. | le | la, les, un |  |
-| Voici la table. | Here is the table. | la | le, les, une |  |
+| Voici la table. | Here is the table. | la | le, les, des |  |
 | Voici les amis. | Here are the friends. | les | le, la, des |  |
 | Le livre et le sac sont ici. | The book and the bag are here. | et | ou, mais, avec |  |
 | La chaise et la table sont ici. | The chair and the table are here. | et | ou, mais, avec |  |
@@ -316,13 +318,13 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 
 | French | English | Note | Icon |
 |---|---|---|---|
-| zéro | zero | Counts are written in digits, so learn the words as sounds. | 0️⃣ |
-| un | one | Also the masculine “a / an”. | 1️⃣ |
+| zéro | zero | The number 0: Il a zéro euro = He has zero euros. | 0️⃣ |
+| un | one |  | 1️⃣ |
 | deux | two |  | 2️⃣ |
 | trois | three |  | 3️⃣ |
 | quatre | four |  | 4️⃣ |
 | cinq | five |  | 5️⃣ |
-| six | six | The final consonant is usually silent before a consonant. | 6️⃣ |
+| six | six | The x is silent before a consonant (six livres → “see livres”); before a vowel it links (six ans → “see-zan”). | 6️⃣ |
 | sept | seven |  | 7️⃣ |
 | huit | eight |  | 8️⃣ |
 | neuf | nine |  | 9️⃣ |
@@ -396,8 +398,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | chanter | to sing | Regular -er verb. | 🎤 |
 | marcher | to walk | Regular -er verb. | 🚶 |
 | étudier | to study | Regular -er verb. | 📚 |
-| ne | not (first half of ne … pas) | Use n’ before a vowel sound. | 🚫 |
-| pas | not (second half of ne … pas) | Comes after the verb. | 🚫 |
+| ne … pas | not | ne goes before the verb and pas after it; use n’ before a vowel sound. | 🚫 |
 | la musique | music | Feminine noun. | 🎵 |
 | la télé | TV | Short for la télévision. | 📺 |
 
@@ -443,10 +444,10 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | French | English | Note | Icon |
 |---|---|---|---|
 | anglais | English | Feminine: anglaise. | 🇬🇧 |
-| anglaise | English (for a woman) |  | 🇬🇧 |
+| anglaise | English |  | 🇬🇧 |
 | belge | Belgian | Same spelling for masculine and feminine. | 🇧🇪 |
 | américain | American | Feminine: américaine. | 🇺🇸 |
-| américaine | American (for a woman) |  | 🇺🇸 |
+| américaine | American |  | 🇺🇸 |
 | il vient d’Espagne | he comes from Spain | Before a vowel, de becomes d’. | 🧳 |
 | nous venons de | we come from | Use the country’s preposition after venir. | 🧳 |
 | l’Espagne | Spain | Feminine country: en Espagne. | 🇪🇸 |
@@ -459,9 +460,9 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 
 | French | English | Focus | Wrong | Also accepted |
 |---|---|---|---|---|
-| Je suis belge. | I am Belgian. | belge | français, espagnol, portugais |  |
+| Je suis belge. | I am Belgian. | belge *(model)* | français, espagnol, portugais |  |
 | Tu es américain ? | Are you American? | américain | américaine, anglais, belge |  |
-| Elle est anglaise. | She is English. | anglaise | anglais, espagnole, belge |  |
+| Elle est anglaise. | She is English. | anglaise *(model)* | anglais, espagnole, belge |  |
 | Nous sommes français. | We are French. | français | française, anglais, belges |  |
 | Il vient d’Espagne. | He comes from Spain. | d’Espagne | Portugal, Belgique, France |  |
 | Je viens des États-Unis. | I come from the United States. | États-Unis | Espagne, Portugal, Belgique |  |
@@ -474,7 +475,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Vous êtes espagnols ? | Are you Spanish? | espagnols | espagnoles, portugais, belges |  |
 | Elles sont belges. | They are Belgian. | belges | belge, anglaises, françaises |  |
 | Il habite aux États-Unis. | He lives in the United States. | États-Unis | Espagne, Portugal, Belgique |  |
-| Je suis portugaise. | I am Portuguese. | portugaise | portugais, espagnole, anglaise |  |
+| Je suis portugaise. | I am Portuguese. | portugaise *(model)* | portugais, espagnole, anglaise |  |
 | Elle vient de Bruxelles. | She comes from Brussels. | Bruxelles | Lyon, Paris, Madrid |  |
 | Vous habitez à Lyon ? | Do you live in Lyon? | Lyon | Paris, Bruxelles, Espagne |  |
 | Le Portugal est au sud. | Portugal is in the south. | Portugal | Espagne, Belgique, France |  |
@@ -491,17 +492,17 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 
 | French | English | Note | Icon |
 |---|---|---|---|
-| anglais | English (masculine nationality) | Feminine: anglaise. | 🇬🇧 |
-| anglaise | English (feminine nationality) |  | 🇬🇧 |
-| français | French (masculine nationality) | Feminine: française. | 🇫🇷 |
-| française | French (feminine nationality) |  | 🇫🇷 |
-| portugais | Portuguese (masculine nationality) | Feminine: portugaise. | 🇵🇹 |
-| portugaise | Portuguese (feminine nationality) |  | 🇵🇹 |
+| anglais | English | Feminine: anglaise. | 🇬🇧 |
+| anglaise | English |  | 🇬🇧 |
+| français | French | Feminine: française. | 🇫🇷 |
+| française | French |  | 🇫🇷 |
+| portugais | Portuguese | Feminine: portugaise. | 🇵🇹 |
+| portugaise | Portuguese |  | 🇵🇹 |
 | belge | Belgian | Same spelling for masculine and feminine. | 🇧🇪 |
-| espagnol | Spanish (masculine nationality) | Feminine: espagnole. | 🇪🇸 |
-| espagnole | Spanish (feminine nationality) |  | 🇪🇸 |
-| américain | American (masculine nationality) | Feminine: américaine. | 🇺🇸 |
-| américaine | American (feminine nationality) |  | 🇺🇸 |
+| espagnol | Spanish | Feminine: espagnole. | 🇪🇸 |
+| espagnole | Spanish |  | 🇪🇸 |
+| américain | American | Feminine: américaine. | 🇺🇸 |
+| américaine | American |  | 🇺🇸 |
 | je viens de | I come from | The preposition changes with the country. | 🧳 |
 | elle vient de | she comes from | Third-person singular form of venir. | 🧳 |
 | j’habite à | I live in | Use à before a city name. | 🏠 |
@@ -517,22 +518,22 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | French | English | Focus | Wrong | Also accepted |
 |---|---|---|---|---|
 | Je suis portugais. | I am Portuguese. | portugais | français, anglais, espagnol | Je suis portugaise. |
-| Elle est belge. | She is Belgian. | belge | française, anglais, portugaise |  |
+| Elle est belge. | She is Belgian. | belge *(model)* | française, anglais, portugaise |  |
 | Il est espagnol. | He is Spanish. | espagnol | espagnole, américaine, belge |  |
-| J’habite à Bruxelles. | I live in Brussels. | Bruxelles | Paris, Portugal, Belgique |  |
+| J’habite à Bruxelles. | I live in Brussels. | Bruxelles *(model)* | Paris, Portugal, Belgique |  |
 | Je viens du Portugal. | I come from Portugal. | Portugal | France, Belgique, Espagne |  |
-| Elle vient de Belgique. | She comes from Belgium. | Belgique | Portugal, France, Paris |  |
+| Elle vient de Belgique. | She comes from Belgium. | Belgique *(model)* | Portugal, France, Paris |  |
 | Je parle anglais et français. | I speak English and French. | anglais | belge, portugais, espagnol |  |
 | Tu parles espagnol ? | Do you speak Spanish? | espagnol | français, belge, portugais |  |
-| J’habite à Paris. | I live in Paris. | Paris | France, Portugal, Bruxelles |  |
-| Vous êtes française ? | Are you French? | française | français, anglais, espagnol |  |
+| J’habite à Paris. | I live in Paris. | Paris *(model)* | France, Portugal, Bruxelles |  |
+| Vous êtes française ? | Are you French? | française *(model)* | français, anglais, espagnol |  |
 | Je suis américaine. | I am American. | américaine | américain, espagnole, française |  |
-| Vous êtes français ? | Are you French? | français | française, anglais, belge |  |
+| Vous êtes français ? | Are you French? | français *(model)* | française, anglais, belge |  |
 | Nous sommes espagnols. | We are Spanish. | espagnols | espagnole, belges, anglaise |  |
-| Elle est portugaise. | She is Portuguese. | portugaise | portugais, belge, anglaise |  |
+| Elle est portugaise. | She is Portuguese. | portugaise *(model)* | portugais, belge, anglaise |  |
 | Tu habites à Paris ? | Do you live in Paris? | Paris | Bruxelles, Portugal, Espagne |  |
 | Je viens de Belgique. | I come from Belgium. | Belgique | France, Portugal, Espagne |  |
-| Elle vient de France. | She comes from France. | France | Belgique, Espagne, Portugal |  |
+| Elle vient de France. | She comes from France. | France *(model)* | Belgique, Espagne, Portugal |  |
 | Il habite en Espagne. | He lives in Spain. | Espagne | Belgique, France, Portugal |  |
 | Je parle français et anglais. | I speak French and English. | anglais | espagnol, portugais, belge |  |
 | Elle parle portugais. | She speaks Portuguese. | portugais | portugaise, espagnol, anglais |  |
@@ -556,14 +557,14 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 |---|---|---|---|
 | nous avons | we have |  | 🤝 |
 | vous avez | you have | Polite or plural form. | 🫂 |
-| ils ont | they have (masculine or mixed) |  | 👫 |
-| elles ont | they have (feminine) |  | 👭 |
+| ils ont | they have | Masculine or mixed plural: men, or men and women. | 👫 |
+| elles ont | they have | Feminine plural: a group of women. | 👭 |
 | il a | he has |  | 👦 |
 | elle a | she has |  | 👧 |
 | faim | hunger | Used in avoir faim: to be hungry. | 🍽️ |
 | soif | thirst | Used in avoir soif: to be thirsty. | 🥤 |
 | froid | cold | Used in avoir froid: to be cold. | 🥶 |
-| raison | right (correct) | Used in avoir raison: to be right. | ✅ |
+| raison | right | As in avoir raison, to be right. | ✅ |
 | sommeil | sleepiness | Used in avoir sommeil: to be sleepy. | 😴 |
 
 | French | English | Focus | Wrong | Also accepted |
@@ -606,9 +607,9 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 
 | French | English | Note | Icon |
 |---|---|---|---|
-| mon | my (before a masculine noun) | Also used before a feminine noun that starts with a vowel. | 👪 |
-| ma | my (before a feminine noun) |  | 👪 |
-| mes | my (before a plural noun) |  | 👪 |
+| mon | my | Masculine noun; also before a feminine noun that starts with a vowel sound. | 👪 |
+| ma | my | Feminine noun. | 👪 |
+| mes | my | Plural noun. | 👪 |
 | un frère | brother |  | 👦 |
 | une sœur | sister |  | 👧 |
 | mon père | my father |  | 👨 |
@@ -636,7 +637,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Mes enfants aiment le sport. | My children like sport. | Mes | Mon, Ma, Tes |  |
 | Mon père aime la musique. | My father likes music. | père | frère, mère, fils |  |
 | As-tu une sœur ? | Do you have a sister? | sœur | fille, mère, amie |  |
-| J’ai un fils et une fille. | I have a son and a daughter. | fille | fils, sœur, mère |  |
+| J’ai un fils et une fille. | I have a son and a daughter. | fille | frère, sœur, mère |  |
 | Mon oncle habite à Bruxelles. | My uncle lives in Brussels. | oncle | tante, cousin, père |  |
 | Mes amies sont sympas. | My friends are nice. | amies | amis, amie, copines |  |
 | Ma sœur est grande. | My sister is tall. | sœur | frère, mère, fille |  |
@@ -757,7 +758,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Un café avec du lait. | A coffee with milk. | avec | sans, pour, chez |  |
 | Un thé sans sucre. | A tea without sugar. | sans | avec, pour, chez |  |
 | Vous voulez autre chose ? | Do you want anything else? | voulez | voudrais, veux, voulons |  |
-| Une carafe d’eau, s’il vous plaît. | A carafe of water, please. | carafe | bouteille, verre, tasse |  |
+| Une carafe d’eau, s’il vous plaît. | A carafe of water, please. | carafe *(model)* | bouteille, verre, tasse |  |
 | Je voudrais de l’eau. | I would like some water. | l’eau | lait, jus, sucre |  |
 | Un jus d’orange, merci. | An orange juice, thanks. | jus | thé, café, eau |  |
 | Elle prend un café noir. | She has a black coffee. | café | thé, jus, eau |  |
@@ -771,7 +772,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Une table pour deux, s’il vous plaît. | A table for two, please. | table | menu, addition, carte |  |
 | Je prends une eau gazeuse. | I will have a sparkling water. | gazeuse | plate, chaude, froide |  |
 | Un verre de vin rouge. | A glass of red wine. | verre | bouteille, tasse, carafe |  |
-| Une bouteille d’eau, s’il vous plaît. | A bottle of water, please. | bouteille | verre, tasse, carafe |  |
+| Une bouteille d’eau, s’il vous plaît. | A bottle of water, please. | bouteille *(model)* | verre, tasse, carafe |  |
 | Ça fait combien ? | How much is it? | combien | quand, où, pourquoi |  |
 | Je voudrais payer, s’il vous plaît. | I would like to pay, please. | payer | manger, boire, prendre |  |
 | Un sandwich sans fromage. | A sandwich without cheese. | fromage | jambon, beurre, sucre |  |
@@ -864,8 +865,8 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Il est grand et sympathique. | He is tall and nice. | grand | petit, jeune, beau |  |
 | Elle est petite et drôle. | She is short and funny. | petite | petit, grande, belle |  |
 | Un beau garçon. | A handsome boy. | beau | belle, bon, vieux |  |
-| Une belle maison. | A beautiful house. | belle | beau, vieille, grande |  |
-| Une vieille maison. | An old house. | vieille | vieux, belle, petite |  |
+| Une belle maison. | A beautiful house. | belle *(model)* | beau, vieille, grande |  |
+| Une vieille maison. | An old house. | vieille *(model)* | vieux, belle, petite |  |
 | Un vieil ami. | An old friend. | vieil | vieux, beau, bel |  |
 | Ils sont timides. | They are shy. | timides | timide, drôles, jeunes |  |
 | Elles sont jeunes. | They are young. | jeunes | jeune, vieilles, belles |  |
@@ -875,7 +876,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Un homme brun. | A dark-haired man. | brun | brune, blond, blonde |  |
 | Mes amies sont sympathiques. | My friends are nice. | sympathiques | sympathique, timides, grandes |  |
 | Il a une petite voiture rouge. | He has a small red car. | petite | petit, grand, beau |  |
-| Elle est grande, elle n’est pas petite. | She is tall, she is not short. | grande | grand, petite, belle |  |
+| Elle est grande, elle n’est pas petite. | She is tall, she is not short. | grande | grand, grandes, belle |  |
 | Un bon ami. | A good friend. | bon | bonne, beau, petit |  |
 | Une bonne idée. | A good idea. | bonne | bon, belle, grande |  |
 | Les enfants sont petits. | The children are small. | petits | petit, petites, grands |  |
@@ -892,19 +893,19 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 
 | French | English | Note | Icon |
 |---|---|---|---|
-| grand | tall / big (masculine) | Feminine: grande. |  |
-| grande | tall / big (feminine) |  |  |
-| petit | small / short (masculine) | Feminine: petite. |  |
-| petite | small / short (feminine) |  |  |
+| grand | tall / big | Feminine: grande. |  |
+| grande | tall / big |  |  |
+| petit | small / short | Feminine: petite. |  |
+| petite | small / short |  |  |
 | jeune | young | Same form for masculine and feminine. |  |
-| vieux | old (masculine) | Before a masculine vowel sound: vieil. |  |
-| vieil | old (masculine before vowel) | Used before a masculine singular noun beginning with a vowel sound. |  |
-| vieille | old (feminine) |  |  |
-| beau | handsome / beautiful (masculine) | Before a masculine vowel sound: bel. |  |
-| belle | beautiful (feminine) |  |  |
+| vieux | old | Before a masculine vowel sound: vieil. |  |
+| vieil | old | Used before a masculine singular noun beginning with a vowel sound. |  |
+| vieille | old |  |  |
+| beau | handsome / beautiful | Before a masculine vowel sound: bel. |  |
+| belle | beautiful |  |  |
 | sympa | nice / friendly | Informal short form of sympathique. |  |
-| gentil | kind (masculine) | Feminine: gentille. |  |
-| gentille | kind (feminine) |  |  |
+| gentil | kind | Feminine: gentille. |  |
+| gentille | kind |  |  |
 | très | very | An adverb; it does not change for gender or number. |  |
 | il est | he is |  |  |
 | elle est | she is |  |  |
@@ -921,7 +922,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Mon frère est jeune. | My brother is young. | jeune | vieux, vieille, belle |  |
 | Il est sympa. | He is nice. | sympa | petite, vieille, belle |  |
 | C’est un beau livre. | It is a beautiful book. | beau | belle, vieille, gentille |  |
-| Mon père est petit. | My father is short. | petit | grand, petite, gentil |  |
+| Mon père est petit. | My father is short. | petit *(model)* | grand, petite, gentil |  |
 | Ma sœur est jeune. | My sister is young. | jeune | vieille, grande, belle |  |
 | Il est très beau. | He is very handsome. | beau | belle, vieux, gentille |  |
 | Elle est très belle. | She is very beautiful. | belle | beau, vieille, petite |  |
@@ -931,8 +932,8 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Ma tante est grande et belle. | My aunt is tall and beautiful. | grande | grand, petite, vieux |  |
 | Elle est petite mais forte. | She is short but strong. | forte | petit, grande, gentille |  |
 | Mes amis sont très sympas. | My friends are very nice. | sympas | sympa, méchants, jeunes |  |
-| Les enfants sont jeunes. | The children are young. | jeunes | jeune, grandes, petits |  |
-| C’est un bel homme. | He is a handsome man. | bel | beau, belle, vieil |  |
+| Les enfants sont jeunes. | The children are young. | jeunes *(model)* | jeune, grandes, petits |  |
+| C’est un bel homme. | He is a handsome man. | bel *(model)* | beau, belle, vieil |  |
 | Elle est sympa. | She is nice. | sympa | méchante, jeune, belle |  |
 | C’est une grande ville. | It is a big city. | grande | petit, beau, vieille |  |
 | Mon grand-père est vieux. | My grandfather is old. | vieux | jeune, petit, gentille |  |
@@ -961,7 +962,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | danser | to dance | Regular -er verb. |  |
 | nous parlons | we speak | Nous form of parler. |  |
 | vous parlez | you speak (polite / plural) | Vous form of parler. |  |
-| ils parlent | they speak (masculine / mixed) | Ils form of parler. |  |
+| ils parlent | they speak | Masculine or mixed plural; ils form of parler. |  |
 | aujourd’hui | today |  |  |
 | souvent | often |  |  |
 | la radio | radio | Feminine noun. |  |
@@ -1025,7 +1026,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | French | English | Focus | Wrong | Also accepted |
 |---|---|---|---|---|
 | Il y a une banque ici. | There is a bank here. | banque | gare, poste, école |  |
-| Où est la gare ? | Where is the station? | gare | banque, poste, église |  |
+| Où est la gare ? | Where is the station? | gare *(model)* | banque, poste, église |  |
 | La gare est loin d’ici. | The station is far from here. | loin | près, ici, dans |  |
 | Le chat est sous la chaise. | The cat is under the chair. | sous | sur, dans, devant |  |
 | Le sac est sous le lit. | The bag is under the bed. | sous | sur, dans, devant |  |
@@ -1035,9 +1036,9 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Il y a deux chats dans la cuisine. | There are two cats in the kitchen. | deux | trois, cinq, six |  |
 | Où est mon téléphone ? | Where is my phone? | est | sont, suis, sommes |  |
 | Où sont mes clés ? | Where are my keys? | sont | est, êtes, sommes |  |
-| Tournez à gauche. | Turn left. | gauche | droite, devant, derrière |  |
+| Tournez à gauche. | Turn left. | gauche *(model)* | droite, devant, derrière |  |
 | La pharmacie est à droite. | The pharmacy is on the right. | droite | gauche, devant, sous |  |
-| Tournez à droite. | Turn right. | droite | gauche, derrière, devant |  |
+| Tournez à droite. | Turn right. | droite *(model)* | gauche, derrière, devant |  |
 | Je vais au cinéma. | I am going to the cinema. | au | aux, à, en |  |
 | Nous allons aux toilettes. | We are going to the toilets. | aux | au, à, en |  |
 | Il y a une école à côté. | There is a school next door. | école | hôtel, banque, pharmacie |  |
@@ -1075,8 +1076,8 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | à gauche | to the left |  |  |
 | à droite | to the right |  |  |
 | tout droit | straight ahead |  |  |
-| continuez | continue (polite command) | Used in directions. |  |
-| tournez | turn (polite command) | Used in directions. |  |
+| continuez | continue (polite) | Command used in directions. |  |
+| tournez | turn (polite) | Command used in directions. |  |
 | ici | here |  |  |
 
 | French | English | Focus | Wrong | Also accepted |
@@ -1095,7 +1096,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | La rue est loin d’ici. | The street is far from here. | rue | gare, ville, école |  |
 | Tournez à droite, s’il vous plaît. | Turn right, please. | droite | gauche, tout, près |  |
 | Tournez à gauche à la pharmacie. | Turn left at the pharmacy. | gauche | droite, droit, près |  |
-| Où est la banque ? | Where is the bank? | banque | gare, hôpital, supermarché |  |
+| Où est la banque ? | Where is the bank? | banque *(model)* | gare, hôpital, supermarché |  |
 | L’hôpital est à côté de la banque. | The hospital is next to the bank. | côté | gauche, droite, loin |  |
 | Le supermarché est près d’ici. | The supermarket is near here. | supermarché | restaurant, banque, rue |  |
 | Continuez tout droit, puis tournez à gauche. | Continue straight ahead, then turn left. | puis | mais, et, ou |  |
@@ -1168,8 +1169,8 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | French | English | Note | Icon |
 |---|---|---|---|
 | qui | who |  |  |
-| quoi | what? (standalone) | Often used after a preposition or at the end of a spoken question. |  |
-| qu’est-ce que | what (question phrase) | Common spoken and neutral question pattern. |  |
+| quoi | what? | Standalone; often after a preposition or at the end of a spoken question. |  |
+| qu’est-ce que | what | Question phrase; common spoken and neutral pattern. |  |
 | où | where |  |  |
 | là | there |  |  |
 | quand | when |  |  |
@@ -1180,8 +1181,8 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | est-ce que | question marker | Placed before a statement to form a question. |  |
 | ne…pas | not | The standard negative structure. |  |
 | je ne sais pas | I don’t know | A common complete expression. |  |
-| quel | which / what (masculine) | Feminine: quelle. |  |
-| quelle | which / what (feminine) |  |  |
+| quel | which / what | Feminine: quelle. |  |
+| quelle | which / what |  |  |
 
 | French | English | Focus | Wrong | Also accepted |
 |---|---|---|---|---|
@@ -1240,10 +1241,10 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | French | English | Focus | Wrong | Also accepted |
 |---|---|---|---|---|
 | Il est trois heures. | It is three o’clock. | trois | deux, quatre, cinq |  |
-| Il est deux heures et quart. | It is quarter past two. | quart | demie, moins, midi |  |
+| Il est deux heures et quart. | It is quarter past two. | quart *(model)* | demie, moins, midi |  |
 | Il est midi et demi. | It is half past twelve. | demi | quart, moins, heure |  |
 | Il est cinq heures moins le quart. | It is quarter to five. | moins | et, à, pour |  |
-| Il est huit heures. | It is eight o’clock. | huit | midi, minuit, neuf |  |
+| Il est huit heures. | It is eight o’clock. | huit *(model)* | midi, minuit, neuf |  |
 | Nous sommes lundi. | It is Monday. | lundi | mardi, samedi, dimanche |  |
 | Je travaille le lundi. | I work on Mondays. | lundi | mardi, samedi, dimanche |  |
 | Elle joue au tennis le mardi. | She plays tennis on Tuesdays. | mardi | jeudi, samedi, lundi |  |
@@ -1256,7 +1257,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Il est sept heures et demie. | It is half past seven. | demie | quart, moins, midi |  |
 | Il est neuf heures moins le quart. | It is quarter to nine. | neuf | huit, dix, sept |  |
 | Il est dix heures et quart. | It is quarter past ten. | dix | onze, neuf, huit |  |
-| Il est neuf heures. | It is nine o’clock. | neuf | midi, minuit, huit |  |
+| Il est neuf heures. | It is nine o’clock. | neuf *(model)* | midi, minuit, huit |  |
 | Le lundi, je travaille le matin. | On Mondays, I work in the morning. | matin | soir, midi, après-midi |  |
 | Le vendredi soir, nous sortons. | On Friday evenings, we go out. | vendredi | samedi, dimanche, lundi |  |
 | Nous étudions le mardi et le jeudi. | We study on Tuesdays and Thursdays. | mardi | lundi, mercredi, samedi |  |
@@ -1297,22 +1298,22 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Aujourd’hui, c’est lundi. | Today is Monday. | lundi | mardi, jeudi, samedi |  |
 | Demain, c’est mardi. | Tomorrow is Tuesday. | Demain | Hier, Aujourd’hui, Souvent |  |
 | Hier, c’était dimanche. | Yesterday was Sunday. | dimanche | lundi, mardi, samedi |  |
-| Je travaille le vendredi. | I work on Fridays. | vendredi | lundi, mardi, dimanche |  |
+| Je travaille le vendredi. | I work on Fridays. | vendredi *(model)* | lundi, mardi, dimanche |  |
 | Il est dix heures et demie. | It is half past ten. | heures | minuit, midi, neuf |  |
 | Il est neuf heures et quart. | It is quarter past nine. | quart | demie, midi, minuit |  |
 | Le train part à midi et demi. | The train leaves at half past twelve. | demi | quart, soir, matin |  |
-| Je travaille le matin. | I work in the morning. | matin | soir, midi, minuit |  |
-| Il est minuit. | It is midnight. | minuit | midi, matin, soir |  |
+| Je travaille le matin. | I work in the morning. | matin *(model)* | soir, midi, minuit |  |
+| Il est minuit. | It is midnight. | minuit *(model)* | midi, matin, soir |  |
 | Une année compte douze mois. | A year has twelve months. | douze | deux, trois, vingt |  |
-| Aujourd’hui, c’est mercredi. | Today is Wednesday. | mercredi | lundi, jeudi, samedi |  |
+| Aujourd’hui, c’est mercredi. | Today is Wednesday. | mercredi *(model)* | lundi, jeudi, samedi |  |
 | Le samedi, je joue au football. | On Saturdays I play football. | samedi | dimanche, vendredi, lundi |  |
-| Hier, c’était jeudi. | Yesterday was Thursday. | jeudi | mardi, vendredi, dimanche |  |
+| Hier, c’était jeudi. | Yesterday was Thursday. | jeudi *(model)* | mardi, vendredi, dimanche |  |
 | Demain, c’est samedi. | Tomorrow is Saturday. | Demain | Hier, Maintenant, Ici |  |
-| Je travaille le soir. | I work in the evening. | soir | matin, midi, minuit |  |
+| Je travaille le soir. | I work in the evening. | soir *(model)* | matin, midi, minuit |  |
 | Le dimanche, nous sortons. | On Sundays we go out. | dimanche | samedi, lundi, mardi |  |
-| Il est deux heures et demie. | It is half past two. | demie | quart, midi, minuit |  |
+| Il est deux heures et demie. | It is half past two. | demie *(model)* | quart, midi, minuit |  |
 | Il est trois heures et quart. | It is quarter past three. | quart | demie, midi, minuit |  |
-| Il est midi. | It is noon. | midi | minuit, matin, soir |  |
+| Il est midi. | It is noon. | midi *(model)* | minuit, matin, soir |  |
 | Le matin, je prends un café. | In the morning I have a coffee. | matin | soir, midi, minuit |  |
 | Une semaine compte sept jours. | A week has seven days. | semaine | mois, année, heure |  |
 | Un mois a trente jours en moyenne. | A month has thirty days on average. | mois | semaine, année, heure |  |
@@ -1404,20 +1405,20 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Il y a de l’eau. | There is some water. | l’eau | pain, fromage, lait |  |
 | Je voudrais des pommes. | I would like some apples. | pommes | banane, orange, tomate |  |
 | Un kilo de carottes, s’il vous plaît. | A kilo of carrots, please. | carottes | pommes, pain, lait |  |
-| Je ne voudrais pas de viande. | I would not like any meat. | viande | pain, fromage, lait |  |
+| Je ne voudrais pas de viande. | I would not like any meat. | viande *(model)* | pain, fromage, lait |  |
 | Combien coûte une orange ? | How much does an orange cost? | orange | pomme, banane, carotte |  |
 | Ça coûte trois euros. | It costs three euros. | coûte | parle, habite, voudrais |  |
 | Le prix est trois euros. | The price is three euros. | prix | pain, fromage, lait |  |
 | Il y a beaucoup de tomates. | There are lots of tomatoes. | tomates | pain, lait, fromage |  |
-| Je voudrais une banane. | I would like a banana. | banane | orange, pomme, tomate |  |
-| Je voudrais une pomme. | I would like an apple. | pomme | tomate, banane, carotte |  |
+| Je voudrais une banane. | I would like a banana. | banane *(model)* | orange, pomme, tomate |  |
+| Je voudrais une pomme. | I would like an apple. | pomme *(model)* | tomate, banane, carotte |  |
 | Il y a des carottes. | There are carrots. | carottes | tomates, pommes, bananes |  |
 | Un kilo de tomates, merci. | A kilo of tomatoes, thanks. | tomates | carottes, pommes, oranges |  |
 | Je prends du lait, merci. | I will take some milk, thanks. | lait | eau, fromage, pain |  |
 | Le pain est frais. | The bread is fresh. | pain | viande, lait, fromage |  |
 | Combien coûte le pain ? | How much is the bread? | coûte | coûtent, coûtes, coûtez |  |
 | Ça coûte deux euros. | It costs two euros. | euros | euro, prix, kilo |  |
-| Je ne voudrais pas de pain. | I would not like any bread. | pain | lait, eau, viande |  |
+| Je ne voudrais pas de pain. | I would not like any bread. | pain *(model)* | lait, eau, viande |  |
 | Il y a beaucoup de pommes. | There are a lot of apples. | beaucoup | peu, trop, assez |  |
 | Je voudrais du fromage et du pain. | I would like some cheese and bread. | fromage | lait, viande, oranges |  |
 | Une banane et une orange, s’il vous plaît. | A banana and an orange, please. | banane | pomme, tomate, carotte |  |
@@ -1472,7 +1473,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Le miroir est sur la porte. | The mirror is on the door. | sur | sous, dans, devant |  |
 | Mon appartement est petit. | My flat is small. | appartement | chambre, canapé, lit |  |
 | Le lit est dans la chambre. | The bed is in the bedroom. | lit | canapé, four, miroir |  |
-| Le réfrigérateur est petit. | The fridge is small. | réfrigérateur | four, canapé, lit |  |
+| Le réfrigérateur est petit. | The fridge is small. | réfrigérateur *(model)* | four, canapé, lit |  |
 | Le canapé est sous le miroir. | The sofa is under the mirror. | sous | sur, dans, devant |  |
 | Il y a un chat dans le salon. | There is a cat in the living room. | chat | chien, lit, canapé |  |
 | La cuisine est grande. | The kitchen is big. | cuisine | salon, douche, armoire |  |
@@ -1544,8 +1545,8 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | adorer | to love / adore | Followed by an infinitive or a noun. |  |
 | détester | to hate / dislike | Followed by an infinitive or a noun. |  |
 | préférer | to prefer | Followed by an infinitive or a noun. |  |
-| jouer au | to play (masculine activity) | Contraction of jouer à + le. |  |
-| faire du | to do / practise (masculine activity) | Faire + de + le contracts to du. |  |
+| jouer au | to play | Contraction of jouer à + le, used with masculine sports. |  |
+| faire du | to do / practise | Faire + de + le contracts to du; used with masculine activities. |  |
 | lire | to read |  |  |
 | nager | to swim |  |  |
 | danser | to dance |  |  |
@@ -1563,7 +1564,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 
 | French | English | Focus | Wrong | Also accepted |
 |---|---|---|---|---|
-| J’aime lire. | I like reading. | lire | nager, voyager, sortir |  |
+| J’aime lire. | I like reading. | lire *(model)* | nager, voyager, sortir |  |
 | Elle adore danser. | She loves dancing. | adore | aime, déteste, préfère |  |
 | Nous détestons courir. | We hate running. | détestons | adorons, aimons, préférons |  |
 | Tu préfères chanter ? | Do you prefer singing? | préfères | préfère, préférez, préférons |  |
@@ -1574,7 +1575,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Vous jouez aux cartes. | You play cards. | cartes | football, vélo, film |  |
 | Je préfère regarder un film. | I prefer watching a film. | regarder | lire, nager, sortir |  |
 | La musique est un loisir. | Music is a hobby. | loisir | film, football, vélo |  |
-| J’aime nager. | I like swimming. | nager | courir, lire, danser |  |
+| J’aime nager. | I like swimming. | nager *(model)* | courir, lire, danser |  |
 | Tu adores le film ? | Do you love the film? | adores | adore, adorez, adorent |  |
 | Il déteste le football. | He hates football. | déteste | détestes, détestez, détestent |  |
 | Nous préférons lire. | We prefer to read. | préférons | préfère, préfères, préfèrent |  |
@@ -1628,7 +1629,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | En hiver, il fait très froid. | In winter, it is very cold. | hiver | été, printemps, automne |  |
 | Il fait doux aujourd’hui. | The weather is mild today. | doux | chaud, froid, frais |  |
 | Il fait du soleil. | It is sunny. | soleil | vent, pluie, neige |  |
-| Il gèle en hiver. | It freezes in winter. | gèle | neige, pleut, fait |  |
+| Il gèle en hiver. | It freezes in winter. | gèle *(model)* | neige, pleut, fait |  |
 | Il y a un nuage dans le ciel. | There is a cloud in the sky. | nuage | soleil, vent, pluie |  |
 | Quel temps fait-il à Paris ? | What is the weather like in Paris? | temps | heure, jour, mois |  |
 | Il fait chaud au mois de juillet. | It is hot in July. | chaud | froid, frais, doux |  |
@@ -1650,7 +1651,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 |---|---|---|---|
 | la météo | weather forecast | Usually refers to the forecast or weather report. |  |
 | le temps | weather | Le temps qu’il fait means the weather. |  |
-| il fait | it is (weather) | Impersonal weather expression. |  |
+| il fait | it is | Impersonal weather expression: il fait beau. |  |
 | il pleut | it is raining | Impersonal expression. |  |
 | il neige | it is snowing | Impersonal expression. |  |
 | il y a | there is / there are | Reused from the town lesson. |  |
@@ -1661,7 +1662,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | froid | cold |  |  |
 | doux | mild |  |  |
 | mauvais | bad | As in il fait mauvais. |  |
-| beau | fine / nice (weather) | As in il fait beau. |  |
+| beau | fine / nice | Weather use: il fait beau. |  |
 | la pluie | rain | Feminine noun. |  |
 | le printemps | spring |  |  |
 | l’été | summer | Masculine noun. |  |
@@ -1681,11 +1682,11 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Le printemps est doux. | Spring is mild. | printemps | hiver, été, automne |  |
 | Je prends un parapluie. | I am taking an umbrella. | parapluie | soleil, nuages, vent |  |
 | En été, il fait chaud. | In summer, it is hot. | été | hiver, printemps, automne |  |
-| Il fait beau aujourd’hui. | The weather is nice today. | beau | chaud, froid, doux |  |
+| Il fait beau aujourd’hui. | The weather is nice today. | beau *(model)* | chaud, froid, doux |  |
 | Il fait mauvais en automne. | The weather is bad in autumn. | mauvais | doux, beau, chaud |  |
 | Il fait doux au printemps. | It is mild in spring. | doux | froid, mauvais, chaud |  |
 | Il y a du vent aujourd’hui. | It is windy today. | vent | pluie, neige, soleil |  |
-| Il tombe de la pluie. | It is raining. | pluie | neige, soleil, vent |  |
+| La pluie tombe fort. | The rain is falling hard. | pluie | neige, soleil, vent |  |
 | Quelle est la météo ? | What is the weather forecast? | météo | temps, pluie, vent |  |
 | En automne, il pleut souvent. | In autumn it often rains. | automne | hiver, été, printemps |  |
 | En hiver, il neige souvent. | In winter it often snows. | hiver | été, automne, printemps |  |
@@ -2130,7 +2131,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Nous jouions dans le jardin. | We used to play in the garden. | jouions | jouais, jouaient, jouer |  |
 | Il y avait beaucoup d’arbres. | There were lots of trees. | beaucoup | très, trop, peu |  |
 | Elle allait à l’école à pied. | She used to go to school on foot. | allait | allais, allaient, aller |  |
-| Le village était petit et tranquille. | The village was small and quiet. | tranquille | tranquilles, calme, petit |  |
+| Le village était petit et tranquille. | The village was small and quiet. | tranquille | tranquilles, calmes, petite |  |
 | Tous les jours, je me levais tôt. | Every day, I used to get up early. | levais | levait, levaient, lever |  |
 | Autrefois, il n’y avait pas de voitures. | In the old days, there were no cars. | voitures | voiture, vélos, trains |  |
 | Mon père travaillait dans une usine. | My father used to work in a factory. | travaillait | travaillais, travaillaient, travailler |  |
@@ -2193,10 +2194,10 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 |---|---|---|---|
 | un appel | call |  | 📞 |
 | un message | message |  | 💬 |
-| laisser | to leave (something) |  | 📝 |
+| laisser | to leave | Something behind or in a place. | 📝 |
 | rappeler | to call back |  | 🔁 |
 | le numéro | number |  | 🔢 |
-| allô | hello (on the phone) |  | ☎️ |
+| allô | hello | On the phone. | ☎️ |
 | c’est de la part de qui ? | who’s calling? |  | ❓ |
 | je te rappelle | I’ll call you back |  |  |
 | je le vois | I see him / I see it |  | 👀 |
@@ -2221,7 +2222,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Tu peux me rappeler plus tard ? | Can you call me back later? | me | te, se, le |  |
 | Je le vois demain. | I’m seeing him tomorrow. | le | la, lui, les |  |
 | Elle la connaît bien. | She knows her well. | la | le, lui, les |  |
-| Laissez un message après le bip. | Leave a message after the beep. | message | appel, numéro, bip |  |
+| Laissez un message après le bip. | Leave a message after the beep. | message | appel, numéro, bips |  |
 | Allô, qui est à l’appareil ? | Hello, who’s speaking? | l’appareil | appel, message, numéro |  |
 | Je te rappelle dans dix minutes. | I’ll call you back in ten minutes. | dans | en, à, pour |  |
 | Je lui laisse un message. | I’m leaving him a message. | laisse | laissez, laisser, laissé |  |
@@ -2244,7 +2245,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | ce jour-là | that day |  | 📅 |
 | finalement | in the end / finally |  | 🏁 |
 | se passer | to happen | Qu’est-ce qui s’est passé ? = What happened? | ❓ |
-| raconter | to tell (a story) |  | 🗣️ |
+| raconter | to tell | A story or an event. | 🗣️ |
 | une histoire | story | Also means history. | 📚 |
 | un souvenir | memory |  | 💭 |
 | il faisait beau | the weather was nice |  | ☀️ |
@@ -2270,7 +2271,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Qu’est-ce qui se passe ? Tu as l’air inquiet. | What’s going on? You look worried. | passe | passé, passait, passer |  |
 | Il m’a raconté son voyage au Maroc. | He told me about his trip to Morocco. | raconté | racontait, raconter, raconte |  |
 | J’ai un bon souvenir de cette journée. | I have a good memory of that day. | souvenir | histoire, projet, voyage |  |
-| Nous étions fatigués, alors nous sommes rentrés tôt. | We were tired, so we went home early. | étions | sommes, serons, étaient |  |
+| Nous étions fatigués, alors nous sommes rentrés tôt. | We were tired, so we went home early. | étions | étiez, serons, étaient |  |
 | Soudain, la lumière s’est éteinte. | Suddenly, the light went out. | éteinte | éteint, éteindre, éteignait |  |
 | Raconte-moi ce qui s’est passé à la fête. | Tell me what happened at the party. | fête | histoire, souvenir, projet |  |
 
@@ -2417,8 +2418,8 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 
 | French | English | Note | Icon |
 |---|---|---|---|
-| qui | who / which (subject) |  |  |
-| que | that / which (object) | que → qu’ before a vowel. |  |
+| qui | who / which | Subject. |  |
+| que | that / which | Object; que → qu’ before a vowel. |  |
 | où | where / when |  |  |
 | dont | whose / of which | Replaces de + noun: le livre dont j’ai besoin. |  |
 | le quartier | neighbourhood |  | 🏘️ |
@@ -2644,7 +2645,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | répondre que | to answer that |  | 💬 |
 | expliquer | to explain |  | 🧑‍🏫 |
 | annoncer | to announce |  | 📢 |
-| ce que | what (object) |  |  |
+| ce que | what | Object. |  |
 | une nouvelle | piece of news |  | 📰 |
 | un journaliste | journalist |  | 🎙️ |
 | selon | according to |  | 📌 |
@@ -2719,7 +2720,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Cependant, je préfère attendre encore un peu. | However, I would rather wait a little longer. | Cependant | Malgré, Car, Donc |  |
 | Nous devons nuancer nos propos. | We must qualify what we say. | nuancer | nuance, nuancé, nuançons |  |
 | Même si le prix baisse, je n’achèterai pas. | Even if the price drops, I will not buy it. | baisse | baissera, baissait, baisser |  |
-| Cet avantage compense l’inconvénient. | This advantage makes up for the drawback. | l’inconvénient | avantage, objectif, résultat |  |
+| Cet avantage compense l’inconvénient. | This advantage makes up for the drawback. | l’inconvénient | avantages, objectif, résultat |  |
 | La ville est bruyante ; pourtant, j’y vis très bien. | The city is noisy; yet I live there very well. | pourtant | malgré, donc, car |  |
 
 ### B2 · Lesson 2 — ➡️ Cause and consequence (`b2-02`)
@@ -2730,8 +2731,8 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 
 | French | English | Note | Icon |
 |---|---|---|---|
-| puisque | since (obvious reason) |  |  |
-| comme | as (at the start of a sentence) |  |  |
+| puisque | since | An obvious reason. |  |
+| comme | as | At the start of a sentence. |  |
 | grâce à | thanks to |  | 🙏 |
 | à cause de | because of |  | ⚠️ |
 | étant donné que | given that |  |  |
@@ -2864,7 +2865,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 
 | French | English | Note | Icon |
 |---|---|---|---|
-| être voté | to be passed (a law) | La loi a été votée. | 🗳️ |
+| être voté | to be passed | A law: la loi a été votée. | 🗳️ |
 | être arrêté | to be arrested |  | 🚔 |
 | une loi | law |  | ⚖️ |
 | un suspect | suspect |  | 🕵️ |
@@ -2909,21 +2910,21 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 
 | French | English | Note | Icon |
 |---|---|---|---|
-| lequel | which (masculine singular) |  |  |
-| laquelle | which (feminine singular) |  |  |
-| lesquels | which (masculine plural) |  |  |
-| lesquelles | which (feminine plural) |  |  |
-| auquel | to which (masculine singular) | à + lequel. |  |
-| à laquelle | to which (feminine singular) |  |  |
-| auxquels | to which (masculine plural) |  |  |
-| auxquelles | to which (feminine plural) |  |  |
-| duquel | of which (masculine singular) | de + lequel; compare de laquelle, desquels and desquelles. |  |
-| de laquelle | of which (feminine singular) |  |  |
-| desquels | of which (masculine plural) |  |  |
-| desquelles | of which (feminine plural) |  |  |
-| ce qui | what (subject) |  |  |
-| ce que | what (object) |  |  |
-| ce dont | what (with de-verbs) | ce dont j’ai besoin = what I need. |  |
+| lequel | which | Masculine singular. |  |
+| laquelle | which | Feminine singular. |  |
+| lesquels | which | Masculine plural. |  |
+| lesquelles | which | Feminine plural. |  |
+| auquel | to which | à + lequel, masculine singular. |  |
+| à laquelle | to which | à + laquelle, feminine singular. |  |
+| auxquels | to which | à + lesquels, masculine plural. |  |
+| auxquelles | to which | à + lesquelles, feminine plural. |  |
+| duquel | of which | de + lequel, masculine singular; compare de laquelle, desquels and desquelles. |  |
+| de laquelle | of which | de + laquelle, feminine singular. |  |
+| desquels | of which | de + lesquels, masculine plural. |  |
+| desquelles | of which | de + lesquelles, feminine plural. |  |
+| ce qui | what | Subject: ce qui m’intéresse. |  |
+| ce que | what | Direct object: ce que tu dis. |  |
+| ce dont | what | After a verb with de: ce dont j’ai besoin. |  |
 | un outil | tool |  | 🛠️ |
 | une raison | reason |  | 💡 |
 | une entreprise | company |  | 🏢 |
@@ -3053,7 +3054,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Madame, Monsieur | Dear Sir or Madam |  | ✉️ |
 | je me permets de | I am writing to / allow me to |  |  |
 | à la suite de | following / as a result of | A polished formal alternative to the common phrase suite à. |  |
-| veuillez | please (formal instruction) | Veuillez trouver ci-joint… = Please find attached… |  |
+| veuillez | please (formal) | Formal instruction: veuillez trouver ci-joint… |  |
 | ci-joint | attached |  | 📎 |
 | je vous prie de | I kindly ask you to |  |  |
 | dans l’attente de | looking forward to |  |  |

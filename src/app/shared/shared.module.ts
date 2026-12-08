@@ -14,12 +14,13 @@ import { RegisterBadgeComponent } from './register-badge.component';
 import { TapTextComponent } from './tap-text.component';
 import { ArcadeHudComponent } from './arcade-hud.component';
 import { AnswerSheetComponent } from './answer-sheet.component';
+import { GameProgressComponent } from './game-progress.component';
 
 @NgModule({
   // The components below are standalone: they must be imported (not
   // declared) here, then re-exported so feature modules get them via SharedModule.
-  imports: [CommonModule, IonicModule, WaveformComponent, AudioPlayIconComponent, GenderBadgeComponent, RegisterBadgeComponent, TapTextComponent, ArcadeHudComponent, AnswerSheetComponent],
+  imports: [CommonModule, IonicModule, WaveformComponent, AudioPlayIconComponent, GenderBadgeComponent, RegisterBadgeComponent, TapTextComponent, ArcadeHudComponent, AnswerSheetComponent, GameProgressComponent],
   declarations: [TranslatePipe],
-  exports: [CommonModule, IonicModule, TranslatePipe, WaveformComponent, AudioPlayIconComponent, GenderBadgeComponent, RegisterBadgeComponent, TapTextComponent, ArcadeHudComponent, AnswerSheetComponent],
+  exports: [CommonModule, IonicModule, TranslatePipe, WaveformComponent, AudioPlayIconComponent, GenderBadgeComponent, RegisterBadgeComponent, TapTextComponent, ArcadeHudComponent, AnswerSheetComponent, GameProgressComponent],
 })
 export class SharedModule {}

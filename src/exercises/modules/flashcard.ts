@@ -1,5 +1,5 @@
 /**
- * Flashcard Exercise Module
+ * VocabularyCard Exercise Module
  * 
  * Basic flashcard with configurable reveal and hints.
  * Shows a prompt and expects the user to recall the answer.
@@ -23,7 +23,7 @@ import { createAnswerValidator } from '../../core/answer-validator';
 
 export class FlashcardExercise extends BaseExerciseModule {
   readonly type: ExerciseType = 'flashcard';
-  readonly name = 'Flashcard';
+  readonly name = 'VocabularyCard';
   readonly description = 'Show a word or phrase and recall its meaning';
   readonly objective = 'vocabulary';
   readonly applicableSkillDimensions: readonly SkillDimension[] = [
@@ -121,7 +121,7 @@ export class FlashcardExercise extends BaseExerciseModule {
     t: (key: string, params?: Record<string, string | number>) => string
   ): ExerciseAccessibility {
     return {
-      ariaLabel: `Flashcard: ${instance.prompt}`,
+      ariaLabel: `VocabularyCard: ${instance.prompt}`,
       ariaDescription: 'Press space to reveal the answer, then indicate if you knew it',
       keyboardNavigable: true,
       touchTargetCompliant: true,

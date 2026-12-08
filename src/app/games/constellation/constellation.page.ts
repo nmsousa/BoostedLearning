@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NavController } from '@ionic/angular';
-import { Flashcard, FlashcardDeck, FlashcardService } from '../../services/flashcard.service';
+import { VocabularyCard, VocabularyDeck, VocabularyService } from '../../services/vocabulary.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { FeedbackSoundService } from '../../services/feedback-sound.service';
 import { ExerciseSessionBase } from '../../exercises/exercise-session.base';
@@ -48,17 +48,17 @@ export class ConstellationPage extends ExerciseSessionBase implements OnInit, On
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly navCtrl = inject(NavController);
-  private readonly flashcards = inject(FlashcardService);
+  private readonly vocabulary = inject(VocabularyService);
   private readonly i18n = inject(I18nAngularService);
   private readonly feedbackSound = inject(FeedbackSoundService);
   private readonly cdr = inject(ChangeDetectorRef);
 
-  deck: FlashcardDeck | null = null;
+  deck: VocabularyDeck | null = null;
   levelNumber = 0;
   quick = false;
   phase: Phase = 'loading';
 
-  boards: Flashcard[][] = [];
+  boards: VocabularyCard[][] = [];
   boardIndex = 0;
   leftNodes: StarNode[] = [];
   rightNodes: StarNode[] = [];
@@ -79,7 +79,7 @@ export class ConstellationPage extends ExerciseSessionBase implements OnInit, On
   isNewBest = false;
   bestTimeSeconds: number | null = null;
 
-  private sessionCards: Flashcard[] = [];
+  private sessionCards: VocabularyCard[] = [];
   private timer: ReturnType<typeof setInterval> | null = null;
   private actionTimer: ReturnType<typeof setTimeout> | null = null;
   private readonly backUrl = '/practice?mode=match&game=constellation';
@@ -109,31 +109,31 @@ export class ConstellationPage extends ExerciseSessionBase implements OnInit, On
   close(): void { this.confirmExit(); }
 
   private async setup(): Promise<void> {
-    await this.flashcards.initialize();
+    await this.vocabulary.initialize();
     const deckId = this.route.snapshot.paramMap.get('id');
     this.levelNumber = parseLevelParam(this.route.snapshot.queryParamMap.get('level'));
     this.quick = this.levelNumber <= 0;
 
     if (!deckId) { this.goBack(); return; }
-    this.deck = this.flashcards.getDeck(deckId) ?? null;
+    this.deck = this.vocabulary.getDeck(deckId) ?? null;
     if (!this.deck) { this.goBack(); return; }
 
-    let cards: Flashcard[];
+    let cards: VocabularyCard[];
     if (this.levelNumber < 0) {
-      cards = this.flashcards.getTestLevelCards(deckId);
+      cards = this.vocabulary.getTestLevelCards(deckId);
     } else if (this.quick) {
-      cards = this.flashcards.getStudyCards(deckId, 20);
+      cards = this.vocabulary.getStudyCards(deckId, 20);
     } else {
-      if (!await this.flashcards.isLevelUnlocked(deckId, 'match', this.levelNumber)) {
+      if (!await this.vocabulary.isLevelUnlocked(deckId, 'match', this.levelNumber)) {
         this.goBack();
         return;
       }
-      cards = this.flashcards.getMatchSessionCards(deckId, this.levelNumber);
+      cards = this.vocabulary.getMatchSessionCards(deckId, this.levelNumber);
     }
 
-    cards = this.flashcards.playableCards(cards);
-    cards = uniqueByShownGloss(cards, c => this.flashcards.bestTranslation(c));
-    cards = cards.filter(c => c.text.trim().length > 0 && stripGlossNotes(this.flashcards.bestTranslation(c)).length > 0);
+    cards = this.vocabulary.playableCards(cards);
+    cards = uniqueByShownGloss(cards, c => this.vocabulary.bestTranslation(c));
+    cards = cards.filter(c => c.text.trim().length > 0 && stripGlossNotes(this.vocabulary.bestTranslation(c)).length > 0);
     this.sessionCards = shuffle(cards);
     this.totalPairs = this.sessionCards.length;
 
@@ -173,7 +173,7 @@ export class ConstellationPage extends ExerciseSessionBase implements OnInit, On
     }));
     this.rightNodes = shuffle(cards).map(card => ({
       pairId: card.id,
-      label: stripGlossNotes(this.flashcards.bestTranslation(card)),
+      label: stripGlossNotes(this.vocabulary.bestTranslation(card)),
       matched: false,
       wrong: false,
     }));
@@ -256,14 +256,14 @@ export class ConstellationPage extends ExerciseSessionBase implements OnInit, On
     });
 
     if (this.levelNumber > 0 && this.deck) {
-      const result = await this.flashcards.saveRoundProgress(
+      const result = await this.vocabulary.saveRoundProgress(
         this.deck.id, 'match', this.levelNumber, this.scorePercent, this.elapsedSeconds, this.bestCombo,
       );
       this.earnedStars = result.stars;
       this.isNewBest = result.levelComplete;
       this.bestTimeSeconds = result.bestTimeSeconds ?? this.elapsedSeconds;
     } else {
-      this.earnedStars = this.flashcards.calculateStars(this.scorePercent);
+      this.earnedStars = this.vocabulary.calculateStars(this.scorePercent);
       this.bestTimeSeconds = this.elapsedSeconds;
     }
     this.cdr.detectChanges();
@@ -348,7 +348,7 @@ export class ConstellationPage extends ExerciseSessionBase implements OnInit, On
     }
   }
 
-  get currentBoard(): Flashcard[] { return this.boards[this.boardIndex] ?? []; }
+  get currentBoard(): VocabularyCard[] { return this.boards[this.boardIndex] ?? []; }
 
   get currentBoardMatched(): number {
     return this.leftNodes.filter(n => n.matched).length;

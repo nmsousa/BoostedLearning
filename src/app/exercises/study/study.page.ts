@@ -1,5 +1,5 @@
 /**
- * Flashcard Study Page - Quizlet-style study session
+ * Study (Write) Page — typed answers with spaced repetition
  * 
  * Interactive flashcard study with typed answers and spaced repetition.
  * Supports bidirectional practice: English→Dutch (primary) and Dutch→English (fallback).
@@ -14,12 +14,11 @@ import { IonInput, ViewDidEnter, ViewWillEnter, ViewWillLeave, NavController } f
 import { AppDialogService } from '../../services/app-dialog.service';
 import { Capacitor } from '@capacitor/core';
 import { Keyboard } from '@capacitor/keyboard';
-import { FlashcardService, Flashcard, FlashcardDeck, PracticeMode } from '../../services/flashcard.service';
+import { VocabularyService, VocabularyCard, VocabularyDeck, PracticeMode } from '../../services/vocabulary.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { SettingsService } from '../../services/settings.service';
 import { AudioService } from '../../services/audio.service';
 import { FeedbackSoundService } from '../../services/feedback-sound.service';
-import { AddWordService } from '../../services/add-word.service';
 import { BackInterceptorService } from '../../services/back-interceptor.service';
 import { ExitConfirmService } from '../../services/exit-confirm.service';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
@@ -38,7 +37,7 @@ type FeedbackResult = 'correct' | 'almost' | 'incorrect';
 type CardDirection = 'en-to-target' | 'target-to-en';
 
 interface StudyCard {
-  card: Flashcard;
+  card: VocabularyCard;
   direction: CardDirection;
   isRetry: boolean;
   /**
@@ -65,7 +64,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
   private router = inject(Router);
   private navCtrl = inject(NavController);
   private exitConfirm = inject(ExitConfirmService);
-  private flashcardService = inject(FlashcardService);
+  private vocabularyService = inject(VocabularyService);
   private i18n = inject(I18nAngularService);
   private settings = inject(SettingsService);
   private rules = inject(GameRulesService);
@@ -83,27 +82,11 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
   readonly playKind = this.audio.playKind;
   readonly playSeq = this.audio.playSeq;
 
-  private addWordService = inject(AddWordService);
   private backInterceptor = inject(BackInterceptorService);
 
   /** Registered with the back interceptor so hardware/gesture back runs the
    *  same confirm-and-exit path as the header X. Stable ref for register/clear. */
   private readonly onHardwareBack: () => Promise<boolean> = () => this.handleBack();
-
-  /** Open the header menu: add a word. */
-  async openMenu(): Promise<void> {
-    await this.addWordService.openModeMenu({
-      languageCode: this.deck?.languageCode,
-      currentWord: this.currentCard?.text ?? null,
-      correctAnswer: this.targetWord ?? null,
-      modeName: this.t('mode.titleWrite'),
-      showAutoPlayToggle: true,
-      onAdminComplete: (stars) => this.adminCompleteLevel(stars, false),
-      // Write is a 5-round mode (unless a single-pass journey node) → offer
-      // "complete all 5 rounds" for fast testing.
-      onAdminCompleteAll: this.singlePass ? undefined : (stars) => this.adminCompleteLevel(stars, true),
-    });
-  }
 
   /**
    * DEV-only: finish the current level with a chosen star count, then return.
@@ -112,16 +95,16 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
   private async adminCompleteLevel(stars: 0 | 1 | 2 | 3, allRounds: boolean): Promise<void> {
     if (this.levelNumber > 0 && this.deck) {
       if (allRounds) {
-        await this.flashcardService.adminForceCompleteAllRounds(this.deck.id, this.mode, this.levelNumber, stars);
+        await this.vocabularyService.adminForceCompleteAllRounds(this.deck.id, this.mode, this.levelNumber, stars);
       } else {
-        await this.flashcardService.adminForceComplete(this.deck.id, this.mode, this.levelNumber, stars);
+        await this.vocabularyService.adminForceComplete(this.deck.id, this.mode, this.levelNumber, stars);
       }
     }
     this.leaving = true;
     this.navCtrl.navigateBack(this.backUrl);
   }
 
-  deck: FlashcardDeck | null = null;
+  deck: VocabularyDeck | null = null;
   studyCards: StudyCard[] = [];
   /** Skill/title of the current level (for the header), if any. */
   get levelTitle(): string { return this.studyCards[0]?.card?.skill ?? ''; }
@@ -199,7 +182,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
   isNewBest = false;
 
   async ngOnInit() {
-    await this.flashcardService.initialize();
+    await this.vocabularyService.initialize();
     
     const deckId = this.route.snapshot.paramMap.get('id');
     const levelParam = this.route.snapshot.queryParamMap.get('level');
@@ -222,24 +205,24 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
       return;
     }
 
-    this.deck = this.flashcardService.getDeck(deckId);
+    this.deck = this.vocabularyService.getDeck(deckId);
     if (!this.deck) {
       this.router.navigateByUrl(this.backUrl);
       return;
     }
 
     // Get cards for this level (or all cards if no level specified)
-    let cards: Flashcard[];
-    if (this.flashcardService.isTestLevel(this.levelNumber)) {
+    let cards: VocabularyCard[];
+    if (this.vocabularyService.isTestLevel(this.levelNumber)) {
       // TEMPORARY: admin test level — 2 fixed words, one pass, no persistence.
       this.singlePass = true;
       this.totalRounds = 1;
       this.round = 1;
       this.roundsCompleted = 0;
-      cards = this.flashcardService.getTestLevelCards(deckId);
+      cards = this.vocabularyService.getTestLevelCards(deckId);
     } else if (this.levelNumber > 0) {
       // Check if level is unlocked
-      const isUnlocked = await this.flashcardService.isLevelUnlocked(deckId, this.mode, this.levelNumber);
+      const isUnlocked = await this.vocabularyService.isLevelUnlocked(deckId, this.mode, this.levelNumber);
       if (!isUnlocked) {
         this.router.navigateByUrl(this.backUrl);
         return;
@@ -249,7 +232,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
         this.totalRounds = 1;
         this.round = 1;
         this.roundsCompleted = 0;
-        cards = this.flashcardService.getRoundCards(deckId, this.levelNumber, 1);
+        cards = this.vocabularyService.getRoundCards(deckId, this.levelNumber, 1);
         // Tree Write past Core 1: also ask the learner to TYPE a few short
         // phrases built from this level's words + earlier ones (e.g.
         // "le médecin" for "the doctor"), so Write isn't only single words.
@@ -257,12 +240,12 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
       } else {
         // Start the 5-round sequence from where the user left off (so finishing
         // round 2 earlier resumes at round 3).
-        this.roundsCompleted = await this.flashcardService.getRoundsCompleted(deckId, this.mode, this.levelNumber);
+        this.roundsCompleted = await this.vocabularyService.getRoundsCompleted(deckId, this.mode, this.levelNumber);
         this.round = Math.min(this.totalRounds, this.roundsCompleted + 1);
-        cards = this.flashcardService.getRoundCards(deckId, this.levelNumber, this.round);
+        cards = this.vocabularyService.getRoundCards(deckId, this.levelNumber, this.round);
       }
     } else {
-      cards = this.flashcardService.getStudyCards(deckId, 20);
+      cards = this.vocabularyService.getStudyCards(deckId, 20);
     }
     
     if (cards.length === 0) {
@@ -297,11 +280,11 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
    * anchor — phrases are built around this level's own (still-being-learned)
    * words, with mastered function words reused silently inside them.
    */
-  private buildPhraseCards(deckId: string): Flashcard[] {
+  private buildPhraseCards(deckId: string): VocabularyCard[] {
     // Explore+ lessons: type a few of the lesson's AUTHORED sentences.
-    if (this.flashcardService.isLessonDeckId(deckId)) {
+    if (this.vocabularyService.isLessonDeckId(deckId)) {
       const level = this.levelNumber;
-      const skill = this.flashcardService.getLevelCards(deckId, level)[0]?.skill ?? '';
+      const skill = this.vocabularyService.getLevelCards(deckId, level)[0]?.skill ?? '';
       return lessonWriteItems(level, this.PHRASE_WRITE_COUNT).map((p, i) => ({
         id: `${deckId}-phrase-${level}-${i}`,
         deckId,
@@ -310,9 +293,9 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
         skill,
         correctCount: 0, incorrectCount: 0, lastSeen: null, nextReview: null, streak: 0,
         acceptedForms: p.accepted,
-      } as Flashcard));
+      } as VocabularyCard));
     }
-    if (!this.flashcardService.isTreeDeckId(deckId)) return [];
+    if (!this.vocabularyService.isTreeDeckId(deckId)) return [];
     if ((this.deck?.languageCode ?? '') !== 'fr') return [];
     const level = this.levelNumber;
 
@@ -323,15 +306,15 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
       : Array.from({ length: Math.max(0, level - 1) }, (_v, i) => i + 1);
     if (earlierLevels.length === 0) return []; // Core 1 / nothing learned yet
 
-    const toSrc = (c: Flashcard) => ({ text: c.text, translations: c.translations });
-    const current = this.flashcardService.getLevelCards(deckId, level).map(toSrc);
+    const toSrc = (c: VocabularyCard) => ({ text: c.text, translations: c.translations });
+    const current = this.vocabularyService.getLevelCards(deckId, level).map(toSrc);
     const earlier: { text: string; translations: string[] }[] = [];
     for (const n of earlierLevels) {
-      for (const c of this.flashcardService.getLevelCards(deckId, n)) earlier.push(toSrc(c));
+      for (const c of this.vocabularyService.getLevelCards(deckId, n)) earlier.push(toSrc(c));
     }
 
     const phrases = generateWritePhraseCards(current, earlier, this.PHRASE_WRITE_COUNT, 1 + Math.floor(Math.random() * 1e6));
-    const skill = current.length ? this.flashcardService.getLevelCards(deckId, level)[0]?.skill ?? '' : '';
+    const skill = current.length ? this.vocabularyService.getLevelCards(deckId, level)[0]?.skill ?? '' : '';
     return phrases.map((p, i) => ({
       id: `${deckId}-phrase-${level}-${i}`,
       deckId,
@@ -341,13 +324,13 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
       correctCount: 0, incorrectCount: 0, lastSeen: null, nextReview: null, streak: 0,
       // The whole phrase is the only accepted answer.
       acceptedForms: [p.text],
-    } as Flashcard));
+    } as VocabularyCard));
   }
 
   /** How many phrase cards to append in the Tree Write mode. */
   private readonly PHRASE_WRITE_COUNT = 3;
 
-  private buildStudyCards(cards: Flashcard[]): StudyCard[] {
+  private buildStudyCards(cards: VocabularyCard[]): StudyCard[] {
     const mixed = this.settings.flashcardDirection() === 'mixed';
 
     return cards.map((card, index) => ({
@@ -584,7 +567,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
     return this.studyCards[this.currentIndex] ?? null;
   }
 
-  get currentCard(): Flashcard | null {
+  get currentCard(): VocabularyCard | null {
     return this.currentStudyCard?.card ?? null;
   }
 
@@ -634,7 +617,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
   /** The base-language (English) word for the result card. */
   get englishWord(): string {
     return this.currentCard
-      ? stripGlossNotes(this.flashcardService.bestTranslation(this.currentCard))
+      ? stripGlossNotes(this.vocabularyService.bestTranslation(this.currentCard))
       : '';
   }
 
@@ -759,7 +742,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
 
   async recordAttempt(correct: boolean): Promise<void> {
     if (this.deck && this.currentCard) {
-      await this.flashcardService.recordAttempt(this.deck.id, this.currentCard.id, correct);
+      await this.vocabularyService.recordAttempt(this.deck.id, this.currentCard.id, correct);
     }
   }
 
@@ -941,7 +924,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
     // Quick study (no level): just show a simple result, no rounds.
     if (this.levelNumber <= 0 || !this.deck) {
       this.phase = 'complete';
-      this.earnedStars = this.flashcardService.calculateStars(pct);
+      this.earnedStars = this.vocabularyService.calculateStars(pct);
       this.cdr.detectChanges();
       return;
     }
@@ -950,7 +933,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
     for (const id of this.failedIds) this.missedThisLevel.add(id);
 
     // Save this round's result.
-    const result = await this.flashcardService.saveRoundProgress(
+    const result = await this.vocabularyService.saveRoundProgress(
       this.deck.id, this.mode, this.levelNumber, pct
     );
     this.roundsCompleted = result.roundsCompleted;
@@ -978,7 +961,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
   nextRound(): void {
     if (!this.deck) return;
     this.round = Math.min(this.totalRounds, this.roundsCompleted + 1);
-    const cards = this.flashcardService.getRoundCards(
+    const cards = this.vocabularyService.getRoundCards(
       this.deck.id, this.levelNumber, this.round, [...this.missedThisLevel]
     );
     // Reset per-session state for the new round.

@@ -37,7 +37,7 @@ export class AdminPage {
 
   // Stars are computed PER ROUND from that round's first-try accuracy, and the
   // stored rating is the BEST (highest) across the rounds played (it never
-  // drops). Thresholds match calculateStars() in flashcard.service.ts.
+  // drops). Thresholds match calculateStars() in vocabulary.service.ts.
   readonly stars: StarRow[] = [
     { stars: '★★★', rule: '100% first-try accuracy in a round' },
     { stars: '★★☆', rule: '≥ 85%' },
