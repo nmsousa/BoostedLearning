@@ -149,10 +149,14 @@ try {
   # Create the release (not a pre-release, so 'latest' resolves to it) and
   # attach both assets in one call. Capture output so gh's progress writes to
   # stderr don't get mistaken for failure.
+  # The notes go through a file: Windows PowerShell 5.1 splits a multi-line
+  # argument when handing it to a native command, which breaks bulleted notes.
+  $notesFile = Join-Path $outDir 'release-notes.md'
+  [IO.File]::WriteAllText($notesFile, $Notes, (New-Object System.Text.UTF8Encoding $false))
   $createOut = gh release create $tag $zipPath $manifestPath `
     --repo $repo `
     --title $tag `
-    --notes $Notes 2>&1
+    --notes-file $notesFile 2>&1
   $createExit = $LASTEXITCODE
 
   # gh can exit non-zero on a transient hiccup even after the release landed.
