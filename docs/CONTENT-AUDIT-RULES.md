@@ -62,8 +62,9 @@ s('Bonjour, madame.', 'Hello, madam.', 'monsieur', [...]) // monsieur is not in 
 
 ### `sentence-distractor-count` — error
 
-Exactly three distractors, all different. Duplicates waste an option and can make a question
-unanswerable by elimination.
+Two or three distractors, all different: two in A1 (three choices on screen) and three from A2 on
+(four choices). Duplicates waste an option and can make a question unanswerable by elimination,
+and a count the band never shows is padded or truncated by the runtime gate (`gateDistractors`).
 
 ### `sentence-distractor-key` — error
 
@@ -116,7 +117,7 @@ same token, an elided form (`l'hôtel` for `hôtel`), a shared four-letter stem 
 
 It is a warning because advanced lessons legitimately use vocabulary outside the course list. Fix by
 reusing taught words, or promote the word into the lesson's `words` list when it is genuinely part
-of the lesson — `nom` belongs beside `prénom` in `st-02` for that reason. An option that is a
+of the lesson — `nom` belongs beside `prénom` in `a1-03` for that reason. An option that is a
 An option that is another form of the answer (`mes` for `mon`, `sait` for `savoir`) passes the
 same family test: it gives the learner nothing to choose between.
 
@@ -139,6 +140,31 @@ so this rule only inspects mid-sentence blanks.
 The same French sentence authored twice. Comparison lower-cases and collapses whitespace but keeps
 punctuation: `Tu as un frère.` (statement) and `Tu as un frère ?` (question) are different
 sentences and are allowed.
+
+### Grammar-spread quick checks
+
+The rules above are about the sentence pool. The quick checks of a lesson's grammar spread
+(`lesson.teaching.sections[].checks`) are played exactly like sentence options, so they obey the
+same contract, under their own ids:
+
+### `check-answer-missing` — error
+
+The check's `answer` is not one of its `options`. A learner would have no right answer to find.
+
+### `check-option-count` — error
+
+Two or three distinct options. Duplicates and a one-option question both break the exercise.
+
+### `check-option-untaught` — warning
+
+An option the course never teaches. The first lesson can only ask about the words it just taught,
+because there is nothing else to compare.
+
+### `check-option-ahead` — warning
+
+An option from a later lesson. Everything a check shows is presented as known material, so it must
+already have been taught: a rule that introduces `pourrais` may not offer it as a wrong option in an
+earlier lesson.
 
 ## 4. Model sentences (`model(...)`)
 
@@ -185,8 +211,8 @@ enforce, and they matter more than the machinery:
 3. **No synonym of the key.** If `calme` completes `Le village était petit et ___.` as well as
    `tranquille`, the two are indistinguishable. Replace the synonym, not the key.
 4. **No option that repeats the sentence.** See `sentence-distractor-in-sentence`.
-5. **Four different shapes.** Never offer two forms that differ only by a letter if only one is
-   wrong for a reason the learner can see.
+5. **Different shapes.** Never offer two forms that differ only by a letter if only one is wrong
+   for a reason the learner can see.
 6. **Never let formatting answer.** Case, spacing and accents must not single out the key.
 7. **Write gets alternatives, not distractors.** `alt` lists complete sentences that mean the
    same thing (`Je m'appelle Marc.` / `Je me nomme Marc.`). It is never shown as an option.
@@ -228,7 +254,7 @@ shipped by OTA and never reaches the learner app. It renders the report from
 `npm run content:check -- --json`; it does not re-implement a single rule.
 
 - Rows are **sentences**, not lessons: one row per authored sentence with its focus word, its
-  three options, the modes that offer them and its source file/line.
+  options, the modes that offer them and its source file/line.
 - Severity, rule and detail come from the audit; the studio only groups, filters and links.
 - There is no write button. Fixes are edits to the TypeScript source, reviewed and tested like
   any other change; the studio copies a locator (`file:line`) or the finding summary to the

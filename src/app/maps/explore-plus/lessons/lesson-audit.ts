@@ -8,7 +8,14 @@
  * Rules and their rationale: docs/CONTENT-AUDIT-RULES.md.
  */
 import type { Lesson, LessonSentence } from './lesson-types';
-import { keyIndex, sentenceTokens } from './lessons';
+import { sentenceTokens } from './lesson-text';
+import {
+  ARTICLE_FORMS, normToken, stemOf, taughtArticles, taughtSnapshot, taughtTimeline,
+} from './lesson-taught';
+
+// The primitives used to live here; they moved to lesson-taught.ts so the
+// games can gate their options with the same rules. Re-exported for callers.
+export { normToken, sameWord, stemOf } from './lesson-taught';
 
 export type AuditSeverity = 'error' | 'warning';
 
@@ -25,10 +32,22 @@ export type AuditRuleId =
   | 'sentence-distractor-also-valid'
   /** A distractor is a word the course never taught (a random noun in a verb slot). */
   | 'sentence-distractor-untaught'
+  /** A distractor is taught, but only in a later lesson than this one. */
+  | 'sentence-distractor-ahead'
+  /** An article option (un/une/des/le/la/les…) is taught after this lesson. */
+  | 'sentence-distractor-article-ahead'
   /** Only the correct option is capitalised, so the casing gives the answer away. */
   | 'sentence-option-case-leak'
   /** The same sentence is authored twice. */
-  | 'sentence-duplicate';
+  | 'sentence-duplicate'
+  /** A quick check's answer is not among its own options. */
+  | 'check-answer-missing'
+  /** A quick check has fewer than two or more than three distinct options. */
+  | 'check-option-count'
+  /** A check option is a word the course never teaches. */
+  | 'check-option-untaught'
+  /** A check option is only taught in a later lesson. */
+  | 'check-option-ahead';
 
 export interface AuditIssue {
   rule: AuditRuleId;
@@ -40,123 +59,7 @@ export interface AuditIssue {
   detail: string;
 }
 
-/** Lower-case, straight apostrophes, no surrounding punctuation. */
-export function normToken(raw: string): string {
-  return raw
-    .normalize('NFC')
-    .toLowerCase()
-    .replace(/[\u2018\u2019]/g, "'")
-    .replace(/^[\s\u00ab"\u201c(\u00bf\u00a1]+/, '')
-    .replace(/[\s.,!?;:\u2026\u00bb"\u201d)\]]+$/, '')
-    .trim();
-}
 
-/** A word without the elided pronoun or the article in front of it. */
-function bare(word: string): string {
-  return word
-    .replace(/^(qu|l|d|j|m|t|s|n|c)['\u2019]/, '')
-    .replace(/^(un|une|du|des|le|la|les)\s+/, '');
-}
-
-/**
- * Small closed word families the stem cannot prove. A form is either in its
- * family or not, and a distractor inside the answer's family is a different
- * form of the same word: offering "mes" for "mon" is offering the word again.
- */
-const PARADIGMS: readonly ReadonlySet<string>[] = [
-  new Set(['mon', 'ma', 'mes', 'mien', 'mienne', 'miens', 'miennes']),
-  new Set(['ton', 'ta', 'tes', 'tien', 'tienne', 'tiens', 'tiennes']),
-  new Set(['son', 'sa', 'ses', 'sien', 'sienne', 'siens', 'siennes']),
-  new Set(['notre', 'nos', 'nôtre', 'nôtres']),
-  new Set(['votre', 'vos', 'vôtre', 'vôtres']),
-  new Set(['leur', 'leurs']),
-  new Set(['je', 'me', 'moi']),
-  new Set(['tu', 'te', 'toi']),
-  new Set(['il', 'elle', 'ils', 'elles', 'lui']),
-  new Set(['nous', 'on']),
-  new Set(['vous']),
-  new Set(['ce', 'cet', 'cette', 'ces', 'cela', 'ceci', 'ça']),
-  new Set(['tout', 'toute', 'tous', 'toutes']),
-  new Set(['beau', 'bel', 'belle', 'beaux', 'belles']),
-  new Set(['vieux', 'vieil', 'vieille', 'vieilles']),
-  new Set(['nouveau', 'nouvel', 'nouvelle', 'nouveaux', 'nouvelles']),
-  new Set(['bon', 'bonne', 'bons', 'bonnes']),
-  new Set(['meilleur', 'meilleure', 'meilleurs', 'meilleures']),
-  new Set(['grand', 'grande', 'grands', 'grandes']),
-  new Set(['petit', 'petite', 'petits', 'petites']),
-];
-
-/**
- * The stem two forms of one word share, or '' when the form is too short to
- * tell them apart. French endings are short, so the shared letters are all
- * before them: "sait"/"savons" is savoir, "brille"/"brillent" is briller,
- * "aidait"/"aider" is aider, "mes"/"mien" is the possessives. Elided forms
- * lose their pronoun first ("n'est", "m'aider"). One-letter words never match:
- * a lone "a" is the verb, not the preposition.
- */
-export function stemOf(word: string): string {
-  const text = normToken(word)
-    .replace(/^(qu|l|d|j|m|t|s|n|c)['\u2019]/, '')
-    .replace(/^(un|une|du|des|le|la|les)\s+/, '');
-  return text.length >= 6 ? text.slice(0, 4) : '';
-}
-
-/**
- * Two forms of the same word, proven by the dictionary rather than the stem:
- * "mes"/"mien" share no four letters, but they are both possessives. Elided
- * and bare forms are the same word ("n'est"/"est", "l'hôtel"/"hôtel"). An
- * irregular verb form ("sait", "vu", "pris") keeps the verb's stem when the
- * course teaches the infinitive.
- */
-export function sameWord(a: string, b: string): boolean {
-  const x = bare(normToken(a));
-  const y = bare(normToken(b));
-  if (!x || !y) return false;
-  if (x === y) return true;
-  const family = PARADIGMS.find((group) => group.has(x) || group.has(y));
-  if (family) return family.has(x) && family.has(y);
-  const stem = stemOf(x);
-  return Boolean(stem) && stem === stemOf(y);
-}
-
-/** A sentence's token frame: the focus word replaced by "___". */
-function frameOf(sentence: LessonSentence): { frame: string; index: number } | null {
-  const tokens = sentenceTokens(sentence.fr);
-  const key = normToken(sentence.key);
-  const index = tokens.findIndex(t => normToken(t) === key);
-  if (index < 0) return null;
-  return {
-    frame: tokens.map((t, i) => (i === index ? '___' : normToken(t))).join(' '),
-    index,
-  };
-}
-
-/** Every word form a lesson teaches, plus bare noun forms ("une chaise" → "chaise"). */
-function taughtForms(lesson: Lesson): string[] {
-  const out: string[] = [];
-  for (const word of lesson.words) {
-    out.push(word.fr, ...(word.variants ?? []), ...(word.acceptedFr ?? []).map(a => a.fr));
-    const bare = word.fr.replace(/^(un|une|du|des|le|la|les|de la|de l[\u2019'])\s+/i, '');
-    if (bare !== word.fr) out.push(bare);
-  }
-  return out.map(normToken).filter(Boolean);
-}
-
-const FUNCTION_WORDS = new Set([
-  // Articles & determiners, including the elided and possessive forms.
-  'le', 'la', 'les', 'un', 'une', 'des', 'du', 'de', "d'", 'au', 'aux', 'ce', 'cet', 'cette', 'ces',
-  'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses', 'notre', 'nos', 'votre', 'vos', 'leur', 'leurs',
-  // Pronouns.
-  'je', 'j', 'tu', 'il', 'elle', 'on', 'nous', 'vous', 'ils', 'elles', 'me', 'm', 'te', 't', 'se', 's',
-  'lui', 'y', 'en', 'moi', 'toi', 'que', 'qu', 'qui', 'dont', 'ou', 'ça', 'cela', 'ceci',
-  // Prepositions and conjunctions.
-  'à', 'dans', 'sur', 'sous', 'avec', 'pour', 'par', 'chez', 'entre', 'vers', 'depuis', 'pendant', 'avant',
-  'après', 'sans', 'contre', 'et', 'ou', 'mais', 'donc', 'or', 'ni', 'car', 'si', 'quand', 'comme', 'parce',
-  // Auxiliaries and the copula: the learner reads them in every sentence.
-  'suis', 'es', 'est', 'sommes', 'êtes', 'sont', 'ai', 'as', 'a', 'avons', 'avez', 'ont',
-  'étais', 'était', 'étions', 'étiez', 'étaient', 'serai', 'sera', 'serons', 'seront',
-  'va', 'vais', 'vas', 'allons', 'allez', 'vont', 'y', 'ne', 'n', 'pas', 'plus', 'très', 'trop', 'bien',
-]);
 
 /**
  * The class of a word when it can never be a wrong answer for another word of
@@ -186,6 +89,18 @@ const REPEATABLE_WORDS = new Set([
   'après', 'sans', 'contre', 'et', 'ou', 'mais', 'donc', 'or', 'ni', 'car', 'si', 'quand', 'comme', 'parce',
 ]);
 
+/** A sentence's token frame: the focus word replaced by "___". */
+function frameOf(sentence: LessonSentence): { frame: string; index: number } | null {
+  const tokens = sentenceTokens(sentence.fr);
+  const key = normToken(sentence.key);
+  const index = tokens.findIndex(t => normToken(t) === key);
+  if (index < 0) return null;
+  return {
+    frame: tokens.map((t, i) => (i === index ? '___' : normToken(t))).join(' '),
+    index,
+  };
+}
+
 function isCapitalised(word: string): boolean {
   const first = word.trim().charAt(0);
   return first !== '' && first === first.toLocaleUpperCase() && first !== first.toLocaleLowerCase();
@@ -213,45 +128,27 @@ export function auditLessons(lessons: readonly Lesson[]): AuditIssue[] {
   }
 
   const seenSentences = new Map<string, string>();
-  const taught = new Set<string>();
-  /** Stems of taught words: "marchons" is another form of the verb "marcher". */
-  const taughtStems = new Set<string>();
-  const remember = (form: string) => {
-    const word = normToken(form);
-    if (!word) return;
-    taught.add(word);
-    taught.add(bare(word));
-    const stem = stemOf(word);
-    if (stem) taughtStems.add(stem);
-    const bareStem = stemOf(bare(word));
-    if (bareStem) taughtStems.add(bareStem);
-  };
-
-  for (const word of FUNCTION_WORDS) remember(word);
-  // A distractor is "known" when the course teaches the word anywhere, in a
-  // word list or in an authored sentence: the complaint is about options that
-  // belong to no lesson at all ("Noir", "Pluie" for a greeting), not about a
-  // word met in a later lesson.
+  // The course-wide index answers "does the course ever teach this word?". A
+  // distractor is "known" when it appears in any word list or authored
+  // sentence, so the complaint stays about options that belong to no lesson at
+  // all ("Noir" for a greeting), not about a word met in a later lesson.
+  const courseTaught = taughtSnapshot(lessons);
+  const isTaught = (raw: string): boolean => courseTaught.has(raw);
+  const timeline = taughtTimeline(lessons);
+  const lessonOrder = new Map(lessons.map((l, i) => [l.id, i]));
+  // Where each article first appears as a lesson Word (never as a sentence token).
+  const articleTimeline = new Map<string, string>();
   for (const lesson of lessons) {
-    for (const form of taughtForms(lesson)) remember(form);
-    for (const sentence of lesson.sentences) {
-      for (const token of sentenceTokens(sentence.fr)) remember(token);
+    for (const word of lesson.words) {
+      const form = normToken(word.fr);
+      if (ARTICLE_FORMS.includes(form) && !articleTimeline.has(form)) articleTimeline.set(form, lesson.id);
     }
   }
-
-  /**
-   * A word the course teaches, in any form: exact, elided, or another form of
-   * the same word ("sait" for savoir, "mes" for mon).
-   */
-  const isTaught = (raw: string): boolean => {
-    const word = normToken(raw);
-    if (taught.has(word) || taught.has(bare(word))) return true;
-    if (taughtStems.has(stemOf(word))) return true;
-    for (const learned of taught) if (sameWord(learned, word)) return true;
-    return false;
-  };
-
   for (const lesson of lessons) {
+    // The articles this lesson has taught as vocabulary (word rows only: a
+    // stray "la" inside a sentence is grammar the learner reads, not a form
+    // they are asked to choose).
+    const articlesHere = taughtArticles(lessons, lesson.id);
     for (const sentence of lesson.sentences) {
       const where = `${lesson.id}: ${sentence.fr}`;
       const tokens = sentenceTokens(sentence.fr).map(normToken);
@@ -264,8 +161,8 @@ export function auditLessons(lessons: readonly Lesson[]): AuditIssue[] {
       }
 
       const distractors = sentence.wrong.map(normToken);
-      if (sentence.wrong.length !== 3 || new Set(distractors).size !== 3) {
-        push('sentence-distractor-count', 'error', lesson.id, sentence.fr, 'Expected exactly three different distractors.');
+      if (distractors.length < 2 || distractors.length > 3 || new Set(distractors).size !== distractors.length) {
+        push('sentence-distractor-count', 'error', lesson.id, sentence.fr, 'Expected two or three different distractors.');
       }
 
       // A sentence flagged `blank: false` is a model sentence: Blanks and Mix
@@ -294,7 +191,33 @@ export function auditLessons(lessons: readonly Lesson[]): AuditIssue[] {
         if (optionClass(raw) && optionClass(raw) === optionClass(sentence.key)) continue;
         if (!isTaught(raw)) {
           push('sentence-distractor-untaught', 'warning', lesson.id, sentence.fr, `"${raw}" is not a word this course ever teaches.`);
+          continue;
         }
+        // Articles carry meaning (masculine/feminine, plural, definite vs
+        // indefinite), so an option the lesson has not explained is not a
+        // "wrong" option: it is a word the learner has never seen. Judged on
+        // word rows only (a stray "la" read inside a sentence is not a form
+        // the learner is asked to choose) and reported before the generic
+        // ordering rule, so each article is listed once.
+        const article = normToken(raw);
+        if (ARTICLE_FORMS.includes(article)) {
+          if (!articlesHere.has(article)) {
+            const first = articleTimeline.get(article);
+            push('sentence-distractor-article-ahead', 'warning', lesson.id, sentence.fr,
+              `"${raw}" is an article this lesson has not taught${first ? ` (first taught in ${first})` : ''}.`);
+          }
+          continue;
+        }
+        // Ordering: a beginner may only be offered forms already taught. An
+        // option from a later lesson looks exactly like a wrong answer to
+        // someone who has never met the word.
+        const ahead = timeline.get(normToken(raw));
+        if (ahead && ahead !== lesson.id && (lessonOrder.get(ahead) ?? 0) > (lessonOrder.get(lesson.id) ?? 0)) {
+          push('sentence-distractor-ahead', 'warning', lesson.id, sentence.fr,
+            `"${raw}" is only taught in ${ahead}, later than this lesson.`);
+          continue;
+        }
+
       }
 
       // A proper noun in a mid-sentence blank must not be the only capitalised
@@ -312,6 +235,37 @@ export function auditLessons(lessons: readonly Lesson[]): AuditIssue[] {
       const first = seenSentences.get(sentenceKey);
       if (first) push('sentence-duplicate', 'error', lesson.id, sentence.fr, `Already authored as ${first}.`);
       else seenSentences.set(sentenceKey, where);
+    }
+  }
+
+  // The grammar spreads' quick checks are played exactly like sentence options,
+  // so they obey the same rules: two or three distinct options, the answer among
+  // them, and nothing the learner has not met yet.
+  for (const lesson of lessons) {
+    for (const section of lesson.teaching?.sections ?? []) {
+      for (const check of section.checks ?? []) {
+        const answer = normToken(check.answer);
+        const options = check.options.map(normToken);
+        if (!options.includes(answer)) {
+          push('check-answer-missing', 'error', lesson.id, check.prompt, `The answer "${check.answer}" is not one of the options.`);
+          continue;
+        }
+        if (options.length < 2 || options.length > 3 || new Set(options).size !== options.length) {
+          push('check-option-count', 'error', lesson.id, check.prompt, 'Expected two or three different options.');
+        }
+        for (const [i, option] of options.entries()) {
+          if (option === answer) continue;
+          const raw = check.options[i];
+          if (!isTaught(raw)) {
+            push('check-option-untaught', 'warning', lesson.id, check.prompt, `"${raw}" is not a word this course ever teaches.`);
+            continue;
+          }
+          const ahead = timeline.get(option);
+          if (ahead && ahead !== lesson.id && (lessonOrder.get(ahead) ?? 0) > (lessonOrder.get(lesson.id) ?? 0)) {
+            push('check-option-ahead', 'warning', lesson.id, check.prompt, `"${raw}" is only taught in ${ahead}, later than this lesson.`);
+          }
+        }
+      }
     }
   }
 

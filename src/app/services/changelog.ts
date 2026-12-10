@@ -27,6 +27,17 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.11.0',
+    date: '2026-12-10T02:25:00Z',
+    notes: [
+      'Learn mode is now a grammar book: every lesson opens with a table of contents, then rule pages with tables and worked examples, a quick check right after each rule (with the reason), an “À toi” practice page, the word list with audio and a “To remember” page with your quick-check score.',
+      'All 62 A1–B2 lessons carry the new pages: 424 quick checks in all.',
+      'Answer options now match what you have learned: A1 quizzes offer three choices, A2 and above four, and every wrong option is a word the lesson has already taught — no more guessing at words from much later lessons.',
+      'Fixed: A1 lesson 2 (“Hello and goodbye”) asked you to pick between adverbs the course teaches much later. It now practises greetings and goodbyes with the words it teaches, and that adverb drill moved to B1, where the words are known.',
+      'Tapping a locked lesson you cannot play yet now scrolls the map back to your current lesson instead of leaving you on a card you cannot open.',
+    ],
+  },
+  {
     version: '1.10.3',
     date: '2026-12-08T21:14:28Z',
     notes: [

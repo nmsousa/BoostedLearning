@@ -1,76 +1,229 @@
+// Learn reads like a printed grammar: a rule page has a label, a headline, the
+// rule, worked examples, a tinted table and a warning; a check page is a
+// question answered in place. Colours come from the app tokens, so the spread
+// follows the reader's theme.
+:host {
+  // Gender tones for the rule tables. They mark the COLUMN (the header says
+  // masculin / féminin / pluriel in words), never the answer.
+  --learn-masc: var(--ion-color-tertiary, #6f8cff);
+  --learn-fem: var(--ion-color-secondary, #ff8fc7);
+  --learn-plur: var(--ion-color-warning, #ffc400);
+}
+// Learn reads like a printed grammar: a rule page has a label, a headline, the
+// rule, worked examples, a tinted table and a warning; a check page is a
+// question answered in place. The palette comes from the app tokens, so the
+// spread follows the reader's theme.
 .learn-content {
-  --background: var(--app-page-bg); color: var(--app-on-page);
-}
-.mode-loading { display: grid; place-items: center; min-height: 60vh; }
-
-.learn-stage {
-  min-height: 100%;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 24px 18px; gap: 14px; text-align: center;
+  --background: var(--app-page-bg);
+  color: var(--app-on-page);
+  --padding-top: 8px;
+  --padding-bottom: 96px;
+  --padding-start: 16px;
+  --padding-end: 16px;
 }
 
-.learn-card {
-  width: 100%; max-width: 460px;
-  // Fixed height so cards with a 0-, 1- or 3-line note don't resize the card
-  // (the note area reserves space; content is vertically centred within it).
-  min-height: 300px;
+.book {
+  display: flex; flex-direction: column; gap: 14px;
+  width: 100%; max-width: 560px; margin: 0 auto;
+  animation: page-in 220ms ease-out;
+}
+.book.is-entering { animation: none; }
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+// ── Cover / table of contents ───────────────────────────────────────────────
+.cover {
+  position: relative;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 22px 20px 14px;
+  border-radius: 22px;
   background: var(--app-card-bg);
-  border: 1px solid var(--app-line); border-radius: 22px;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
-  padding: 28px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-  // Quick fade/slide while advancing, so a fast double-tap can't skip a card.
-  transition: opacity 0.16s ease, transform 0.16s ease;
-  &.transitioning { opacity: 0; transform: translateY(8px); }
+  border: 1px solid var(--app-line);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
 }
-.learn-icon { font-size: 3.4rem; line-height: 1; }
-// The word stays visually CENTERED in the card; the audio buttons sit to its
-// right without pulling it off-centre (they're pushed out by an equal-width
-// spacer on the left). Mirrors the Flashcard layout.
-// Word + audio button, centred together on one row. The word may wrap; the
-// button stays vertically centred to the whole word block and never pushes
-// off the card (it keeps its size, the word yields space).
-// The word occupies the full card width on its own line (centred); the audio
-// button sits on its own line below, so a long word never wraps around it.
-.learn-word-row {
-  display: flex; align-items: center; justify-content: center;
-  width: 100%; padding: 0 8px; box-sizing: border-box;
+.cover-top { display: flex; align-items: center; gap: 10px; }
+.cover-icon { font-size: 1.9rem; line-height: 1; }
+.cover-rule { flex: 1 1 auto; height: 1px; background: var(--app-line); }
+.cover-kicker {
+  font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--app-muted); font-weight: 700;
 }
-.learn-fr {
-  margin: 0; font-size: 2.2rem; font-weight: 800; color: var(--app-on-page); text-align: center;
-  width: 100%; overflow-wrap: break-word;
+.cover-title {
+  margin: 0; font-size: 1.6rem; line-height: 1.2; font-weight: 800;
+  letter-spacing: -0.01em;
 }
-.learn-audio-row { display: inline-flex; align-items: center; justify-content: center; gap: 12px; }
-.learn-en { margin: 0; font-size: 1.2rem; font-weight: 600; color: var(--app-muted); }
-.learn-register { margin-top: 6px; }
-.learn-gender + .learn-register { margin-left: 6px; margin-top: 0; }
-.learn-note {
-  display: flex; gap: 8px; text-align: left; margin-top: 6px;
-  background: rgba(var(--ion-color-warning-rgb), 0.1); border: 1px solid rgba(var(--ion-color-warning-rgb), 0.3);
-  border-radius: 12px; padding: 10px 12px; color: var(--app-on-page); font-size: 0.9rem; line-height: 1.35;
-  ion-icon { flex: 0 0 auto; font-size: 18px; margin-top: 1px; }
-}
-.learn-count { color: var(--app-muted); font-size: 0.8rem; font-weight: 600; margin: 0; }
+.cover-goal { margin: 0; color: var(--app-muted); font-size: 0.95rem; line-height: 1.4; }
 
-.learn-footer { --background: transparent; }
-.footer-inner {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 16px calc(12px + var(--ion-safe-area-bottom, 0px));
+.toc { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
+.toc-row {
+  display: flex; align-items: baseline; gap: 10px; width: 100%;
+  padding: 11px 2px; border: 0; background: none; cursor: pointer;
+  border-top: 1px dotted var(--app-line);
+  color: var(--app-on-page); text-align: start; font: inherit;
 }
+.toc li:first-child .toc-row { border-top: 0; }
+.toc-row:hover .toc-title { color: var(--ion-color-primary); }
+.toc-num {
+  flex: 0 0 auto; min-width: 4.5rem; font-size: 0.7rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ion-color-primary); font-weight: 800;
+}
+.toc-title { flex: 0 1 auto; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toc-dots {
+  flex: 1 1 auto; border-bottom: 1px dotted var(--app-line); transform: translateY(-3px);
+}
+.toc-count {
+  flex: 0 0 auto; min-width: 1.4rem; text-align: end; color: var(--app-muted);
+  font-variant-numeric: tabular-nums; font-size: 0.85rem;
+}
+.toc-row.is-words { border-top: 1px dotted var(--app-line); }
+
+// ── Rule page ───────────────────────────────────────────────────────────────
+.book-page {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 20px 20px 24px;
+  border-radius: 22px;
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-line);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
+}
+.rule-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.rule-label {
+  font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+  font-weight: 800; color: var(--ion-color-primary);
+}
+.rule-count {
+  font-size: 0.72rem; letter-spacing: 0.08em; color: var(--app-muted);
+  font-variant-numeric: tabular-nums;
+}
+.rule-title { margin: 0; font-size: 1.45rem; line-height: 1.25; font-weight: 800; }
+.rule-body { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--app-on-page); }
+.rule-points { margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 6px; }
+.rule-points li { line-height: 1.45; }
+
+// Worked examples: the French in the reading face, the meaning underneath.
+.examples { display: flex; flex-direction: column; gap: 8px; }
+.example {
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 9px 12px; border-radius: 12px;
+  background: var(--app-glass); border-inline-start: 3px solid var(--ion-color-primary);
+}
+.example-fr { font-size: 1.02rem; font-weight: 700; }
+.example-en { font-size: 0.82rem; color: var(--app-muted); }
+
+// The rule's table, tinted per gender column. Colour never carries meaning on
+// its own: the header says masculin/féminin/pluriel in words.
+.rule-table {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  border: 1px solid var(--app-line); border-radius: 14px; overflow: hidden;
+  font-size: 0.95rem;
+}
+.rule-table th, .rule-table td { padding: 10px 10px; text-align: start; vertical-align: middle; }
+.rule-table thead th {
+  font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+  font-weight: 800; background: var(--app-glass-strong); color: var(--app-on-page);
+}
+.rule-table tbody tr + tr th, .rule-table tbody tr + tr td { border-top: 1px solid var(--app-line); }
+.rule-table tbody tr:nth-child(odd) td { background: var(--app-glass); }
+.rule-table .is-label {
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--app-muted); font-weight: 700;
+}
+.rule-table th.tone-masc { box-shadow: inset 0 -2px 0 0 var(--learn-masc); }
+.rule-table th.tone-fem { box-shadow: inset 0 -2px 0 0 var(--learn-fem); }
+.rule-table th.tone-plur { box-shadow: inset 0 -2px 0 0 var(--learn-plur); }
+.rule-table td.tone-masc { color: var(--learn-masc); font-weight: 600; }
+.rule-table td.tone-fem { color: var(--learn-fem); font-weight: 600; }
+.rule-table td.tone-plur { color: var(--learn-plur); font-weight: 600; }
+.table-note { margin: 0; font-size: 0.82rem; color: var(--app-muted); }
+
+.watch {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 12px 14px; border-radius: 14px;
+  background: rgba(255, 196, 0, 0.12);
+  border: 1px solid rgba(255, 196, 0, 0.32);
+  line-height: 1.45; font-size: 0.92rem;
+}
+.watch ion-icon { flex: 0 0 auto; font-size: 1.15rem; color: #ffd36a; margin-top: 3px; }
+
+// ── Check page ──────────────────────────────────────────────────────────────
+.check-ref { margin: 0; font-size: 0.82rem; color: var(--app-muted); }
+.check-prompt {
+  margin: 0; font-size: 1.5rem; line-height: 1.4; font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.check-en { margin: 0; font-size: 0.9rem; color: var(--app-muted); }
+.check-options { display: flex; flex-direction: column; gap: 10px; }
+.check-option {
+  padding: 13px 16px; border-radius: 14px; font: inherit; font-size: 1.05rem; font-weight: 700;
+  text-align: start; cursor: pointer;
+  background: var(--app-glass); border: 1px solid var(--app-line); color: var(--app-on-page);
+  transition: transform 120ms ease, background 160ms ease;
+}
+.check-option:hover:not([disabled]) { transform: translateY(-1px); background: var(--app-glass-strong); }
+.check-option[disabled] { cursor: default; }
+.check-option.is-correct {
+  background: rgba(46, 196, 122, 0.18); border-color: rgba(46, 196, 122, 0.55); color: var(--app-on-page);
+}
+.check-option.is-wrong {
+  background: rgba(255, 84, 84, 0.16); border-color: rgba(255, 84, 84, 0.5); color: var(--app-on-page);
+}
+.check-option.is-muted { opacity: 0.55; }
+
+.check-feedback {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 12px 14px; border-radius: 14px; line-height: 1.45;
+}
+.check-feedback ion-icon { flex: 0 0 auto; font-size: 1.2rem; margin-top: 2px; }
+.check-feedback.is-right { background: rgba(46, 196, 122, 0.16); }
+.check-feedback.is-right ion-icon { color: #52d79a; }
+.check-feedback.is-wrong { background: rgba(255, 84, 84, 0.14); }
+.check-feedback.is-wrong ion-icon { color: #ff8989; }
+.feedback-text { display: flex; flex-direction: column; gap: 3px; }
+.feedback-line { font-weight: 700; }
+.feedback-why { font-size: 0.88rem; color: var(--app-muted); }
+
+// ── Word list ──────────────────────────────────────────────────────────────
+.words-hint { margin: 0; font-size: 0.88rem; color: var(--app-muted); }
+.word-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.word-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: 14px;
+  background: var(--app-glass); border: 1px solid var(--app-line);
+}
+.word-icon {
+  flex: 0 0 auto; width: 30px; height: 30px; display: inline-flex;
+  align-items: center; justify-content: center; font-size: 1.4rem; line-height: 1;
+}
+.word-text { flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px; }
+.word-fr { font-size: 1.05rem; font-weight: 700; }
+.word-en { font-size: 0.85rem; color: var(--app-muted); }
+.word-note { font-size: 0.8rem; color: var(--app-muted); opacity: 0.85; }
+.word-audio { flex: 0 0 auto; }
+
+// ── Take-aways ────────────────────────────────────────────────────────────
+.remember { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.remember li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; }
+.remember ion-icon { flex: 0 0 auto; color: var(--ion-color-primary); margin-top: 3px; }
+
+// ── Footer ────────────────────────────────────────────────────────────────
+.learn-footer { border-top: 0; background: transparent; }
+.footer-inner { display: flex; gap: 10px; align-items: center; padding: 10px 16px 16px; }
 .learn-prev { flex: 0 0 auto; }
-.learn-next { flex: 1 1 auto; --border-radius: 14px; }
+.learn-next { flex: 1 1 auto; }
 
-// ── Recap / summary screen ───────────────────────────────────────────────────
+// ── Recap ─────────────────────────────────────────────────────────────────
 .learn-recap {
-  min-height: 100%; display: flex; flex-direction: column; align-items: center;
-  padding: 28px 18px calc(18px + var(--ion-safe-area-bottom, 0px)); gap: 18px;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  width: 100%; max-width: 560px; margin: 0 auto; padding: 24px 0 40px;
 }
-.recap-head { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.recap-head { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
 .recap-spark { font-size: 2.6rem; color: #ffd36a; }
 .recap-title { margin: 0; font-size: 1.5rem; font-weight: 800; color: var(--app-on-page); }
 .recap-sub { margin: 0; color: var(--app-muted); font-size: 0.95rem; }
-.recap-list {
-  width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 8px;
-}
+.recap-score { margin: 0; font-weight: 700; color: var(--ion-color-primary); }
+.recap-list { width: 100%; display: flex; flex-direction: column; gap: 8px; }
 .recap-row {
   display: flex; align-items: center; gap: 12px;
   background: var(--app-glass); border: 1px solid var(--app-line);

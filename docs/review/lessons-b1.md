@@ -1,6 +1,6 @@
 # Explore+ lessons — review copy
 
-Source revision `ba0e307e` · 62 lessons · 881 words · 1490 sentences.
+Source revision `ebc3b9e3` · 62 lessons · 882 words · 1498 sentences.
 
 Every `sN` below means sentence N of **that** lesson.
 
@@ -295,6 +295,7 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 | `s18` | Il en faut __ pour ce gâteau. | You need four of them for this cake. | quatre | trois, cinq, deux |  |
 | `s19` | Elle s’occupe de son frère __. | She looks after her sick brother. | malade | malades, maladie, mal |  |
 | `s20` | J’y ai déjà __. | I have already tasted it. | goûté | goûte, goûter, goûtais |  |
+| `s21` | Merci __, monsieur. | Thank you very much, sir. | beaucoup | très, trop, assez |  |
 ### B1 · Lesson 49 — A job interview
 
 **Goal:** Talk about your experience, skills and motivation in an interview.

@@ -1,6 +1,6 @@
 # Explore+ lessons — review copy
 
-Source revision `ba0e307e` · 62 lessons · 881 words · 1490 sentences.
+Source revision `ebc3b9e3` · 62 lessons · 882 words · 1498 sentences.
 
 Every `sN` below means sentence N of **that** lesson.
 
@@ -9,22 +9,23 @@ Every `sN` below means sentence N of **that** lesson.
 Read `README.md` first: it explains what counts as a defect and the reply format.
 ## A1
 
-### A1 · Lesson 1 — A or an: un and une
+### A1 · Lesson 1 — Un, une, des: a and some
 
-**Goal:** Know whether a French noun is masculine or feminine, and choose un or une.
+**Goal:** Learn the gender of a noun and pick un, une or des correctly.
 
-**Grammar:** Every noun has a gender. Un goes with masculine nouns, une with feminine nouns.
+**Grammar:** One noun, one gender. Un for masculine, une for feminine, des for the plural.
 
-**Explanation:** Every French noun is either masculine or feminine. Un and une both mean “a” or “an”: use un before a masculine noun and une before a feminine noun. Learn each noun with its article, because the ending does not always show the gender: un livre, une maison. Some nouns refer to people and change with the gender of the person: un ami (male friend) and une amie (female friend). Un and une are singular; the plural is des.
+**Explanation:** Each French noun is masculine or feminine, and the article has to agree with it. Un goes before a masculine noun, une before a feminine noun, des in front of a plural noun. Learn every noun together with its article: the ending does not give the gender away.
 
-**Examples:** un livre · une maison · un café · une table · un ami · une amie
+**Examples:** un livre · une maison · des livres · un ami · une amie · des amis
 
 **Objectives:** Recognise masculine and feminine nouns · Choose un or une before a noun · Use un and une in simple sentences
 
 | French | English | Note |
 |---|---|---|
-| un | a / an (masculine) | Use before a masculine noun: un livre. |
-| une | a / an (feminine) | Use before a feminine noun: une maison. |
+| un | a / an (masculine) | Masculine singular: un livre. |
+| une | a / an (feminine) | Feminine singular: une maison. |
+| des | some, a few | Plural, whatever the gender: des livres, des maisons. |
 | un livre | book | Masculine noun. |
 | une maison | house | Feminine noun. |
 | un café | coffee | Masculine noun. |
@@ -40,42 +41,47 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `s1` | Je lis __ livre. | I am reading a book. | un | une, des, la |  |
-| `s2` | J’habite __ maison. | I live in a house. | une | un, des, le |  |
-| `s3` | Voici __ café. | Here is a coffee. | un | une, des, la |  |
-| `s4` | Voici __ table. | Here is a table. | une | un, des, le |  |
-| `s5` | Il a __ sac. | He has a bag. | un | une, des, la |  |
-| `s6` | Je cherche __ chaise. | I am looking for a chair. | une | un, des, le |  |
-| `s7` | Une femme regarde __ homme. | A woman is looking at a man. | un | une, des, la |  |
-| `s8` | Un garçon regarde __ fille. | A boy is looking at a girl. | une | un, des, le |  |
-| `s9` | Un ami habite ici. | A male friend lives here. | un | une, des, la |  |
-| `s10` | Une amie habite ici. | A female friend lives here. | une | un, des, le |  |
-| `s11` | Je prends __ café. | I am having a coffee. | un | une, des, la |  |
-| `s12` | Je voudrais __ table. | I would like a table. | une | un, des, le |  |
-| `s13` | Il y a __ garçon. | There is a boy. | un | une, des, la |  |
-| `s14` | Il y a __ femme. | There is a woman. | une | un, des, le |  |
-| `s15` | Un ami parle avec __ amie. | A male friend talks with a female friend. | une | un, des, le |  |
-| `s16` | Un livre et __e maison. | A book and a house. | un | une, des, la |  |
-| `s17` | Un sac et __ chaise. | A bag and a chair. | une | un, des, le |  |
-| `s18` | Une fille et __ homme. | A girl and a man. | un | une, des, la |  |
-| `s19` | Une chaise, s’il vous plaît. | A chair, please. | une | un, des, le |  |
-| `s20` | Une fille attend ici. | A girl is waiting here. | une | un, des, le |  |
-| `s21` | Voici __ homme. | Here is a man. | un | une, des, la |  |
-| `s22` | Une femme attend ici. | A woman is waiting here. | une | un, des, le |  |
-| `s23` | Il y a __ table. | There is a table. | une | un, des, le |  |
-| `s24` | C’est __ livre, pas un sac. | It is a book, not a bag. | un | une, des, la |  |
-| `s25` | Voici __ maison. | Here is a house. | une | un, des, le |  |
-| `s26` | C’est __ ami, pas une amie. | It is a male friend, not a female friend. | un | une, des, la |  |
-| `s27` | Une maison, un café. | A house, a coffee. | une | un, des, le |  |
-| `s28` | Une table et __ chaise. | A table and a chair. | une | un, des, le |  |
-| `s29` | Un ami, c’est important. | A friend is important. | un | une, des, la |  |
-| `s30` | Une amie parle français. | A female friend speaks French. | une | un, des, le |  |
-| `s31` | C’est __ garçon, pas une fille. | It is a boy, not a girl. | un | une, des, la |  |
-| `s32` | Un homme parle ici. | A man speaks here. | un | une, des, la |  |
-| `s33` | Une femme parle ici. | A woman speaks here. | une | un, des, le |  |
-| `s34` | Un café, __ livre. | A coffee, a book. | un | une, des, la |  |
-| `s35` | Un sac, c’est pratique. | A bag is practical. | un | une, des, la |  |
-| `s36` | Un garçon parle ici. | A boy speaks here. | un | une, des, la |  |
+| `s1` | Je lis __ livre. | I am reading a book. | un | une, des |  |
+| `s2` | J’habite __ maison. | I live in a house. | une | un, des |  |
+| `s3` | Voici __ café. | Here is a coffee. | un | une, des |  |
+| `s4` | Voici __ table. | Here is a table. | une | un, des |  |
+| `s5` | Il a __ sac. | He has a bag. | un | une, des |  |
+| `s6` | Je cherche __ chaise. | I am looking for a chair. | une | un, des |  |
+| `s7` | Elle a __ livres. | She has some books. | des | un, une |  |
+| `s8` | J’achète __ tables. | I am buying some tables. | des | un, une |  |
+| `s9` | Des amis parlent ici. | Some friends are talking here. | des | un, une |  |
+| `s10` | Il y a __ maisons ici. | There are some houses here. | des | un, une |  |
+| `s11` | Une femme regarde __ homme. | A woman is looking at a man. | un | une, des |  |
+| `s12` | Un garçon regarde __ fille. | A boy is looking at a girl. | une | un, des |  |
+| `s13` | Un ami habite ici. | A male friend lives here. | un | une, des |  |
+| `s14` | Une amie habite ici. | A female friend lives here. | une | un, des |  |
+| `s15` | Je prends __ café. | I am having a coffee. | un | une, des |  |
+| `s16` | Je voudrais __ table. | I would like a table. | une | un, des |  |
+| `s17` | Il y a __ garçon. | There is a boy. | un | une, des |  |
+| `s18` | Il y a __ femme. | There is a woman. | une | un, des |  |
+| `s19` | Il y a __ hommes. | There are some men. | des | un, une |  |
+| `s20` | Un ami parle avec __ amie. | A male friend talks with a female friend. | une | un, des |  |
+| `s21` | Un livre et __e maison. | A book and a house. | un | une, des |  |
+| `s22` | Un sac et __ chaise. | A bag and a chair. | une | un, des |  |
+| `s23` | Une fille et __ homme. | A girl and a man. | un | une, des |  |
+| `s24` | Une chaise, s’il vous plaît. | A chair, please. | une | un, des |  |
+| `s25` | Une fille attend ici. | A girl is waiting here. | une | un, des |  |
+| `s26` | Voici __ homme. | Here is a man. | un | une, des |  |
+| `s27` | Une femme attend ici. | A woman is waiting here. | une | un, des |  |
+| `s28` | Il y a __ table. | There is a table. | une | un, des |  |
+| `s29` | C’est __ livre, pas un sac. | It is a book, not a bag. | un | une, des |  |
+| `s30` | Voici __ maison. | Here is a house. | une | un, des |  |
+| `s31` | C’est __ ami, pas une amie. | It is a male friend, not a female friend. | un | une, des |  |
+| `s32` | Une maison, __ café. | A house, a coffee. | un | une, des |  |
+| `s33` | Une table et __ chaise. | A table and a chair. | une | un, des |  |
+| `s34` | Un ami, c’est important. | A friend is important. | un | une, des |  |
+| `s35` | Une amie parle français. | A female friend speaks French. | une | un, des |  |
+| `s36` | C’est __ garçon, pas une fille. | It is a boy, not a girl. | un | une, des |  |
+| `s37` | Un homme parle ici. | A man speaks here. | un | une, des |  |
+| `s38` | Une femme parle ici. | A woman speaks here. | une | un, des |  |
+| `s39` | Un café, __ livre. | A coffee, a book. | un | une, des |  |
+| `s40` | Un sac, c’est pratique. | A bag is practical. | un | une, des |  |
+| `s41` | Un garçon parle ici. | A boy speaks here. | un | une, des |  |
 ### A1 · Lesson 2 — Hello and goodbye
 
 **Goal:** Greet people, be polite, ask how someone is and say goodbye.
@@ -128,7 +134,7 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 | `s17` | Bonne __, Alex ! | Have a good day, Alex! | journée | soirée, nuit, merci |  |
 | `s18` | Bonne __, monsieur. | Good night, sir. | _(model)_ | — |  |
 | `s19` | À __, Léa ! | See you soon, Léa! | bientôt | revoir, merci, oui |  |
-| `s20` | Merci __, monsieur. | Thank you very much, sir. | beaucoup | très, trop, peu |  |
+| `s20` | Bonsoir, madame. Au __, monsieur. | Good evening, madam. Goodbye, sir. | revoir | bientôt, merci, bonjour |  |
 | `s21` | De __, madame. | You’re welcome, madam. | rien | merci, bonjour, oui |  |
 | `s22` | Un café, s’il te __. | A coffee, please. | plaît | merci, bonjour, salut | Un café, s’il vous plaît. |
 | `s23` | Ça __, madame ? | Are you okay, madam? | va | oui, merci, non |  |
@@ -270,19 +276,19 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 | `s35` | Vous __ prêts ? | Are you ready? | êtes | sommes, sont, es |  |
 | `s36` | Ils __ ici. | They are here. | sont | sommes, êtes, est |  |
 | `s37` | Elles __ ici. | They are here. | sont | sommes, êtes, est |  |
-| `s38` | C’est __ livre. | It is a book. | un | une, la, les |  |
-| `s39` | C’est __ maison. | It is a house. | une | un, le, les |  |
+| `s38` | C’est __ livre. | It is a book. | un | une, des |  |
+| `s39` | C’est __ maison. | It is a house. | une | un, des |  |
 | `s40` | C’est une __. | It is a chair. | chaise | table, maison, femme |  |
-| `s41` | C’est __ table. | It is a table. | une | un, le, les |  |
+| `s41` | C’est __ table. | It is a table. | une | un, des |  |
 | `s42` | C’est un __. | It is a phone. | téléphone | livre, sac, maison |  |
 | `s43` | Ce sont des __. | They are friends. | amis | homme, femme, livre |  |
 | `s44` | Voici un __. | Here is a male friend. | ami | homme, garçon, livre |  |
-| `s45` | Voici une __. | Here is a female friend. | amie | ami, fille, femme |  |
+| `s45` | Voici une __. | Here is a female friend. | amie | fille, femme, maison |  |
 ### A1 · Lesson 5 — The: le, la, les
 
 **Goal:** Choose le, la, les or l’ before a noun, and use the definite article in sentences.
 
-**Grammar:** Le is masculine, la feminine, les plural; l’ replaces le/la before a vowel sound.
+**Grammar:** Le for a masculine noun, la for a feminine one, les for any plural. Before a vowel sound, le and la become l’.
 
 **Explanation:** French nouns are masculine or feminine. The definite article means “the”: le before a masculine singular noun (le livre), la before a feminine singular noun (la maison), and les before any plural noun (les amis). Before a vowel sound, le and la lose their vowel and become l’: l’homme, l’école, l’ami. The article always agrees with the noun, not with the speaker.
 
@@ -309,31 +315,33 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `s1` | __ livre est ici. | The book is here. | Le | La, Les, Un |  |
-| `s2` | __ maison est ici. | The house is here. | La | Le, Les, Une |  |
-| `s3` | __ amis sont ici. | The friends are here. | Les | Le, La, Des |  |
-| `s4` | __ femme est ici. | The woman is here. | La | Le, Les, Une |  |
-| `s5` | __ garçon est ici. | The boy is here. | Le | La, Les, Un |  |
-| `s6` | __ fille est ici. | The girl is here. | La | Le, Les, Une |  |
-| `s7` | __ téléphone est ici. | The phone is here. | Le | La, Les, Un |  |
-| `s8` | __ chaise est ici. | The chair is here. | La | Le, Les, Une |  |
-| `s9` | __ table est ici. | The table is here. | La | Le, Les, Une |  |
-| `s10` | __ sac est ici. | The bag is here. | Le | La, Les, Un |  |
-| `s11` | __ femmes sont ici. | The women are here. | Les | Le, La, Des |  |
-| `s12` | __ hommes sont ici. | The men are here. | Les | Le, La, Des |  |
-| `s13` | __ garçons sont ici. | The boys are here. | Les | Le, La, Des |  |
-| `s14` | __ filles sont ici. | The girls are here. | Les | Le, La, Des |  |
-| `s15` | __ livres sont ici. | The books are here. | Les | Le, La, Des |  |
-| `s16` | __ sacs sont ici. | The bags are here. | Les | Le, La, Des |  |
-| `s17` | __ tables sont ici. | The tables are here. | Les | Le, La, Des |  |
-| `s18` | __ chaises sont ici. | The chairs are here. | Les | Le, La, Des |  |
-| `s19` | Voici __ téléphone. | Here is the phone. | le | la, les, un |  |
-| `s20` | Voici __ table. | Here is the table. | la | le, les, des |  |
-| `s21` | Voici __ amis. | Here are the friends. | les | le, la, des |  |
-| `s22` | Le livre __ le sac sont ici. | The book and the bag are here. | et | ou, mais, avec |  |
-| `s23` | La chaise __ la table sont ici. | The chair and the table are here. | et | ou, mais, avec |  |
-| `s24` | Le garçon __ la fille sont ici. | The boy and the girl are here. | et | ou, mais, avec |  |
-| `s25` | Les hommes __ les femmes sont ici. | The men and the women are here. | et | ou, mais, avec |  |
+| `s1` | __ livre est ici. | The book is here. | Le | La, Les |  |
+| `s2` | __ maison est ici. | The house is here. | La | Le, Les |  |
+| `s3` | __ amis sont ici. | The friends are here. | Les | Le, La |  |
+| `s4` | __ femme est ici. | The woman is here. | La | Le, Les |  |
+| `s5` | __ garçon est ici. | The boy is here. | Le | La, Les |  |
+| `s6` | __ fille est ici. | The girl is here. | La | Le, Les |  |
+| `s7` | __ téléphone est ici. | The phone is here. | Le | La, Les |  |
+| `s8` | __ chaise est ici. | The chair is here. | La | Le, Les |  |
+| `s9` | __ table est ici. | The table is here. | La | Le, Les |  |
+| `s10` | __ sac est ici. | The bag is here. | Le | La, Les |  |
+| `s11` | __ femmes sont ici. | The women are here. | Les | Le, La |  |
+| `s12` | __ hommes sont ici. | The men are here. | Les | Le, La |  |
+| `s13` | __ garçons sont ici. | The boys are here. | Les | Le, La |  |
+| `s14` | __ filles sont ici. | The girls are here. | Les | Le, La |  |
+| `s15` | __ livres sont ici. | The books are here. | Les | Le, La |  |
+| `s16` | __ sacs sont ici. | The bags are here. | Les | Le, La |  |
+| `s17` | __ tables sont ici. | The tables are here. | Les | Le, La |  |
+| `s18` | __ chaises sont ici. | The chairs are here. | Les | Le, La |  |
+| `s19` | Voici __ téléphone. | Here is the phone. | le | la, les |  |
+| `s20` | Voici __ table. | Here is the table. | la | le, les |  |
+| `s21` | Voici __ amis. | Here are the friends. | les | le, la |  |
+| `s22` | Le livre et __ sac sont ici. | The book and the bag are here. | le | la, les |  |
+| `s23` | La chaise et __ table sont ici. | The chair and the table are here. | la | le, les |  |
+| `s24` | Le garçon et la fil__ sont ici. | The boy and the girl are here. | le | la, les |  |
+| `s25` | Les hommes et __ femmes sont ici. | The men and the women are here. | les | le, la |  |
+| `s26` | __ est ici. | The school is here. | L’école | Le, La, Les |  |
+| `s27` | __ est ici. | The man is here. | L’homme | Le, La, Les |  |
 ### A1 · Lesson 6 — Numbers and age
 
 **Goal:** Count from zero to twenty and say how old someone is.

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boostionary Content Studio</title>
 <link rel="stylesheet" href="/style.css?v=__V__">
+<link rel="modulepreload" href="/plan.js?v=__V__">
 </head>
 <body>
 <header class="topbar">
@@ -26,6 +27,7 @@
 
 <nav class="section-tabs" id="section-tabs" role="tablist" aria-label="Studio section">
   <button type="button" data-section="audit" class="on">Audit</button>
+  <button type="button" data-section="plan">Plan</button>
   <button type="button" data-section="write">Write</button>
 </nav>
 
@@ -70,6 +72,31 @@
       </div>
       <aside class="detail-pane" id="detail">
         <p class="empty">Select a row to inspect it.</p>
+      </aside>
+    </section>
+  </section>
+
+  <section id="section-plan" hidden>
+    <p class="hint">What each lesson needs before it reads like a grammar book: the options it may offer, the spread it should carry and the sentences to re-option. Approvals are notes for this session only; nothing is written to the lesson files.</p>
+    <div class="tiles" id="plan-tiles"></div>
+    <section class="board">
+      <div class="list-pane">
+        <div class="list-head">
+          <h2 id="plan-count">Lessons</h2>
+          <button id="plan-reset" class="btn ghost" type="button">Clear approvals</button>
+        </div>
+        <div class="table-wrap">
+          <table class="grid">
+            <thead>
+              <tr><th class="c-lesson">Lesson</th><th>Title</th><th class="c-num">Words</th><th>Article sets</th><th class="c-mode">Choices</th><th class="c-num">To fix</th><th class="c-sev">State</th></tr>
+            </thead>
+            <tbody id="plan-rows"></tbody>
+          </table>
+          <p class="empty" id="plan-empty" hidden>No lesson in the report.</p>
+        </div>
+      </div>
+      <aside class="detail-pane" id="plan-detail">
+        <p class="empty">Select a lesson to inspect it.</p>
       </aside>
     </section>
   </section>

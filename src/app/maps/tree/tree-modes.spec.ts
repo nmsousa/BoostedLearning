@@ -106,12 +106,12 @@ describe('mode states', () => {
 
 describe('level page return route', () => {
   it('builds the level page URL for a lesson + tier', () => {
-    expect(tierDetailUrl('st-00', 2)).toBe('/practice/tier/st-00/2');
+    expect(tierDetailUrl('a1-01', 2)).toBe('/practice/tier/a1-01/2');
   });
 
   it('an exercise started from the level page returns to that exact page', () => {
-    const q = convertToParamMap({ from: 'tier-detail', tierNode: 'st-00', tierTier: '3' });
-    expect(journeyBackUrl(q)).toBe('/practice/tier/st-00/3');
+    const q = convertToParamMap({ from: 'tier-detail', tierNode: 'a1-01', tierTier: '3' });
+    expect(journeyBackUrl(q)).toBe('/practice/tier/a1-01/3');
   });
 
   it('falls back to the list if the level details are missing', () => {

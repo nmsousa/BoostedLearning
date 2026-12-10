@@ -9,15 +9,27 @@
  * "open in your editor" links honest.
  */
 import { build } from 'esbuild';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const lessonsDir = join(root, 'src/app/maps/explore-plus/lessons');
 
-/** Lesson file holding a lesson ID: st-* → starter, a1-01 → lessons-a1.ts. */
-const fileFor = (id) => (id.startsWith('st-') ? 'lessons-starter.ts' : `lessons-${id.split('-')[0]}.ts`);
+/**
+ * Lesson id → the file it is authored in. Read from the files themselves: a band
+ * can be split over more than one file (A1 opens in lessons-a1-basics.ts), so a
+ * naming rule would go stale the moment a band gains one.
+ */
+function lessonFiles() {
+  const map = new Map();
+  const files = readdirSync(lessonsDir).filter((name) => /^lessons-[a-z0-9-]+\.ts$/.test(name));
+  for (const file of files) {
+    const source = readFileSync(join(lessonsDir, file), 'utf8');
+    for (const [, id] of source.matchAll(/^\s+id: '([^']+)'/gm)) map.set(id, file);
+  }
+  return map;
+}
 
 /**
  * Line numbers (1-based) of the authored sentence lines, per lesson, in order.
@@ -52,14 +64,19 @@ const { LESSONS } = await (async () => {
   return import(url);
 })();
 
+const lessonFile = lessonFiles();
+for (const lesson of LESSONS) {
+  if (!lessonFile.has(lesson.id)) throw new Error(`No lessons-*.ts file declares ${lesson.id}`);
+}
+
 const files = new Map();
-for (const file of new Set(LESSONS.map(l => fileFor(l.id)))) {
+for (const file of new Set(LESSONS.map(l => lessonFile.get(l.id)))) {
   files.set(file, sentencesPerLesson(readFileSync(join(lessonsDir, file), 'utf8')));
 }
 
 const entries = [];
 for (const lesson of LESSONS) {
-  const file = fileFor(lesson.id);
+  const file = lessonFile.get(lesson.id);
   const lines = files.get(file)?.get(lesson.id);
   if (!lines) throw new Error(`${file}: no sentences found for ${lesson.id}`);
   if (lines.length !== lesson.sentences.length) {

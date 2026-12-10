@@ -36,18 +36,18 @@ describe('Explore+ content audit', () => {
   });
 
   it('rejects an option that already appears in the sentence', () => {
-    const issues = auditLessons([lesson('st-01', [s('Merci beaucoup, monsieur.', 'Thank you very much, sir.', 'beaucoup', ['merci', 'bonjour', 'salut'])])]);
+    const issues = auditLessons([lesson('a1-02', [s('Merci beaucoup, monsieur.', 'Thank you very much, sir.', 'beaucoup', ['merci', 'bonjour', 'salut'])])]);
     expect(of(issues, 'sentence-distractor-in-sentence')).toHaveLength(1);
   });
 
   it('allows a determiner to appear again when the blank tests that determiner', () => {
-    const issues = auditLessons([lesson('st-00', [s('Une femme regarde un homme.', 'A woman is looking at a man.', 'un', ['une', 'le', 'les'])])]);
+    const issues = auditLessons([lesson('a1-01', [s('Une femme regarde un homme.', 'A woman is looking at a man.', 'un', ['une', 'le', 'les'])])]);
     expect(of(issues, 'sentence-distractor-in-sentence')).toHaveLength(0);
   });
 
   it('rejects an option the course itself uses as the key of the same frame', () => {
     const issues = auditLessons([
-      lesson('st-01', [
+      lesson('a1-02', [
         s('Bonsoir, monsieur.', 'Good evening, sir.', 'Bonsoir', ['Bonjour', 'Salut', 'Non']),
         s('Bonjour, monsieur.', 'Hello, sir.', 'Bonjour', ['Bonsoir', 'Salut', 'Non']),
       ]),
@@ -58,7 +58,7 @@ describe('Explore+ content audit', () => {
   });
 
   it('does not play the options of a model sentence', () => {
-    const issues = auditLessons([lesson('st-01', [model('Merci beaucoup, monsieur.', 'Thank you very much, sir.', 'beaucoup', ['merci', 'très', 'trop'])])]);
+    const issues = auditLessons([lesson('a1-02', [model('Merci beaucoup, monsieur.', 'Thank you very much, sir.', 'beaucoup', ['merci', 'très', 'trop'])])]);
     expect(of(issues, 'sentence-distractor-in-sentence')).toHaveLength(0);
     expect(auditErrors(issues)).toEqual([]);
   });
@@ -100,11 +100,11 @@ describe('Explore+ content audit', () => {
 
   it('flags the same sentence authored twice but keeps statement and question apart', () => {
     const twice = auditLessons([
-      lesson('a1-01', [s('Tu habites ici ?', 'Do you live here?', 'habites', ['habite', 'habitez', 'habitons'])]),
-      lesson('a1-13', [s('Tu habites ici ?', 'Do you live here?', 'habites', ['habite', 'habitez', 'habitons'])]),
+      lesson('a1-07', [s('Tu habites ici ?', 'Do you live here?', 'habites', ['habite', 'habitez', 'habitons'])]),
+      lesson('a1-20', [s('Tu habites ici ?', 'Do you live here?', 'habites', ['habite', 'habitez', 'habitons'])]),
     ]);
     expect(of(twice, 'sentence-duplicate')).toHaveLength(1);
-    const statement = auditLessons([lesson('a1-01', [
+    const statement = auditLessons([lesson('a1-07', [
       s('Tu habites ici.', 'You live here.', 'habites', ['habite', 'habitez', 'habitons']),
       s('Tu habites ici ?', 'Do you live here?', 'habites', ['habite', 'habitez', 'habitons']),
     ])]);
@@ -120,11 +120,40 @@ describe('Explore+ content audit', () => {
     expect(auditErrors(auditLessons(LESSONS))).toEqual([]);
   });
 
+  it('accepts a quick check that teaches nothing new', () => {
+    const clean = lesson('k-01', [], [{ fr: 'pomme', en: 'apple' }, { fr: 'poire', en: 'pear' }]);
+    clean.teaching = { sections: [{ label: 'Règle 1', title: 't', body: 'b', checks: [{ prompt: 'Je mange une ___.', en: 'I eat an apple.', answer: 'pomme', options: ['pomme', 'poire'] }] }] };
+    expect(auditLessons([clean])).toEqual([]);
+  });
+
+  it('reports a quick check whose answer is not among its options', () => {
+    const broken = lesson('k-01', [], [{ fr: 'pomme', en: 'apple' }]);
+    broken.teaching = { sections: [{ label: 'Règle 1', title: 't', body: 'b', checks: [{ prompt: 'Je mange une ___.', en: 'I eat an apple.', answer: 'pomme', options: ['poire', 'orange'] }] }] };
+    const issues = auditLessons([broken]);
+    expect(of(issues, 'check-answer-missing')).toHaveLength(1);
+    expect(auditErrors(issues)).toHaveLength(1);
+  });
+
+  it('requires two or three different options in a quick check', () => {
+    const broken = lesson('k-01', [], [{ fr: 'pomme', en: 'apple' }]);
+    broken.teaching = { sections: [{ label: 'Règle 1', title: 't', body: 'b', checks: [{ prompt: 'Je mange une ___.', en: 'I eat an apple.', answer: 'pomme', options: ['pomme', 'pomme'] }] }] };
+    expect(of(auditLessons([broken]), 'check-option-count')).toHaveLength(1);
+  });
+
+  it('warns about a quick check that offers a word from a later lesson', () => {
+    const early = lesson('a1-07', [], [{ fr: 'pain', en: 'bread' }]);
+    early.teaching = { sections: [{ label: 'Règle 1', title: 't', body: 'b', checks: [{ prompt: 'Je voudrais du ___.', en: 'I would like some bread.', answer: 'pain', options: ['pain', 'poisson'] }] }] };
+    const late = lesson('a1-16', [s('Je mange du poisson.', 'I eat fish.', 'poisson', ['pain', 'riz', 'sel'])], [{ fr: 'poisson', en: 'fish' }]);
+    const issues = auditLessons([early, late]);
+    expect(of(issues, 'check-option-ahead')).toHaveLength(1);
+    expect(auditErrors(issues)).toHaveLength(0);
+  });
+
   it('keeps model sentences out of the Blanks question pool', () => {
-    const st = LESSONS.find(l => l.id === 'st-01')!;
+    const st = LESSONS.find(l => l.id === 'a1-02')!;
     const playable = st.sentences.filter(x => x.blank !== false);
     expect(st.sentences.length).toBeGreaterThan(playable.length);
-    const phrases = lessonPhrases(levelOfLesson('st-01'), 100);
+    const phrases = lessonPhrases(levelOfLesson('a1-02'), 100);
     expect(phrases).toHaveLength(st.sentences.length);
     expect(phrases.filter(p => p.blankIndex !== undefined)).toHaveLength(playable.length);
     const modelSentence = st.sentences.find(x => x.blank === false)!;
@@ -133,8 +162,10 @@ describe('Explore+ content audit', () => {
 });
 describe('sentence source references', () => {
   it('points every authored sentence at its file and line', () => {
+    // The six lessons that open A1 are authored in their own file, in front of the band's.
+    const opening = ['a1-01', 'a1-02', 'a1-03', 'a1-04', 'a1-05', 'a1-06'];
     for (const lesson of LESSONS) {
-      const expected = lesson.id.startsWith('st-') ? 'lessons-starter.ts' : `lessons-${lesson.id.split('-')[0]}.ts`;
+      const expected = opening.includes(lesson.id) ? 'lessons-a1-basics.ts' : `lessons-${lesson.id.split('-')[0]}.ts`;
       for (const sentence of lesson.sentences) {
         expect(sentence.__file).toBe(expected);
         expect(sentence.__line).toBeGreaterThan(0);
@@ -150,7 +181,7 @@ describe('sentence source references', () => {
   });
 
   it('carries the reference through to the phrase the games build', () => {
-    const sentence = LESSONS.find(l => l.id === 'st-01')!.sentences.find(x => x.blank !== false)!;
-    expect(toPhrase(sentence).source).toEqual({ file: 'lessons-starter.ts', line: sentence.__line });
+    const sentence = LESSONS.find(l => l.id === 'a1-02')!.sentences.find(x => x.blank !== false)!;
+    expect(toPhrase(sentence).source).toEqual({ file: 'lessons-a1-basics.ts', line: sentence.__line });
   });
 });

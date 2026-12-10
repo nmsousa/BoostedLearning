@@ -339,6 +339,9 @@ export class ExplorePlusPage implements OnInit, AfterViewInit, OnDestroy {
       if (band) { await this.offerLevelTest(band); return; }
       const toast = await this.toastCtrl.toast({ message: this.t('xp.lockedHint'), duration: 1800, position: 'bottom' });
       await toast.present();
+      // Ok returns the learner to the last available (current) lesson.
+      await toast.onDidDismiss();
+      this.scrollToCard(this.engine.currentIndex(), true);
       return;
     }
     this.leftToDetail = true;

@@ -30,7 +30,7 @@ const port = Number(process.env.PORT ?? 4317);
  * Every studio source change bumps this. It is not a content revision: it exists so
  * that opening `/` with a stale cached app.js cannot leave a dead button on screen.
  */
-const STUDIO_VERSION = 27;
+const STUDIO_VERSION = 30;
 
 /**
  * The lesson files the studio can propose insertions into, by band id. Written
@@ -46,6 +46,8 @@ const BAND_FILES = {
 const ASSETS = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
+  '/plan.js': ['plan.js', 'text/javascript; charset=utf-8'],
+  '/plan-ui.js': ['plan-ui.js', 'text/javascript; charset=utf-8'],
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
 };
 
@@ -88,8 +90,9 @@ async function serveAsset(path, res) {
   const target = normalize(join(publicDir, file));
   if (!target.startsWith(publicDir + sep)) return send(res, 403, JSON.stringify({ error: 'Forbidden' }));
   let body = await readFile(target, 'utf8');
-  // Only the HTML points at the other two, so one versioned query string is enough.
-  if (file === 'index.html' || file === 'app.js') body = body.replaceAll('__V__', String(STUDIO_VERSION));
+  // Every served file carries the version, so a bump reloads the whole client
+  // instead of leaving a stale module next to a fresh one.
+  body = body.replaceAll('__V__', String(STUDIO_VERSION));
   send(res, 200, body, type);
 }
 

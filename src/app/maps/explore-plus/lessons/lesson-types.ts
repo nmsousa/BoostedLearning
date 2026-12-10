@@ -57,8 +57,15 @@ export interface LessonSentence {
   en: string;
   /** Exactly one token in `fr`; used as the focus word by Blanks. */
   key: string;
-  /** Three distinct single-token distractors. */
-  wrong: [string, string, string];
+  /**
+   * Two or three distinct single-token distractors.
+   *
+   * Three is the normal case (four options in the blanks game). Two is for a
+   * lesson that teaches a CLOSED set: once `un`, `une` and `des` are taught,
+   * those three are the whole exercise, and a fourth option could only be a
+   * word the learner has not met.
+   */
+  wrong: string[];
   /** Complete alternative French answers accepted by Write. */
   alt?: string[];
   /**
@@ -74,6 +81,67 @@ export interface LessonSentence {
   __line?: number;
 }
 
+/**
+ * A grammar table, as a textbook prints it: a header row, then one row per
+ * case. The first column is the row's label ("masculin", "devant une voyelle").
+ */
+export interface TeachingTable {
+  /** Column headers; the first one labels the row column. */
+  head: string[];
+  rows: string[][];
+  /** Optional line printed under the table. */
+  note?: string;
+  /**
+   * Tint per data column (0-based, i.e. `head[1]` is column 0): "masc", "fem"
+   * or "plur". Used to colour-code gender, never to carry meaning on its own.
+   */
+  tones?: ('masc' | 'fem' | 'plur')[];
+}
+
+/** One quick check, answered directly under the rule that taught it. */
+export interface TeachingCheck {
+  /** French sentence with `___` where the answer goes. */
+  prompt: string;
+  /** English meaning of the whole sentence, shown under the prompt. */
+  en?: string;
+  /** The correct option, exactly as written in `options`. */
+  answer: string;
+  /** Two to four closed options: never a form the lesson has not taught. */
+  options: string[];
+  /** One line shown after answering ("livre is masculine"). */
+  why?: string;
+}
+
+/** A rule page: one idea, its examples, its table, then its checks. */
+export interface TeachingSection {
+  /** Small label above the title ("Règle 1", "Tableau", "Piège"). */
+  label: string;
+  title: string;
+  /** The rule itself. One or two sentences, learner-facing, no authoring notes. */
+  body: string;
+  /** Extra rule points, printed as a numbered list. */
+  points?: string[];
+  /** Worked examples: French first, English under it. */
+  examples?: { fr: string; en?: string }[];
+  table?: TeachingTable;
+  /** A warning callout ("Attention"). */
+  watch?: string;
+  /** Checks shown right after this rule. */
+  checks?: TeachingCheck[];
+}
+
+/**
+ * The grammar-book spread a lesson opens with.
+ *
+ * Authored per lesson and purely additive: a lesson without it keeps its word
+ * cards (Learn falls back to `grammarExplanation`), and no game depends on it.
+ */
+export interface LessonTeaching {
+  /** Rule pages, in the order they are read. */
+  sections: TeachingSection[];
+  /** Closing take-aways listed on the lesson's last page. */
+  remember?: string[];
+}
 export interface Lesson {
   /** Permanent ID. Never reuse or change a published ID. */
   id: string;
@@ -93,6 +161,8 @@ export interface Lesson {
   prerequisites?: string[];
   /** "grammar" marks a lesson that introduces grammar before practice lessons use it. */
   kind?: "grammar";
+  /** The lesson's grammar-book spread (rules, tables, quick checks). */
+  teaching?: LessonTeaching;
   learningObjectives?: string[];
 }
 
@@ -104,8 +174,8 @@ export interface BandDef {
 }
 
 export const BANDS: readonly BandDef[] = [
-  // A1 includes the lessons that were authored as the Starter band (st-01…):
-  // they were merged into one band, easiest lessons first.
+  // A1 holds one contiguous run of lessons (a1-01…), easiest first; the six that
+  // open it were once authored as a separate band and keep the same order.
   { id: 'a1', cefr: 'A1', nameKey: 'xp.band.a1', hue: 262 },
   { id: 'a2', cefr: 'A2', nameKey: 'xp.band.a2', hue: 22 },
   { id: 'b1', cefr: 'B1', nameKey: 'xp.band.b1', hue: 150 },
@@ -114,7 +184,7 @@ export const BANDS: readonly BandDef[] = [
 
 /** Compact sentence helper used by every band file. */
 export function s(
-  fr: string, en: string, key: string, wrong: [string, string, string], alt?: string[],
+  fr: string, en: string, key: string, wrong: string[], alt?: string[],
 ): LessonSentence {
   return alt ? { fr, en, key, wrong, alt } : { fr, en, key, wrong };
 }
@@ -125,7 +195,7 @@ export function s(
  * ___ heures" with huit / neuf / dix), so a wrong option would also be right.
  */
 export function model(
-  fr: string, en: string, key: string, wrong: [string, string, string], alt?: string[],
+  fr: string, en: string, key: string, wrong: string[], alt?: string[],
 ): LessonSentence {
   return { ...s(fr, en, key, wrong, alt), blank: false };
 }

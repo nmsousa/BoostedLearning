@@ -87,6 +87,7 @@ select:focus, input:focus { outline: 2px solid var(--accent); outline-offset: -2
 
 /* ── board ──────────────────────────────────────────────────────────── */
 .board { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, .9fr); gap: 14px; align-items: start; }
+#section-plan .board { grid-template-columns: minmax(0, 1.8fr) minmax(300px, .8fr); }
 .list-pane, .detail-pane {
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
   overflow: hidden;
@@ -111,7 +112,12 @@ select:focus, input:focus { outline: 2px solid var(--accent); outline-offset: -2
 .grid tbody tr:hover { background: #171c24; }
 .grid tbody tr.on { background: #1c2431; box-shadow: inset 2px 0 0 var(--accent); }
 .grid td { padding: 7px 10px; vertical-align: top; }
-.c-sev { width: 88px; } .c-lesson { width: 90px; } .c-mode { width: 120px; } .c-rule { width: 190px; }
+.c-sev { width: 88px; } .c-lesson { width: 108px; } .c-mode { width: 120px; } .c-rule { width: 190px; } .c-num { width: 72px; text-align: right; }
+#section-plan .grid td { white-space: nowrap; }
+#section-plan .grid { font-size: 11.5px; }
+#section-plan .detail-pane { max-height: 70vh; }
+#section-plan .c-mode { width: 130px; }
+#section-plan .detail-txt .reopt { color: var(--ink-3); font-size: 11.5px; }
 .sent { color: var(--ink); }
 .sent .blank { display: inline-block; width: 44px; height: 1em; border-bottom: 2px dotted var(--accent); vertical-align: baseline; }
 .lot { display: block; color: var(--ink-3); font-size: 11px; margin-top: 2px; }

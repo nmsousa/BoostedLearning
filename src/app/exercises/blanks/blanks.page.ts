@@ -472,10 +472,13 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     const own = (p.distractors ?? []).filter(d => !isCorrectWord(d));
     // One option per word: "Un" and "un" must never both appear.
     const distinctOwn = [...new Map(own.map(d => [d.toLocaleLowerCase(), d])).values()];
-    const distractors = distinctOwn.length >= need
+    // A lesson may teach a CLOSED set (un/une/des): the authored options are
+    // then the whole exercise, and padding it with a word the lesson has not
+    // taught would be the very leak the content audit reports.
+    const distractors = p.distractors !== undefined
       ? this.shuffle(distinctOwn).slice(0, need)
       : this.pickDistractors(tokens, answer, p.blankCategory, need).filter(d => !isCorrectWord(d));
-    if (distractors.length < need) return null; // not enough plausible options
+    if (distractors.length < (p.distractors !== undefined ? 1 : need)) return null;
 
     const labels = this.shuffle([...correctWords, ...distractors]);
     // A blank that opens the sentence gives EVERY option the capital the slot

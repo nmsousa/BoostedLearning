@@ -10,13 +10,18 @@ import { stripNotes } from '../../../../core/phrase-builder/blocks';
 import type { BuildStage } from '../../../../core/phrase-builder/build-run';
 import { englishWithArticle } from '../../../shared/articles';
 import { uniqueByShownGloss } from '../../../shared/gloss-text';
-import { BANDS, type BandDef, type Lesson, type LessonBand, type LessonSentence, type LessonWord } from './lesson-types';
-import { LESSONS_STARTER } from './lessons-starter';
+import { BANDS, type BandDef, type Lesson, type LessonBand, type LessonSentence, type LessonTeaching, type LessonWord } from './lesson-types';
+import { LESSONS_A1_BASICS } from './lessons-a1-basics';
 import { LESSONS_A1 } from './lessons-a1';
 import { LESSONS_A2 } from './lessons-a2';
 import { LESSONS_B1 } from './lessons-b1';
 import { LESSONS_B2 } from './lessons-b2';
 import { withSourceRefs } from './lesson-source';
+import { gateDistractors, taughtForms, taughtSnapshot } from './lesson-taught';
+import { TEACHING_A1 } from './teaching-a1';
+import { TEACHING_A2 } from './teaching-a2';
+import { TEACHING_B1 } from './teaching-b1';
+import { TEACHING_B2 } from './teaching-b2';
 
 export * from './lesson-types';
 
@@ -24,7 +29,27 @@ export * from './lesson-types';
  * Every lesson in learning order (band by band). Each sentence also carries the
  * file and line it was authored on (see lesson-source.ts); games ignore it.
  */
-export const LESSONS: readonly Lesson[] = withSourceRefs([...LESSONS_STARTER, ...LESSONS_A1, ...LESSONS_A2, ...LESSONS_B1, ...LESSONS_B2]);
+/**
+ * Grammar spreads authored outside the lesson files, keyed by lesson id.
+ * A lesson may also carry its own inline `teaching` block, which wins: the
+ * spreads are purely additive, so a band can grow one lesson at a time.
+ */
+const TEACHING: Record<string, LessonTeaching> = {
+  ...TEACHING_A1,
+  ...TEACHING_A2,
+  ...TEACHING_B1,
+  ...TEACHING_B2,
+};
+
+function withTeaching(lesson: Lesson): Lesson {
+  const spread = TEACHING[lesson.id];
+  return spread && !lesson.teaching ? { ...lesson, teaching: spread } : lesson;
+}
+
+/** Every lesson in learning order, with its authored grammar spread attached. */
+const ORDERED: readonly Lesson[] = [...LESSONS_A1_BASICS, ...LESSONS_A1, ...LESSONS_A2, ...LESSONS_B1, ...LESSONS_B2].map(withTeaching);
+
+export const LESSONS: readonly Lesson[] = withSourceRefs(ORDERED);
 
 /**
  * Fixed deck layout: each band owns BAND_SLOTS levels (A1 → 1–40, A2 → 41–80,
@@ -153,34 +178,19 @@ export function lookupLessonWord(fr: string, en?: string): LessonWord | undefine
   return related ?? matches[0];
 }
 
-/**
- * The sentence's words, without punctuation ("Bonjour, madame !" → Bonjour,
- * madame). `keepEndMark` leaves the closing "?" / "!" / "…" on the last word
- * instead of dropping it, so a game can show it as part of the sentence.
- */
-export function sentenceTokens(fr: string, opts: { keepEndMark?: boolean } = {}): string[] {
-  return stripNotes(fr)
-    .split(/\s+/)
-    .map((t) => t
-      .replace(/^[«"“(¿¡]+/, '')
-      .replace(opts.keepEndMark ? /[.,;:»"”)]+$/ : /[.,!?;:…»"”)]+$/, ''))
-    .filter((t) => Boolean(t) && !/[()\[\]]/.test(t));
-}
+// The tokeniser is shared with the content audit and the taught-index; it is
+// re-exported here because callers have always imported it from this module.
+export { keyIndex, sentenceTokens } from './lesson-text';
+import { keyIndex, sentenceTokens } from './lesson-text';
 
 /**
- * Index of the sentence's focus word in its tokens (-1 if missing). The tokens
- * keep punctuation ("va ?"), so the key is matched without it — otherwise a
- * question whose key is its last word ("Bonjour, Léa. Ça va ?" → "va") found no
- * blank at all and never became a question.
+ * An authored sentence in the shape every phrase game already uses.
+ *
+ * `distractors` overrides the authored option list; `lessonPhrases` passes the
+ * taught-gated version so an option can never be a form the learner has not
+ * met yet (see lesson-taught.ts).
  */
-export function keyIndex(sentence: LessonSentence): number {
-  const k = sentence.key.toLowerCase().replace(/[.,!?;:…]+$/, '');
-  return sentenceTokens(sentence.fr, { keepEndMark: true })
-    .findIndex(t => t.toLowerCase().replace(/[.,!?;:…]+$/, '') === k);
-}
-
-/** An authored sentence in the shape every phrase game already uses. */
-export function toPhrase(sentence: LessonSentence): GeneratedPhrase {
+export function toPhrase(sentence: LessonSentence, distractors?: readonly string[]): GeneratedPhrase {
   // Keep the closing mark on the last word (stripped below): the games show the
   // mark as part of the sentence, and Blanks splits it off to display it.
   const tokens = sentenceTokens(sentence.fr, { keepEndMark: true });
@@ -192,7 +202,7 @@ export function toPhrase(sentence: LessonSentence): GeneratedPhrase {
     // A model sentence (blank: false) has no determinate answer, so it never
     // reaches Blanks or Mix: both skip phrases without a blankIndex.
     ...(idx >= 0 && sentence.blank !== false ? { blankIndex: idx } : {}),
-    distractors: [...sentence.wrong],
+    distractors: [...(distractors ?? sentence.wrong)],
     accepted: [sentence.fr, ...(sentence.alt ?? [])],
     ...(sentence.__file && sentence.__line ? { source: { file: sentence.__file, line: sentence.__line } } : {}),
   };
@@ -208,11 +218,25 @@ export function shuffled<T>(a: readonly T[]): T[] {
   return r;
 }
 
-/** Up to `max` of a lesson's authored sentences as phrases, in random order. */
-/** Up to `max` authored sentences: the level's lesson, or every lesson at level 0. */
+/**
+ * Up to `max` authored sentences: the level's lesson, or every lesson at level 0.
+ *
+ * Options are gated on what the course has taught by that point, so the first
+ * lesson can never offer "le" or "des" as a wrong answer to "un". The gate
+ * should be a no-op on audited content; it protects older bundles and drafts.
+ */
 export function lessonPhrases(level: number, max = 12): GeneratedPhrase[] {
-  const sentences = level > 0 ? (lessonAtLevel(level)?.sentences ?? []) : LESSONS.flatMap(l => l.sentences);
-  return shuffled(sentences).slice(0, max).map(toPhrase);
+  const lesson = level > 0 ? lessonAtLevel(level) : undefined;
+  if (level > 0 && !lesson) return [];
+  const taught = taughtSnapshot(LESSONS, lesson?.id);
+  const pool = lesson ? taughtForms(lesson) : LESSONS.flatMap(l => taughtForms(l));
+  const sentences = lesson ? lesson.sentences : LESSONS.flatMap(l => l.sentences);
+  // A1 offers three choices (two wrong options), A2+ four: the gate must not
+  // pad an authored sentence back up to a count its band never shows.
+  const choices = lesson && bandOf(lesson.band).id === 'a1' ? 3 : 4;
+  return shuffled(sentences)
+    .slice(0, max)
+    .map(sentence => toPhrase(sentence, gateDistractors(sentence, taught, pool, choices)));
 }
 
 /**

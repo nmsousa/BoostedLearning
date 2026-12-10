@@ -1,28 +1,29 @@
 # Explore+ lessons — review copy
 
-Source revision `ba0e307e` · 62 lessons · 881 words · 1490 sentences.
+Source revision `ebc3b9e3` · 62 lessons · 882 words · 1498 sentences.
 
 ---
 
 Read `README.md` first: it explains what counts as a defect and the reply format.
 ## A1
 
-### A1 · Lesson 1 — A or an: un and une
+### A1 · Lesson 1 — Un, une, des: a and some
 
-**Goal:** Know whether a French noun is masculine or feminine, and choose un or une.
+**Goal:** Learn the gender of a noun and pick un, une or des correctly.
 
-**Grammar:** Every noun has a gender. Un goes with masculine nouns, une with feminine nouns.
+**Grammar:** One noun, one gender. Un for masculine, une for feminine, des for the plural.
 
-**Explanation:** Every French noun is either masculine or feminine. Un and une both mean “a” or “an”: use un before a masculine noun and une before a feminine noun. Learn each noun with its article, because the ending does not always show the gender: un livre, une maison. Some nouns refer to people and change with the gender of the person: un ami (male friend) and une amie (female friend). Un and une are singular; the plural is des.
+**Explanation:** Each French noun is masculine or feminine, and the article has to agree with it. Un goes before a masculine noun, une before a feminine noun, des in front of a plural noun. Learn every noun together with its article: the ending does not give the gender away.
 
-**Examples:** un livre · une maison · un café · une table · un ami · une amie
+**Examples:** un livre · une maison · des livres · un ami · une amie · des amis
 
 **Objectives:** Recognise masculine and feminine nouns · Choose un or une before a noun · Use un and une in simple sentences
 
 | French | English | Note |
 |---|---|---|
-| un | a / an (masculine) | Use before a masculine noun: un livre. |
-| une | a / an (feminine) | Use before a feminine noun: une maison. |
+| un | a / an (masculine) | Masculine singular: un livre. |
+| une | a / an (feminine) | Feminine singular: une maison. |
+| des | some, a few | Plural, whatever the gender: des livres, des maisons. |
 | un livre | book | Masculine noun. |
 | une maison | house | Feminine noun. |
 | un café | coffee | Masculine noun. |
@@ -38,42 +39,47 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `st-00/s1` | Je lis __ livre. | I am reading a book. | un | une, des, la |  |
-| `st-00/s2` | J’habite __ maison. | I live in a house. | une | un, des, le |  |
-| `st-00/s3` | Voici __ café. | Here is a coffee. | un | une, des, la |  |
-| `st-00/s4` | Voici __ table. | Here is a table. | une | un, des, le |  |
-| `st-00/s5` | Il a __ sac. | He has a bag. | un | une, des, la |  |
-| `st-00/s6` | Je cherche __ chaise. | I am looking for a chair. | une | un, des, le |  |
-| `st-00/s7` | Une femme regarde __ homme. | A woman is looking at a man. | un | une, des, la |  |
-| `st-00/s8` | Un garçon regarde __ fille. | A boy is looking at a girl. | une | un, des, le |  |
-| `st-00/s9` | Un ami habite ici. | A male friend lives here. | un | une, des, la |  |
-| `st-00/s10` | Une amie habite ici. | A female friend lives here. | une | un, des, le |  |
-| `st-00/s11` | Je prends __ café. | I am having a coffee. | un | une, des, la |  |
-| `st-00/s12` | Je voudrais __ table. | I would like a table. | une | un, des, le |  |
-| `st-00/s13` | Il y a __ garçon. | There is a boy. | un | une, des, la |  |
-| `st-00/s14` | Il y a __ femme. | There is a woman. | une | un, des, le |  |
-| `st-00/s15` | Un ami parle avec __ amie. | A male friend talks with a female friend. | une | un, des, le |  |
-| `st-00/s16` | Un livre et __e maison. | A book and a house. | un | une, des, la |  |
-| `st-00/s17` | Un sac et __ chaise. | A bag and a chair. | une | un, des, le |  |
-| `st-00/s18` | Une fille et __ homme. | A girl and a man. | un | une, des, la |  |
-| `st-00/s19` | Une chaise, s’il vous plaît. | A chair, please. | une | un, des, le |  |
-| `st-00/s20` | Une fille attend ici. | A girl is waiting here. | une | un, des, le |  |
-| `st-00/s21` | Voici __ homme. | Here is a man. | un | une, des, la |  |
-| `st-00/s22` | Une femme attend ici. | A woman is waiting here. | une | un, des, le |  |
-| `st-00/s23` | Il y a __ table. | There is a table. | une | un, des, le |  |
-| `st-00/s24` | C’est __ livre, pas un sac. | It is a book, not a bag. | un | une, des, la |  |
-| `st-00/s25` | Voici __ maison. | Here is a house. | une | un, des, le |  |
-| `st-00/s26` | C’est __ ami, pas une amie. | It is a male friend, not a female friend. | un | une, des, la |  |
-| `st-00/s27` | Une maison, un café. | A house, a coffee. | une | un, des, le |  |
-| `st-00/s28` | Une table et __ chaise. | A table and a chair. | une | un, des, le |  |
-| `st-00/s29` | Un ami, c’est important. | A friend is important. | un | une, des, la |  |
-| `st-00/s30` | Une amie parle français. | A female friend speaks French. | une | un, des, le |  |
-| `st-00/s31` | C’est __ garçon, pas une fille. | It is a boy, not a girl. | un | une, des, la |  |
-| `st-00/s32` | Un homme parle ici. | A man speaks here. | un | une, des, la |  |
-| `st-00/s33` | Une femme parle ici. | A woman speaks here. | une | un, des, le |  |
-| `st-00/s34` | Un café, __ livre. | A coffee, a book. | un | une, des, la |  |
-| `st-00/s35` | Un sac, c’est pratique. | A bag is practical. | un | une, des, la |  |
-| `st-00/s36` | Un garçon parle ici. | A boy speaks here. | un | une, des, la |  |
+| `a1-01/s1` | Je lis __ livre. | I am reading a book. | un | une, des |  |
+| `a1-01/s2` | J’habite __ maison. | I live in a house. | une | un, des |  |
+| `a1-01/s3` | Voici __ café. | Here is a coffee. | un | une, des |  |
+| `a1-01/s4` | Voici __ table. | Here is a table. | une | un, des |  |
+| `a1-01/s5` | Il a __ sac. | He has a bag. | un | une, des |  |
+| `a1-01/s6` | Je cherche __ chaise. | I am looking for a chair. | une | un, des |  |
+| `a1-01/s7` | Elle a __ livres. | She has some books. | des | un, une |  |
+| `a1-01/s8` | J’achète __ tables. | I am buying some tables. | des | un, une |  |
+| `a1-01/s9` | Des amis parlent ici. | Some friends are talking here. | des | un, une |  |
+| `a1-01/s10` | Il y a __ maisons ici. | There are some houses here. | des | un, une |  |
+| `a1-01/s11` | Une femme regarde __ homme. | A woman is looking at a man. | un | une, des |  |
+| `a1-01/s12` | Un garçon regarde __ fille. | A boy is looking at a girl. | une | un, des |  |
+| `a1-01/s13` | Un ami habite ici. | A male friend lives here. | un | une, des |  |
+| `a1-01/s14` | Une amie habite ici. | A female friend lives here. | une | un, des |  |
+| `a1-01/s15` | Je prends __ café. | I am having a coffee. | un | une, des |  |
+| `a1-01/s16` | Je voudrais __ table. | I would like a table. | une | un, des |  |
+| `a1-01/s17` | Il y a __ garçon. | There is a boy. | un | une, des |  |
+| `a1-01/s18` | Il y a __ femme. | There is a woman. | une | un, des |  |
+| `a1-01/s19` | Il y a __ hommes. | There are some men. | des | un, une |  |
+| `a1-01/s20` | Un ami parle avec __ amie. | A male friend talks with a female friend. | une | un, des |  |
+| `a1-01/s21` | Un livre et __e maison. | A book and a house. | un | une, des |  |
+| `a1-01/s22` | Un sac et __ chaise. | A bag and a chair. | une | un, des |  |
+| `a1-01/s23` | Une fille et __ homme. | A girl and a man. | un | une, des |  |
+| `a1-01/s24` | Une chaise, s’il vous plaît. | A chair, please. | une | un, des |  |
+| `a1-01/s25` | Une fille attend ici. | A girl is waiting here. | une | un, des |  |
+| `a1-01/s26` | Voici __ homme. | Here is a man. | un | une, des |  |
+| `a1-01/s27` | Une femme attend ici. | A woman is waiting here. | une | un, des |  |
+| `a1-01/s28` | Il y a __ table. | There is a table. | une | un, des |  |
+| `a1-01/s29` | C’est __ livre, pas un sac. | It is a book, not a bag. | un | une, des |  |
+| `a1-01/s30` | Voici __ maison. | Here is a house. | une | un, des |  |
+| `a1-01/s31` | C’est __ ami, pas une amie. | It is a male friend, not a female friend. | un | une, des |  |
+| `a1-01/s32` | Une maison, __ café. | A house, a coffee. | un | une, des |  |
+| `a1-01/s33` | Une table et __ chaise. | A table and a chair. | une | un, des |  |
+| `a1-01/s34` | Un ami, c’est important. | A friend is important. | un | une, des |  |
+| `a1-01/s35` | Une amie parle français. | A female friend speaks French. | une | un, des |  |
+| `a1-01/s36` | C’est __ garçon, pas une fille. | It is a boy, not a girl. | un | une, des |  |
+| `a1-01/s37` | Un homme parle ici. | A man speaks here. | un | une, des |  |
+| `a1-01/s38` | Une femme parle ici. | A woman speaks here. | une | un, des |  |
+| `a1-01/s39` | Un café, __ livre. | A coffee, a book. | un | une, des |  |
+| `a1-01/s40` | Un sac, c’est pratique. | A bag is practical. | un | une, des |  |
+| `a1-01/s41` | Un garçon parle ici. | A boy speaks here. | un | une, des |  |
 ### A1 · Lesson 2 — Hello and goodbye
 
 **Goal:** Greet people, be polite, ask how someone is and say goodbye.
@@ -107,36 +113,36 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `st-01/s1` | __, madame ! | Hello, madam! | Bonjour | Merci, Oui, Non |  |
-| `st-01/s2` | __, ça va ? | Hi, how are you? | Salut | Merci, Non, Oui |  |
-| `st-01/s3` | __, monsieur. | Good evening, sir. | _(model)_ | — |  |
-| `st-01/s4` | __ beaucoup ! | Thank you very much! | Merci | Bonsoir, Salut, Non |  |
-| `st-01/s5` | De __ ! | You’re welcome! | rien | merci, bonjour, monsieur |  |
-| `st-01/s6` | Au __, madame ! | Goodbye, madam! | revoir | merci, salut, oui |  |
-| `st-01/s7` | Bonne __, monsieur. | Have a good day, sir. | _(model)_ | — |  |
-| `st-01/s8` | Bonne __, Léa. | Good night, Léa. | nuit | journée, soirée, bonjour |  |
-| `st-01/s9` | Ça va, __. | I’m okay, thank you. | merci | bonsoir, salut, non |  |
-| `st-01/s10` | Un café, s’il vous __. | A coffee, please. | plaît | merci, bonjour, salut | Un café, s’il te plaît. |
-| `st-01/s11` | __, merci. | Yes, thank you. | _(model)_ | — |  |
-| `st-01/s12` | __, merci. | No, thank you. | _(model)_ | — |  |
-| `st-01/s13` | __, monsieur ! | Hello, sir! | _(model)_ | — |  |
-| `st-01/s14` | __, madame. | Good evening, madam. | _(model)_ | — |  |
-| `st-01/s15` | __, Léa ! | Hi, Léa! | Salut | Bonjour, Merci, Oui |  |
-| `st-01/s16` | Bonne __, madame. | Have a good evening, madam. | soirée | journée, nuit, bonjour |  |
-| `st-01/s17` | Bonne __, Alex ! | Have a good day, Alex! | journée | soirée, nuit, merci |  |
-| `st-01/s18` | Bonne __, monsieur. | Good night, sir. | _(model)_ | — |  |
-| `st-01/s19` | À __, Léa ! | See you soon, Léa! | bientôt | revoir, merci, oui |  |
-| `st-01/s20` | Merci __, monsieur. | Thank you very much, sir. | beaucoup | très, trop, peu |  |
-| `st-01/s21` | De __, madame. | You’re welcome, madam. | rien | merci, bonjour, oui |  |
-| `st-01/s22` | Un café, s’il te __. | A coffee, please. | plaît | merci, bonjour, salut | Un café, s’il vous plaît. |
-| `st-01/s23` | Ça __, madame ? | Are you okay, madam? | va | oui, merci, non |  |
-| `st-01/s24` | Au __, Léa ! | Goodbye, Léa! | revoir | merci, salut, oui |  |
-| `st-01/s25` | Monsieur, s’il vous plaît. | Sir, please. | monsieur | madame, salut, merci |  |
-| `st-01/s26` | __, Léa. Ça va ? | Hello, Léa. How are you? | Bonjour | Bonsoir, Salut, Merci |  |
-| `st-01/s27` | __, merci, madame. | No, thank you, madam. | Non | Oui, Salut, Bonsoir |  |
-| `st-01/s28` | __, Alex ! | Good evening, Alex! | Bonsoir | Bonjour, Salut, Oui |  |
-| `st-01/s29` | Au __, monsieur ! | Goodbye, sir! | revoir | merci, salut, bonjour |  |
-| `st-01/s30` | À __, madame. | See you soon, madam. | bientôt | revoir, merci, non |  |
+| `a1-02/s1` | __, madame ! | Hello, madam! | Bonjour | Merci, Oui, Non |  |
+| `a1-02/s2` | __, ça va ? | Hi, how are you? | Salut | Merci, Non, Oui |  |
+| `a1-02/s3` | __, monsieur. | Good evening, sir. | _(model)_ | — |  |
+| `a1-02/s4` | __ beaucoup ! | Thank you very much! | Merci | Bonsoir, Salut, Non |  |
+| `a1-02/s5` | De __ ! | You’re welcome! | rien | merci, bonjour, monsieur |  |
+| `a1-02/s6` | Au __, madame ! | Goodbye, madam! | revoir | merci, salut, oui |  |
+| `a1-02/s7` | Bonne __, monsieur. | Have a good day, sir. | _(model)_ | — |  |
+| `a1-02/s8` | Bonne __, Léa. | Good night, Léa. | nuit | journée, soirée, bonjour |  |
+| `a1-02/s9` | Ça va, __. | I’m okay, thank you. | merci | bonsoir, salut, non |  |
+| `a1-02/s10` | Un café, s’il vous __. | A coffee, please. | plaît | merci, bonjour, salut | Un café, s’il te plaît. |
+| `a1-02/s11` | __, merci. | Yes, thank you. | _(model)_ | — |  |
+| `a1-02/s12` | __, merci. | No, thank you. | _(model)_ | — |  |
+| `a1-02/s13` | __, monsieur ! | Hello, sir! | _(model)_ | — |  |
+| `a1-02/s14` | __, madame. | Good evening, madam. | _(model)_ | — |  |
+| `a1-02/s15` | __, Léa ! | Hi, Léa! | Salut | Bonjour, Merci, Oui |  |
+| `a1-02/s16` | Bonne __, madame. | Have a good evening, madam. | soirée | journée, nuit, bonjour |  |
+| `a1-02/s17` | Bonne __, Alex ! | Have a good day, Alex! | journée | soirée, nuit, merci |  |
+| `a1-02/s18` | Bonne __, monsieur. | Good night, sir. | _(model)_ | — |  |
+| `a1-02/s19` | À __, Léa ! | See you soon, Léa! | bientôt | revoir, merci, oui |  |
+| `a1-02/s20` | Bonsoir, madame. Au __, monsieur. | Good evening, madam. Goodbye, sir. | revoir | bientôt, merci, bonjour |  |
+| `a1-02/s21` | De __, madame. | You’re welcome, madam. | rien | merci, bonjour, oui |  |
+| `a1-02/s22` | Un café, s’il te __. | A coffee, please. | plaît | merci, bonjour, salut | Un café, s’il vous plaît. |
+| `a1-02/s23` | Ça __, madame ? | Are you okay, madam? | va | oui, merci, non |  |
+| `a1-02/s24` | Au __, Léa ! | Goodbye, Léa! | revoir | merci, salut, oui |  |
+| `a1-02/s25` | Monsieur, s’il vous plaît. | Sir, please. | monsieur | madame, salut, merci |  |
+| `a1-02/s26` | __, Léa. Ça va ? | Hello, Léa. How are you? | Bonjour | Bonsoir, Salut, Merci |  |
+| `a1-02/s27` | __, merci, madame. | No, thank you, madam. | Non | Oui, Salut, Bonsoir |  |
+| `a1-02/s28` | __, Alex ! | Good evening, Alex! | Bonsoir | Bonjour, Salut, Oui |  |
+| `a1-02/s29` | Au __, monsieur ! | Goodbye, sir! | revoir | merci, salut, bonjour |  |
+| `a1-02/s30` | À __, madame. | See you soon, madam. | bientôt | revoir, merci, non |  |
 ### A1 · Lesson 3 — My name is…
 
 **Goal:** Introduce yourself, ask someone’s name and ask for help.
@@ -170,36 +176,36 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `st-02/s1` | Je __ Léa. | My name is Léa. | m’appelle | t’appelles, appelez, suis |  |
-| `st-02/s2` | Comment tu __ ? | What is your name? | t’appelles | m’appelle, appelez, sommes |  |
-| `st-02/s3` | Comment vous vous __ ? | What is your name? | appelez | appelle, appelles, appelons |  |
-| `st-02/s4` | Je __ Alex. | I am Alex. | suis | es, êtes, est |  |
-| `st-02/s5` | Vous __ madame Dupont ? | Are you Mrs Dupont? | êtes | suis, es, sommes |  |
-| `st-02/s6` | Je ne __ pas. | I don’t understand. | comprends | comprend, comprenez, comprenons |  |
-| `st-02/s7` | __, s’il vous plaît. | Please repeat. | Répétez | Merci, Bonjour, Salut |  |
-| `st-02/s8` | Comment ça __ ? | How do you spell it? | s’écrit | parle, appelle, habite |  |
-| `st-02/s9` | __, monsieur. | Nice to meet you, sir. | _(model)_ | — |  |
-| `st-02/s10` | __, madame. | Excuse me, madam. | Excusez-moi | Merci, Salut, Enchanté |  |
-| `st-02/s11` | Je __ Marc. | I am Marc. | suis | es, êtes, est |  |
-| `st-02/s12` | Tu __ Léa ? | Are you Léa? | es | suis, est, êtes |  |
-| `st-02/s13` | Vous __ monsieur Martin ? | Are you Mr Martin? | êtes | suis, es, sommes |  |
-| `st-02/s14` | Je __ Marc. | My name is Marc. | m’appelle | t’appelles, appelez, s’appelle |  |
-| `st-02/s15` | Je __ Sophie Martin. | My name is Sophie Martin. | m’appelle | t’appelles, appelons, s’appelle |  |
-| `st-02/s16` | Le __, s’il vous plaît ? | The first name, please? | prénom | nom, famille, Pardon |  |
-| `st-02/s17` | __, madame ? | Sorry, madam? | Pardon | Merci, Excusez, Enchanté |  |
-| `st-02/s18` | Pardon, je ne __ pas. | Sorry, I don’t understand. | comprends | comprend, comprenez, comprenons |  |
-| `st-02/s19` | Je ne comprends __, monsieur. | I don’t understand, sir. | pas | non, oui, rien |  |
-| `st-02/s20` | __, monsieur, s’il vous plaît. | Please repeat, sir. | Répétez | Merci, Pardon, Enchanté |  |
-| `st-02/s21` | __, monsieur. | Excuse me, sir. | _(model)_ | — |  |
-| `st-02/s22` | Comment ça __, monsieur ? | How is it spelt, sir? | s’écrit | parle, appelle, habite |  |
-| `st-02/s23` | __, Marc. | Nice to meet you, Marc. | Enchanté | Pardon, Merci, Bonsoir |  |
-| `st-02/s24` | Tu __ Alex ? | Your name is Alex? | t’appelles | m’appelle, appelez, suis |  |
-| `st-02/s25` | Vous vous __ Marie ? | Your name is Marie? | appelez | appelle, appelles, appelons |  |
-| `st-02/s26` | Je __ madame Dupont. | I am Mrs Dupont. | suis | es, êtes, est |  |
-| `st-02/s27` | Tu __ madame Dupont ? | Are you Mrs Dupont? | es | suis, êtes, est |  |
-| `st-02/s28` | Oui, je __, merci. | Yes, I understand, thank you. | comprends | comprend, comprenez, comprenons |  |
-| `st-02/s29` | Comment ça __, Léa ? | How do you spell it, Léa? | s’écrit | parle, appelle, habite |  |
-| `st-02/s30` | __, Léa. | Excuse me, Léa. | _(model)_ | — |  |
+| `a1-03/s1` | Je __ Léa. | My name is Léa. | m’appelle | t’appelles, appelez, suis |  |
+| `a1-03/s2` | Comment tu __ ? | What is your name? | t’appelles | m’appelle, appelez, sommes |  |
+| `a1-03/s3` | Comment vous vous __ ? | What is your name? | appelez | appelle, appelles, appelons |  |
+| `a1-03/s4` | Je __ Alex. | I am Alex. | suis | es, êtes, est |  |
+| `a1-03/s5` | Vous __ madame Dupont ? | Are you Mrs Dupont? | êtes | suis, es, sommes |  |
+| `a1-03/s6` | Je ne __ pas. | I don’t understand. | comprends | comprend, comprenez, comprenons |  |
+| `a1-03/s7` | __, s’il vous plaît. | Please repeat. | Répétez | Merci, Bonjour, Salut |  |
+| `a1-03/s8` | Comment ça __ ? | How do you spell it? | s’écrit | parle, appelle, habite |  |
+| `a1-03/s9` | __, monsieur. | Nice to meet you, sir. | _(model)_ | — |  |
+| `a1-03/s10` | __, madame. | Excuse me, madam. | Excusez-moi | Merci, Salut, Enchanté |  |
+| `a1-03/s11` | Je __ Marc. | I am Marc. | suis | es, êtes, est |  |
+| `a1-03/s12` | Tu __ Léa ? | Are you Léa? | es | suis, est, êtes |  |
+| `a1-03/s13` | Vous __ monsieur Martin ? | Are you Mr Martin? | êtes | suis, es, sommes |  |
+| `a1-03/s14` | Je __ Marc. | My name is Marc. | m’appelle | t’appelles, appelez, s’appelle |  |
+| `a1-03/s15` | Je __ Sophie Martin. | My name is Sophie Martin. | m’appelle | t’appelles, appelons, s’appelle |  |
+| `a1-03/s16` | Le __, s’il vous plaît ? | The first name, please? | prénom | nom, famille, Pardon |  |
+| `a1-03/s17` | __, madame ? | Sorry, madam? | Pardon | Merci, Excusez, Enchanté |  |
+| `a1-03/s18` | Pardon, je ne __ pas. | Sorry, I don’t understand. | comprends | comprend, comprenez, comprenons |  |
+| `a1-03/s19` | Je ne comprends __, monsieur. | I don’t understand, sir. | pas | non, oui, rien |  |
+| `a1-03/s20` | __, monsieur, s’il vous plaît. | Please repeat, sir. | Répétez | Merci, Pardon, Enchanté |  |
+| `a1-03/s21` | __, monsieur. | Excuse me, sir. | _(model)_ | — |  |
+| `a1-03/s22` | Comment ça __, monsieur ? | How is it spelt, sir? | s’écrit | parle, appelle, habite |  |
+| `a1-03/s23` | __, Marc. | Nice to meet you, Marc. | Enchanté | Pardon, Merci, Bonsoir |  |
+| `a1-03/s24` | Tu __ Alex ? | Your name is Alex? | t’appelles | m’appelle, appelez, suis |  |
+| `a1-03/s25` | Vous vous __ Marie ? | Your name is Marie? | appelez | appelle, appelles, appelons |  |
+| `a1-03/s26` | Je __ madame Dupont. | I am Mrs Dupont. | suis | es, êtes, est |  |
+| `a1-03/s27` | Tu __ madame Dupont ? | Are you Mrs Dupont? | es | suis, êtes, est |  |
+| `a1-03/s28` | Oui, je __, merci. | Yes, I understand, thank you. | comprends | comprend, comprenez, comprenons |  |
+| `a1-03/s29` | Comment ça __, Léa ? | How do you spell it, Léa? | s’écrit | parle, appelle, habite |  |
+| `a1-03/s30` | __, Léa. | Excuse me, Léa. | _(model)_ | — |  |
 ### A1 · Lesson 4 — Pronouns, être and c’est
 
 **Goal:** Use every subject pronoun with être, and introduce people and things with c’est.
@@ -231,56 +237,56 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `st-02b/s1` | Nous __ contents. | We are happy. | sommes | sont, suis, êtes |  |
-| `st-02b/s2` | Nous __ fatigués. | We are tired. | sommes | êtes, es, est |  |
-| `st-02b/s3` | Ils __ en retard. | They are late. | sont | sommes, suis, êtes |  |
-| `st-02b/s4` | Elles __ en retard. | They are late. | sont | est, es, suis |  |
-| `st-02b/s5` | Elles __ gentilles. | They are kind. | sont | êtes, sommes, suis |  |
-| `st-02b/s6` | Il __ gentil. | He is kind. | est | es, sommes, êtes |  |
-| `st-02b/s7` | Il __ en retard. | He is late. | est | sont, suis, êtes |  |
-| `st-02b/s8` | Il __ fatigué. | He is tired. | est | sont, suis, êtes |  |
-| `st-02b/s9` | Il __ là. | He is here. | est | es, sommes, suis |  |
-| `st-02b/s10` | Elle __ fatiguée. | She is tired. | est | êtes, sont, suis |  |
-| `st-02b/s11` | Elle __ médecin. | She is a doctor. | est | suis, sommes, sont |  |
-| `st-02b/s12` | Le prof __ fatigué. | The teacher is tired. | est | es, sont, êtes |  |
-| `st-02b/s13` | Tu __ prof ? | Are you a teacher? | es | suis, est, sont |  |
-| `st-02b/s14` | Ils __ profs. | They are teachers. | sont | êtes, es, est |  |
-| `st-02b/s15` | Vous __ contents ? | Are you happy? | êtes | sont, sommes, suis |  |
-| `st-02b/s16` | Les élèves __ contents. | The students are happy. | sont | êtes, sommes, suis |  |
-| `st-02b/s17` | Nous __ amis. | We are friends. | sommes | sont, suis, êtes |  |
-| `st-02b/s18` | Vous __ français, madame ? | Are you French, madam? | êtes | sommes, sont, es |  |
-| `st-02b/s19` | Ils __ à Paris. | They are in Paris. | sont | sommes, êtes, est |  |
-| `st-02b/s20` | Elles __ suisses. | They are Swiss. | sont | suis, es, est |  |
-| `st-02b/s21` | Il __ médecin. | He is a doctor. | est | es, suis, sont |  |
-| `st-02b/s22` | Elle __ prof. | She is a teacher. | est | êtes, sommes, sont |  |
-| `st-02b/s23` | Je __ fatigué. | I am tired. | suis | es, est, sommes |  |
-| `st-02b/s24` | Tu __ gentil. | You are kind. | es | suis, êtes, est |  |
-| `st-02b/s25` | Nous __ en retard. | We are late. | sommes | êtes, sont, suis |  |
-| `st-02b/s26` | Ils __ contents. | They are happy. | sont | est, êtes, suis |  |
-| `st-02b/s27` | Elle __ gentille. | She is kind. | est | suis, sommes, êtes |  |
-| `st-02b/s28` | Le médecin __ ici. | The doctor is here. | est | es, sont, suis |  |
-| `st-02b/s29` | Tu __ médecin ? | Are you a doctor? | es | suis, est, sommes |  |
-| `st-02b/s30` | Elles __ fatiguées. | They are tired. | sont | êtes, es, suis |  |
-| `st-02b/s31` | Je __ prêt. | I am ready. | suis | es, est, sommes |  |
-| `st-02b/s32` | Tu __ prêt ? | Are you ready? | es | suis, est, êtes |  |
-| `st-02b/s33` | __ est ici. | We are here. | On | Nous, Vous, Ils |  |
-| `st-02b/s34` | Nous __ prêts. | We are ready. | sommes | êtes, sont, suis |  |
-| `st-02b/s35` | Vous __ prêts ? | Are you ready? | êtes | sommes, sont, es |  |
-| `st-02b/s36` | Ils __ ici. | They are here. | sont | sommes, êtes, est |  |
-| `st-02b/s37` | Elles __ ici. | They are here. | sont | sommes, êtes, est |  |
-| `st-02b/s38` | C’est __ livre. | It is a book. | un | une, la, les |  |
-| `st-02b/s39` | C’est __ maison. | It is a house. | une | un, le, les |  |
-| `st-02b/s40` | C’est une __. | It is a chair. | chaise | table, maison, femme |  |
-| `st-02b/s41` | C’est __ table. | It is a table. | une | un, le, les |  |
-| `st-02b/s42` | C’est un __. | It is a phone. | téléphone | livre, sac, maison |  |
-| `st-02b/s43` | Ce sont des __. | They are friends. | amis | homme, femme, livre |  |
-| `st-02b/s44` | Voici un __. | Here is a male friend. | ami | homme, garçon, livre |  |
-| `st-02b/s45` | Voici une __. | Here is a female friend. | amie | ami, fille, femme |  |
+| `a1-04/s1` | Nous __ contents. | We are happy. | sommes | sont, suis, êtes |  |
+| `a1-04/s2` | Nous __ fatigués. | We are tired. | sommes | êtes, es, est |  |
+| `a1-04/s3` | Ils __ en retard. | They are late. | sont | sommes, suis, êtes |  |
+| `a1-04/s4` | Elles __ en retard. | They are late. | sont | est, es, suis |  |
+| `a1-04/s5` | Elles __ gentilles. | They are kind. | sont | êtes, sommes, suis |  |
+| `a1-04/s6` | Il __ gentil. | He is kind. | est | es, sommes, êtes |  |
+| `a1-04/s7` | Il __ en retard. | He is late. | est | sont, suis, êtes |  |
+| `a1-04/s8` | Il __ fatigué. | He is tired. | est | sont, suis, êtes |  |
+| `a1-04/s9` | Il __ là. | He is here. | est | es, sommes, suis |  |
+| `a1-04/s10` | Elle __ fatiguée. | She is tired. | est | êtes, sont, suis |  |
+| `a1-04/s11` | Elle __ médecin. | She is a doctor. | est | suis, sommes, sont |  |
+| `a1-04/s12` | Le prof __ fatigué. | The teacher is tired. | est | es, sont, êtes |  |
+| `a1-04/s13` | Tu __ prof ? | Are you a teacher? | es | suis, est, sont |  |
+| `a1-04/s14` | Ils __ profs. | They are teachers. | sont | êtes, es, est |  |
+| `a1-04/s15` | Vous __ contents ? | Are you happy? | êtes | sont, sommes, suis |  |
+| `a1-04/s16` | Les élèves __ contents. | The students are happy. | sont | êtes, sommes, suis |  |
+| `a1-04/s17` | Nous __ amis. | We are friends. | sommes | sont, suis, êtes |  |
+| `a1-04/s18` | Vous __ français, madame ? | Are you French, madam? | êtes | sommes, sont, es |  |
+| `a1-04/s19` | Ils __ à Paris. | They are in Paris. | sont | sommes, êtes, est |  |
+| `a1-04/s20` | Elles __ suisses. | They are Swiss. | sont | suis, es, est |  |
+| `a1-04/s21` | Il __ médecin. | He is a doctor. | est | es, suis, sont |  |
+| `a1-04/s22` | Elle __ prof. | She is a teacher. | est | êtes, sommes, sont |  |
+| `a1-04/s23` | Je __ fatigué. | I am tired. | suis | es, est, sommes |  |
+| `a1-04/s24` | Tu __ gentil. | You are kind. | es | suis, êtes, est |  |
+| `a1-04/s25` | Nous __ en retard. | We are late. | sommes | êtes, sont, suis |  |
+| `a1-04/s26` | Ils __ contents. | They are happy. | sont | est, êtes, suis |  |
+| `a1-04/s27` | Elle __ gentille. | She is kind. | est | suis, sommes, êtes |  |
+| `a1-04/s28` | Le médecin __ ici. | The doctor is here. | est | es, sont, suis |  |
+| `a1-04/s29` | Tu __ médecin ? | Are you a doctor? | es | suis, est, sommes |  |
+| `a1-04/s30` | Elles __ fatiguées. | They are tired. | sont | êtes, es, suis |  |
+| `a1-04/s31` | Je __ prêt. | I am ready. | suis | es, est, sommes |  |
+| `a1-04/s32` | Tu __ prêt ? | Are you ready? | es | suis, est, êtes |  |
+| `a1-04/s33` | __ est ici. | We are here. | On | Nous, Vous, Ils |  |
+| `a1-04/s34` | Nous __ prêts. | We are ready. | sommes | êtes, sont, suis |  |
+| `a1-04/s35` | Vous __ prêts ? | Are you ready? | êtes | sommes, sont, es |  |
+| `a1-04/s36` | Ils __ ici. | They are here. | sont | sommes, êtes, est |  |
+| `a1-04/s37` | Elles __ ici. | They are here. | sont | sommes, êtes, est |  |
+| `a1-04/s38` | C’est __ livre. | It is a book. | un | une, des |  |
+| `a1-04/s39` | C’est __ maison. | It is a house. | une | un, des |  |
+| `a1-04/s40` | C’est une __. | It is a chair. | chaise | table, maison, femme |  |
+| `a1-04/s41` | C’est __ table. | It is a table. | une | un, des |  |
+| `a1-04/s42` | C’est un __. | It is a phone. | téléphone | livre, sac, maison |  |
+| `a1-04/s43` | Ce sont des __. | They are friends. | amis | homme, femme, livre |  |
+| `a1-04/s44` | Voici un __. | Here is a male friend. | ami | homme, garçon, livre |  |
+| `a1-04/s45` | Voici une __. | Here is a female friend. | amie | fille, femme, maison |  |
 ### A1 · Lesson 5 — The: le, la, les
 
 **Goal:** Choose le, la, les or l’ before a noun, and use the definite article in sentences.
 
-**Grammar:** Le is masculine, la feminine, les plural; l’ replaces le/la before a vowel sound.
+**Grammar:** Le for a masculine noun, la for a feminine one, les for any plural. Before a vowel sound, le and la become l’.
 
 **Explanation:** French nouns are masculine or feminine. The definite article means “the”: le before a masculine singular noun (le livre), la before a feminine singular noun (la maison), and les before any plural noun (les amis). Before a vowel sound, le and la lose their vowel and become l’: l’homme, l’école, l’ami. The article always agrees with the noun, not with the speaker.
 
@@ -307,31 +313,33 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `st-03/s1` | __ livre est ici. | The book is here. | Le | La, Les, Un |  |
-| `st-03/s2` | __ maison est ici. | The house is here. | La | Le, Les, Une |  |
-| `st-03/s3` | __ amis sont ici. | The friends are here. | Les | Le, La, Des |  |
-| `st-03/s4` | __ femme est ici. | The woman is here. | La | Le, Les, Une |  |
-| `st-03/s5` | __ garçon est ici. | The boy is here. | Le | La, Les, Un |  |
-| `st-03/s6` | __ fille est ici. | The girl is here. | La | Le, Les, Une |  |
-| `st-03/s7` | __ téléphone est ici. | The phone is here. | Le | La, Les, Un |  |
-| `st-03/s8` | __ chaise est ici. | The chair is here. | La | Le, Les, Une |  |
-| `st-03/s9` | __ table est ici. | The table is here. | La | Le, Les, Une |  |
-| `st-03/s10` | __ sac est ici. | The bag is here. | Le | La, Les, Un |  |
-| `st-03/s11` | __ femmes sont ici. | The women are here. | Les | Le, La, Des |  |
-| `st-03/s12` | __ hommes sont ici. | The men are here. | Les | Le, La, Des |  |
-| `st-03/s13` | __ garçons sont ici. | The boys are here. | Les | Le, La, Des |  |
-| `st-03/s14` | __ filles sont ici. | The girls are here. | Les | Le, La, Des |  |
-| `st-03/s15` | __ livres sont ici. | The books are here. | Les | Le, La, Des |  |
-| `st-03/s16` | __ sacs sont ici. | The bags are here. | Les | Le, La, Des |  |
-| `st-03/s17` | __ tables sont ici. | The tables are here. | Les | Le, La, Des |  |
-| `st-03/s18` | __ chaises sont ici. | The chairs are here. | Les | Le, La, Des |  |
-| `st-03/s19` | Voici __ téléphone. | Here is the phone. | le | la, les, un |  |
-| `st-03/s20` | Voici __ table. | Here is the table. | la | le, les, des |  |
-| `st-03/s21` | Voici __ amis. | Here are the friends. | les | le, la, des |  |
-| `st-03/s22` | Le livre __ le sac sont ici. | The book and the bag are here. | et | ou, mais, avec |  |
-| `st-03/s23` | La chaise __ la table sont ici. | The chair and the table are here. | et | ou, mais, avec |  |
-| `st-03/s24` | Le garçon __ la fille sont ici. | The boy and the girl are here. | et | ou, mais, avec |  |
-| `st-03/s25` | Les hommes __ les femmes sont ici. | The men and the women are here. | et | ou, mais, avec |  |
+| `a1-05/s1` | __ livre est ici. | The book is here. | Le | La, Les |  |
+| `a1-05/s2` | __ maison est ici. | The house is here. | La | Le, Les |  |
+| `a1-05/s3` | __ amis sont ici. | The friends are here. | Les | Le, La |  |
+| `a1-05/s4` | __ femme est ici. | The woman is here. | La | Le, Les |  |
+| `a1-05/s5` | __ garçon est ici. | The boy is here. | Le | La, Les |  |
+| `a1-05/s6` | __ fille est ici. | The girl is here. | La | Le, Les |  |
+| `a1-05/s7` | __ téléphone est ici. | The phone is here. | Le | La, Les |  |
+| `a1-05/s8` | __ chaise est ici. | The chair is here. | La | Le, Les |  |
+| `a1-05/s9` | __ table est ici. | The table is here. | La | Le, Les |  |
+| `a1-05/s10` | __ sac est ici. | The bag is here. | Le | La, Les |  |
+| `a1-05/s11` | __ femmes sont ici. | The women are here. | Les | Le, La |  |
+| `a1-05/s12` | __ hommes sont ici. | The men are here. | Les | Le, La |  |
+| `a1-05/s13` | __ garçons sont ici. | The boys are here. | Les | Le, La |  |
+| `a1-05/s14` | __ filles sont ici. | The girls are here. | Les | Le, La |  |
+| `a1-05/s15` | __ livres sont ici. | The books are here. | Les | Le, La |  |
+| `a1-05/s16` | __ sacs sont ici. | The bags are here. | Les | Le, La |  |
+| `a1-05/s17` | __ tables sont ici. | The tables are here. | Les | Le, La |  |
+| `a1-05/s18` | __ chaises sont ici. | The chairs are here. | Les | Le, La |  |
+| `a1-05/s19` | Voici __ téléphone. | Here is the phone. | le | la, les |  |
+| `a1-05/s20` | Voici __ table. | Here is the table. | la | le, les |  |
+| `a1-05/s21` | Voici __ amis. | Here are the friends. | les | le, la |  |
+| `a1-05/s22` | Le livre et __ sac sont ici. | The book and the bag are here. | le | la, les |  |
+| `a1-05/s23` | La chaise et __ table sont ici. | The chair and the table are here. | la | le, les |  |
+| `a1-05/s24` | Le garçon et la fil__ sont ici. | The boy and the girl are here. | le | la, les |  |
+| `a1-05/s25` | Les hommes et __ femmes sont ici. | The men and the women are here. | les | le, la |  |
+| `a1-05/s26` | __ est ici. | The school is here. | L’école | Le, La, Les |  |
+| `a1-05/s27` | __ est ici. | The man is here. | L’homme | Le, La, Les |  |
 ### A1 · Lesson 6 — Numbers and age
 
 **Goal:** Count from zero to twenty and say how old someone is.
@@ -376,37 +384,37 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `st-04/s1` | __ dix ans. | I am ten years old. | J’ai | Tu, Il, Elle |  |
-| `st-04/s2` | Tu as __ ans ? | Are you twenty years old? | vingt | deux, trois, cinq |  |
-| `st-04/s3` | Elle a __ livres. | She has two books. | deux | trois, cinq, dix |  |
-| `st-04/s4` | Il a __ amis. | He has three friends. | trois | deux, six, neuf |  |
-| `st-04/s5` | J’ai __ ans. | I am four years old. | quatre | quatorze, quinze, vingt |  |
-| `st-04/s6` | Tu as un __. | You have one brother. | frère | livre, sac, ami |  |
-| `st-04/s7` | Elle a __ ans. | She is fifteen years old. | quinze | cinq, six, sept |  |
-| `st-04/s8` | Il a __ euro. | He has zero euros. | zéro | deux, trois, neuf |  |
-| `st-04/s9` | J’ai __ ans. | I am eleven years old. | onze | douze, treize, dix |  |
-| `st-04/s10` | Quel __ as-tu ? | How old are you? | âge | livre, ami, sac |  |
-| `st-04/s11` | J’ai __ amis. | I have two friends. | deux | trois, quatre, six |  |
-| `st-04/s12` | Tu __ un livre ? | Do you have a book? | as | ai, a, avez |  |
-| `st-04/s13` | Il a __ sacs. | He has four bags. | quatre | trois, cinq, six |  |
-| `st-04/s14` | Elle a __ chaises. | She has six chairs. | six | sept, huit, dix |  |
-| `st-04/s15` | J’ai __ ans. | I am seven years old. | sept | six, huit, neuf |  |
-| `st-04/s16` | Tu as __ ans ? | Are you eight years old? | huit | sept, neuf, dix |  |
-| `st-04/s17` | Il a __ ans. | He is nine years old. | neuf | huit, dix, onze |  |
-| `st-04/s18` | Elle a __ ans. | She is ten years old. | dix | onze, douze, neuf |  |
-| `st-04/s19` | Il a __ euros. | He has twelve euros. | douze | onze, treize, quinze |  |
-| `st-04/s20` | Elle a __ euros. | She has thirteen euros. | treize | quatorze, douze, seize |  |
-| `st-04/s21` | J’ai __ euros. | I have fourteen euros. | quatorze | quinze, treize, seize |  |
-| `st-04/s22` | Tu as __ ans ? | Are you sixteen? | seize | quinze, onze, dix |  |
-| `st-04/s23` | Elle a __ euros. | She has twenty euros. | vingt | dix, quinze, trente |  |
-| `st-04/s24` | Quel __ a-t-il ? | How old is he? | âge | livre, ami, sac |  |
-| `st-04/s25` | Quel __ avez-vous ? | How old are you? | âge | sac, table, amie |  |
-| `st-04/s26` | Zéro, __, deux. | Zero, one, two. | un | trois, six, neuf |  |
-| `st-04/s27` | Il a un __. | He has a brother. | frère | sœur, ami, livre |  |
-| `st-04/s28` | Elle a une __. | She has a sister. | sœur | frère, amie, fille |  |
-| `st-04/s29` | J’ai onze __. | I have eleven books. | livres | livre, amis, sacs |  |
-| `st-04/s30` | Tu as un __ ? | Do you have a brother? | frère | sœur, ami, livre |  |
-| `st-04/s31` | Elle a un __. | She has a book. | livre | sac, amie, ami |  |
+| `a1-06/s1` | __ dix ans. | I am ten years old. | J’ai | Tu, Il, Elle |  |
+| `a1-06/s2` | Tu as __ ans ? | Are you twenty years old? | vingt | deux, trois, cinq |  |
+| `a1-06/s3` | Elle a __ livres. | She has two books. | deux | trois, cinq, dix |  |
+| `a1-06/s4` | Il a __ amis. | He has three friends. | trois | deux, six, neuf |  |
+| `a1-06/s5` | J’ai __ ans. | I am four years old. | quatre | quatorze, quinze, vingt |  |
+| `a1-06/s6` | Tu as un __. | You have one brother. | frère | livre, sac, ami |  |
+| `a1-06/s7` | Elle a __ ans. | She is fifteen years old. | quinze | cinq, six, sept |  |
+| `a1-06/s8` | Il a __ euro. | He has zero euros. | zéro | deux, trois, neuf |  |
+| `a1-06/s9` | J’ai __ ans. | I am eleven years old. | onze | douze, treize, dix |  |
+| `a1-06/s10` | Quel __ as-tu ? | How old are you? | âge | livre, ami, sac |  |
+| `a1-06/s11` | J’ai __ amis. | I have two friends. | deux | trois, quatre, six |  |
+| `a1-06/s12` | Tu __ un livre ? | Do you have a book? | as | ai, a, avez |  |
+| `a1-06/s13` | Il a __ sacs. | He has four bags. | quatre | trois, cinq, six |  |
+| `a1-06/s14` | Elle a __ chaises. | She has six chairs. | six | sept, huit, dix |  |
+| `a1-06/s15` | J’ai __ ans. | I am seven years old. | sept | six, huit, neuf |  |
+| `a1-06/s16` | Tu as __ ans ? | Are you eight years old? | huit | sept, neuf, dix |  |
+| `a1-06/s17` | Il a __ ans. | He is nine years old. | neuf | huit, dix, onze |  |
+| `a1-06/s18` | Elle a __ ans. | She is ten years old. | dix | onze, douze, neuf |  |
+| `a1-06/s19` | Il a __ euros. | He has twelve euros. | douze | onze, treize, quinze |  |
+| `a1-06/s20` | Elle a __ euros. | She has thirteen euros. | treize | quatorze, douze, seize |  |
+| `a1-06/s21` | J’ai __ euros. | I have fourteen euros. | quatorze | quinze, treize, seize |  |
+| `a1-06/s22` | Tu as __ ans ? | Are you sixteen? | seize | quinze, onze, dix |  |
+| `a1-06/s23` | Elle a __ euros. | She has twenty euros. | vingt | dix, quinze, trente |  |
+| `a1-06/s24` | Quel __ a-t-il ? | How old is he? | âge | livre, ami, sac |  |
+| `a1-06/s25` | Quel __ avez-vous ? | How old are you? | âge | sac, table, amie |  |
+| `a1-06/s26` | Zéro, __, deux. | Zero, one, two. | un | trois, six, neuf |  |
+| `a1-06/s27` | Il a un __. | He has a brother. | frère | sœur, ami, livre |  |
+| `a1-06/s28` | Elle a une __. | She has a sister. | sœur | frère, amie, fille |  |
+| `a1-06/s29` | J’ai onze __. | I have eleven books. | livres | livre, amis, sacs |  |
+| `a1-06/s30` | Tu as un __ ? | Do you have a brother? | frère | sœur, ami, livre |  |
+| `a1-06/s31` | Elle a un __. | She has a book. | livre | sac, amie, ami |  |
 ### A1 · Lesson 7 — Regular -er verbs
 
 **Goal:** Conjugate regular -er verbs in the present and make simple negative sentences.
@@ -437,36 +445,36 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-01/s1` | Je __. | I speak. | parle | parles, parlons, parlez |  |
-| `a1-01/s2` | Tu __. | You speak. | parles | parle, parlez, parlent |  |
-| `a1-01/s3` | Il __. | He speaks. | parle | parles, parlons, parlent |  |
-| `a1-01/s4` | Nous __. | We speak. | parlons | parlez, parle, parlent |  |
-| `a1-01/s5` | Vous __. | You speak. | parlez | parlons, parle, parlent |  |
-| `a1-01/s6` | Ils __. | They speak. | parlent | parle, parlez, parlons |  |
-| `a1-01/s7` | Tu __ ici. | You live here. | habites | habite, habitons, habitent |  |
-| `a1-01/s8` | Il __ ici. | He lives here. | habite | habites, habitons, habitent |  |
-| `a1-01/s9` | Elle __ ici. | She lives here. | habite | habites, habitons, habitent |  |
-| `a1-01/s10` | Nous __ là. | We live there. | habitons | habitez, habite, habitent |  |
-| `a1-01/s11` | Elle __ la musique. | She likes music. | aime | aimes, aimons, aiment |  |
-| `a1-01/s12` | Nous __ le café. | We like coffee. | aimons | aimez, aime, aiment |  |
-| `a1-01/s13` | Ils __ le café. | They like coffee. | aiment | aime, aimez, aimons |  |
-| `a1-01/s14` | Je __ ici. | I work here. | travaille | travailles, travaillons, travaillent |  |
-| `a1-01/s15` | Elle __ ici. | She works here. | travaille | travailles, travaillons, travaillent |  |
-| `a1-01/s16` | Vous __ ici. | You work here. | travaillez | travaille, travaillons, travaillent |  |
-| `a1-01/s17` | Tu __ la musique. | You listen to music. | écoutes | écoute, écoutez, écoutent |  |
-| `a1-01/s18` | Elle __ la musique. | She listens to music. | écoute | écoutes, écoutons, écoutent |  |
-| `a1-01/s19` | Je __ la télé. | I watch TV. | regarde | regardes, regardons, regardent |  |
-| `a1-01/s20` | Elle __. | She dances. | danse | danses, dansons, dansent |  |
-| `a1-01/s21` | Nous __. | We dance. | dansons | dansez, danse, dansent |  |
-| `a1-01/s22` | Tu __. | You sing. | chantes | chante, chantez, chantent |  |
-| `a1-01/s23` | Il __. | He walks. | marche | marches, marchons, marchent |  |
-| `a1-01/s24` | Elle __. | She studies. | étudie | étudies, étudions, étudient |  |
-| `a1-01/s25` | Je ne parle __. | I am not speaking. | pas | jamais, aussi, très |  |
-| `a1-01/s26` | Tu ne parles __. | You are not speaking. | pas | jamais, aussi, très |  |
-| `a1-01/s27` | Elle ne travaille __. | She does not work. | pas | jamais, aussi, très |  |
-| `a1-01/s28` | Nous n’aimons __ le café. | We do not like coffee. | pas | jamais, aussi, très |  |
-| `a1-01/s29` | Ils n’habitent __ ici. | They do not live here. | pas | jamais, aussi, très |  |
-| `a1-01/s30` | Vous ne dansez __. | You are not dancing. | pas | jamais, aussi, très |  |
+| `a1-07/s1` | Je __. | I speak. | parle | parles, parlons, parlez |  |
+| `a1-07/s2` | Tu __. | You speak. | parles | parle, parlez, parlent |  |
+| `a1-07/s3` | Il __. | He speaks. | parle | parles, parlons, parlent |  |
+| `a1-07/s4` | Nous __. | We speak. | parlons | parlez, parle, parlent |  |
+| `a1-07/s5` | Vous __. | You speak. | parlez | parlons, parle, parlent |  |
+| `a1-07/s6` | Ils __. | They speak. | parlent | parle, parlez, parlons |  |
+| `a1-07/s7` | Tu __ ici. | You live here. | habites | habite, habitons, habitent |  |
+| `a1-07/s8` | Il __ ici. | He lives here. | habite | habites, habitons, habitent |  |
+| `a1-07/s9` | Elle __ ici. | She lives here. | habite | habites, habitons, habitent |  |
+| `a1-07/s10` | Nous __ là. | We live there. | habitons | habitez, habite, habitent |  |
+| `a1-07/s11` | Elle __ la musique. | She likes music. | aime | aimes, aimons, aiment |  |
+| `a1-07/s12` | Nous __ le café. | We like coffee. | aimons | aimez, aime, aiment |  |
+| `a1-07/s13` | Ils __ le café. | They like coffee. | aiment | aime, aimez, aimons |  |
+| `a1-07/s14` | Je __ ici. | I work here. | travaille | travailles, travaillons, travaillent |  |
+| `a1-07/s15` | Elle __ ici. | She works here. | travaille | travailles, travaillons, travaillent |  |
+| `a1-07/s16` | Vous __ ici. | You work here. | travaillez | travaille, travaillons, travaillent |  |
+| `a1-07/s17` | Tu __ la musique. | You listen to music. | écoutes | écoute, écoutez, écoutent |  |
+| `a1-07/s18` | Elle __ la musique. | She listens to music. | écoute | écoutes, écoutons, écoutent |  |
+| `a1-07/s19` | Je __ la télé. | I watch TV. | regarde | regardes, regardons, regardent |  |
+| `a1-07/s20` | Elle __. | She dances. | danse | danses, dansons, dansent |  |
+| `a1-07/s21` | Nous __. | We dance. | dansons | dansez, danse, dansent |  |
+| `a1-07/s22` | Tu __. | You sing. | chantes | chante, chantez, chantent |  |
+| `a1-07/s23` | Il __. | He walks. | marche | marches, marchons, marchent |  |
+| `a1-07/s24` | Elle __. | She studies. | étudie | étudies, étudions, étudient |  |
+| `a1-07/s25` | Je ne parle __. | I am not speaking. | pas | jamais, aussi, très |  |
+| `a1-07/s26` | Tu ne parles __. | You are not speaking. | pas | jamais, aussi, très |  |
+| `a1-07/s27` | Elle ne travaille __. | She does not work. | pas | jamais, aussi, très |  |
+| `a1-07/s28` | Nous n’aimons __ le café. | We do not like coffee. | pas | jamais, aussi, très |  |
+| `a1-07/s29` | Ils n’habitent __ ici. | They do not live here. | pas | jamais, aussi, très |  |
+| `a1-07/s30` | Vous ne dansez __. | You are not dancing. | pas | jamais, aussi, très |  |
 ### A1 · Lesson 8 — Countries and nationalities
 
 **Goal:** Name countries, cities and nationalities, and say where you come from.
@@ -496,29 +504,29 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-02/s1` | Je suis __. | I am Belgian. | _(model)_ | — |  |
-| `a1-02/s2` | Tu es __ ? | Are you American? | américain | américaine, anglais, belge |  |
-| `a1-02/s3` | Elle est __. | She is English. | _(model)_ | — |  |
-| `a1-02/s4` | Nous sommes __. | We are French. | français | française, anglais, belges |  |
-| `a1-02/s5` | Il vient __. | He comes from Spain. | d’Espagne | Portugal, Belgique, France |  |
-| `a1-02/s6` | Je viens des __. | I come from the United States. | États-Unis | Espagne, Portugal, Belgique |  |
-| `a1-02/s7` | Vous __ de France ? | Do you come from France? | venez | viens, vient, venons |  |
-| `a1-02/s8` | Ils habitent en __. | They live in Spain. | Espagne | Belgique, France, Portugal |  |
-| `a1-02/s9` | Elle habite à __. | She lives in Lyon. | Lyon | Bruxelles, Paris, Espagne |  |
-| `a1-02/s10` | Je viens du __. | I come from Canada. | Canada | Belgique, France, Espagne |  |
-| `a1-02/s11` | Nous venons de __. | We come from Belgium. | Belgique | France, Espagne, Portugal |  |
-| `a1-02/s12` | Tu habites en __ ? | Do you live in France? | France | Espagne, Belgique, Portugal |  |
-| `a1-02/s13` | Vous êtes __ ? | Are you Spanish? | espagnols | espagnoles, portugais, belges |  |
-| `a1-02/s14` | Elles sont __. | They are Belgian. | belges | belge, anglaises, françaises |  |
-| `a1-02/s15` | Il habite aux __. | He lives in the United States. | États-Unis | Espagne, Portugal, Belgique |  |
-| `a1-02/s16` | Je suis __. | I am Portuguese. | _(model)_ | — |  |
-| `a1-02/s17` | Elle vient de __. | She comes from Brussels. | Bruxelles | Lyon, Paris, Madrid |  |
-| `a1-02/s18` | Vous habitez à __ ? | Do you live in Lyon? | Lyon | Paris, Bruxelles, Espagne |  |
-| `a1-02/s19` | Le __ est au sud. | Portugal is in the south. | Portugal | Espagne, Belgique, France |  |
-| `a1-02/s20` | Il est américain et elle est __. | He is American and she is American. | américaine | anglaise, belge, espagnole |  |
-| `a1-02/s21` | Nous habitons en __. | We live in Belgium. | Belgique | France, Espagne, Portugal |  |
-| `a1-02/s22` | Ils __ de Lyon. | They come from Lyon. | viennent | viens, vient, venez |  |
-| `a1-02/s23` | Tu __ d’où ? | Where do you come from? | viens | venez, vient, venons |  |
+| `a1-08/s1` | Je suis __. | I am Belgian. | _(model)_ | — |  |
+| `a1-08/s2` | Tu es __ ? | Are you American? | américain | américaine, anglais, belge |  |
+| `a1-08/s3` | Elle est __. | She is English. | _(model)_ | — |  |
+| `a1-08/s4` | Nous sommes __. | We are French. | français | française, anglais, belges |  |
+| `a1-08/s5` | Il vient __. | He comes from Spain. | d’Espagne | Portugal, Belgique, France |  |
+| `a1-08/s6` | Je viens des __. | I come from the United States. | États-Unis | Espagne, Portugal, Belgique |  |
+| `a1-08/s7` | Vous __ de France ? | Do you come from France? | venez | viens, vient, venons |  |
+| `a1-08/s8` | Ils habitent en __. | They live in Spain. | Espagne | Belgique, France, Portugal |  |
+| `a1-08/s9` | Elle habite à __. | She lives in Lyon. | Lyon | Bruxelles, Paris, Espagne |  |
+| `a1-08/s10` | Je viens du __. | I come from Canada. | Canada | Belgique, France, Espagne |  |
+| `a1-08/s11` | Nous venons de __. | We come from Belgium. | Belgique | France, Espagne, Portugal |  |
+| `a1-08/s12` | Tu habites en __ ? | Do you live in France? | France | Espagne, Belgique, Portugal |  |
+| `a1-08/s13` | Vous êtes __ ? | Are you Spanish? | espagnols | espagnoles, portugais, belges |  |
+| `a1-08/s14` | Elles sont __. | They are Belgian. | belges | belge, anglaises, françaises |  |
+| `a1-08/s15` | Il habite aux __. | He lives in the United States. | États-Unis | Espagne, Portugal, Belgique |  |
+| `a1-08/s16` | Je suis __. | I am Portuguese. | _(model)_ | — |  |
+| `a1-08/s17` | Elle vient de __. | She comes from Brussels. | Bruxelles | Lyon, Paris, Madrid |  |
+| `a1-08/s18` | Vous habitez à __ ? | Do you live in Lyon? | Lyon | Paris, Bruxelles, Espagne |  |
+| `a1-08/s19` | Le __ est au sud. | Portugal is in the south. | Portugal | Espagne, Belgique, France |  |
+| `a1-08/s20` | Il est américain et elle est __. | He is American and she is American. | américaine | anglaise, belge, espagnole |  |
+| `a1-08/s21` | Nous habitons en __. | We live in Belgium. | Belgique | France, Espagne, Portugal |  |
+| `a1-08/s22` | Ils __ de Lyon. | They come from Lyon. | viennent | viens, vient, venez |  |
+| `a1-08/s23` | Tu __ d’où ? | Where do you come from? | viens | venez, vient, venons |  |
 ### A1 · Lesson 9 — Where are you from?
 
 **Goal:** Say your nationality, where you come from, where you live and which languages you speak.
@@ -558,35 +566,35 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-03/s1` | Je suis __. | I am Portuguese. | portugais | français, anglais, espagnol | Je suis portugaise. |
-| `a1-03/s2` | Elle est __. | She is Belgian. | _(model)_ | — |  |
-| `a1-03/s3` | Il est __. | He is Spanish. | espagnol | espagnole, américaine, belge |  |
-| `a1-03/s4` | J’habite à __. | I live in Brussels. | _(model)_ | — |  |
-| `a1-03/s5` | Je viens du __. | I come from Portugal. | Portugal | France, Belgique, Espagne |  |
-| `a1-03/s6` | Elle vient de __. | She comes from Belgium. | _(model)_ | — |  |
-| `a1-03/s7` | Je parle __ et français. | I speak English and French. | anglais | belge, portugais, espagnol |  |
-| `a1-03/s8` | Tu parles __ ? | Do you speak Spanish? | espagnol | français, belge, portugais |  |
-| `a1-03/s9` | J’habite à __. | I live in Paris. | _(model)_ | — |  |
-| `a1-03/s10` | Vous êtes __ ? | Are you French? | _(model)_ | — |  |
-| `a1-03/s11` | Je suis __. | I am American. | américaine | américain, espagnole, française |  |
-| `a1-03/s12` | Vous êtes __ ? | Are you French? | _(model)_ | — |  |
-| `a1-03/s13` | Nous sommes __. | We are Spanish. | espagnols | espagnole, belges, anglaise |  |
-| `a1-03/s14` | Elle est __. | She is Portuguese. | _(model)_ | — |  |
-| `a1-03/s15` | Tu habites à __ ? | Do you live in Paris? | Paris | Bruxelles, Portugal, Espagne |  |
-| `a1-03/s16` | Je viens de __. | I come from Belgium. | Belgique | France, Portugal, Espagne |  |
-| `a1-03/s17` | Elle vient de __. | She comes from France. | _(model)_ | — |  |
-| `a1-03/s18` | Il habite en __. | He lives in Spain. | Espagne | Belgique, France, Portugal |  |
-| `a1-03/s19` | Je parle français et __. | I speak French and English. | anglais | espagnol, portugais, belge |  |
-| `a1-03/s20` | Elle parle __. | She speaks Portuguese. | portugais | portugaise, espagnol, anglais |  |
-| `a1-03/s21` | Une __, c’est utile. | A language is useful. | langue | pays, ville, nationalité |  |
-| `a1-03/s22` | Je suis __, et vous ? | I am English, and you? | anglaise | anglais, espagnole, belge |  |
-| `a1-03/s23` | Bruxelles est en __. | Brussels is in Belgium. | Belgique | France, Espagne, Portugal |  |
-| `a1-03/s24` | Paris est en __. | Paris is in France. | France | Belgique, Espagne, Portugal |  |
-| `a1-03/s25` | Il vient du __ ? | Does he come from Portugal? | Portugal | Espagne, Belgique, France |  |
-| `a1-03/s26` | Nous __ à Bruxelles. | We live in Brussels. | habitons | habite, habitez, habitent |  |
-| `a1-03/s27` | Vous __ espagnol ? | Do you speak Spanish? | parlez | parle, parles, parlent |  |
-| `a1-03/s28` | Tu es espagnol __ portugais ? | Are you Spanish or Portuguese? | ou | et, mais, avec |  |
-| `a1-03/s29` | Je suis de __. | I am from Paris. | Paris | Bruxelles, France, Portugal |  |
+| `a1-09/s1` | Je suis __. | I am Portuguese. | portugais | français, anglais, espagnol | Je suis portugaise. |
+| `a1-09/s2` | Elle est __. | She is Belgian. | _(model)_ | — |  |
+| `a1-09/s3` | Il est __. | He is Spanish. | espagnol | espagnole, américaine, belge |  |
+| `a1-09/s4` | J’habite à __. | I live in Brussels. | _(model)_ | — |  |
+| `a1-09/s5` | Je viens du __. | I come from Portugal. | Portugal | France, Belgique, Espagne |  |
+| `a1-09/s6` | Elle vient de __. | She comes from Belgium. | _(model)_ | — |  |
+| `a1-09/s7` | Je parle __ et français. | I speak English and French. | anglais | belge, portugais, espagnol |  |
+| `a1-09/s8` | Tu parles __ ? | Do you speak Spanish? | espagnol | français, belge, portugais |  |
+| `a1-09/s9` | J’habite à __. | I live in Paris. | _(model)_ | — |  |
+| `a1-09/s10` | Vous êtes __ ? | Are you French? | _(model)_ | — |  |
+| `a1-09/s11` | Je suis __. | I am American. | américaine | américain, espagnole, française |  |
+| `a1-09/s12` | Vous êtes __ ? | Are you French? | _(model)_ | — |  |
+| `a1-09/s13` | Nous sommes __. | We are Spanish. | espagnols | espagnole, belges, anglaise |  |
+| `a1-09/s14` | Elle est __. | She is Portuguese. | _(model)_ | — |  |
+| `a1-09/s15` | Tu habites à __ ? | Do you live in Paris? | Paris | Bruxelles, Portugal, Espagne |  |
+| `a1-09/s16` | Je viens de __. | I come from Belgium. | Belgique | France, Portugal, Espagne |  |
+| `a1-09/s17` | Elle vient de __. | She comes from France. | _(model)_ | — |  |
+| `a1-09/s18` | Il habite en __. | He lives in Spain. | Espagne | Belgique, France, Portugal |  |
+| `a1-09/s19` | Je parle français et __. | I speak French and English. | anglais | espagnol, portugais, belge |  |
+| `a1-09/s20` | Elle parle __. | She speaks Portuguese. | portugais | portugaise, espagnol, anglais |  |
+| `a1-09/s21` | Une __, c’est utile. | A language is useful. | langue | pays, ville, nationalité |  |
+| `a1-09/s22` | Je suis __, et vous ? | I am English, and you? | anglaise | anglais, espagnole, belge |  |
+| `a1-09/s23` | Bruxelles est en __. | Brussels is in Belgium. | Belgique | France, Espagne, Portugal |  |
+| `a1-09/s24` | Paris est en __. | Paris is in France. | France | Belgique, Espagne, Portugal |  |
+| `a1-09/s25` | Il vient du __ ? | Does he come from Portugal? | Portugal | Espagne, Belgique, France |  |
+| `a1-09/s26` | Nous __ à Bruxelles. | We live in Brussels. | habitons | habite, habitez, habitent |  |
+| `a1-09/s27` | Vous __ espagnol ? | Do you speak Spanish? | parlez | parle, parles, parlent |  |
+| `a1-09/s28` | Tu es espagnol __ portugais ? | Are you Spanish or Portuguese? | ou | et, mais, avec |  |
+| `a1-09/s29` | Je suis de __. | I am from Paris. | Paris | Bruxelles, France, Portugal |  |
 ### A1 · Lesson 10 — Avoir, all forms
 
 **Goal:** Say what people have and how they feel with avoir.
@@ -615,35 +623,35 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-03b/s1` | Nous __ un chien. | We have a dog. | avons | ont, avez, as |  |
-| `a1-03b/s2` | Nous __ sommeil. | We are sleepy. | avons | ont, avez, as |  |
-| `a1-03b/s3` | Vous __ froid ? | Are you cold? | avez | avons, ont, as |  |
-| `a1-03b/s4` | Vous __ faim. | You are hungry. | avez | avons, ont, as |  |
-| `a1-03b/s5` | Ils __ raison. | They are right. | ont | avez, a, avons |  |
-| `a1-03b/s6` | Ils __ faim. | They are hungry. | ont | avez, a, avons |  |
-| `a1-03b/s7` | Elles __ sommeil. | They are sleepy. | ont | a, avez, avons |  |
-| `a1-03b/s8` | Elles __ raison. | They are right. | ont | a, avez, avons |  |
-| `a1-03b/s9` | Elles __ faim. | They are hungry. | ont | a, avez, avons |  |
-| `a1-03b/s10` | Il __ un chat. | He has a cat. | a | as, ont, avons |  |
-| `a1-03b/s11` | Il __ soif. | He is thirsty. | a | avez, ont, as |  |
-| `a1-03b/s12` | Il __ raison. | He is right. | a | avez, ont, as |  |
-| `a1-03b/s13` | Elle __ froid. | She is cold. | a | as, ont, avez |  |
-| `a1-03b/s14` | Elle __ soif. | She is thirsty. | a | avez, ont, avons |  |
-| `a1-03b/s15` | Tu __ sommeil ? | Are you sleepy? | as | ai, a, avez |  |
-| `a1-03b/s16` | Nous __ faim. | We are hungry. | avons | ont, avez, as |  |
-| `a1-03b/s17` | Vous __ raison. | You are right. | avez | avons, ont, as |  |
-| `a1-03b/s18` | Ils __ soif. | They are thirsty. | ont | avez, a, avons |  |
-| `a1-03b/s19` | Elles __ froid. | They are cold. | ont | a, avez, avons |  |
-| `a1-03b/s20` | Il __ faim ? | Is he hungry? | a | as, ont, ai |  |
-| `a1-03b/s21` | Elle __ sommeil. | She is sleepy. | a | as, ont, avons |  |
-| `a1-03b/s22` | __ soif. | I am thirsty. | J’ai | Je, Vous, Ils |  |
-| `a1-03b/s23` | Tu __ froid ? | Are you cold? | as | ai, a, avez |  |
-| `a1-03b/s24` | Vous __ soif ? | Are you thirsty? | avez | avons, ont, as |  |
-| `a1-03b/s25` | Nous __ raison. | We are right. | avons | ont, avez, as |  |
-| `a1-03b/s26` | Elle __ faim. | She is hungry. | a | avez, ont, as |  |
-| `a1-03b/s27` | Ils __ sommeil. | They are sleepy. | ont | a, avons, avez |  |
-| `a1-03b/s28` | Tu __ raison ? | Are you right? | as | ai, a, avez |  |
-| `a1-03b/s29` | __ froid. | I am cold. | J’ai | Je, Vous, Ils |  |
+| `a1-10/s1` | Nous __ un chien. | We have a dog. | avons | ont, avez, as |  |
+| `a1-10/s2` | Nous __ sommeil. | We are sleepy. | avons | ont, avez, as |  |
+| `a1-10/s3` | Vous __ froid ? | Are you cold? | avez | avons, ont, as |  |
+| `a1-10/s4` | Vous __ faim. | You are hungry. | avez | avons, ont, as |  |
+| `a1-10/s5` | Ils __ raison. | They are right. | ont | avez, a, avons |  |
+| `a1-10/s6` | Ils __ faim. | They are hungry. | ont | avez, a, avons |  |
+| `a1-10/s7` | Elles __ sommeil. | They are sleepy. | ont | a, avez, avons |  |
+| `a1-10/s8` | Elles __ raison. | They are right. | ont | a, avez, avons |  |
+| `a1-10/s9` | Elles __ faim. | They are hungry. | ont | a, avez, avons |  |
+| `a1-10/s10` | Il __ un chat. | He has a cat. | a | as, ont, avons |  |
+| `a1-10/s11` | Il __ soif. | He is thirsty. | a | avez, ont, as |  |
+| `a1-10/s12` | Il __ raison. | He is right. | a | avez, ont, as |  |
+| `a1-10/s13` | Elle __ froid. | She is cold. | a | as, ont, avez |  |
+| `a1-10/s14` | Elle __ soif. | She is thirsty. | a | avez, ont, avons |  |
+| `a1-10/s15` | Tu __ sommeil ? | Are you sleepy? | as | ai, a, avez |  |
+| `a1-10/s16` | Nous __ faim. | We are hungry. | avons | ont, avez, as |  |
+| `a1-10/s17` | Vous __ raison. | You are right. | avez | avons, ont, as |  |
+| `a1-10/s18` | Ils __ soif. | They are thirsty. | ont | avez, a, avons |  |
+| `a1-10/s19` | Elles __ froid. | They are cold. | ont | a, avez, avons |  |
+| `a1-10/s20` | Il __ faim ? | Is he hungry? | a | as, ont, ai |  |
+| `a1-10/s21` | Elle __ sommeil. | She is sleepy. | a | as, ont, avons |  |
+| `a1-10/s22` | __ soif. | I am thirsty. | J’ai | Je, Vous, Ils |  |
+| `a1-10/s23` | Tu __ froid ? | Are you cold? | as | ai, a, avez |  |
+| `a1-10/s24` | Vous __ soif ? | Are you thirsty? | avez | avons, ont, as |  |
+| `a1-10/s25` | Nous __ raison. | We are right. | avons | ont, avez, as |  |
+| `a1-10/s26` | Elle __ faim. | She is hungry. | a | avez, ont, as |  |
+| `a1-10/s27` | Ils __ sommeil. | They are sleepy. | ont | a, avons, avez |  |
+| `a1-10/s28` | Tu __ raison ? | Are you right? | as | ai, a, avez |  |
+| `a1-10/s29` | __ froid. | I am cold. | J’ai | Je, Vous, Ils |  |
 ### A1 · Lesson 11 — Family and possession
 
 **Goal:** Talk about your family and say who belongs to whom.
@@ -672,34 +680,34 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-04/s1` | Nous __ deux enfants. | We have two children. | avons | ont, avez, a |  |
-| `a1-04/s2` | Elles __ un frère. | They have a brother. | ont | avez, a, avons |  |
-| `a1-04/s3` | Il __ trois sœurs. | He has three sisters. | a | as, ont, avons |  |
-| `a1-04/s4` | __ un cousin. | I have a cousin. | J’ai | Je, Vous, Ils |  |
-| `a1-04/s5` | Vous __ soif, monsieur ? | Are you thirsty, sir? | avez | avons, ont, as |  |
-| `a1-04/s6` | Tu __ faim ? | Are you hungry? | as | ai, a, avez |  |
-| `a1-04/s7` | C’est __ frère. | This is my brother. | mon | ma, mes, ta |  |
-| `a1-04/s8` | Voici __ sœur. | Here is my sister. | ma | mon, mes, ta |  |
-| `a1-04/s9` | Ce sont __ parents. | These are my parents. | mes | mon, ma, tes |  |
-| `a1-04/s10` | __ amie habite à Lyon. | My friend lives in Lyon. | Mon | Ma, Mes, Ta |  |
-| `a1-04/s11` | __ mère travaille à Paris. | My mother works in Paris. | Ma | Mon, Mes, Ta |  |
-| `a1-04/s12` | __ enfants aiment le sport. | My children like sport. | Mes | Mon, Ma, Tes |  |
-| `a1-04/s13` | Mon __ aime la musique. | My father likes music. | père | frère, mère, fils |  |
-| `a1-04/s14` | As-tu une __ ? | Do you have a sister? | sœur | fille, mère, amie |  |
-| `a1-04/s15` | J’ai un fils et une __. | I have a son and a daughter. | fille | frère, sœur, mère |  |
-| `a1-04/s16` | Mon __ habite à Bruxelles. | My uncle lives in Brussels. | oncle | tante, cousin, père |  |
-| `a1-04/s17` | Mes __ sont sympas. | My friends are nice. | amies | amis, amie, copines |  |
-| `a1-04/s18` | Ma __ est grande. | My sister is tall. | sœur | frère, mère, fille |  |
-| `a1-04/s19` | Mon __ et mon père sont là. | My brother and my father are here. | frère | sœur, mère, enfant |  |
-| `a1-04/s20` | Où sont tes __ ? | Where are your children? | enfants | parents, amis, frères |  |
-| `a1-04/s21` | Ma __ est française. | My mother is French. | mère | père, sœur, amie |  |
-| `a1-04/s22` | Mes __ habitent en Espagne. | My parents live in Spain. | parents | enfants, amis, frères |  |
-| `a1-04/s23` | Mon __ aime le chocolat. | My child likes chocolate. | enfant | fils, fille, oncle |  |
-| `a1-04/s24` | Voici mon oncle et ma __. | Here are my uncle and my aunt. | tante | cousine, mère, sœur |  |
-| `a1-04/s25` | Mes __ habitent à Lyon. | My cousins live in Lyon. | cousins | cousines, amis, frères |  |
-| `a1-04/s26` | Ton __ est sympa. | Your brother is nice. | frère | sœur, mère, fille |  |
-| `a1-04/s27` | Mon __ parle espagnol. | My female friend speaks Spanish. | amie | amis, mère, enfant |  |
-| `a1-04/s28` | Ma __ aime la danse. | My daughter likes dance. | fille | fils, sœur, amie |  |
+| `a1-11/s1` | Nous __ deux enfants. | We have two children. | avons | ont, avez, a |  |
+| `a1-11/s2` | Elles __ un frère. | They have a brother. | ont | avez, a, avons |  |
+| `a1-11/s3` | Il __ trois sœurs. | He has three sisters. | a | as, ont, avons |  |
+| `a1-11/s4` | __ un cousin. | I have a cousin. | J’ai | Je, Vous, Ils |  |
+| `a1-11/s5` | Vous __ soif, monsieur ? | Are you thirsty, sir? | avez | avons, ont, as |  |
+| `a1-11/s6` | Tu __ faim ? | Are you hungry? | as | ai, a, avez |  |
+| `a1-11/s7` | C’est __ frère. | This is my brother. | mon | ma, mes, ta |  |
+| `a1-11/s8` | Voici __ sœur. | Here is my sister. | ma | mon, mes, ta |  |
+| `a1-11/s9` | Ce sont __ parents. | These are my parents. | mes | mon, ma, tes |  |
+| `a1-11/s10` | __ amie habite à Lyon. | My friend lives in Lyon. | Mon | Ma, Mes, Ta |  |
+| `a1-11/s11` | __ mère travaille à Paris. | My mother works in Paris. | Ma | Mon, Mes, Ta |  |
+| `a1-11/s12` | __ enfants aiment le sport. | My children like sport. | Mes | Mon, Ma, Tes |  |
+| `a1-11/s13` | Mon __ aime la musique. | My father likes music. | père | frère, mère, fils |  |
+| `a1-11/s14` | As-tu une __ ? | Do you have a sister? | sœur | fille, mère, amie |  |
+| `a1-11/s15` | J’ai un fils et une __. | I have a son and a daughter. | fille | frère, sœur, mère |  |
+| `a1-11/s16` | Mon __ habite à Bruxelles. | My uncle lives in Brussels. | oncle | tante, cousin, père |  |
+| `a1-11/s17` | Mes __ sont sympas. | My friends are nice. | amies | amis, amie, copines |  |
+| `a1-11/s18` | Ma __ est grande. | My sister is tall. | sœur | frère, mère, fille |  |
+| `a1-11/s19` | Mon __ et mon père sont là. | My brother and my father are here. | frère | sœur, mère, enfant |  |
+| `a1-11/s20` | Où sont tes __ ? | Where are your children? | enfants | parents, amis, frères |  |
+| `a1-11/s21` | Ma __ est française. | My mother is French. | mère | père, sœur, amie |  |
+| `a1-11/s22` | Mes __ habitent en Espagne. | My parents live in Spain. | parents | enfants, amis, frères |  |
+| `a1-11/s23` | Mon __ aime le chocolat. | My child likes chocolate. | enfant | fils, fille, oncle |  |
+| `a1-11/s24` | Voici mon oncle et ma __. | Here are my uncle and my aunt. | tante | cousine, mère, sœur |  |
+| `a1-11/s25` | Mes __ habitent à Lyon. | My cousins live in Lyon. | cousins | cousines, amis, frères |  |
+| `a1-11/s26` | Ton __ est sympa. | Your brother is nice. | frère | sœur, mère, fille |  |
+| `a1-11/s27` | Mon __ parle espagnol. | My female friend speaks Spanish. | amie | amis, mère, enfant |  |
+| `a1-11/s28` | Ma __ aime la danse. | My daughter likes dance. | fille | fils, sœur, amie |  |
 ### A1 · Lesson 12 — My family
 
 **Goal:** Talk about close and extended family using possessive adjectives.
@@ -737,52 +745,52 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-05/s1` | J’ai un __ et une sœur. | I have a brother and a sister. | frère | père, fils, cousin |  |
-| `a1-05/s2` | __ sœur a dix ans. | My sister is ten years old. | Ma | Mon, Mes, Le |  |
-| `a1-05/s3` | J’ai __ enfants. | I have two children. | deux | trois, cinq, dix |  |
-| `a1-05/s4` | Mon __ habite à Paris. | My grandfather lives in Paris. | grand-père | grand-mère, tante, cousine |  |
-| `a1-05/s5` | Ma __ est belge. | My female cousin is Belgian. | cousine | cousin, oncle, frère |  |
-| `a1-05/s6` | C’est mon __. | This is my female friend. | amie | père, fils, oncle |  |
-| `a1-05/s7` | C’est __ père. | This is my father. | mon | ma, mes, ton |  |
-| `a1-05/s8` | C’est __ mère. | This is my mother. | ma | mon, mes, ta |  |
-| `a1-05/s9` | Voici __ parents. | Here are my parents. | mes | mon, ma, tes |  |
-| `a1-05/s10` | J’ai un __. | I have a brother. | frère | père, fils, cousin |  |
-| `a1-05/s11` | J’ai une __. | I have a sister. | sœur | mère, fille, tante |  |
-| `a1-05/s12` | Mon __ s’appelle Paul. | My brother is called Paul. | frère | père, oncle, cousin |  |
-| `a1-05/s13` | Ma __ s’appelle Léa. | My sister is called Léa. | sœur | mère, tante, cousine |  |
-| `a1-05/s14` | Mes __ habitent ici. | My grandparents live here. | grands-parents | parents, enfants, amis |  |
-| `a1-05/s15` | Mon __ est gentil. | My grandfather is kind. | grand-père | grand-mère, mère, tante |  |
-| `a1-05/s16` | Ma __ est gentille. | My grandmother is kind. | grand-mère | grand-père, père, oncle |  |
-| `a1-05/s17` | __ cousin est belge. | My male cousin is Belgian. | Mon | Ma, Mes, Ton |  |
-| `a1-05/s18` | __ cousine est française. | My female cousin is French. | Ma | Mon, Mes, Ta |  |
-| `a1-05/s19` | __ cousins sont jeunes. | My cousins are young. | Mes | Mon, Ma, Tes |  |
-| `a1-05/s20` | __ oncle habite à Paris. | My uncle lives in Paris. | Mon | Ma, Mes, Ton |  |
-| `a1-05/s21` | __ tante habite à Bruxelles. | My aunt lives in Brussels. | Ma | Mon, Mes, Ta |  |
-| `a1-05/s22` | __ amie est très sympa. | My female friend is very nice. | Mon | Ma, Mes, Ta |  |
-| `a1-05/s23` | __ amis parlent français. | My friends speak French. | Mes | Mon, Ma, Tes |  |
-| `a1-05/s24` | __ famille est grande. | My family is big. | Ma | Mon, Mes, Ta |  |
-| `a1-05/s25` | __ père travaille aujourd’hui. | My father is working today. | Mon | Ma, Mes, Ton |  |
-| `a1-05/s26` | __ parents sont à la maison. | My parents are at home. | Mes | Mon, Ma, Tes |  |
-| `a1-05/s27` | Mon __ a quatre ans. | My son is four years old. | fils | père, frère, cousin |  |
-| `a1-05/s28` | Ma __ a dix ans. | My daughter is ten years old. | fille | mère, sœur, tante |  |
-| `a1-05/s29` | Mon frère a __ enfants. | My brother has two children. | deux | trois, cinq, dix |  |
-| `a1-05/s30` | Ma sœur est __. | My sister is short. | petite | petit, grand, grande |  |
-| `a1-05/s31` | Mon père est __. | My father is tall. | grand | grande, petite, beau |  |
-| `a1-05/s32` | Ma mère est très __. | My mother is very kind. | gentille | gentil, jeune, vieux |  |
-| `a1-05/s33` | Mes enfants sont __. | My children are young. | jeunes | jeune, grande, gentille |  |
-| `a1-05/s34` | Mon grand-père a __ ans. | My grandfather is seventy years old. | soixante-dix | dix, vingt, quatre |  |
-| `a1-05/s35` | Ma cousine parle __. | My female cousin speaks Portuguese. | portugais | français, anglais, belge |  |
-| `a1-05/s36` | Nous habitons avec mes __. | We live with my parents. | parents | amis, enfants, voisins |  |
-| `a1-05/s37` | Le frère de Paul est mon __. | Paul’s brother is my cousin. | cousin | père, oncle, grand-père |  |
-| `a1-05/s38` | La sœur de Léa a une __. | Léa’s sister has a daughter. | fille | garçon, père, frère |  |
-| `a1-05/s39` | Mon oncle a une grande __. | My uncle has a big house. | maison | famille, chambre, table |  |
-| `a1-05/s40` | Ma __ travaille à Bruxelles. | My aunt works in Brussels. | tante | oncle, cousine, mère |  |
-| `a1-05/s41` | Mes parents __ le café. | My parents like coffee. | aiment | habitent, parlent, regardent |  |
-| `a1-05/s42` | Mon frère __ la musique. | My brother listens to music. | écoute | écoutent, écoutez, écoutons |  |
-| `a1-05/s43` | Ma sœur __ un film avec moi. | My sister is watching a film with me. | regarde | regardes, regardez, regardent |  |
-| `a1-05/s44` | Le dimanche, je __ mes grands-parents. | On Sundays, I visit my grandparents. | visite | visites, visitez, visitent |  |
-| `a1-05/s45` | Ma famille habite __ de la gare. | My family lives near the train station. | près | loin, sous, dans |  |
-| `a1-05/s46` | J’aime beaucoup __ famille. | I love my family very much. | ma | mon, mes, ta |  |
+| `a1-12/s1` | J’ai un __ et une sœur. | I have a brother and a sister. | frère | père, fils, cousin |  |
+| `a1-12/s2` | __ sœur a dix ans. | My sister is ten years old. | Ma | Mon, Mes, Le |  |
+| `a1-12/s3` | J’ai __ enfants. | I have two children. | deux | trois, cinq, dix |  |
+| `a1-12/s4` | Mon __ habite à Paris. | My grandfather lives in Paris. | grand-père | grand-mère, tante, cousine |  |
+| `a1-12/s5` | Ma __ est belge. | My female cousin is Belgian. | cousine | cousin, oncle, frère |  |
+| `a1-12/s6` | C’est mon __. | This is my female friend. | amie | père, fils, oncle |  |
+| `a1-12/s7` | C’est __ père. | This is my father. | mon | ma, mes, ton |  |
+| `a1-12/s8` | C’est __ mère. | This is my mother. | ma | mon, mes, ta |  |
+| `a1-12/s9` | Voici __ parents. | Here are my parents. | mes | mon, ma, tes |  |
+| `a1-12/s10` | J’ai un __. | I have a brother. | frère | père, fils, cousin |  |
+| `a1-12/s11` | J’ai une __. | I have a sister. | sœur | mère, fille, tante |  |
+| `a1-12/s12` | Mon __ s’appelle Paul. | My brother is called Paul. | frère | père, oncle, cousin |  |
+| `a1-12/s13` | Ma __ s’appelle Léa. | My sister is called Léa. | sœur | mère, tante, cousine |  |
+| `a1-12/s14` | Mes __ habitent ici. | My grandparents live here. | grands-parents | parents, enfants, amis |  |
+| `a1-12/s15` | Mon __ est gentil. | My grandfather is kind. | grand-père | grand-mère, mère, tante |  |
+| `a1-12/s16` | Ma __ est gentille. | My grandmother is kind. | grand-mère | grand-père, père, oncle |  |
+| `a1-12/s17` | __ cousin est belge. | My male cousin is Belgian. | Mon | Ma, Mes, Ton |  |
+| `a1-12/s18` | __ cousine est française. | My female cousin is French. | Ma | Mon, Mes, Ta |  |
+| `a1-12/s19` | __ cousins sont jeunes. | My cousins are young. | Mes | Mon, Ma, Tes |  |
+| `a1-12/s20` | __ oncle habite à Paris. | My uncle lives in Paris. | Mon | Ma, Mes, Ton |  |
+| `a1-12/s21` | __ tante habite à Bruxelles. | My aunt lives in Brussels. | Ma | Mon, Mes, Ta |  |
+| `a1-12/s22` | __ amie est très sympa. | My female friend is very nice. | Mon | Ma, Mes, Ta |  |
+| `a1-12/s23` | __ amis parlent français. | My friends speak French. | Mes | Mon, Ma, Tes |  |
+| `a1-12/s24` | __ famille est grande. | My family is big. | Ma | Mon, Mes, Ta |  |
+| `a1-12/s25` | __ père travaille aujourd’hui. | My father is working today. | Mon | Ma, Mes, Ton |  |
+| `a1-12/s26` | __ parents sont à la maison. | My parents are at home. | Mes | Mon, Ma, Tes |  |
+| `a1-12/s27` | Mon __ a quatre ans. | My son is four years old. | fils | père, frère, cousin |  |
+| `a1-12/s28` | Ma __ a dix ans. | My daughter is ten years old. | fille | mère, sœur, tante |  |
+| `a1-12/s29` | Mon frère a __ enfants. | My brother has two children. | deux | trois, cinq, dix |  |
+| `a1-12/s30` | Ma sœur est __. | My sister is short. | petite | petit, grand, grande |  |
+| `a1-12/s31` | Mon père est __. | My father is tall. | grand | grande, petite, beau |  |
+| `a1-12/s32` | Ma mère est très __. | My mother is very kind. | gentille | gentil, jeune, vieux |  |
+| `a1-12/s33` | Mes enfants sont __. | My children are young. | jeunes | jeune, grande, gentille |  |
+| `a1-12/s34` | Mon grand-père a __ ans. | My grandfather is seventy years old. | soixante-dix | dix, vingt, quatre |  |
+| `a1-12/s35` | Ma cousine parle __. | My female cousin speaks Portuguese. | portugais | français, anglais, belge |  |
+| `a1-12/s36` | Nous habitons avec mes __. | We live with my parents. | parents | amis, enfants, voisins |  |
+| `a1-12/s37` | Le frère de Paul est mon __. | Paul’s brother is my cousin. | cousin | père, oncle, grand-père |  |
+| `a1-12/s38` | La sœur de Léa a une __. | Léa’s sister has a daughter. | fille | garçon, père, frère |  |
+| `a1-12/s39` | Mon oncle a une grande __. | My uncle has a big house. | maison | famille, chambre, table |  |
+| `a1-12/s40` | Ma __ travaille à Bruxelles. | My aunt works in Brussels. | tante | oncle, cousine, mère |  |
+| `a1-12/s41` | Mes parents __ le café. | My parents like coffee. | aiment | habitent, parlent, regardent |  |
+| `a1-12/s42` | Mon frère __ la musique. | My brother listens to music. | écoute | écoutent, écoutez, écoutons |  |
+| `a1-12/s43` | Ma sœur __ un film avec moi. | My sister is watching a film with me. | regarde | regardes, regardez, regardent |  |
+| `a1-12/s44` | Le dimanche, je __ mes grands-parents. | On Sundays, I visit my grandparents. | visite | visites, visitez, visitent |  |
+| `a1-12/s45` | Ma famille habite __ de la gare. | My family lives near the train station. | près | loin, sous, dans |  |
+| `a1-12/s46` | J’aime beaucoup __ famille. | I love my family very much. | ma | mon, mes, ta |  |
 ### A1 · Lesson 13 — Ordering a drink
 
 **Goal:** Order drinks politely and ask for things with or without an extra ingredient.
@@ -811,29 +819,29 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-06/s1` | Je __ un café, s’il vous plaît. | I would like a coffee, please. | voudrais | voudrait, voulons, veux |  |
-| `a1-06/s2` | Un café __ du lait. | A coffee with milk. | avec | sans, pour, chez |  |
-| `a1-06/s3` | Un thé __ sucre. | A tea without sugar. | sans | avec, pour, chez |  |
-| `a1-06/s4` | Vous __ autre chose ? | Do you want anything else? | voulez | voudrais, veux, voulons |  |
-| `a1-06/s5` | Une __ d’eau, s’il vous plaît. | A carafe of water, please. | _(model)_ | — |  |
-| `a1-06/s6` | Je voudrais de __. | I would like some water. | l’eau | lait, jus, sucre |  |
-| `a1-06/s7` | Un __ d’orange, merci. | An orange juice, thanks. | jus | thé, café, eau |  |
-| `a1-06/s8` | Elle prend un __ noir. | She has a black coffee. | café | thé, jus, eau |  |
-| `a1-06/s9` | Il __ une bière. | He would like a beer. | voudrait | voudrais, voulez, veut |  |
-| `a1-06/s10` | Nous __ deux cafés. | We would like two coffees. | voudrions | voudrais, voudrait, voudriez |  |
-| `a1-06/s11` | Un croissant __ du beurre. | A croissant with butter. | avec | sans, pour, chez |  |
-| `a1-06/s12` | Un __ café, s’il vous plaît. | A large coffee, please. | grand | petit, chaud, froid |  |
-| `a1-06/s13` | Tu __ du sucre ? | Do you want sugar? | veux | veut, voulez, voulons |  |
-| `a1-06/s14` | Non, merci, __ lait. | No, thanks, without milk. | sans | avec, pour, chez |  |
-| `a1-06/s15` | Vous avez un __ ? | Do you have a menu? | menu | carte, addition, table |  |
-| `a1-06/s16` | Une __ pour deux, s’il vous plaît. | A table for two, please. | table | menu, addition, carte |  |
-| `a1-06/s17` | Je prends une eau __. | I will have a sparkling water. | gazeuse | plate, chaude, froide |  |
-| `a1-06/s18` | Un __ de vin rouge. | A glass of red wine. | verre | bouteille, tasse, carafe |  |
-| `a1-06/s19` | Une __ d’eau, s’il vous plaît. | A bottle of water, please. | _(model)_ | — |  |
-| `a1-06/s20` | Ça fait __ ? | How much is it? | combien | quand, où, pourquoi |  |
-| `a1-06/s21` | Je voudrais __, s’il vous plaît. | I would like to pay, please. | payer | manger, boire, prendre |  |
-| `a1-06/s22` | Un sandwich sans __. | A sandwich without cheese. | fromage | jambon, beurre, sucre |  |
-| `a1-06/s23` | Vous voulez un __ ? | Would you like a dessert? | dessert | menu, café, pain |  |
+| `a1-13/s1` | Je __ un café, s’il vous plaît. | I would like a coffee, please. | voudrais | voudrait, voulons, veux |  |
+| `a1-13/s2` | Un café __ du lait. | A coffee with milk. | avec | sans, pour, chez |  |
+| `a1-13/s3` | Un thé __ sucre. | A tea without sugar. | sans | avec, pour, chez |  |
+| `a1-13/s4` | Vous __ autre chose ? | Do you want anything else? | voulez | voudrais, veux, voulons |  |
+| `a1-13/s5` | Une __ d’eau, s’il vous plaît. | A carafe of water, please. | _(model)_ | — |  |
+| `a1-13/s6` | Je voudrais de __. | I would like some water. | l’eau | lait, jus, sucre |  |
+| `a1-13/s7` | Un __ d’orange, merci. | An orange juice, thanks. | jus | thé, café, eau |  |
+| `a1-13/s8` | Elle prend un __ noir. | She has a black coffee. | café | thé, jus, eau |  |
+| `a1-13/s9` | Il __ une bière. | He would like a beer. | voudrait | voudrais, voulez, veut |  |
+| `a1-13/s10` | Nous __ deux cafés. | We would like two coffees. | voudrions | voudrais, voudrait, voudriez |  |
+| `a1-13/s11` | Un croissant __ du beurre. | A croissant with butter. | avec | sans, pour, chez |  |
+| `a1-13/s12` | Un __ café, s’il vous plaît. | A large coffee, please. | grand | petit, chaud, froid |  |
+| `a1-13/s13` | Tu __ du sucre ? | Do you want sugar? | veux | veut, voulez, voulons |  |
+| `a1-13/s14` | Non, merci, __ lait. | No, thanks, without milk. | sans | avec, pour, chez |  |
+| `a1-13/s15` | Vous avez un __ ? | Do you have a menu? | menu | carte, addition, table |  |
+| `a1-13/s16` | Une __ pour deux, s’il vous plaît. | A table for two, please. | table | menu, addition, carte |  |
+| `a1-13/s17` | Je prends une eau __. | I will have a sparkling water. | gazeuse | plate, chaude, froide |  |
+| `a1-13/s18` | Un __ de vin rouge. | A glass of red wine. | verre | bouteille, tasse, carafe |  |
+| `a1-13/s19` | Une __ d’eau, s’il vous plaît. | A bottle of water, please. | _(model)_ | — |  |
+| `a1-13/s20` | Ça fait __ ? | How much is it? | combien | quand, où, pourquoi |  |
+| `a1-13/s21` | Je voudrais __, s’il vous plaît. | I would like to pay, please. | payer | manger, boire, prendre |  |
+| `a1-13/s22` | Un sandwich sans __. | A sandwich without cheese. | fromage | jambon, beurre, sucre |  |
+| `a1-13/s23` | Vous voulez un __ ? | Would you like a dessert? | dessert | menu, café, pain |  |
 ### A1 · Lesson 14 — At the café
 
 **Goal:** Order a drink or snack politely and ask for the bill.
@@ -870,35 +878,35 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-07/s1` | Je __ un café. | I would like a coffee. | voudrais | suis, ai, parle |  |
-| `a1-07/s2` | Je voudrais un __. | I would like a tea. | thé | café, jus, sandwich |  |
-| `a1-07/s3` | Un verre __, s’il vous plaît. | A glass of water, please. | d’eau | thé, café, jus |  |
-| `a1-07/s4` | Un jus d’orange __ sucre. | An orange juice without sugar. | sans | avec, dans, sur |  |
-| `a1-07/s5` | Je prends un __. | I’ll have a croissant. | croissant | sandwich, thé, café |  |
-| `a1-07/s6` | Un sandwich __ du fromage. | A sandwich with cheese. | avec | sans, sous, sur |  |
-| `a1-07/s7` | La __, s’il vous plaît. | The menu, please. | carte | addition, table, chaise |  |
-| `a1-07/s8` | __, s’il vous plaît. | The bill, please. | L’addition | carte, café, croissant |  |
-| `a1-07/s9` | Je voudrais un __ chaud. | I would like a hot chocolate. | chocolat | café, thé, jus |  |
-| `a1-07/s10` | Le __ est chaud. | The coffee is hot. | café | thé, jus, sandwich |  |
-| `a1-07/s11` | Je voudrais un __, s’il vous plaît. | I would like a tea, please. | thé | café, jus, sandwich |  |
-| `a1-07/s12` | Je prends un café __. | I’ll have a white coffee. | crème | lait, sucre, thé |  |
-| `a1-07/s13` | Un verre de __, s’il vous plaît. | A glass of milk, please. | lait | eau, jus, café |  |
-| `a1-07/s14` | Un thé sans __, merci. | A tea without sugar, thanks. | sucre | lait, carte, pain |  |
-| `a1-07/s15` | Je voudrais du lait __ le café. | I would like milk with the coffee. | avec | sans, dans, sous |  |
-| `a1-07/s16` | Je prends un jus de __. | I’ll have an apple juice. | pomme | orange, citron, banane |  |
-| `a1-07/s17` | Le sandwich est au __. | The sandwich has cheese. | fromage | lait, pain, jambon |  |
-| `a1-07/s18` | Le __ est très bon. | The croissant is very good. | croissant | sandwich, café, thé |  |
-| `a1-07/s19` | Donnez-moi la __, s’il vous plaît. | Give me the menu, please. | carte | addition, verre, table |  |
-| `a1-07/s20` | Je voudrais __, merci. | I would like the bill, thanks. | l’addition | carte, verre, table |  |
-| `a1-07/s21` | Vous __ un sandwich ? | Will you have a sandwich? | prenez | prends, prend, prennent |  |
-| `a1-07/s22` | Je prends un thé __ un croissant. | I’ll have a tea and a croissant. | et | ou, mais, avec |  |
-| `a1-07/s23` | Tu __ un jus ou un café ? | Do you want a juice or a coffee? | veux | veut, voulez, voulons |  |
-| `a1-07/s24` | Elle __ un thé. | She would like a tea. | voudrait | voudrais, voudras, voudraient |  |
-| `a1-07/s25` | Le café est __ sucre. | The coffee is without sugar. | sans | avec, sous, dans |  |
-| `a1-07/s26` | Je voudrais un croissant, __. | I would like a croissant, thanks. | merci | bonjour, oui, pardon |  |
-| `a1-07/s27` | Un chocolat __, s’il vous plaît. | A hot chocolate, please. | chaud | froid, bon, grand |  |
-| `a1-07/s28` | Le __ est très chaud. | The tea is very hot. | thé | café, jus, lait |  |
-| `a1-07/s29` | Vous voulez du __ ? | Do you want sugar? | sucre | lait, thé, eau |  |
+| `a1-14/s1` | Je __ un café. | I would like a coffee. | voudrais | suis, ai, parle |  |
+| `a1-14/s2` | Je voudrais un __. | I would like a tea. | thé | café, jus, sandwich |  |
+| `a1-14/s3` | Un verre __, s’il vous plaît. | A glass of water, please. | d’eau | thé, café, jus |  |
+| `a1-14/s4` | Un jus d’orange __ sucre. | An orange juice without sugar. | sans | avec, dans, sur |  |
+| `a1-14/s5` | Je prends un __. | I’ll have a croissant. | croissant | sandwich, thé, café |  |
+| `a1-14/s6` | Un sandwich __ du fromage. | A sandwich with cheese. | avec | sans, sous, sur |  |
+| `a1-14/s7` | La __, s’il vous plaît. | The menu, please. | carte | addition, table, chaise |  |
+| `a1-14/s8` | __, s’il vous plaît. | The bill, please. | L’addition | carte, café, croissant |  |
+| `a1-14/s9` | Je voudrais un __ chaud. | I would like a hot chocolate. | chocolat | café, thé, jus |  |
+| `a1-14/s10` | Le __ est chaud. | The coffee is hot. | café | thé, jus, sandwich |  |
+| `a1-14/s11` | Je voudrais un __, s’il vous plaît. | I would like a tea, please. | thé | café, jus, sandwich |  |
+| `a1-14/s12` | Je prends un café __. | I’ll have a white coffee. | crème | lait, sucre, thé |  |
+| `a1-14/s13` | Un verre de __, s’il vous plaît. | A glass of milk, please. | lait | eau, jus, café |  |
+| `a1-14/s14` | Un thé sans __, merci. | A tea without sugar, thanks. | sucre | lait, carte, pain |  |
+| `a1-14/s15` | Je voudrais du lait __ le café. | I would like milk with the coffee. | avec | sans, dans, sous |  |
+| `a1-14/s16` | Je prends un jus de __. | I’ll have an apple juice. | pomme | orange, citron, banane |  |
+| `a1-14/s17` | Le sandwich est au __. | The sandwich has cheese. | fromage | lait, pain, jambon |  |
+| `a1-14/s18` | Le __ est très bon. | The croissant is very good. | croissant | sandwich, café, thé |  |
+| `a1-14/s19` | Donnez-moi la __, s’il vous plaît. | Give me the menu, please. | carte | addition, verre, table |  |
+| `a1-14/s20` | Je voudrais __, merci. | I would like the bill, thanks. | l’addition | carte, verre, table |  |
+| `a1-14/s21` | Vous __ un sandwich ? | Will you have a sandwich? | prenez | prends, prend, prennent |  |
+| `a1-14/s22` | Je prends un thé __ un croissant. | I’ll have a tea and a croissant. | et | ou, mais, avec |  |
+| `a1-14/s23` | Tu __ un jus ou un café ? | Do you want a juice or a coffee? | veux | veut, voulez, voulons |  |
+| `a1-14/s24` | Elle __ un thé. | She would like a tea. | voudrait | voudrais, voudras, voudraient |  |
+| `a1-14/s25` | Le café est __ sucre. | The coffee is without sugar. | sans | avec, sous, dans |  |
+| `a1-14/s26` | Je voudrais un croissant, __. | I would like a croissant, thanks. | merci | bonjour, oui, pardon |  |
+| `a1-14/s27` | Un chocolat __, s’il vous plaît. | A hot chocolate, please. | chaud | froid, bon, grand |  |
+| `a1-14/s28` | Le __ est très chaud. | The tea is very hot. | thé | café, jus, lait |  |
+| `a1-14/s29` | Vous voulez du __ ? | Do you want sugar? | sucre | lait, thé, eau |  |
 ### A1 · Lesson 15 — Describing people
 
 **Goal:** Describe people’s appearance and character with correct adjective agreement.
@@ -927,28 +935,28 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-08/s1` | Il est __ et sympathique. | He is tall and nice. | grand | petit, jeune, beau |  |
-| `a1-08/s2` | Elle est __ et drôle. | She is short and funny. | petite | petit, grande, belle |  |
-| `a1-08/s3` | Un __ garçon. | A handsome boy. | beau | belle, bon, vieux |  |
-| `a1-08/s4` | Une __ maison. | A beautiful house. | _(model)_ | — |  |
-| `a1-08/s5` | Une __ maison. | An old house. | _(model)_ | — |  |
-| `a1-08/s6` | Un __ ami. | An old friend. | vieil | vieux, beau, bel |  |
-| `a1-08/s7` | Ils sont __. | They are shy. | timides | timide, drôles, jeunes |  |
-| `a1-08/s8` | Elles sont __. | They are young. | jeunes | jeune, vieilles, belles |  |
-| `a1-08/s9` | Mon frère est très __. | My brother is very funny. | drôle | timide, grand, jeune |  |
-| `a1-08/s10` | Le professeur est __. | The teacher is nice. | sympa | timide, petit, grande |  |
-| `a1-08/s11` | Une femme grande et __. | A tall, blonde woman. | blonde | brun, petite, timide |  |
-| `a1-08/s12` | Un homme __. | A dark-haired man. | brun | brune, blond, blonde |  |
-| `a1-08/s13` | Mes amies sont __. | My friends are nice. | sympathiques | sympathique, timides, grandes |  |
-| `a1-08/s14` | Il a une __ voiture rouge. | He has a small red car. | petite | petit, grand, beau |  |
-| `a1-08/s15` | Elle est __, elle n’est pas petite. | She is tall, she is not short. | grande | grand, grandes, belle |  |
-| `a1-08/s16` | Un __ ami. | A good friend. | bon | bonne, beau, petit |  |
-| `a1-08/s17` | Une __ idée. | A good idea. | bonne | bon, belle, grande |  |
-| `a1-08/s18` | Les enfants sont __. | The children are small. | petits | petit, petites, grands |  |
-| `a1-08/s19` | Le chat est __. | The cat is old. | vieux | vieille, jeune, beau |  |
-| `a1-08/s20` | Le __ homme est timide. | The young man is shy. | jeune | jeunes, vieux, beau |  |
-| `a1-08/s21` | Ma sœur est très __. | My sister is very beautiful. | belle | beau, vieille, grande |  |
-| `a1-08/s22` | Ce sont des hommes __. | These are nice men. | sympas | sympathique, timides, drôles |  |
+| `a1-15/s1` | Il est __ et sympathique. | He is tall and nice. | grand | petit, jeune, beau |  |
+| `a1-15/s2` | Elle est __ et drôle. | She is short and funny. | petite | petit, grande, belle |  |
+| `a1-15/s3` | Un __ garçon. | A handsome boy. | beau | belle, bon, vieux |  |
+| `a1-15/s4` | Une __ maison. | A beautiful house. | _(model)_ | — |  |
+| `a1-15/s5` | Une __ maison. | An old house. | _(model)_ | — |  |
+| `a1-15/s6` | Un __ ami. | An old friend. | vieil | vieux, beau, bel |  |
+| `a1-15/s7` | Ils sont __. | They are shy. | timides | timide, drôles, jeunes |  |
+| `a1-15/s8` | Elles sont __. | They are young. | jeunes | jeune, vieilles, belles |  |
+| `a1-15/s9` | Mon frère est très __. | My brother is very funny. | drôle | timide, grand, jeune |  |
+| `a1-15/s10` | Le professeur est __. | The teacher is nice. | sympa | timide, petit, grande |  |
+| `a1-15/s11` | Une femme grande et __. | A tall, blonde woman. | blonde | brun, petite, timide |  |
+| `a1-15/s12` | Un homme __. | A dark-haired man. | brun | brune, blond, blonde |  |
+| `a1-15/s13` | Mes amies sont __. | My friends are nice. | sympathiques | sympathique, timides, grandes |  |
+| `a1-15/s14` | Il a une __ voiture rouge. | He has a small red car. | petite | petit, grand, beau |  |
+| `a1-15/s15` | Elle est __, elle n’est pas petite. | She is tall, she is not short. | grande | grand, grandes, belle |  |
+| `a1-15/s16` | Un __ ami. | A good friend. | bon | bonne, beau, petit |  |
+| `a1-15/s17` | Une __ idée. | A good idea. | bonne | bon, belle, grande |  |
+| `a1-15/s18` | Les enfants sont __. | The children are small. | petits | petit, petites, grands |  |
+| `a1-15/s19` | Le chat est __. | The cat is old. | vieux | vieille, jeune, beau |  |
+| `a1-15/s20` | Le __ homme est timide. | The young man is shy. | jeune | jeunes, vieux, beau |  |
+| `a1-15/s21` | Ma sœur est très __. | My sister is very beautiful. | belle | beau, vieille, grande |  |
+| `a1-15/s22` | Ce sont des hommes __. | These are nice men. | sympas | sympathique, timides, drôles |  |
 ### A1 · Lesson 16 — Describe people
 
 **Goal:** Describe someone’s appearance and personality with basic adjectives.
@@ -982,35 +990,35 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-09/s1` | Il est __. | He is tall. | grand | grande, petite, belle |  |
-| `a1-09/s2` | Elle est __. | She is tall. | grande | grand, petit, beau |  |
-| `a1-09/s3` | C’est un __ garçon. | He is a small boy. | petit | petite, grande, belle |  |
-| `a1-09/s4` | C’est une __ maison. | It is a beautiful house. | belle | beau, vieux, gentil |  |
-| `a1-09/s5` | C’est un __ homme. | He is an old man. | vieil | vieille, belle, petite |  |
-| `a1-09/s6` | Ma grand-mère est __. | My grandmother is old. | vieille | vieux, vieil, beau |  |
-| `a1-09/s7` | Elle est très __. | She is very kind. | gentille | gentil, grand, beau |  |
-| `a1-09/s8` | Mon frère est __. | My brother is young. | jeune | vieux, vieille, belle |  |
-| `a1-09/s9` | Il est __. | He is nice. | sympa | petite, vieille, belle |  |
-| `a1-09/s10` | C’est un __ livre. | It is a beautiful book. | beau | belle, vieille, gentille |  |
-| `a1-09/s11` | Mon père est __. | My father is short. | _(model)_ | — |  |
-| `a1-09/s12` | Ma sœur est __. | My sister is young. | jeune | vieille, grande, belle |  |
-| `a1-09/s13` | Il est très __. | He is very handsome. | beau | belle, vieux, gentille |  |
-| `a1-09/s14` | Elle est très __. | She is very beautiful. | belle | beau, vieille, petite |  |
-| `a1-09/s15` | Le __ monsieur est sympa. | The old man is nice. | vieux | vieille, jeune, grand |  |
-| `a1-09/s16` | La __ dame est gentille. | The old lady is kind. | vieille | vieux, petite, jeune |  |
-| `a1-09/s17` | Mon oncle est __. | My uncle is kind. | gentil | gentille, grande, méchant |  |
-| `a1-09/s18` | Ma tante est __ et belle. | My aunt is tall and beautiful. | grande | grand, petite, vieux |  |
-| `a1-09/s19` | Elle est petite mais __. | She is short but strong. | forte | petit, grande, gentille |  |
-| `a1-09/s20` | Mes amis sont très __. | My friends are very nice. | sympas | sympa, méchants, jeunes |  |
-| `a1-09/s21` | Les enfants sont __. | The children are young. | _(model)_ | — |  |
-| `a1-09/s22` | C’est un __ homme. | He is a handsome man. | _(model)_ | — |  |
-| `a1-09/s23` | Elle est __. | She is nice. | sympa | méchante, jeune, belle |  |
-| `a1-09/s24` | C’est une __ ville. | It is a big city. | grande | petit, beau, vieille |  |
-| `a1-09/s25` | Mon grand-père est __. | My grandfather is old. | vieux | jeune, petit, gentille |  |
-| `a1-09/s26` | Il est petit et __. | He is short and kind. | gentil | gentille, grand, jeune |  |
-| `a1-09/s27` | Elle est __ avec tout le monde. | She is kind to everyone. | gentille | gentil, jeune, vieille |  |
-| `a1-09/s28` | Il est grand, __ elle est petite. | He is tall, but she is short. | mais | et, ou, avec |  |
-| `a1-09/s29` | Mon ami est __ grand. | My friend is very tall. | très | sympa, petit, vieux |  |
+| `a1-16/s1` | Il est __. | He is tall. | grand | grande, petite, belle |  |
+| `a1-16/s2` | Elle est __. | She is tall. | grande | grand, petit, beau |  |
+| `a1-16/s3` | C’est un __ garçon. | He is a small boy. | petit | petite, grande, belle |  |
+| `a1-16/s4` | C’est une __ maison. | It is a beautiful house. | belle | beau, vieux, gentil |  |
+| `a1-16/s5` | C’est un __ homme. | He is an old man. | vieil | vieille, belle, petite |  |
+| `a1-16/s6` | Ma grand-mère est __. | My grandmother is old. | vieille | vieux, vieil, beau |  |
+| `a1-16/s7` | Elle est très __. | She is very kind. | gentille | gentil, grand, beau |  |
+| `a1-16/s8` | Mon frère est __. | My brother is young. | jeune | vieux, vieille, belle |  |
+| `a1-16/s9` | Il est __. | He is nice. | sympa | petite, vieille, belle |  |
+| `a1-16/s10` | C’est un __ livre. | It is a beautiful book. | beau | belle, vieille, gentille |  |
+| `a1-16/s11` | Mon père est __. | My father is short. | _(model)_ | — |  |
+| `a1-16/s12` | Ma sœur est __. | My sister is young. | jeune | vieille, grande, belle |  |
+| `a1-16/s13` | Il est très __. | He is very handsome. | beau | belle, vieux, gentille |  |
+| `a1-16/s14` | Elle est très __. | She is very beautiful. | belle | beau, vieille, petite |  |
+| `a1-16/s15` | Le __ monsieur est sympa. | The old man is nice. | vieux | vieille, jeune, grand |  |
+| `a1-16/s16` | La __ dame est gentille. | The old lady is kind. | vieille | vieux, petite, jeune |  |
+| `a1-16/s17` | Mon oncle est __. | My uncle is kind. | gentil | gentille, grande, méchant |  |
+| `a1-16/s18` | Ma tante est __ et belle. | My aunt is tall and beautiful. | grande | grand, petite, vieux |  |
+| `a1-16/s19` | Elle est petite mais __. | She is short but strong. | forte | petit, grande, gentille |  |
+| `a1-16/s20` | Mes amis sont très __. | My friends are very nice. | sympas | sympa, méchants, jeunes |  |
+| `a1-16/s21` | Les enfants sont __. | The children are young. | _(model)_ | — |  |
+| `a1-16/s22` | C’est un __ homme. | He is a handsome man. | _(model)_ | — |  |
+| `a1-16/s23` | Elle est __. | She is nice. | sympa | méchante, jeune, belle |  |
+| `a1-16/s24` | C’est une __ ville. | It is a big city. | grande | petit, beau, vieille |  |
+| `a1-16/s25` | Mon grand-père est __. | My grandfather is old. | vieux | jeune, petit, gentille |  |
+| `a1-16/s26` | Il est petit et __. | He is short and kind. | gentil | gentille, grand, jeune |  |
+| `a1-16/s27` | Elle est __ avec tout le monde. | She is kind to everyone. | gentille | gentil, jeune, vieille |  |
+| `a1-16/s28` | Il est grand, __ elle est petite. | He is tall, but she is short. | mais | et, ou, avec |  |
+| `a1-16/s29` | Mon ami est __ grand. | My friend is very tall. | très | sympa, petit, vieux |  |
 ### A1 · Lesson 17 — Everyday actions
 
 **Goal:** Talk about simple routines and everyday actions in the present tense.
@@ -1046,34 +1054,34 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-10/s1` | Je __ français. | I speak French. | parle | parles, parlez, parlent |  |
-| `a1-10/s2` | Tu __ ici. | You work here. | travailles | travaille, travaillons, travaillez |  |
-| `a1-10/s3` | Elle __ la radio. | She listens to the radio. | écoute | écoutes, écoutons, écoutez |  |
-| `a1-10/s4` | Nous __ français. | We speak French. | parlons | parle, parles, parlez |  |
-| `a1-10/s5` | Vous __ un film. | You watch a film. | regardez | regarde, regardes, regardent |  |
-| `a1-10/s6` | Ils __ le français. | They study French. | étudient | étudie, étudies, étudiez |  |
-| `a1-10/s7` | Je __ aujourd’hui. | I am cooking today. | cuisine | cuisines, cuisinons, cuisinez |  |
-| `a1-10/s8` | Tu __ souvent. | You often walk. | marches | marche, marchons, marchez |  |
-| `a1-10/s9` | Nous __ souvent. | We often speak. | parlons | parle, parles, parlez |  |
-| `a1-10/s10` | Vous __ très bien. | You work very well. | travaillez | travaille, travailles, travaillent |  |
-| `a1-10/s11` | Je __ à Paris. | I work in Paris. | travaille | travailles, travaillons, travaillent |  |
-| `a1-10/s12` | Vous __ la radio ? | Do you listen to the radio? | écoutez | écoute, écoutes, écoutent |  |
-| `a1-10/s13` | Ils __ espagnol. | They speak Spanish. | parlent | parle, parlons, parlez |  |
-| `a1-10/s14` | Tu __ bien. | You dance well. | danses | danse, dansons, dansez |  |
-| `a1-10/s15` | Nous __ souvent. | We often sing. | chantons | chante, chantez, chantent |  |
-| `a1-10/s16` | Elle __ ici. | She studies here. | étudie | étudies, étudions, étudient |  |
-| `a1-10/s17` | Vous __ bien ? | Do you cook well? | cuisinez | cuisine, cuisines, cuisinent |  |
-| `a1-10/s18` | Ils __ aujourd’hui. | They walk today. | marchent | marche, marchons, marchez |  |
-| `a1-10/s19` | Je __ le samedi. | I dance on Saturdays. | danse | danses, dansons, dansez |  |
-| `a1-10/s20` | Tu __ le français ici ? | Do you study French here? | étudies | étudie, étudions, étudient |  |
-| `a1-10/s21` | Nous __ ici. | We live here. | habitons | habite, habitez, habitent |  |
-| `a1-10/s22` | Elles __ beaucoup. | They work a lot. | travaillent | travaille, travailles, travaillez |  |
-| `a1-10/s23` | Je __ bien. | I sing well. | chante | chantes, chantons, chantez |  |
-| `a1-10/s24` | Tu __ souvent français ? | Do you often speak French? | parles | parle, parlons, parlez |  |
-| `a1-10/s25` | Ils __ ensemble. | They dance together. | dansent | danse, dansons, dansez |  |
-| `a1-10/s26` | Nous __ le soir. | We study in the evening. | étudions | étudie, étudiez, étudient |  |
-| `a1-10/s27` | Je __ souvent ici. | I often walk here. | marche | marches, marchons, marchez |  |
-| `a1-10/s28` | Il __ la radio le matin. | He listens to the radio in the morning. | écoute | écoutes, écoutons, écoutez |  |
+| `a1-17/s1` | Je __ français. | I speak French. | parle | parles, parlez, parlent |  |
+| `a1-17/s2` | Tu __ ici. | You work here. | travailles | travaille, travaillons, travaillez |  |
+| `a1-17/s3` | Elle __ la radio. | She listens to the radio. | écoute | écoutes, écoutons, écoutez |  |
+| `a1-17/s4` | Nous __ français. | We speak French. | parlons | parle, parles, parlez |  |
+| `a1-17/s5` | Vous __ un film. | You watch a film. | regardez | regarde, regardes, regardent |  |
+| `a1-17/s6` | Ils __ le français. | They study French. | étudient | étudie, étudies, étudiez |  |
+| `a1-17/s7` | Je __ aujourd’hui. | I am cooking today. | cuisine | cuisines, cuisinons, cuisinez |  |
+| `a1-17/s8` | Tu __ souvent. | You often walk. | marches | marche, marchons, marchez |  |
+| `a1-17/s9` | Nous __ souvent. | We often speak. | parlons | parle, parles, parlez |  |
+| `a1-17/s10` | Vous __ très bien. | You work very well. | travaillez | travaille, travailles, travaillent |  |
+| `a1-17/s11` | Je __ à Paris. | I work in Paris. | travaille | travailles, travaillons, travaillent |  |
+| `a1-17/s12` | Vous __ la radio ? | Do you listen to the radio? | écoutez | écoute, écoutes, écoutent |  |
+| `a1-17/s13` | Ils __ espagnol. | They speak Spanish. | parlent | parle, parlons, parlez |  |
+| `a1-17/s14` | Tu __ bien. | You dance well. | danses | danse, dansons, dansez |  |
+| `a1-17/s15` | Nous __ souvent. | We often sing. | chantons | chante, chantez, chantent |  |
+| `a1-17/s16` | Elle __ ici. | She studies here. | étudie | étudies, étudions, étudient |  |
+| `a1-17/s17` | Vous __ bien ? | Do you cook well? | cuisinez | cuisine, cuisines, cuisinent |  |
+| `a1-17/s18` | Ils __ aujourd’hui. | They walk today. | marchent | marche, marchons, marchez |  |
+| `a1-17/s19` | Je __ le samedi. | I dance on Saturdays. | danse | danses, dansons, dansez |  |
+| `a1-17/s20` | Tu __ le français ici ? | Do you study French here? | étudies | étudie, étudions, étudient |  |
+| `a1-17/s21` | Nous __ ici. | We live here. | habitons | habite, habitez, habitent |  |
+| `a1-17/s22` | Elles __ beaucoup. | They work a lot. | travaillent | travaille, travailles, travaillez |  |
+| `a1-17/s23` | Je __ bien. | I sing well. | chante | chantes, chantons, chantez |  |
+| `a1-17/s24` | Tu __ souvent français ? | Do you often speak French? | parles | parle, parlons, parlez |  |
+| `a1-17/s25` | Ils __ ensemble. | They dance together. | dansent | danse, dansons, dansez |  |
+| `a1-17/s26` | Nous __ le soir. | We study in the evening. | étudions | étudie, étudiez, étudient |  |
+| `a1-17/s27` | Je __ souvent ici. | I often walk here. | marche | marches, marchons, marchez |  |
+| `a1-17/s28` | Il __ la radio le matin. | He listens to the radio in the morning. | écoute | écoutes, écoutons, écoutez |  |
 ### A1 · Lesson 18 — Places and prepositions
 
 **Goal:** Say where things and places are, and ask for directions.
@@ -1103,29 +1111,29 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-11/s1` | Il y a une __ ici. | There is a bank here. | banque | gare, poste, école |  |
-| `a1-11/s2` | Où est la __ ? | Where is the station? | _(model)_ | — |  |
-| `a1-11/s3` | La gare est __ d’ici. | The station is far from here. | loin | près, ici, dans |  |
-| `a1-11/s4` | Le chat est __ la chaise. | The cat is under the chair. | sous | sur, dans, devant |  |
-| `a1-11/s5` | Le sac est __ le lit. | The bag is under the bed. | sous | sur, dans, devant |  |
-| `a1-11/s6` | Le stylo est __ le sac. | The pen is in the bag. | dans | sur, sous, devant |  |
-| `a1-11/s7` | La voiture est __ la maison. | The car is in front of the house. | devant | derrière, dans, sous |  |
-| `a1-11/s8` | Le jardin est __ l’école. | The garden is behind the school. | derrière | devant, sur, sous |  |
-| `a1-11/s9` | Il y a __ chats dans la cuisine. | There are two cats in the kitchen. | deux | trois, cinq, six |  |
-| `a1-11/s10` | Où __ mon téléphone ? | Where is my phone? | est | sont, suis, sommes |  |
-| `a1-11/s11` | Où __ mes clés ? | Where are my keys? | sont | est, êtes, sommes |  |
-| `a1-11/s12` | Tournez à __. | Turn left. | _(model)_ | — |  |
-| `a1-11/s13` | La pharmacie est à __. | The pharmacy is on the right. | droite | gauche, devant, sous |  |
-| `a1-11/s14` | Tournez à __. | Turn right. | _(model)_ | — |  |
-| `a1-11/s15` | Je vais __ cinéma. | I am going to the cinema. | au | aux, à, en |  |
-| `a1-11/s16` | Nous allons __ toilettes. | We are going to the toilets. | aux | au, à, en |  |
-| `a1-11/s17` | Il y a une __ à côté. | There is a school next door. | école | hôtel, banque, pharmacie |  |
-| `a1-11/s18` | Le café est __ la place. | The café is on the square. | sur | sous, dans, devant |  |
-| `a1-11/s19` | Les clés sont __ la voiture. | The keys are in the car. | dans | sur, sous, devant |  |
-| `a1-11/s20` | Il y a un __ près de la gare. | There is a park near the station. | parc | jardin, banque, école |  |
-| `a1-11/s21` | Elle habite __ la banque. | She lives in front of the bank. | devant | derrière, sur, dans |  |
-| `a1-11/s22` | Vous êtes __ ? | Where are you? | où | quand, comment, pourquoi |  |
-| `a1-11/s23` | Le restaurant est en __ de l’hôtel. | The restaurant is opposite the hotel. | face | devant, sous, derrière |  |
+| `a1-18/s1` | Il y a une __ ici. | There is a bank here. | banque | gare, poste, école |  |
+| `a1-18/s2` | Où est la __ ? | Where is the station? | _(model)_ | — |  |
+| `a1-18/s3` | La gare est __ d’ici. | The station is far from here. | loin | près, ici, dans |  |
+| `a1-18/s4` | Le chat est __ la chaise. | The cat is under the chair. | sous | sur, dans, devant |  |
+| `a1-18/s5` | Le sac est __ le lit. | The bag is under the bed. | sous | sur, dans, devant |  |
+| `a1-18/s6` | Le stylo est __ le sac. | The pen is in the bag. | dans | sur, sous, devant |  |
+| `a1-18/s7` | La voiture est __ la maison. | The car is in front of the house. | devant | derrière, dans, sous |  |
+| `a1-18/s8` | Le jardin est __ l’école. | The garden is behind the school. | derrière | devant, sur, sous |  |
+| `a1-18/s9` | Il y a __ chats dans la cuisine. | There are two cats in the kitchen. | deux | trois, cinq, six |  |
+| `a1-18/s10` | Où __ mon téléphone ? | Where is my phone? | est | sont, suis, sommes |  |
+| `a1-18/s11` | Où __ mes clés ? | Where are my keys? | sont | est, êtes, sommes |  |
+| `a1-18/s12` | Tournez à __. | Turn left. | _(model)_ | — |  |
+| `a1-18/s13` | La pharmacie est à __. | The pharmacy is on the right. | droite | gauche, devant, sous |  |
+| `a1-18/s14` | Tournez à __. | Turn right. | _(model)_ | — |  |
+| `a1-18/s15` | Je vais __ cinéma. | I am going to the cinema. | au | aux, à, en |  |
+| `a1-18/s16` | Nous allons __ toilettes. | We are going to the toilets. | aux | au, à, en |  |
+| `a1-18/s17` | Il y a une __ à côté. | There is a school next door. | école | hôtel, banque, pharmacie |  |
+| `a1-18/s18` | Le café est __ la place. | The café is on the square. | sur | sous, dans, devant |  |
+| `a1-18/s19` | Les clés sont __ la voiture. | The keys are in the car. | dans | sur, sous, devant |  |
+| `a1-18/s20` | Il y a un __ près de la gare. | There is a park near the station. | parc | jardin, banque, école |  |
+| `a1-18/s21` | Elle habite __ la banque. | She lives in front of the bank. | devant | derrière, sur, dans |  |
+| `a1-18/s22` | Vous êtes __ ? | Where are you? | où | quand, comment, pourquoi |  |
+| `a1-18/s23` | Le restaurant est en __ de l’hôtel. | The restaurant is opposite the hotel. | face | devant, sous, derrière |  |
 ### A1 · Lesson 19 — In town
 
 **Goal:** Ask where places are and understand simple directions.
@@ -1165,35 +1173,35 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-12/s1` | Il y a une __. | There is a school. | école | gare, rue, ville |  |
-| `a1-12/s2` | Où est la __ ? | Where is the pharmacy? | pharmacie | restaurant, supermarché, hôpital |  |
-| `a1-12/s3` | La __ est près du restaurant. | The station is near the restaurant. | gare | école, pharmacie, ville |  |
-| `a1-12/s4` | Les toilettes sont à __. | The toilets are on the left. | gauche | droite, près, loin |  |
-| `a1-12/s5` | Le supermarché est à __. | The supermarket is on the right. | droite | gauche, près, loin |  |
-| `a1-12/s6` | L’hôpital est __ de la gare. | The hospital is far from the station. | loin | près, droite, gauche |  |
-| `a1-12/s7` | La pharmacie est à __ de l’école. | The pharmacy is next to the school. | côté | gauche, droite, loin |  |
-| `a1-12/s8` | Continuez tout __. | Continue straight ahead. | droit | gauche, droite, près |  |
-| `a1-12/s9` | Où sont les __ ? | Where are the toilets? | toilettes | pharmacie, école, gare |  |
-| `a1-12/s10` | Il y a un __ ici. | There is a restaurant here. | restaurant | supermarché, hôpital, gare |  |
-| `a1-12/s11` | Il y a une __ près de la gare. | There is a bank near the station. | banque | pharmacie, rue, école |  |
-| `a1-12/s12` | La __ est loin d’ici. | The street is far from here. | rue | gare, ville, école |  |
-| `a1-12/s13` | Tournez à __, s’il vous plaît. | Turn right, please. | droite | gauche, tout, près |  |
-| `a1-12/s14` | Tournez à __ à la pharmacie. | Turn left at the pharmacy. | gauche | droite, droit, près |  |
-| `a1-12/s15` | Où est la __ ? | Where is the bank? | _(model)_ | — |  |
-| `a1-12/s16` | L’hôpital est à __ de la banque. | The hospital is next to the bank. | côté | gauche, droite, loin |  |
-| `a1-12/s17` | Le __ est près d’ici. | The supermarket is near here. | supermarché | restaurant, banque, rue |  |
-| `a1-12/s18` | Continuez tout droit, __ tournez à gauche. | Continue straight ahead, then turn left. | puis | mais, et, ou |  |
-| `a1-12/s19` | Le __ est en face de la gare. | The restaurant is opposite the station. | restaurant | pharmacie, banque, école |  |
-| `a1-12/s20` | Les __ sont près du restaurant. | The toilets are near the restaurant. | toilettes | pharmacie, école, gare |  |
-| `a1-12/s21` | Vous êtes __ de l’école ? | Are you far from the school? | loin | près, gauche, droite |  |
-| `a1-12/s22` | Où est le __, s’il vous plaît ? | Where is the supermarket, please? | supermarché | restaurant, banque, rue |  |
-| `a1-12/s23` | La __ est grande. | The town is big. | ville | rue, gare, école |  |
-| `a1-12/s24` | Il y a un __ dans la ville. | There is a hospital in the town. | hôpital | restaurant, banque, pharmacie |  |
-| `a1-12/s25` | Elle travaille à la __. | She works at the pharmacy. | pharmacie | banque, école, gare |  |
-| `a1-12/s26` | La banque est à __ de l’école. | The bank is on the right of the school. | droite | gauche, près, loin |  |
-| `a1-12/s27` | Continuez jusqu’à la __. | Continue as far as the station. | gare | école, rue, ville |  |
-| `a1-12/s28` | Tournez à droite près de l’école. | Turn right near the school. | tournez | continuez, restez, allez |  |
-| `a1-12/s29` | Il y a une __ derrière l’hôpital. | There is a street behind the hospital. | rue | ville, gare, école |  |
+| `a1-19/s1` | Il y a une __. | There is a school. | école | gare, rue, ville |  |
+| `a1-19/s2` | Où est la __ ? | Where is the pharmacy? | pharmacie | restaurant, supermarché, hôpital |  |
+| `a1-19/s3` | La __ est près du restaurant. | The station is near the restaurant. | gare | école, pharmacie, ville |  |
+| `a1-19/s4` | Les toilettes sont à __. | The toilets are on the left. | gauche | droite, près, loin |  |
+| `a1-19/s5` | Le supermarché est à __. | The supermarket is on the right. | droite | gauche, près, loin |  |
+| `a1-19/s6` | L’hôpital est __ de la gare. | The hospital is far from the station. | loin | près, droite, gauche |  |
+| `a1-19/s7` | La pharmacie est à __ de l’école. | The pharmacy is next to the school. | côté | gauche, droite, loin |  |
+| `a1-19/s8` | Continuez tout __. | Continue straight ahead. | droit | gauche, droite, près |  |
+| `a1-19/s9` | Où sont les __ ? | Where are the toilets? | toilettes | pharmacie, école, gare |  |
+| `a1-19/s10` | Il y a un __ ici. | There is a restaurant here. | restaurant | supermarché, hôpital, gare |  |
+| `a1-19/s11` | Il y a une __ près de la gare. | There is a bank near the station. | banque | pharmacie, rue, école |  |
+| `a1-19/s12` | La __ est loin d’ici. | The street is far from here. | rue | gare, ville, école |  |
+| `a1-19/s13` | Tournez à __, s’il vous plaît. | Turn right, please. | droite | gauche, tout, près |  |
+| `a1-19/s14` | Tournez à __ à la pharmacie. | Turn left at the pharmacy. | gauche | droite, droit, près |  |
+| `a1-19/s15` | Où est la __ ? | Where is the bank? | _(model)_ | — |  |
+| `a1-19/s16` | L’hôpital est à __ de la banque. | The hospital is next to the bank. | côté | gauche, droite, loin |  |
+| `a1-19/s17` | Le __ est près d’ici. | The supermarket is near here. | supermarché | restaurant, banque, rue |  |
+| `a1-19/s18` | Continuez tout droit, __ tournez à gauche. | Continue straight ahead, then turn left. | puis | mais, et, ou |  |
+| `a1-19/s19` | Le __ est en face de la gare. | The restaurant is opposite the station. | restaurant | pharmacie, banque, école |  |
+| `a1-19/s20` | Les __ sont près du restaurant. | The toilets are near the restaurant. | toilettes | pharmacie, école, gare |  |
+| `a1-19/s21` | Vous êtes __ de l’école ? | Are you far from the school? | loin | près, gauche, droite |  |
+| `a1-19/s22` | Où est le __, s’il vous plaît ? | Where is the supermarket, please? | supermarché | restaurant, banque, rue |  |
+| `a1-19/s23` | La __ est grande. | The town is big. | ville | rue, gare, école |  |
+| `a1-19/s24` | Il y a un __ dans la ville. | There is a hospital in the town. | hôpital | restaurant, banque, pharmacie |  |
+| `a1-19/s25` | Elle travaille à la __. | She works at the pharmacy. | pharmacie | banque, école, gare |  |
+| `a1-19/s26` | La banque est à __ de l’école. | The bank is on the right of the school. | droite | gauche, près, loin |  |
+| `a1-19/s27` | Continuez jusqu’à la __. | Continue as far as the station. | gare | école, rue, ville |  |
+| `a1-19/s28` | Tournez à droite près de l’école. | Turn right near the school. | tournez | continuez, restez, allez |  |
+| `a1-19/s29` | Il y a une __ derrière l’hôpital. | There is a street behind the hospital. | rue | ville, gare, école |  |
 ### A1 · Lesson 20 — Asking questions
 
 **Goal:** Ask yes/no questions and questions with question words, and make sentences negative.
@@ -1222,29 +1230,29 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-13/s1` | __ que tu parles anglais ? | Do you speak English? | Est-ce | Quand, Où, Comment |  |
-| `a1-13/s2` | Tu __ ici ? | Do you live here? | habites | habite, habitez, habitons |  |
-| `a1-13/s3` | __ habites-tu ? | Where do you live? | Où | Quand, Comment, Pourquoi |  |
-| `a1-13/s4` | __ est ton ami ? | Who is your friend? | Qui | Que, Où, Quand |  |
-| `a1-13/s5` | __ fais-tu ? | What are you doing? | Que | Qui, Où, Quand |  |
-| `a1-13/s6` | __ est-ce que tu pars ? | When do you leave? | Quand | Comment, Combien, Pourquoi |  |
-| `a1-13/s7` | __ vas-tu ? | How are you? | Comment | Où, Quand, Combien |  |
-| `a1-13/s8` | __ coûte le café ? | How much does the coffee cost? | Combien | Comment, Quand, Pourquoi |  |
-| `a1-13/s9` | __ est-ce que tu ris ? | Why are you laughing? | Pourquoi | Comment, Où, Quand |  |
-| `a1-13/s10` | Vous __ français ? | Do you speak French? | parlez | parle, parlent, parles |  |
-| `a1-13/s11` | Vous __ à Paris ? | Do you live in Paris? | habitez | habite, habitent, habitons |  |
-| `a1-13/s12` | Tu __ belge ? | Are you Belgian? | es | est, êtes, sont |  |
-| `a1-13/s13` | __ anglais ? | Do you speak English? | Parles-tu | Parle-tu, Parles-vous, Parlent-tu |  |
-| `a1-13/s14` | Elle ne mange __ de viande. | She does not eat meat. | pas | jamais, aussi, très |  |
-| `a1-13/s15` | Il ne travaille __ le dimanche. | He never works on Sundays. | jamais | pas, très, aussi |  |
-| `a1-13/s16` | Nous n’habitons __ ici. | We do not live here. | pas | jamais, très, aussi |  |
-| `a1-13/s17` | Elle ne rit __. | She does not laugh. | pas | jamais, très, aussi |  |
-| `a1-13/s18` | Vous ne parlez __ anglais ? | Do you never speak English? | jamais | pas, très, aussi |  |
-| `a1-13/s19` | Il ne mange __ de viande. | He does not eat meat. | pas | jamais, très, aussi |  |
-| `a1-13/s20` | __ que tu aimes ? | What do you like? | Qu’est-ce | Qui, Où, Quand |  |
-| `a1-13/s21` | __ est-ce que vous habitez ? | Where do you live? | Où | Quand, Comment, Combien |  |
-| `a1-13/s22` | __ que vous êtes français ? | Are you French? | Est-ce | Quand, Où, Comment |  |
-| `a1-13/s23` | __ ne parles-tu pas ? | Why do you not speak? | Pourquoi | Comment, Où, Quand |  |
+| `a1-20/s1` | __ que tu parles anglais ? | Do you speak English? | Est-ce | Quand, Où, Comment |  |
+| `a1-20/s2` | Tu __ ici ? | Do you live here? | habites | habite, habitez, habitons |  |
+| `a1-20/s3` | __ habites-tu ? | Where do you live? | Où | Quand, Comment, Pourquoi |  |
+| `a1-20/s4` | __ est ton ami ? | Who is your friend? | Qui | Que, Où, Quand |  |
+| `a1-20/s5` | __ fais-tu ? | What are you doing? | Que | Qui, Où, Quand |  |
+| `a1-20/s6` | __ est-ce que tu pars ? | When do you leave? | Quand | Comment, Combien, Pourquoi |  |
+| `a1-20/s7` | __ vas-tu ? | How are you? | Comment | Où, Quand, Combien |  |
+| `a1-20/s8` | __ coûte le café ? | How much does the coffee cost? | Combien | Comment, Quand, Pourquoi |  |
+| `a1-20/s9` | __ est-ce que tu ris ? | Why are you laughing? | Pourquoi | Comment, Où, Quand |  |
+| `a1-20/s10` | Vous __ français ? | Do you speak French? | parlez | parle, parlent, parles |  |
+| `a1-20/s11` | Vous __ à Paris ? | Do you live in Paris? | habitez | habite, habitent, habitons |  |
+| `a1-20/s12` | Tu __ belge ? | Are you Belgian? | es | est, êtes, sont |  |
+| `a1-20/s13` | __ anglais ? | Do you speak English? | Parles-tu | Parle-tu, Parles-vous, Parlent-tu |  |
+| `a1-20/s14` | Elle ne mange __ de viande. | She does not eat meat. | pas | jamais, aussi, très |  |
+| `a1-20/s15` | Il ne travaille __ le dimanche. | He never works on Sundays. | jamais | pas, très, aussi |  |
+| `a1-20/s16` | Nous n’habitons __ ici. | We do not live here. | pas | jamais, très, aussi |  |
+| `a1-20/s17` | Elle ne rit __. | She does not laugh. | pas | jamais, très, aussi |  |
+| `a1-20/s18` | Vous ne parlez __ anglais ? | Do you never speak English? | jamais | pas, très, aussi |  |
+| `a1-20/s19` | Il ne mange __ de viande. | He does not eat meat. | pas | jamais, très, aussi |  |
+| `a1-20/s20` | __ que tu aimes ? | What do you like? | Qu’est-ce | Qui, Où, Quand |  |
+| `a1-20/s21` | __ est-ce que vous habitez ? | Where do you live? | Où | Quand, Comment, Combien |  |
+| `a1-20/s22` | __ que vous êtes français ? | Are you French? | Est-ce | Quand, Où, Comment |  |
+| `a1-20/s23` | __ ne parles-tu pas ? | Why do you not speak? | Pourquoi | Comment, Où, Quand |  |
 ### A1 · Lesson 21 — Questions and negatives
 
 **Goal:** Ask common questions and make simple negative sentences.
@@ -1277,34 +1285,34 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-14/s1` | __ est là ? | Who is there? | Qui | Où, Quand, Pourquoi |  |
-| `a1-14/s2` | Tu habites __ ? | Where do you live? | où | qui, quand, comment |  |
-| `a1-14/s3` | __ est-ce que tu travailles ? | When do you work? | Quand | Pourquoi, Qui, Combien |  |
-| `a1-14/s4` | __ tu es belge ? | Why are you Belgian? | Pourquoi | Quand, Où, Qui |  |
-| `a1-14/s5` | __ est-ce que tu t’appelles ? | What is your name? | Comment | Pourquoi, Quand, Combien |  |
-| `a1-14/s6` | __ coûte ce livre ? | How much does this book cost? | Combien | Qui, Où, Quand |  |
-| `a1-14/s7` | Je ne parle __ espagnol. | I do not speak Spanish. | pas | oui, bien, très |  |
-| `a1-14/s8` | Je ne __ pas. | I don’t know. | sais | parle, viens, suis |  |
-| `a1-14/s9` | Est-ce que vous __ belge ? | Are you Belgian? | êtes | suis, es, sommes |  |
-| `a1-14/s10` | Qu’est-ce que tu __ ? | What are you watching? | regardes | regarde, regardez, regardent |  |
-| `a1-14/s11` | __ est ton professeur ? | Who is your teacher? | Qui | Quoi, Où, Quand |  |
-| `a1-14/s12` | __ est ta nationalité ? | What is your nationality? | Quelle | Quel, Quoi, Comment |  |
-| `a1-14/s13` | __ livre lis-tu ? | Which book are you reading? | Quel | Quelle, Quand, Pourquoi |  |
-| `a1-14/s14` | __ est-ce que tu étudies ? | Why do you study? | Pourquoi | Comment, Combien, Quand |  |
-| `a1-14/s15` | Il ne joue __ au football. | He does not play football. | pas | plus, jamais, rien |  |
-| `a1-14/s16` | Vous travaillez __ ? | Where do you work? | où | quand, pourquoi, comment |  |
-| `a1-14/s17` | __ ça va ? | How are you? | Comment | Combien, Quand, Pourquoi |  |
-| `a1-14/s18` | __ de frères as-tu ? | How many brothers do you have? | Combien | Comment, Où, Quand |  |
-| `a1-14/s19` | Je ne __ pas, désolé. | I don’t know, sorry. | sais | sait, savez, savons |  |
-| `a1-14/s20` | __ que j’aime le café. | Because I like coffee. | Parce | Pourquoi, Quand, Comment |  |
-| `a1-14/s21` | __ que tu habites à Paris ? | Do you live in Paris? | Est-ce | Qui, Où, Pourquoi |  |
-| `a1-14/s22` | Il n’est __ ici. | He is not here. | pas | plus, jamais, rien |  |
-| `a1-14/s23` | __ est-ce que tu arrives ? | When are you arriving? | Quand | Où, Combien, Comment |  |
-| `a1-14/s24` | __ heure est-il ? | What time is it? | Quelle | Quel, Quoi, Quand |  |
-| `a1-14/s25` | __ de neuf ? | What is new? | Quoi | Qui, Où, Quand |  |
-| `a1-14/s26` | Tu es __ ? | Are you there? | là | ici, loin, près |  |
-| `a1-14/s27` | Je ne fais __. | I am not doing anything. | rien | pas, plus, jamais |  |
-| `a1-14/s28` | Combien __ ce jus ? | How much is this juice? | coûte | coûtent, coûtes, coûter |  |
+| `a1-21/s1` | __ est là ? | Who is there? | Qui | Où, Quand, Pourquoi |  |
+| `a1-21/s2` | Tu habites __ ? | Where do you live? | où | qui, quand, comment |  |
+| `a1-21/s3` | __ est-ce que tu travailles ? | When do you work? | Quand | Pourquoi, Qui, Combien |  |
+| `a1-21/s4` | __ tu es belge ? | Why are you Belgian? | Pourquoi | Quand, Où, Qui |  |
+| `a1-21/s5` | __ est-ce que tu t’appelles ? | What is your name? | Comment | Pourquoi, Quand, Combien |  |
+| `a1-21/s6` | __ coûte ce livre ? | How much does this book cost? | Combien | Qui, Où, Quand |  |
+| `a1-21/s7` | Je ne parle __ espagnol. | I do not speak Spanish. | pas | oui, bien, très |  |
+| `a1-21/s8` | Je ne __ pas. | I don’t know. | sais | parle, viens, suis |  |
+| `a1-21/s9` | Est-ce que vous __ belge ? | Are you Belgian? | êtes | suis, es, sommes |  |
+| `a1-21/s10` | Qu’est-ce que tu __ ? | What are you watching? | regardes | regarde, regardez, regardent |  |
+| `a1-21/s11` | __ est ton professeur ? | Who is your teacher? | Qui | Quoi, Où, Quand |  |
+| `a1-21/s12` | __ est ta nationalité ? | What is your nationality? | Quelle | Quel, Quoi, Comment |  |
+| `a1-21/s13` | __ livre lis-tu ? | Which book are you reading? | Quel | Quelle, Quand, Pourquoi |  |
+| `a1-21/s14` | __ est-ce que tu étudies ? | Why do you study? | Pourquoi | Comment, Combien, Quand |  |
+| `a1-21/s15` | Il ne joue __ au football. | He does not play football. | pas | plus, jamais, rien |  |
+| `a1-21/s16` | Vous travaillez __ ? | Where do you work? | où | quand, pourquoi, comment |  |
+| `a1-21/s17` | __ ça va ? | How are you? | Comment | Combien, Quand, Pourquoi |  |
+| `a1-21/s18` | __ de frères as-tu ? | How many brothers do you have? | Combien | Comment, Où, Quand |  |
+| `a1-21/s19` | Je ne __ pas, désolé. | I don’t know, sorry. | sais | sait, savez, savons |  |
+| `a1-21/s20` | __ que j’aime le café. | Because I like coffee. | Parce | Pourquoi, Quand, Comment |  |
+| `a1-21/s21` | __ que tu habites à Paris ? | Do you live in Paris? | Est-ce | Qui, Où, Pourquoi |  |
+| `a1-21/s22` | Il n’est __ ici. | He is not here. | pas | plus, jamais, rien |  |
+| `a1-21/s23` | __ est-ce que tu arrives ? | When are you arriving? | Quand | Où, Combien, Comment |  |
+| `a1-21/s24` | __ heure est-il ? | What time is it? | Quelle | Quel, Quoi, Quand |  |
+| `a1-21/s25` | __ de neuf ? | What is new? | Quoi | Qui, Où, Quand |  |
+| `a1-21/s26` | Tu es __ ? | Are you there? | là | ici, loin, près |  |
+| `a1-21/s27` | Je ne fais __. | I am not doing anything. | rien | pas, plus, jamais |  |
+| `a1-21/s28` | Combien __ ce jus ? | How much is this juice? | coûte | coûtent, coûtes, coûter |  |
 ### A1 · Lesson 22 — Telling the time
 
 **Goal:** Say the time and the days of the week, and talk about routines.
@@ -1334,28 +1342,28 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-15/s1` | Il est __ heures. | It is three o’clock. | trois | deux, quatre, cinq |  |
-| `a1-15/s2` | Il est deux heures et __. | It is quarter past two. | _(model)_ | — |  |
-| `a1-15/s3` | Il est midi et __. | It is half past twelve. | demi | quart, moins, heure |  |
-| `a1-15/s4` | Il est cinq heures __ le quart. | It is quarter to five. | moins | et, à, pour |  |
-| `a1-15/s5` | Il est __ heures. | It is eight o’clock. | _(model)_ | — |  |
-| `a1-15/s6` | Nous sommes __. | It is Monday. | lundi | mardi, samedi, dimanche |  |
-| `a1-15/s7` | Je travaille le __. | I work on Mondays. | lundi | mardi, samedi, dimanche |  |
-| `a1-15/s8` | Elle joue au tennis le __. | She plays tennis on Tuesdays. | mardi | jeudi, samedi, lundi |  |
-| `a1-15/s9` | Nous dînons le __. | We have dinner on Fridays. | vendredi | jeudi, mercredi, dimanche |  |
-| `a1-15/s10` | Ils dansent le __. | They dance on Saturdays. | samedi | vendredi, dimanche, mardi |  |
-| `a1-15/s11` | Le __, je regarde la télé. | On Sundays, I watch TV. | dimanche | samedi, lundi, mercredi |  |
-| `a1-15/s12` | Le __, il y a école. | On Wednesdays, there is school. | mercredi | jeudi, mardi, lundi |  |
-| `a1-15/s13` | Le __, nous étudions. | On Thursdays, we study. | jeudi | vendredi, mardi, lundi |  |
-| `a1-15/s14` | Il est __ heure. | It is one o’clock. | une | deux, trois, quatre |  |
-| `a1-15/s15` | Il est sept heures et __. | It is half past seven. | demie | quart, moins, midi |  |
-| `a1-15/s16` | Il est __ heures moins le quart. | It is quarter to nine. | neuf | huit, dix, sept |  |
-| `a1-15/s17` | Il est __ heures et quart. | It is quarter past ten. | dix | onze, neuf, huit |  |
-| `a1-15/s18` | Il est __ heures. | It is nine o’clock. | _(model)_ | — |  |
-| `a1-15/s19` | Le lundi, je travaille le __. | On Mondays, I work in the morning. | matin | soir, midi, après-midi |  |
-| `a1-15/s20` | Le __ soir, nous sortons. | On Friday evenings, we go out. | vendredi | samedi, dimanche, lundi |  |
-| `a1-15/s21` | Nous étudions le __ et le jeudi. | We study on Tuesdays and Thursdays. | mardi | lundi, mercredi, samedi |  |
-| `a1-15/s22` | Il est __ heures moins le quart. | It is quarter to four. | quatre | cinq, trois, deux |  |
+| `a1-22/s1` | Il est __ heures. | It is three o’clock. | trois | deux, quatre, cinq |  |
+| `a1-22/s2` | Il est deux heures et __. | It is quarter past two. | _(model)_ | — |  |
+| `a1-22/s3` | Il est midi et __. | It is half past twelve. | demi | quart, moins, heure |  |
+| `a1-22/s4` | Il est cinq heures __ le quart. | It is quarter to five. | moins | et, à, pour |  |
+| `a1-22/s5` | Il est __ heures. | It is eight o’clock. | _(model)_ | — |  |
+| `a1-22/s6` | Nous sommes __. | It is Monday. | lundi | mardi, samedi, dimanche |  |
+| `a1-22/s7` | Je travaille le __. | I work on Mondays. | lundi | mardi, samedi, dimanche |  |
+| `a1-22/s8` | Elle joue au tennis le __. | She plays tennis on Tuesdays. | mardi | jeudi, samedi, lundi |  |
+| `a1-22/s9` | Nous dînons le __. | We have dinner on Fridays. | vendredi | jeudi, mercredi, dimanche |  |
+| `a1-22/s10` | Ils dansent le __. | They dance on Saturdays. | samedi | vendredi, dimanche, mardi |  |
+| `a1-22/s11` | Le __, je regarde la télé. | On Sundays, I watch TV. | dimanche | samedi, lundi, mercredi |  |
+| `a1-22/s12` | Le __, il y a école. | On Wednesdays, there is school. | mercredi | jeudi, mardi, lundi |  |
+| `a1-22/s13` | Le __, nous étudions. | On Thursdays, we study. | jeudi | vendredi, mardi, lundi |  |
+| `a1-22/s14` | Il est __ heure. | It is one o’clock. | une | deux, trois, quatre |  |
+| `a1-22/s15` | Il est sept heures et __. | It is half past seven. | demie | quart, moins, midi |  |
+| `a1-22/s16` | Il est __ heures moins le quart. | It is quarter to nine. | neuf | huit, dix, sept |  |
+| `a1-22/s17` | Il est __ heures et quart. | It is quarter past ten. | dix | onze, neuf, huit |  |
+| `a1-22/s18` | Il est __ heures. | It is nine o’clock. | _(model)_ | — |  |
+| `a1-22/s19` | Le lundi, je travaille le __. | On Mondays, I work in the morning. | matin | soir, midi, après-midi |  |
+| `a1-22/s20` | Le __ soir, nous sortons. | On Friday evenings, we go out. | vendredi | samedi, dimanche, lundi |  |
+| `a1-22/s21` | Nous étudions le __ et le jeudi. | We study on Tuesdays and Thursdays. | mardi | lundi, mercredi, samedi |  |
+| `a1-22/s22` | Il est __ heures moins le quart. | It is quarter to four. | quatre | cinq, trois, deux |  |
 ### A1 · Lesson 23 — Days and time
 
 **Goal:** Talk about days, parts of the day and simple clock times.
@@ -1394,34 +1402,34 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-16/s1` | Aujourd’hui, c’est __. | Today is Monday. | lundi | mardi, jeudi, samedi |  |
-| `a1-16/s2` | __, c’est mardi. | Tomorrow is Tuesday. | Demain | Hier, Aujourd’hui, Souvent |  |
-| `a1-16/s3` | Hier, c’était __. | Yesterday was Sunday. | dimanche | lundi, mardi, samedi |  |
-| `a1-16/s4` | Je travaille le __. | I work on Fridays. | _(model)_ | — |  |
-| `a1-16/s5` | Il est dix __ et demie. | It is half past ten. | heures | minuit, midi, neuf |  |
-| `a1-16/s6` | Il est neuf heures et __. | It is quarter past nine. | quart | demie, midi, minuit |  |
-| `a1-16/s7` | Le train part à midi et __. | The train leaves at half past twelve. | demi | quart, soir, matin |  |
-| `a1-16/s8` | Je travaille le __. | I work in the morning. | _(model)_ | — |  |
-| `a1-16/s9` | Il est __. | It is midnight. | _(model)_ | — |  |
-| `a1-16/s10` | Une année compte __ mois. | A year has twelve months. | douze | deux, trois, vingt |  |
-| `a1-16/s11` | Aujourd’hui, c’est __. | Today is Wednesday. | _(model)_ | — |  |
-| `a1-16/s12` | Le __, je joue au football. | On Saturdays I play football. | samedi | dimanche, vendredi, lundi |  |
-| `a1-16/s13` | Hier, c’était __. | Yesterday was Thursday. | _(model)_ | — |  |
-| `a1-16/s14` | __, c’est samedi. | Tomorrow is Saturday. | Demain | Hier, Maintenant, Ici |  |
-| `a1-16/s15` | Je travaille le __. | I work in the evening. | _(model)_ | — |  |
-| `a1-16/s16` | Le __, nous sortons. | On Sundays we go out. | dimanche | samedi, lundi, mardi |  |
-| `a1-16/s17` | Il est deux heures et __. | It is half past two. | _(model)_ | — |  |
-| `a1-16/s18` | Il est trois heures et __. | It is quarter past three. | quart | demie, midi, minuit |  |
-| `a1-16/s19` | Il est __. | It is noon. | _(model)_ | — |  |
-| `a1-16/s20` | Le __, je prends un café. | In the morning I have a coffee. | matin | soir, midi, minuit |  |
-| `a1-16/s21` | Une __ compte sept jours. | A week has seven days. | semaine | mois, année, heure |  |
-| `a1-16/s22` | Un __ a trente jours en moyenne. | A month has thirty days on average. | mois | semaine, année, heure |  |
-| `a1-16/s23` | Le __ est le premier jour. | Monday is the first day. | lundi | mardi, dimanche, vendredi |  |
-| `a1-16/s24` | Demain, je __. | Tomorrow I am travelling. | voyage | voyages, voyons, voyez |  |
-| `a1-16/s25` | __, je parle français. | On Tuesday I speak French. | Mardi | Lundi, Mercredi, Vendredi |  |
-| `a1-16/s26` | Le __, il fait beau. | On Fridays the weather is fine. | vendredi | samedi, jeudi, dimanche |  |
-| `a1-16/s27` | Il est __ heures du soir. | It is eight o’clock in the evening. | huit | neuf, sept, dix |  |
-| `a1-16/s28` | À __, je mange du pain. | At noon I eat some bread. | midi | minuit, matin, soir |  |
+| `a1-23/s1` | Aujourd’hui, c’est __. | Today is Monday. | lundi | mardi, jeudi, samedi |  |
+| `a1-23/s2` | __, c’est mardi. | Tomorrow is Tuesday. | Demain | Hier, Aujourd’hui, Souvent |  |
+| `a1-23/s3` | Hier, c’était __. | Yesterday was Sunday. | dimanche | lundi, mardi, samedi |  |
+| `a1-23/s4` | Je travaille le __. | I work on Fridays. | _(model)_ | — |  |
+| `a1-23/s5` | Il est dix __ et demie. | It is half past ten. | heures | minuit, midi, neuf |  |
+| `a1-23/s6` | Il est neuf heures et __. | It is quarter past nine. | quart | demie, midi, minuit |  |
+| `a1-23/s7` | Le train part à midi et __. | The train leaves at half past twelve. | demi | quart, soir, matin |  |
+| `a1-23/s8` | Je travaille le __. | I work in the morning. | _(model)_ | — |  |
+| `a1-23/s9` | Il est __. | It is midnight. | _(model)_ | — |  |
+| `a1-23/s10` | Une année compte __ mois. | A year has twelve months. | douze | deux, trois, vingt |  |
+| `a1-23/s11` | Aujourd’hui, c’est __. | Today is Wednesday. | _(model)_ | — |  |
+| `a1-23/s12` | Le __, je joue au football. | On Saturdays I play football. | samedi | dimanche, vendredi, lundi |  |
+| `a1-23/s13` | Hier, c’était __. | Yesterday was Thursday. | _(model)_ | — |  |
+| `a1-23/s14` | __, c’est samedi. | Tomorrow is Saturday. | Demain | Hier, Maintenant, Ici |  |
+| `a1-23/s15` | Je travaille le __. | I work in the evening. | _(model)_ | — |  |
+| `a1-23/s16` | Le __, nous sortons. | On Sundays we go out. | dimanche | samedi, lundi, mardi |  |
+| `a1-23/s17` | Il est deux heures et __. | It is half past two. | _(model)_ | — |  |
+| `a1-23/s18` | Il est trois heures et __. | It is quarter past three. | quart | demie, midi, minuit |  |
+| `a1-23/s19` | Il est __. | It is noon. | _(model)_ | — |  |
+| `a1-23/s20` | Le __, je prends un café. | In the morning I have a coffee. | matin | soir, midi, minuit |  |
+| `a1-23/s21` | Une __ compte sept jours. | A week has seven days. | semaine | mois, année, heure |  |
+| `a1-23/s22` | Un __ a trente jours en moyenne. | A month has thirty days on average. | mois | semaine, année, heure |  |
+| `a1-23/s23` | Le __ est le premier jour. | Monday is the first day. | lundi | mardi, dimanche, vendredi |  |
+| `a1-23/s24` | Demain, je __. | Tomorrow I am travelling. | voyage | voyages, voyons, voyez |  |
+| `a1-23/s25` | __, je parle français. | On Tuesday I speak French. | Mardi | Lundi, Mercredi, Vendredi |  |
+| `a1-23/s26` | Le __, il fait beau. | On Fridays the weather is fine. | vendredi | samedi, jeudi, dimanche |  |
+| `a1-23/s27` | Il est __ heures du soir. | It is eight o’clock in the evening. | huit | neuf, sept, dix |  |
+| `a1-23/s28` | À __, je mange du pain. | At noon I eat some bread. | midi | minuit, matin, soir |  |
 ### A1 · Lesson 24 — Some food: du, de la, des
 
 **Goal:** Talk about food and drink you have, buy or want, and say how much.
@@ -1450,28 +1458,28 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-17/s1` | Je mange __ pain. | I eat some bread. | du | des, de, une |  |
-| `a1-17/s2` | Elle boit de __. | She drinks some water. | l’eau | du, des, une |  |
-| `a1-17/s3` | Nous achetons __ pommes. | We buy some apples. | des | du, de, une |  |
-| `a1-17/s4` | Il y a de __ viande. | There is some meat. | la | du, des, une |  |
-| `a1-17/s5` | Tu veux __ fromage ? | Do you want some cheese? | du | des, de, une |  |
-| `a1-17/s6` | Un kilo __ pommes. | A kilo of apples. | de | du, des, une |  |
-| `a1-17/s7` | Je mange beaucoup __ légumes. | I eat a lot of vegetables. | de | du, des, une |  |
-| `a1-17/s8` | Il boit un peu __ lait. | He drinks a little milk. | de | du, des, une |  |
-| `a1-17/s9` | Vous avez assez __ pain ? | Do you have enough bread? | de | du, des, une |  |
-| `a1-17/s10` | Je ne mange pas __ viande. | I do not eat meat. | de | du, une, des |  |
-| `a1-17/s11` | Elle ne boit pas __ lait. | She does not drink milk. | de | du, une, des |  |
-| `a1-17/s12` | Nous ne mangeons pas __ fromage. | We do not eat cheese. | de | du, une, des |  |
-| `a1-17/s13` | Ils ne prennent pas __ sucre. | They do not take sugar. | de | du, une, des |  |
-| `a1-17/s14` | Tu veux de __ confiture ? | Do you want some jam? | la | du, des, une |  |
-| `a1-17/s15` | Je prends __ œufs au petit déjeuner. | I have eggs for breakfast. | des | du, de, une |  |
-| `a1-17/s16` | Vous mangez __ légumes ? | Do you eat vegetables? | des | du, de, une |  |
-| `a1-17/s17` | Un litre __ lait, s’il vous plaît. | A litre of milk, please. | de | du, des, une |  |
-| `a1-17/s18` | Il y a __ café. | There is some coffee. | du | des, de, une |  |
-| `a1-17/s19` | Elle achète du pain et __ œufs. | She buys bread and eggs. | des | du, de, une |  |
-| `a1-17/s20` | Il n’y a pas __ pain. | There is no bread. | de | du, des, une |  |
-| `a1-17/s21` | Nous buvons de __. | We drink water. | l’eau | du, des, une |  |
-| `a1-17/s22` | Je voudrais un peu __ confiture. | I would like a little jam. | de | du, des, une |  |
+| `a1-24/s1` | Je mange __ pain. | I eat some bread. | du | des, de, une |  |
+| `a1-24/s2` | Elle boit de __. | She drinks some water. | l’eau | du, des, une |  |
+| `a1-24/s3` | Nous achetons __ pommes. | We buy some apples. | des | du, de, une |  |
+| `a1-24/s4` | Il y a de __ viande. | There is some meat. | la | du, des, une |  |
+| `a1-24/s5` | Tu veux __ fromage ? | Do you want some cheese? | du | des, de, une |  |
+| `a1-24/s6` | Un kilo __ pommes. | A kilo of apples. | de | du, des, une |  |
+| `a1-24/s7` | Je mange beaucoup __ légumes. | I eat a lot of vegetables. | de | du, des, une |  |
+| `a1-24/s8` | Il boit un peu __ lait. | He drinks a little milk. | de | du, des, une |  |
+| `a1-24/s9` | Vous avez assez __ pain ? | Do you have enough bread? | de | du, des, une |  |
+| `a1-24/s10` | Je ne mange pas __ viande. | I do not eat meat. | de | du, une, des |  |
+| `a1-24/s11` | Elle ne boit pas __ lait. | She does not drink milk. | de | du, une, des |  |
+| `a1-24/s12` | Nous ne mangeons pas __ fromage. | We do not eat cheese. | de | du, une, des |  |
+| `a1-24/s13` | Ils ne prennent pas __ sucre. | They do not take sugar. | de | du, une, des |  |
+| `a1-24/s14` | Tu veux de __ confiture ? | Do you want some jam? | la | du, des, une |  |
+| `a1-24/s15` | Je prends __ œufs au petit déjeuner. | I have eggs for breakfast. | des | du, de, une |  |
+| `a1-24/s16` | Vous mangez __ légumes ? | Do you eat vegetables? | des | du, de, une |  |
+| `a1-24/s17` | Un litre __ lait, s’il vous plaît. | A litre of milk, please. | de | du, des, une |  |
+| `a1-24/s18` | Il y a __ café. | There is some coffee. | du | des, de, une |  |
+| `a1-24/s19` | Elle achète du pain et __ œufs. | She buys bread and eggs. | des | du, de, une |  |
+| `a1-24/s20` | Il n’y a pas __ pain. | There is no bread. | de | du, des, une |  |
+| `a1-24/s21` | Nous buvons de __. | We drink water. | l’eau | du, des, une |  |
+| `a1-24/s22` | Je voudrais un peu __ confiture. | I would like a little jam. | de | du, des, une |  |
 ### A1 · Lesson 25 — Food shopping
 
 **Goal:** Name everyday food, ask for quantities and understand simple prices.
@@ -1507,33 +1515,33 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-18/s1` | Je voudrais du __. | I would like some bread. | pain | fromage, lait, sucre |  |
-| `a1-18/s2` | Je voudrais de la __. | I would like some meat. | viande | pain, fromage, lait |  |
-| `a1-18/s3` | Il y a de __. | There is some water. | l’eau | pain, fromage, lait |  |
-| `a1-18/s4` | Je voudrais des __. | I would like some apples. | pommes | banane, orange, tomate |  |
-| `a1-18/s5` | Un kilo de __, s’il vous plaît. | A kilo of carrots, please. | carottes | pommes, pain, lait |  |
-| `a1-18/s6` | Je ne voudrais pas de __. | I would not like any meat. | _(model)_ | — |  |
-| `a1-18/s7` | Combien coûte une __ ? | How much does an orange cost? | orange | pomme, banane, carotte |  |
-| `a1-18/s8` | Ça __ trois euros. | It costs three euros. | coûte | parle, habite, voudrais |  |
-| `a1-18/s9` | Le __ est trois euros. | The price is three euros. | prix | pain, fromage, lait |  |
-| `a1-18/s10` | Il y a beaucoup de __. | There are lots of tomatoes. | tomates | pain, lait, fromage |  |
-| `a1-18/s11` | Je voudrais une __. | I would like a banana. | _(model)_ | — |  |
-| `a1-18/s12` | Je voudrais une __. | I would like an apple. | _(model)_ | — |  |
-| `a1-18/s13` | Il y a des __. | There are carrots. | carottes | tomates, pommes, bananes |  |
-| `a1-18/s14` | Un kilo de __, merci. | A kilo of tomatoes, thanks. | tomates | carottes, pommes, oranges |  |
-| `a1-18/s15` | Je prends du __, merci. | I will take some milk, thanks. | lait | eau, fromage, pain |  |
-| `a1-18/s16` | Le __ est frais. | The bread is fresh. | pain | viande, lait, fromage |  |
-| `a1-18/s17` | Combien __ le pain ? | How much is the bread? | coûte | coûtent, coûtes, coûtez |  |
-| `a1-18/s18` | Ça coûte deux __. | It costs two euros. | euros | euro, prix, kilo |  |
-| `a1-18/s19` | Je ne voudrais pas de __. | I would not like any bread. | _(model)_ | — |  |
-| `a1-18/s20` | Il y a __ de pommes. | There are a lot of apples. | beaucoup | peu, trop, assez |  |
-| `a1-18/s21` | Je voudrais du __ et du pain. | I would like some cheese and bread. | fromage | lait, viande, oranges |  |
-| `a1-18/s22` | Une __ et une orange, s’il vous plaît. | A banana and an orange, please. | banane | pomme, tomate, carotte |  |
-| `a1-18/s23` | Le __ est de cinq euros. | The price is five euros. | prix | euro, kilo, lait |  |
-| `a1-18/s24` | Un __ de pommes, merci. | A kilo of apples, thanks. | kilo | euro, prix, pain |  |
-| `a1-18/s25` | Il y a du __. | There is some milk. | lait | eau, fromage, pain |  |
-| `a1-18/s26` | Le __ coûte cher. | The cheese is expensive. | fromage | pain, lait, viande |  |
-| `a1-18/s27` | Elle achète des __. | She buys tomatoes. | tomates | carottes, pommes, bananes |  |
+| `a1-25/s1` | Je voudrais du __. | I would like some bread. | pain | fromage, lait, sucre |  |
+| `a1-25/s2` | Je voudrais de la __. | I would like some meat. | viande | pain, fromage, lait |  |
+| `a1-25/s3` | Il y a de __. | There is some water. | l’eau | pain, fromage, lait |  |
+| `a1-25/s4` | Je voudrais des __. | I would like some apples. | pommes | banane, orange, tomate |  |
+| `a1-25/s5` | Un kilo de __, s’il vous plaît. | A kilo of carrots, please. | carottes | pommes, pain, lait |  |
+| `a1-25/s6` | Je ne voudrais pas de __. | I would not like any meat. | _(model)_ | — |  |
+| `a1-25/s7` | Combien coûte une __ ? | How much does an orange cost? | orange | pomme, banane, carotte |  |
+| `a1-25/s8` | Ça __ trois euros. | It costs three euros. | coûte | parle, habite, voudrais |  |
+| `a1-25/s9` | Le __ est trois euros. | The price is three euros. | prix | pain, fromage, lait |  |
+| `a1-25/s10` | Il y a beaucoup de __. | There are lots of tomatoes. | tomates | pain, lait, fromage |  |
+| `a1-25/s11` | Je voudrais une __. | I would like a banana. | _(model)_ | — |  |
+| `a1-25/s12` | Je voudrais une __. | I would like an apple. | _(model)_ | — |  |
+| `a1-25/s13` | Il y a des __. | There are carrots. | carottes | tomates, pommes, bananes |  |
+| `a1-25/s14` | Un kilo de __, merci. | A kilo of tomatoes, thanks. | tomates | carottes, pommes, oranges |  |
+| `a1-25/s15` | Je prends du __, merci. | I will take some milk, thanks. | lait | eau, fromage, pain |  |
+| `a1-25/s16` | Le __ est frais. | The bread is fresh. | pain | viande, lait, fromage |  |
+| `a1-25/s17` | Combien __ le pain ? | How much is the bread? | coûte | coûtent, coûtes, coûtez |  |
+| `a1-25/s18` | Ça coûte deux __. | It costs two euros. | euros | euro, prix, kilo |  |
+| `a1-25/s19` | Je ne voudrais pas de __. | I would not like any bread. | _(model)_ | — |  |
+| `a1-25/s20` | Il y a __ de pommes. | There are a lot of apples. | beaucoup | peu, trop, assez |  |
+| `a1-25/s21` | Je voudrais du __ et du pain. | I would like some cheese and bread. | fromage | lait, viande, oranges |  |
+| `a1-25/s22` | Une __ et une orange, s’il vous plaît. | A banana and an orange, please. | banane | pomme, tomate, carotte |  |
+| `a1-25/s23` | Le __ est de cinq euros. | The price is five euros. | prix | euro, kilo, lait |  |
+| `a1-25/s24` | Un __ de pommes, merci. | A kilo of apples, thanks. | kilo | euro, prix, pain |  |
+| `a1-25/s25` | Il y a du __. | There is some milk. | lait | eau, fromage, pain |  |
+| `a1-25/s26` | Le __ coûte cher. | The cheese is expensive. | fromage | pain, lait, viande |  |
+| `a1-25/s27` | Elle achète des __. | She buys tomatoes. | tomates | carottes, pommes, bananes |  |
 ### A1 · Lesson 26 — At home
 
 **Goal:** Name rooms and furniture and say where things are.
@@ -1570,32 +1578,32 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-19/s1` | La __ est dans l’appartement. | The kitchen is in the apartment. | cuisine | chambre, douche, armoire |  |
-| `a1-19/s2` | Le livre est __ la table. | The book is on the table. | sur | sous, dans, derrière |  |
-| `a1-19/s3` | Le chat est __ le lit. | The cat is under the bed. | sous | sur, dans, devant |  |
-| `a1-19/s4` | Le canapé est dans le __. | The sofa is in the living room. | salon | cuisine, chambre, douche |  |
-| `a1-19/s5` | Le __ est dans la salle de bains. | The mirror is in the bathroom. | miroir | four, lit, canapé |  |
-| `a1-19/s6` | Le __ est dans la cuisine. | The fridge is in the kitchen. | réfrigérateur | miroir, lit, canapé |  |
-| `a1-19/s7` | La __ est dans la salle de bains. | The shower is in the bathroom. | douche | cuisine, salon, chambre |  |
-| `a1-19/s8` | Le __ est dans la cuisine. | The oven is in the kitchen. | four | lit, miroir, canapé |  |
-| `a1-19/s9` | __ est dans la chambre. | The wardrobe is in the bedroom. | L’armoire | douche, four, canapé |  |
-| `a1-19/s10` | Le sac est __ la porte. | The bag is in front of the door. | devant | derrière, sous, sur |  |
-| `a1-19/s11` | Le chat est __ le canapé. | The cat is behind the sofa. | derrière | devant, sous, sur |  |
-| `a1-19/s12` | Le livre est dans la __. | The book is in the bedroom. | chambre | cuisine, salon, douche |  |
-| `a1-19/s13` | Le miroir est __ la porte. | The mirror is on the door. | sur | sous, dans, devant |  |
-| `a1-19/s14` | Mon __ est petit. | My flat is small. | appartement | chambre, canapé, lit |  |
-| `a1-19/s15` | Le __ est dans la chambre. | The bed is in the bedroom. | lit | canapé, four, miroir |  |
-| `a1-19/s16` | Le __ est petit. | The fridge is small. | _(model)_ | — |  |
-| `a1-19/s17` | Le canapé est __ le miroir. | The sofa is under the mirror. | sous | sur, dans, devant |  |
-| `a1-19/s18` | Il y a un __ dans le salon. | There is a cat in the living room. | chat | chien, lit, canapé |  |
-| `a1-19/s19` | La __ est grande. | The kitchen is big. | cuisine | salon, douche, armoire |  |
-| `a1-19/s20` | Le __ est très joli. | The living room is very pretty. | salon | chambre, cuisine, porte |  |
-| `a1-19/s21` | Ouvrez la __, s’il vous plaît. | Open the door, please. | porte | armoire, douche, lit |  |
-| `a1-19/s22` | Je prends une __ le matin. | I have a shower in the morning. | douche | miroir, lit, four |  |
-| `a1-19/s23` | Mon __ est grande. | My wardrobe is big. | armoire | cuisine, canapé, four |  |
-| `a1-19/s24` | Le __ est petit. | The oven is small. | four | miroir, lit, douche |  |
-| `a1-19/s25` | Nous __ dans la cuisine. | We eat in the kitchen. | mangeons | mangez, mangent, mange |  |
-| `a1-19/s26` | Il y a une chambre et un __. | There is a bedroom and a living room. | salon | cuisine, lit, canapé |  |
+| `a1-26/s1` | La __ est dans l’appartement. | The kitchen is in the apartment. | cuisine | chambre, douche, armoire |  |
+| `a1-26/s2` | Le livre est __ la table. | The book is on the table. | sur | sous, dans, derrière |  |
+| `a1-26/s3` | Le chat est __ le lit. | The cat is under the bed. | sous | sur, dans, devant |  |
+| `a1-26/s4` | Le canapé est dans le __. | The sofa is in the living room. | salon | cuisine, chambre, douche |  |
+| `a1-26/s5` | Le __ est dans la salle de bains. | The mirror is in the bathroom. | miroir | four, lit, canapé |  |
+| `a1-26/s6` | Le __ est dans la cuisine. | The fridge is in the kitchen. | réfrigérateur | miroir, lit, canapé |  |
+| `a1-26/s7` | La __ est dans la salle de bains. | The shower is in the bathroom. | douche | cuisine, salon, chambre |  |
+| `a1-26/s8` | Le __ est dans la cuisine. | The oven is in the kitchen. | four | lit, miroir, canapé |  |
+| `a1-26/s9` | __ est dans la chambre. | The wardrobe is in the bedroom. | L’armoire | douche, four, canapé |  |
+| `a1-26/s10` | Le sac est __ la porte. | The bag is in front of the door. | devant | derrière, sous, sur |  |
+| `a1-26/s11` | Le chat est __ le canapé. | The cat is behind the sofa. | derrière | devant, sous, sur |  |
+| `a1-26/s12` | Le livre est dans la __. | The book is in the bedroom. | chambre | cuisine, salon, douche |  |
+| `a1-26/s13` | Le miroir est __ la porte. | The mirror is on the door. | sur | sous, dans, devant |  |
+| `a1-26/s14` | Mon __ est petit. | My flat is small. | appartement | chambre, canapé, lit |  |
+| `a1-26/s15` | Le __ est dans la chambre. | The bed is in the bedroom. | lit | canapé, four, miroir |  |
+| `a1-26/s16` | Le __ est petit. | The fridge is small. | _(model)_ | — |  |
+| `a1-26/s17` | Le canapé est __ le miroir. | The sofa is under the mirror. | sous | sur, dans, devant |  |
+| `a1-26/s18` | Il y a un __ dans le salon. | There is a cat in the living room. | chat | chien, lit, canapé |  |
+| `a1-26/s19` | La __ est grande. | The kitchen is big. | cuisine | salon, douche, armoire |  |
+| `a1-26/s20` | Le __ est très joli. | The living room is very pretty. | salon | chambre, cuisine, porte |  |
+| `a1-26/s21` | Ouvrez la __, s’il vous plaît. | Open the door, please. | porte | armoire, douche, lit |  |
+| `a1-26/s22` | Je prends une __ le matin. | I have a shower in the morning. | douche | miroir, lit, four |  |
+| `a1-26/s23` | Mon __ est grande. | My wardrobe is big. | armoire | cuisine, canapé, four |  |
+| `a1-26/s24` | Le __ est petit. | The oven is small. | four | miroir, lit, douche |  |
+| `a1-26/s25` | Nous __ dans la cuisine. | We eat in the kitchen. | mangeons | mangez, mangent, mange |  |
+| `a1-26/s26` | Il y a une chambre et un __. | There is a bedroom and a living room. | salon | cuisine, lit, canapé |  |
 ### A1 · Lesson 27 — Likes and activities
 
 **Goal:** Say what you like, love or prefer doing, and talk about sports and hobbies.
@@ -1624,29 +1632,29 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-20/s1` | J’aime __. | I like singing. | chanter | chante, chantes, chantons |  |
-| `a1-20/s2` | Je déteste __. | I hate running. | courir | cours, court, courons |  |
-| `a1-20/s3` | Il adore __. | He loves dancing. | danser | danse, dansent, dansons |  |
-| `a1-20/s4` | Nous préférons __. | We prefer walking. | marcher | marche, marchons, marchez |  |
-| `a1-20/s5` | Il joue __ football. | He plays football. | au | aux, à, en |  |
-| `a1-20/s6` | Nous jouons __ cartes. | We play cards. | aux | au, à, en |  |
-| `a1-20/s7` | Elle joue __ tennis le samedi. | She plays tennis on Saturdays. | au | aux, à, en |  |
-| `a1-20/s8` | Je fais __ sport. | I play sport. | du | des, de, une |  |
-| `a1-20/s9` | Elle fait de __ natation. | She goes swimming. | la | du, des, une |  |
-| `a1-20/s10` | Ils font de __ musique. | They make music. | la | du, des, une |  |
-| `a1-20/s11` | Tu __ lire ? | Do you like reading? | aimes | aime, aimez, aiment |  |
-| `a1-20/s12` | Vous __ voyager ? | Do you love travelling? | adorez | adore, adorent, adorons |  |
-| `a1-20/s13` | Je __ le thé au café. | I prefer tea to coffee. | préfère | aime, déteste, adore |  |
-| `a1-20/s14` | Il __ faire du sport. | He hates doing sport. | déteste | aime, adore, préfère |  |
-| `a1-20/s15` | Nous __ du ski en hiver. | We go skiing in winter. | faisons | faites, font, fait |  |
-| `a1-20/s16` | Elles jouent __ échecs. | They play chess. | aux | au, à, en |  |
-| `a1-20/s17` | J’aime __ de la guitare. | I like playing the guitar. | jouer | joue, jouez, jouent |  |
-| `a1-20/s18` | Tu aimes __ du vélo ? | Do you like going cycling? | faire | fais, fait, faites |  |
-| `a1-20/s19` | Elle aime __ le soir. | She likes reading in the evening. | lire | lis, lit, lisez |  |
-| `a1-20/s20` | Ils préfèrent __. | They prefer swimming. | nager | nage, nagent, nageons |  |
-| `a1-20/s21` | Le sport, __ ça. | Sport, I love it. | j’adore | aime, déteste, préfère |  |
-| `a1-20/s22` | Nous __ de la natation. | We go swimming. | faisons | faites, font, fait |  |
-| `a1-20/s23` | Vous jouez __ basket ? | Do you play basketball? | au | aux, à, en |  |
+| `a1-27/s1` | J’aime __. | I like singing. | chanter | chante, chantes, chantons |  |
+| `a1-27/s2` | Je déteste __. | I hate running. | courir | cours, court, courons |  |
+| `a1-27/s3` | Il adore __. | He loves dancing. | danser | danse, dansent, dansons |  |
+| `a1-27/s4` | Nous préférons __. | We prefer walking. | marcher | marche, marchons, marchez |  |
+| `a1-27/s5` | Il joue __ football. | He plays football. | au | aux, à, en |  |
+| `a1-27/s6` | Nous jouons __ cartes. | We play cards. | aux | au, à, en |  |
+| `a1-27/s7` | Elle joue __ tennis le samedi. | She plays tennis on Saturdays. | au | aux, à, en |  |
+| `a1-27/s8` | Je fais __ sport. | I play sport. | du | des, de, une |  |
+| `a1-27/s9` | Elle fait de __ natation. | She goes swimming. | la | du, des, une |  |
+| `a1-27/s10` | Ils font de __ musique. | They make music. | la | du, des, une |  |
+| `a1-27/s11` | Tu __ lire ? | Do you like reading? | aimes | aime, aimez, aiment |  |
+| `a1-27/s12` | Vous __ voyager ? | Do you love travelling? | adorez | adore, adorent, adorons |  |
+| `a1-27/s13` | Je __ le thé au café. | I prefer tea to coffee. | préfère | aime, déteste, adore |  |
+| `a1-27/s14` | Il __ faire du sport. | He hates doing sport. | déteste | aime, adore, préfère |  |
+| `a1-27/s15` | Nous __ du ski en hiver. | We go skiing in winter. | faisons | faites, font, fait |  |
+| `a1-27/s16` | Elles jouent __ échecs. | They play chess. | aux | au, à, en |  |
+| `a1-27/s17` | J’aime __ de la guitare. | I like playing the guitar. | jouer | joue, jouez, jouent |  |
+| `a1-27/s18` | Tu aimes __ du vélo ? | Do you like going cycling? | faire | fais, fait, faites |  |
+| `a1-27/s19` | Elle aime __ le soir. | She likes reading in the evening. | lire | lis, lit, lisez |  |
+| `a1-27/s20` | Ils préfèrent __. | They prefer swimming. | nager | nage, nagent, nageons |  |
+| `a1-27/s21` | Le sport, __ ça. | Sport, I love it. | j’adore | aime, déteste, préfère |  |
+| `a1-27/s22` | Nous __ de la natation. | We go swimming. | faisons | faites, font, fait |  |
+| `a1-27/s23` | Vous jouez __ basket ? | Do you play basketball? | au | aux, à, en |  |
 ### A1 · Lesson 28 — Free time
 
 **Goal:** Talk about hobbies, preferences and activities.
@@ -1684,35 +1692,35 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-21/s1` | J’aime __. | I like reading. | _(model)_ | — |  |
-| `a1-21/s2` | Elle __ danser. | She loves dancing. | adore | aime, déteste, préfère |  |
-| `a1-21/s3` | Nous __ courir. | We hate running. | détestons | adorons, aimons, préférons |  |
-| `a1-21/s4` | Tu __ chanter ? | Do you prefer singing? | préfères | préfère, préférez, préférons |  |
-| `a1-21/s5` | Je __ au football. | I play football / soccer. | joue | joues, jouons, jouez |  |
-| `a1-21/s6` | Elle fait du __. | She cycles. | vélo | football, film, livre |  |
-| `a1-21/s7` | Nous aimons __. | We like travelling. | voyager | lire, sortir, nager |  |
-| `a1-21/s8` | Il aime la __. | He likes music. | musique | cartes, ville, famille |  |
-| `a1-21/s9` | Vous jouez aux __. | You play cards. | cartes | football, vélo, film |  |
-| `a1-21/s10` | Je préfère __ un film. | I prefer watching a film. | regarder | lire, nager, sortir |  |
-| `a1-21/s11` | La musique est un __. | Music is a hobby. | loisir | film, football, vélo |  |
-| `a1-21/s12` | J’aime __. | I like swimming. | _(model)_ | — |  |
-| `a1-21/s13` | Tu __ le film ? | Do you love the film? | adores | adore, adorez, adorent |  |
-| `a1-21/s14` | Il __ le football. | He hates football. | déteste | détestes, détestez, détestent |  |
-| `a1-21/s15` | Nous __ lire. | We prefer to read. | préférons | préfère, préfères, préfèrent |  |
-| `a1-21/s16` | Je __ du vélo. | I go cycling. | fais | fait, faisons, font |  |
-| `a1-21/s17` | Elle __ au tennis. | She plays tennis. | joue | jouent, jouons, jouez |  |
-| `a1-21/s18` | Ils __ chanter ensemble. | They like singing together. | aiment | aime, aimes, aimez |  |
-| `a1-21/s19` | Vous __ ce soir ? | Are you going out tonight? | sortez | sors, sort, sortent |  |
-| `a1-21/s20` | Tu __ souvent. | You travel often. | voyages | voyage, voyons, voyez |  |
-| `a1-21/s21` | Elle __ le matin. | She runs in the morning. | court | cours, courons, courent |  |
-| `a1-21/s22` | Le cinéma est un __. | Cinema is a hobby. | loisir | film, vélo, football |  |
-| `a1-21/s23` | Nous __ le samedi. | We dance on Saturdays. | dansons | dansez, dansent, danse |  |
-| `a1-21/s24` | Nous jouons aux __ le soir. | We play cards in the evening. | cartes | football, vélo, musique |  |
-| `a1-21/s25` | J’aime la musique et le __. | I like music and cycling. | vélo | football, film, cartes |  |
-| `a1-21/s26` | Il __ et danse. | He sings and dances. | chante | chantes, chantons, chantez |  |
-| `a1-21/s27` | Elle __ un livre le soir. | She reads a book in the evening. | lit | lis, lisons, lisez |  |
-| `a1-21/s28` | Le __ est un loisir. | Football is a hobby. | football | cartes, vélo, film |  |
-| `a1-21/s29` | Tu __ bien ? | Do you swim well? | nages | nage, nageons, nagez |  |
+| `a1-28/s1` | J’aime __. | I like reading. | _(model)_ | — |  |
+| `a1-28/s2` | Elle __ danser. | She loves dancing. | adore | aime, déteste, préfère |  |
+| `a1-28/s3` | Nous __ courir. | We hate running. | détestons | adorons, aimons, préférons |  |
+| `a1-28/s4` | Tu __ chanter ? | Do you prefer singing? | préfères | préfère, préférez, préférons |  |
+| `a1-28/s5` | Je __ au football. | I play football / soccer. | joue | joues, jouons, jouez |  |
+| `a1-28/s6` | Elle fait du __. | She cycles. | vélo | football, film, livre |  |
+| `a1-28/s7` | Nous aimons __. | We like travelling. | voyager | lire, sortir, nager |  |
+| `a1-28/s8` | Il aime la __. | He likes music. | musique | cartes, ville, famille |  |
+| `a1-28/s9` | Vous jouez aux __. | You play cards. | cartes | football, vélo, film |  |
+| `a1-28/s10` | Je préfère __ un film. | I prefer watching a film. | regarder | lire, nager, sortir |  |
+| `a1-28/s11` | La musique est un __. | Music is a hobby. | loisir | film, football, vélo |  |
+| `a1-28/s12` | J’aime __. | I like swimming. | _(model)_ | — |  |
+| `a1-28/s13` | Tu __ le film ? | Do you love the film? | adores | adore, adorez, adorent |  |
+| `a1-28/s14` | Il __ le football. | He hates football. | déteste | détestes, détestez, détestent |  |
+| `a1-28/s15` | Nous __ lire. | We prefer to read. | préférons | préfère, préfères, préfèrent |  |
+| `a1-28/s16` | Je __ du vélo. | I go cycling. | fais | fait, faisons, font |  |
+| `a1-28/s17` | Elle __ au tennis. | She plays tennis. | joue | jouent, jouons, jouez |  |
+| `a1-28/s18` | Ils __ chanter ensemble. | They like singing together. | aiment | aime, aimes, aimez |  |
+| `a1-28/s19` | Vous __ ce soir ? | Are you going out tonight? | sortez | sors, sort, sortent |  |
+| `a1-28/s20` | Tu __ souvent. | You travel often. | voyages | voyage, voyons, voyez |  |
+| `a1-28/s21` | Elle __ le matin. | She runs in the morning. | court | cours, courons, courent |  |
+| `a1-28/s22` | Le cinéma est un __. | Cinema is a hobby. | loisir | film, vélo, football |  |
+| `a1-28/s23` | Nous __ le samedi. | We dance on Saturdays. | dansons | dansez, dansent, danse |  |
+| `a1-28/s24` | Nous jouons aux __ le soir. | We play cards in the evening. | cartes | football, vélo, musique |  |
+| `a1-28/s25` | J’aime la musique et le __. | I like music and cycling. | vélo | football, film, cartes |  |
+| `a1-28/s26` | Il __ et danse. | He sings and dances. | chante | chantes, chantons, chantez |  |
+| `a1-28/s27` | Elle __ un livre le soir. | She reads a book in the evening. | lit | lis, lisons, lisez |  |
+| `a1-28/s28` | Le __ est un loisir. | Football is a hobby. | football | cartes, vélo, film |  |
+| `a1-28/s29` | Tu __ bien ? | Do you swim well? | nages | nage, nageons, nagez |  |
 ### A1 · Lesson 29 — Weather grammar
 
 **Goal:** Describe the weather and the seasons.
@@ -1741,28 +1749,28 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-22/s1` | Il fait __ en été. | It is hot in summer. | chaud | froid, frais, doux |  |
-| `a1-22/s2` | En juillet, il fait très __. | In July, it is very hot. | chaud | froid, frais, doux |  |
-| `a1-22/s3` | Il __ souvent. | It often rains. | pleut | neige, brille, fait |  |
-| `a1-22/s4` | Il __ en automne. | It rains in autumn. | pleut | neige, brille, fait |  |
-| `a1-22/s5` | Il y a du __ au printemps. | It is windy in spring. | vent | soleil, nuage, pluie |  |
-| `a1-22/s6` | En automne, il fait __. | In autumn, it is cool. | frais | chaud, froid, beau |  |
-| `a1-22/s7` | Au __, il fait beau. | In spring, the weather is fine. | printemps | été, automne, hiver |  |
-| `a1-22/s8` | En été, il y a du __. | In summer, there is sunshine. | soleil | vent, pluie, neige |  |
-| `a1-22/s9` | En __, il fait très froid. | In winter, it is very cold. | hiver | été, printemps, automne |  |
-| `a1-22/s10` | Il fait __ aujourd’hui. | The weather is mild today. | doux | chaud, froid, frais |  |
-| `a1-22/s11` | Il fait du __. | It is sunny. | soleil | vent, pluie, neige |  |
-| `a1-22/s12` | Il __ en hiver. | It freezes in winter. | _(model)_ | — |  |
-| `a1-22/s13` | Il y a un __ dans le ciel. | There is a cloud in the sky. | nuage | soleil, vent, pluie |  |
-| `a1-22/s14` | Quel __ fait-il à Paris ? | What is the weather like in Paris? | temps | heure, jour, mois |  |
-| `a1-22/s15` | Il fait __ au mois de juillet. | It is hot in July. | chaud | froid, frais, doux |  |
-| `a1-22/s16` | Aujourd’hui, il __. | Today, it is raining. | pleut | neige, brille, fait |  |
-| `a1-22/s17` | Il __ souvent en montagne. | It often snows in the mountains. | neige | pleut, brille, fait |  |
-| `a1-22/s18` | En été, je nage __. | In summer, I often swim. | souvent | toujours, jamais, parfois |  |
-| `a1-22/s19` | Il fait __ le matin. | It is cool in the morning. | frais | chaud, froid, doux |  |
-| `a1-22/s20` | Il y a du __ en juin. | There is sun in June. | soleil | vent, pluie, neige |  |
-| `a1-22/s21` | En automne, il fait sou__ du vent. | In autumn, it is often windy. | vent | soleil, nuage, pluie |  |
-| `a1-22/s22` | Le __ est beau. | Spring is beautiful. | printemps | été, automne, hiver |  |
+| `a1-29/s1` | Il fait __ en été. | It is hot in summer. | chaud | froid, frais, doux |  |
+| `a1-29/s2` | En juillet, il fait très __. | In July, it is very hot. | chaud | froid, frais, doux |  |
+| `a1-29/s3` | Il __ souvent. | It often rains. | pleut | neige, brille, fait |  |
+| `a1-29/s4` | Il __ en automne. | It rains in autumn. | pleut | neige, brille, fait |  |
+| `a1-29/s5` | Il y a du __ au printemps. | It is windy in spring. | vent | soleil, nuage, pluie |  |
+| `a1-29/s6` | En automne, il fait __. | In autumn, it is cool. | frais | chaud, froid, beau |  |
+| `a1-29/s7` | Au __, il fait beau. | In spring, the weather is fine. | printemps | été, automne, hiver |  |
+| `a1-29/s8` | En été, il y a du __. | In summer, there is sunshine. | soleil | vent, pluie, neige |  |
+| `a1-29/s9` | En __, il fait très froid. | In winter, it is very cold. | hiver | été, printemps, automne |  |
+| `a1-29/s10` | Il fait __ aujourd’hui. | The weather is mild today. | doux | chaud, froid, frais |  |
+| `a1-29/s11` | Il fait du __. | It is sunny. | soleil | vent, pluie, neige |  |
+| `a1-29/s12` | Il __ en hiver. | It freezes in winter. | _(model)_ | — |  |
+| `a1-29/s13` | Il y a un __ dans le ciel. | There is a cloud in the sky. | nuage | soleil, vent, pluie |  |
+| `a1-29/s14` | Quel __ fait-il à Paris ? | What is the weather like in Paris? | temps | heure, jour, mois |  |
+| `a1-29/s15` | Il fait __ au mois de juillet. | It is hot in July. | chaud | froid, frais, doux |  |
+| `a1-29/s16` | Aujourd’hui, il __. | Today, it is raining. | pleut | neige, brille, fait |  |
+| `a1-29/s17` | Il __ souvent en montagne. | It often snows in the mountains. | neige | pleut, brille, fait |  |
+| `a1-29/s18` | En été, je nage __. | In summer, I often swim. | souvent | toujours, jamais, parfois |  |
+| `a1-29/s19` | Il fait __ le matin. | It is cool in the morning. | frais | chaud, froid, doux |  |
+| `a1-29/s20` | Il y a du __ en juin. | There is sun in June. | soleil | vent, pluie, neige |  |
+| `a1-29/s21` | En automne, il fait sou__ du vent. | In autumn, it is often windy. | vent | soleil, nuage, pluie |  |
+| `a1-29/s22` | Le __ est beau. | Spring is beautiful. | printemps | été, automne, hiver |  |
 ### A1 · Lesson 30 — Weather and seasons
 
 **Goal:** Describe the weather and name the four seasons.
@@ -1800,31 +1808,31 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-23/s1` | Quel __ fait-il ? | What is the weather like? | temps | soleil, vent, hiver |  |
-| `a1-23/s2` | Il fait __. | It is hot. | chaud | froid, doux, mauvais |  |
-| `a1-23/s3` | Il fait froid en __. | It is cold in winter. | hiver | été, printemps, automne |  |
-| `a1-23/s4` | Il y a du __. | It is sunny. | soleil | vent, nuages, pluie |  |
-| `a1-23/s5` | Il y a des __. | There are clouds. | nuages | soleil, vent, neige |  |
-| `a1-23/s6` | Il __ aujourd’hui. | It is raining today. | pleut | neige, fait, parle |  |
-| `a1-23/s7` | Il __ en hiver. | It snows in winter. | neige | pleut, soleil, vent |  |
-| `a1-23/s8` | Le __ est doux. | Spring is mild. | printemps | hiver, été, automne |  |
-| `a1-23/s9` | Je prends un __. | I am taking an umbrella. | parapluie | soleil, nuages, vent |  |
-| `a1-23/s10` | En __, il fait chaud. | In summer, it is hot. | été | hiver, printemps, automne |  |
-| `a1-23/s11` | Il fait __ aujourd’hui. | The weather is nice today. | _(model)_ | — |  |
-| `a1-23/s12` | Il fait __ en automne. | The weather is bad in autumn. | mauvais | doux, beau, chaud |  |
-| `a1-23/s13` | Il fait __ au printemps. | It is mild in spring. | doux | froid, mauvais, chaud |  |
-| `a1-23/s14` | Il y a du __ aujourd’hui. | It is windy today. | vent | pluie, neige, soleil |  |
-| `a1-23/s15` | La __ tombe fort. | The rain is falling hard. | pluie | neige, soleil, vent |  |
-| `a1-23/s16` | Quelle est la __ ? | What is the weather forecast? | météo | temps, pluie, vent |  |
-| `a1-23/s17` | En __, il pleut souvent. | In autumn it often rains. | automne | hiver, été, printemps |  |
-| `a1-23/s18` | En __, il neige souvent. | In winter it often snows. | hiver | été, automne, printemps |  |
-| `a1-23/s19` | Le soleil est très __. | The sun is very hot. | chaud | froid, doux, mauvais |  |
-| `a1-23/s20` | Il pleut __ en automne. | It often rains in autumn. | souvent | toujours, jamais, aujourd’hui |  |
-| `a1-23/s21` | Aujourd’hui, il fait __. | Today it is cold. | froid | chaud, doux, beau |  |
-| `a1-23/s22` | Le printemps est doux et __. | Spring is mild and lovely. | beau | belle, vieux, mauvais |  |
-| `a1-23/s23` | Il pleut __ il fait froid. | It is raining and it is cold. | et | ou, mais, avec |  |
-| `a1-23/s24` | La __ est froide. | The rain is cold. | pluie | neige, vent, soleil |  |
-| `a1-23/s25` | Il fait froid et il __. | It is cold and it is snowing. | neige | pleut, soleil, vent |  |
+| `a1-30/s1` | Quel __ fait-il ? | What is the weather like? | temps | soleil, vent, hiver |  |
+| `a1-30/s2` | Il fait __. | It is hot. | chaud | froid, doux, mauvais |  |
+| `a1-30/s3` | Il fait froid en __. | It is cold in winter. | hiver | été, printemps, automne |  |
+| `a1-30/s4` | Il y a du __. | It is sunny. | soleil | vent, nuages, pluie |  |
+| `a1-30/s5` | Il y a des __. | There are clouds. | nuages | soleil, vent, neige |  |
+| `a1-30/s6` | Il __ aujourd’hui. | It is raining today. | pleut | neige, fait, parle |  |
+| `a1-30/s7` | Il __ en hiver. | It snows in winter. | neige | pleut, soleil, vent |  |
+| `a1-30/s8` | Le __ est doux. | Spring is mild. | printemps | hiver, été, automne |  |
+| `a1-30/s9` | Je prends un __. | I am taking an umbrella. | parapluie | soleil, nuages, vent |  |
+| `a1-30/s10` | En __, il fait chaud. | In summer, it is hot. | été | hiver, printemps, automne |  |
+| `a1-30/s11` | Il fait __ aujourd’hui. | The weather is nice today. | _(model)_ | — |  |
+| `a1-30/s12` | Il fait __ en automne. | The weather is bad in autumn. | mauvais | doux, beau, chaud |  |
+| `a1-30/s13` | Il fait __ au printemps. | It is mild in spring. | doux | froid, mauvais, chaud |  |
+| `a1-30/s14` | Il y a du __ aujourd’hui. | It is windy today. | vent | pluie, neige, soleil |  |
+| `a1-30/s15` | La __ tombe fort. | The rain is falling hard. | pluie | neige, soleil, vent |  |
+| `a1-30/s16` | Quelle est la __ ? | What is the weather forecast? | météo | temps, pluie, vent |  |
+| `a1-30/s17` | En __, il pleut souvent. | In autumn it often rains. | automne | hiver, été, printemps |  |
+| `a1-30/s18` | En __, il neige souvent. | In winter it often snows. | hiver | été, automne, printemps |  |
+| `a1-30/s19` | Le soleil est très __. | The sun is very hot. | chaud | froid, doux, mauvais |  |
+| `a1-30/s20` | Il pleut __ en automne. | It often rains in autumn. | souvent | toujours, jamais, aujourd’hui |  |
+| `a1-30/s21` | Aujourd’hui, il fait __. | Today it is cold. | froid | chaud, doux, beau |  |
+| `a1-30/s22` | Le printemps est doux et __. | Spring is mild and lovely. | beau | belle, vieux, mauvais |  |
+| `a1-30/s23` | Il pleut __ il fait froid. | It is raining and it is cold. | et | ou, mais, avec |  |
+| `a1-30/s24` | La __ est froide. | The rain is cold. | pluie | neige, vent, soleil |  |
+| `a1-30/s25` | Il fait froid et il __. | It is cold and it is snowing. | neige | pleut, soleil, vent |  |
 ## A2
 
 ### A2 · Lesson 31 — Getting around
@@ -2679,6 +2687,7 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 | `b1-06/s18` | Il en faut __ pour ce gâteau. | You need four of them for this cake. | quatre | trois, cinq, deux |  |
 | `b1-06/s19` | Elle s’occupe de son frère __. | She looks after her sick brother. | malade | malades, maladie, mal |  |
 | `b1-06/s20` | J’y ai déjà __. | I have already tasted it. | goûté | goûte, goûter, goûtais |  |
+| `b1-06/s21` | Merci __, monsieur. | Thank you very much, sir. | beaucoup | très, trop, assez |  |
 ### B1 · Lesson 49 — A job interview
 
 **Goal:** Talk about your experience, skills and motivation in an interview.

@@ -39,7 +39,7 @@ describe('LessonEngine', () => {
   });
 
   it('opens every lesson up to the placement start and starts there', async () => {
-    const start = LESSONS.findIndex(l => l.id === 'a1-05');
+    const start = LESSONS.findIndex(l => l.id === 'a1-12');
     const { engine } = makeEngine();
     await engine.load();
     expect(engine.startChosen).toBe(false);

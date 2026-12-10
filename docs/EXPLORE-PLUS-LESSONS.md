@@ -10,16 +10,17 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 
 ## A1
 
-### A1 · Lesson 1 — 🔤 A or an: un and une (`st-00`)
+### A1 · Lesson 1 — 🔤 Un, une, des: a and some (`a1-01`)
 
-**Goal:** Know whether a French noun is masculine or feminine, and choose un or une.
+**Goal:** Learn the gender of a noun and pick un, une or des correctly.
 
-**Grammar:** Every noun has a gender. Un goes with masculine nouns, une with feminine nouns.
+**Grammar:** One noun, one gender. Un for masculine, une for feminine, des for the plural.
 
 | French | English | Note | Icon |
 |---|---|---|---|
-| un | a / an (masculine) | Use before a masculine noun: un livre. |  |
-| une | a / an (feminine) | Use before a feminine noun: une maison. |  |
+| un | a / an (masculine) | Masculine singular: un livre. |  |
+| une | a / an (feminine) | Feminine singular: une maison. |  |
+| des | some, a few | Plural, whatever the gender: des livres, des maisons. |  |
 | un livre | book | Masculine noun. | 📘 |
 | une maison | house | Feminine noun. | 🏠 |
 | un café | coffee | Masculine noun. | ☕ |
@@ -35,44 +36,49 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 
 | French | English | Focus | Wrong | Also accepted |
 |---|---|---|---|---|
-| Je lis un livre. | I am reading a book. | un | une, des, la |  |
-| J’habite une maison. | I live in a house. | une | un, des, le |  |
-| Voici un café. | Here is a coffee. | un | une, des, la |  |
-| Voici une table. | Here is a table. | une | un, des, le |  |
-| Il a un sac. | He has a bag. | un | une, des, la |  |
-| Je cherche une chaise. | I am looking for a chair. | une | un, des, le |  |
-| Une femme regarde un homme. | A woman is looking at a man. | un | une, des, la |  |
-| Un garçon regarde une fille. | A boy is looking at a girl. | une | un, des, le |  |
-| Un ami habite ici. | A male friend lives here. | un | une, des, la |  |
-| Une amie habite ici. | A female friend lives here. | une | un, des, le |  |
-| Je prends un café. | I am having a coffee. | un | une, des, la |  |
-| Je voudrais une table. | I would like a table. | une | un, des, le |  |
-| Il y a un garçon. | There is a boy. | un | une, des, la |  |
-| Il y a une femme. | There is a woman. | une | un, des, le |  |
-| Un ami parle avec une amie. | A male friend talks with a female friend. | une | un, des, le |  |
-| Un livre et une maison. | A book and a house. | un | une, des, la |  |
-| Un sac et une chaise. | A bag and a chair. | une | un, des, le |  |
-| Une fille et un homme. | A girl and a man. | un | une, des, la |  |
-| Une chaise, s’il vous plaît. | A chair, please. | une | un, des, le |  |
-| Une fille attend ici. | A girl is waiting here. | une | un, des, le |  |
-| Voici un homme. | Here is a man. | un | une, des, la |  |
-| Une femme attend ici. | A woman is waiting here. | une | un, des, le |  |
-| Il y a une table. | There is a table. | une | un, des, le |  |
-| C’est un livre, pas un sac. | It is a book, not a bag. | un | une, des, la |  |
-| Voici une maison. | Here is a house. | une | un, des, le |  |
-| C’est un ami, pas une amie. | It is a male friend, not a female friend. | un | une, des, la |  |
-| Une maison, un café. | A house, a coffee. | une | un, des, le |  |
-| Une table et une chaise. | A table and a chair. | une | un, des, le |  |
-| Un ami, c’est important. | A friend is important. | un | une, des, la |  |
-| Une amie parle français. | A female friend speaks French. | une | un, des, le |  |
-| C’est un garçon, pas une fille. | It is a boy, not a girl. | un | une, des, la |  |
-| Un homme parle ici. | A man speaks here. | un | une, des, la |  |
-| Une femme parle ici. | A woman speaks here. | une | un, des, le |  |
-| Un café, un livre. | A coffee, a book. | un | une, des, la |  |
-| Un sac, c’est pratique. | A bag is practical. | un | une, des, la |  |
-| Un garçon parle ici. | A boy speaks here. | un | une, des, la |  |
+| Je lis un livre. | I am reading a book. | un | une, des |  |
+| J’habite une maison. | I live in a house. | une | un, des |  |
+| Voici un café. | Here is a coffee. | un | une, des |  |
+| Voici une table. | Here is a table. | une | un, des |  |
+| Il a un sac. | He has a bag. | un | une, des |  |
+| Je cherche une chaise. | I am looking for a chair. | une | un, des |  |
+| Elle a des livres. | She has some books. | des | un, une |  |
+| J’achète des tables. | I am buying some tables. | des | un, une |  |
+| Des amis parlent ici. | Some friends are talking here. | des | un, une |  |
+| Il y a des maisons ici. | There are some houses here. | des | un, une |  |
+| Une femme regarde un homme. | A woman is looking at a man. | un | une, des |  |
+| Un garçon regarde une fille. | A boy is looking at a girl. | une | un, des |  |
+| Un ami habite ici. | A male friend lives here. | un | une, des |  |
+| Une amie habite ici. | A female friend lives here. | une | un, des |  |
+| Je prends un café. | I am having a coffee. | un | une, des |  |
+| Je voudrais une table. | I would like a table. | une | un, des |  |
+| Il y a un garçon. | There is a boy. | un | une, des |  |
+| Il y a une femme. | There is a woman. | une | un, des |  |
+| Il y a des hommes. | There are some men. | des | un, une |  |
+| Un ami parle avec une amie. | A male friend talks with a female friend. | une | un, des |  |
+| Un livre et une maison. | A book and a house. | un | une, des |  |
+| Un sac et une chaise. | A bag and a chair. | une | un, des |  |
+| Une fille et un homme. | A girl and a man. | un | une, des |  |
+| Une chaise, s’il vous plaît. | A chair, please. | une | un, des |  |
+| Une fille attend ici. | A girl is waiting here. | une | un, des |  |
+| Voici un homme. | Here is a man. | un | une, des |  |
+| Une femme attend ici. | A woman is waiting here. | une | un, des |  |
+| Il y a une table. | There is a table. | une | un, des |  |
+| C’est un livre, pas un sac. | It is a book, not a bag. | un | une, des |  |
+| Voici une maison. | Here is a house. | une | un, des |  |
+| C’est un ami, pas une amie. | It is a male friend, not a female friend. | un | une, des |  |
+| Une maison, un café. | A house, a coffee. | un | une, des |  |
+| Une table et une chaise. | A table and a chair. | une | un, des |  |
+| Un ami, c’est important. | A friend is important. | un | une, des |  |
+| Une amie parle français. | A female friend speaks French. | une | un, des |  |
+| C’est un garçon, pas une fille. | It is a boy, not a girl. | un | une, des |  |
+| Un homme parle ici. | A man speaks here. | un | une, des |  |
+| Une femme parle ici. | A woman speaks here. | une | un, des |  |
+| Un café, un livre. | A coffee, a book. | un | une, des |  |
+| Un sac, c’est pratique. | A bag is practical. | un | une, des |  |
+| Un garçon parle ici. | A boy speaks here. | un | une, des |  |
 
-### A1 · Lesson 2 — 👋 Hello and goodbye (`st-01`)
+### A1 · Lesson 2 — 👋 Hello and goodbye (`a1-02`)
 
 **Goal:** Greet people, be polite, ask how someone is and say goodbye.
 
@@ -118,7 +124,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Bonne journée, Alex ! | Have a good day, Alex! | journée | soirée, nuit, merci |  |
 | Bonne nuit, monsieur. | Good night, sir. | nuit *(model)* | soirée, journée, bonsoir |  |
 | À bientôt, Léa ! | See you soon, Léa! | bientôt | revoir, merci, oui |  |
-| Merci beaucoup, monsieur. | Thank you very much, sir. | beaucoup | très, trop, peu |  |
+| Bonsoir, madame. Au revoir, monsieur. | Good evening, madam. Goodbye, sir. | revoir | bientôt, merci, bonjour |  |
 | De rien, madame. | You’re welcome, madam. | rien | merci, bonjour, oui |  |
 | Un café, s’il te plaît. | A coffee, please. | plaît | merci, bonjour, salut | Un café, s’il vous plaît. |
 | Ça va, madame ? | Are you okay, madam? | va | oui, merci, non |  |
@@ -130,7 +136,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Au revoir, monsieur ! | Goodbye, sir! | revoir | merci, salut, bonjour |  |
 | À bientôt, madame. | See you soon, madam. | bientôt | revoir, merci, non |  |
 
-### A1 · Lesson 3 — 🏷️ My name is… (`st-02`)
+### A1 · Lesson 3 — 🏷️ My name is… (`a1-03`)
 
 **Goal:** Introduce yourself, ask someone’s name and ask for help.
 
@@ -188,7 +194,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Comment ça s’écrit, Léa ? | How do you spell it, Léa? | s’écrit | parle, appelle, habite |  |
 | Excusez-moi, Léa. | Excuse me, Léa. | Excusez-moi *(model)* | Merci, Bonsoir, Salut |  |
 
-### A1 · Lesson 4 — 🧩 Pronouns, être and c’est (`st-02b`)
+### A1 · Lesson 4 — 🧩 Pronouns, être and c’est (`a1-04`)
 
 **Goal:** Use every subject pronoun with être, and introduce people and things with c’est.
 
@@ -250,20 +256,20 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Vous êtes prêts ? | Are you ready? | êtes | sommes, sont, es |  |
 | Ils sont ici. | They are here. | sont | sommes, êtes, est |  |
 | Elles sont ici. | They are here. | sont | sommes, êtes, est |  |
-| C’est un livre. | It is a book. | un | une, la, les |  |
-| C’est une maison. | It is a house. | une | un, le, les |  |
+| C’est un livre. | It is a book. | un | une, des |  |
+| C’est une maison. | It is a house. | une | un, des |  |
 | C’est une chaise. | It is a chair. | chaise | table, maison, femme |  |
-| C’est une table. | It is a table. | une | un, le, les |  |
+| C’est une table. | It is a table. | une | un, des |  |
 | C’est un téléphone. | It is a phone. | téléphone | livre, sac, maison |  |
 | Ce sont des amis. | They are friends. | amis | homme, femme, livre |  |
 | Voici un ami. | Here is a male friend. | ami | homme, garçon, livre |  |
-| Voici une amie. | Here is a female friend. | amie | ami, fille, femme |  |
+| Voici une amie. | Here is a female friend. | amie | fille, femme, maison |  |
 
-### A1 · Lesson 5 — 📚 The: le, la, les (`st-03`)
+### A1 · Lesson 5 — 📚 The: le, la, les (`a1-05`)
 
 **Goal:** Choose le, la, les or l’ before a noun, and use the definite article in sentences.
 
-**Grammar:** Le is masculine, la feminine, les plural; l’ replaces le/la before a vowel sound.
+**Grammar:** Le for a masculine noun, la for a feminine one, les for any plural. Before a vowel sound, le and la become l’.
 
 | French | English | Note | Icon |
 |---|---|---|---|
@@ -284,33 +290,35 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 
 | French | English | Focus | Wrong | Also accepted |
 |---|---|---|---|---|
-| Le livre est ici. | The book is here. | Le | La, Les, Un |  |
-| La maison est ici. | The house is here. | La | Le, Les, Une |  |
-| Les amis sont ici. | The friends are here. | Les | Le, La, Des |  |
-| La femme est ici. | The woman is here. | La | Le, Les, Une |  |
-| Le garçon est ici. | The boy is here. | Le | La, Les, Un |  |
-| La fille est ici. | The girl is here. | La | Le, Les, Une |  |
-| Le téléphone est ici. | The phone is here. | Le | La, Les, Un |  |
-| La chaise est ici. | The chair is here. | La | Le, Les, Une |  |
-| La table est ici. | The table is here. | La | Le, Les, Une |  |
-| Le sac est ici. | The bag is here. | Le | La, Les, Un |  |
-| Les femmes sont ici. | The women are here. | Les | Le, La, Des |  |
-| Les hommes sont ici. | The men are here. | Les | Le, La, Des |  |
-| Les garçons sont ici. | The boys are here. | Les | Le, La, Des |  |
-| Les filles sont ici. | The girls are here. | Les | Le, La, Des |  |
-| Les livres sont ici. | The books are here. | Les | Le, La, Des |  |
-| Les sacs sont ici. | The bags are here. | Les | Le, La, Des |  |
-| Les tables sont ici. | The tables are here. | Les | Le, La, Des |  |
-| Les chaises sont ici. | The chairs are here. | Les | Le, La, Des |  |
-| Voici le téléphone. | Here is the phone. | le | la, les, un |  |
-| Voici la table. | Here is the table. | la | le, les, des |  |
-| Voici les amis. | Here are the friends. | les | le, la, des |  |
-| Le livre et le sac sont ici. | The book and the bag are here. | et | ou, mais, avec |  |
-| La chaise et la table sont ici. | The chair and the table are here. | et | ou, mais, avec |  |
-| Le garçon et la fille sont ici. | The boy and the girl are here. | et | ou, mais, avec |  |
-| Les hommes et les femmes sont ici. | The men and the women are here. | et | ou, mais, avec |  |
+| Le livre est ici. | The book is here. | Le | La, Les |  |
+| La maison est ici. | The house is here. | La | Le, Les |  |
+| Les amis sont ici. | The friends are here. | Les | Le, La |  |
+| La femme est ici. | The woman is here. | La | Le, Les |  |
+| Le garçon est ici. | The boy is here. | Le | La, Les |  |
+| La fille est ici. | The girl is here. | La | Le, Les |  |
+| Le téléphone est ici. | The phone is here. | Le | La, Les |  |
+| La chaise est ici. | The chair is here. | La | Le, Les |  |
+| La table est ici. | The table is here. | La | Le, Les |  |
+| Le sac est ici. | The bag is here. | Le | La, Les |  |
+| Les femmes sont ici. | The women are here. | Les | Le, La |  |
+| Les hommes sont ici. | The men are here. | Les | Le, La |  |
+| Les garçons sont ici. | The boys are here. | Les | Le, La |  |
+| Les filles sont ici. | The girls are here. | Les | Le, La |  |
+| Les livres sont ici. | The books are here. | Les | Le, La |  |
+| Les sacs sont ici. | The bags are here. | Les | Le, La |  |
+| Les tables sont ici. | The tables are here. | Les | Le, La |  |
+| Les chaises sont ici. | The chairs are here. | Les | Le, La |  |
+| Voici le téléphone. | Here is the phone. | le | la, les |  |
+| Voici la table. | Here is the table. | la | le, les |  |
+| Voici les amis. | Here are the friends. | les | le, la |  |
+| Le livre et le sac sont ici. | The book and the bag are here. | le | la, les |  |
+| La chaise et la table sont ici. | The chair and the table are here. | la | le, les |  |
+| Le garçon et la fille sont ici. | The boy and the girl are here. | le | la, les |  |
+| Les hommes et les femmes sont ici. | The men and the women are here. | les | le, la |  |
+| L’école est ici. | The school is here. | L’école | Le, La, Les |  |
+| L’homme est ici. | The man is here. | L’homme | Le, La, Les |  |
 
-### A1 · Lesson 6 — 🔢 Numbers and age (`st-04`)
+### A1 · Lesson 6 — 🔢 Numbers and age (`a1-06`)
 
 **Goal:** Count from zero to twenty and say how old someone is.
 
@@ -380,7 +388,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Tu as un frère ? | Do you have a brother? | frère | sœur, ami, livre |  |
 | Elle a un livre. | She has a book. | livre | sac, amie, ami |  |
 
-### A1 · Lesson 7 — 🗣️ Regular -er verbs (`a1-01`)
+### A1 · Lesson 7 — 🗣️ Regular -er verbs (`a1-07`)
 
 **Goal:** Conjugate regular -er verbs in the present and make simple negative sentences.
 
@@ -435,7 +443,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Ils n’habitent pas ici. | They do not live here. | pas | jamais, aussi, très |  |
 | Vous ne dansez pas. | You are not dancing. | pas | jamais, aussi, très |  |
 
-### A1 · Lesson 8 — 🌍 Countries and nationalities (`a1-02`)
+### A1 · Lesson 8 — 🌍 Countries and nationalities (`a1-08`)
 
 **Goal:** Name countries, cities and nationalities, and say where you come from.
 
@@ -484,7 +492,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Ils viennent de Lyon. | They come from Lyon. | viennent | viens, vient, venez |  |
 | Tu viens d’où ? | Where do you come from? | viens | venez, vient, venons |  |
 
-### A1 · Lesson 9 — 🌍 Where are you from? (`a1-03`)
+### A1 · Lesson 9 — 🌍 Where are you from? (`a1-09`)
 
 **Goal:** Say your nationality, where you come from, where you live and which languages you speak.
 
@@ -547,7 +555,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Tu es espagnol ou portugais ? | Are you Spanish or Portuguese? | ou | et, mais, avec |  |
 | Je suis de Paris. | I am from Paris. | Paris | Bruxelles, France, Portugal |  |
 
-### A1 · Lesson 10 — 🎒 Avoir, all forms (`a1-03b`)
+### A1 · Lesson 10 — 🎒 Avoir, all forms (`a1-10`)
 
 **Goal:** Say what people have and how they feel with avoir.
 
@@ -599,7 +607,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Tu as raison ? | Are you right? | as | ai, a, avez |  |
 | J’ai froid. | I am cold. | J’ai | Je, Vous, Ils |  |
 
-### A1 · Lesson 11 — 👪 Family and possession (`a1-04`)
+### A1 · Lesson 11 — 👪 Family and possession (`a1-11`)
 
 **Goal:** Talk about your family and say who belongs to whom.
 
@@ -652,7 +660,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Mon amie parle espagnol. | My female friend speaks Spanish. | amie | amis, mère, enfant |  |
 | Ma fille aime la danse. | My daughter likes dance. | fille | fils, sœur, amie |  |
 
-### A1 · Lesson 12 — 👨‍👩‍👧 My family (`a1-05`)
+### A1 · Lesson 12 — 👨‍👩‍👧 My family (`a1-12`)
 
 **Goal:** Talk about close and extended family using possessive adjectives.
 
@@ -730,7 +738,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Ma famille habite près de la gare. | My family lives near the train station. | près | loin, sous, dans |  |
 | J’aime beaucoup ma famille. | I love my family very much. | ma | mon, mes, ta |  |
 
-### A1 · Lesson 13 — ☕ Ordering a drink (`a1-06`)
+### A1 · Lesson 13 — ☕ Ordering a drink (`a1-13`)
 
 **Goal:** Order drinks politely and ask for things with or without an extra ingredient.
 
@@ -778,7 +786,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Un sandwich sans fromage. | A sandwich without cheese. | fromage | jambon, beurre, sucre |  |
 | Vous voulez un dessert ? | Would you like a dessert? | dessert | menu, café, pain |  |
 
-### A1 · Lesson 14 — ☕ At the café (`a1-07`)
+### A1 · Lesson 14 — ☕ At the café (`a1-14`)
 
 **Goal:** Order a drink or snack politely and ask for the bill.
 
@@ -838,7 +846,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Le thé est très chaud. | The tea is very hot. | thé | café, jus, lait |  |
 | Vous voulez du sucre ? | Do you want sugar? | sucre | lait, thé, eau |  |
 
-### A1 · Lesson 15 — 🧍 Describing people (`a1-08`)
+### A1 · Lesson 15 — 🧍 Describing people (`a1-15`)
 
 **Goal:** Describe people’s appearance and character with correct adjective agreement.
 
@@ -885,7 +893,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Ma sœur est très belle. | My sister is very beautiful. | belle | beau, vieille, grande |  |
 | Ce sont des hommes sympas. | These are nice men. | sympas | sympathique, timides, drôles |  |
 
-### A1 · Lesson 16 — 🧍 Describe people (`a1-09`)
+### A1 · Lesson 16 — 🧍 Describe people (`a1-16`)
 
 **Goal:** Describe someone’s appearance and personality with basic adjectives.
 
@@ -942,7 +950,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Il est grand, mais elle est petite. | He is tall, but she is short. | mais | et, ou, avec |  |
 | Mon ami est très grand. | My friend is very tall. | très | sympa, petit, vieux |  |
 
-### A1 · Lesson 17 — 🏃 Everyday actions (`a1-10`)
+### A1 · Lesson 17 — 🏃 Everyday actions (`a1-17`)
 
 **Goal:** Talk about simple routines and everyday actions in the present tense.
 
@@ -1000,7 +1008,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Je marche souvent ici. | I often walk here. | marche | marches, marchons, marchez |  |
 | Il écoute la radio le matin. | He listens to the radio in the morning. | écoute | écoutes, écoutons, écoutez |  |
 
-### A1 · Lesson 18 — 🗺️ Places and prepositions (`a1-11`)
+### A1 · Lesson 18 — 🗺️ Places and prepositions (`a1-18`)
 
 **Goal:** Say where things and places are, and ask for directions.
 
@@ -1049,7 +1057,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Vous êtes où ? | Where are you? | où | quand, comment, pourquoi |  |
 | Le restaurant est en face de l’hôtel. | The restaurant is opposite the hotel. | face | devant, sous, derrière |  |
 
-### A1 · Lesson 19 — 🗺️ In town (`a1-12`)
+### A1 · Lesson 19 — 🗺️ In town (`a1-19`)
 
 **Goal:** Ask where places are and understand simple directions.
 
@@ -1112,7 +1120,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Tournez à droite près de l’école. | Turn right near the school. | tournez | continuez, restez, allez |  |
 | Il y a une rue derrière l’hôpital. | There is a street behind the hospital. | rue | ville, gare, école |  |
 
-### A1 · Lesson 20 — ❓ Asking questions (`a1-13`)
+### A1 · Lesson 20 — ❓ Asking questions (`a1-20`)
 
 **Goal:** Ask yes/no questions and questions with question words, and make sentences negative.
 
@@ -1160,7 +1168,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Est-ce que vous êtes français ? | Are you French? | Est-ce | Quand, Où, Comment |  |
 | Pourquoi ne parles-tu pas ? | Why do you not speak? | Pourquoi | Comment, Où, Quand |  |
 
-### A1 · Lesson 21 — ❓ Questions and negatives (`a1-14`)
+### A1 · Lesson 21 — ❓ Questions and negatives (`a1-21`)
 
 **Goal:** Ask common questions and make simple negative sentences.
 
@@ -1215,7 +1223,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Je ne fais rien. | I am not doing anything. | rien | pas, plus, jamais |  |
 | Combien coûte ce jus ? | How much is this juice? | coûte | coûtent, coûtes, coûter |  |
 
-### A1 · Lesson 22 — 🕒 Telling the time (`a1-15`)
+### A1 · Lesson 22 — 🕒 Telling the time (`a1-22`)
 
 **Goal:** Say the time and the days of the week, and talk about routines.
 
@@ -1263,7 +1271,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Nous étudions le mardi et le jeudi. | We study on Tuesdays and Thursdays. | mardi | lundi, mercredi, samedi |  |
 | Il est quatre heures moins le quart. | It is quarter to four. | quatre | cinq, trois, deux |  |
 
-### A1 · Lesson 23 — 🕒 Days and time (`a1-16`)
+### A1 · Lesson 23 — 🕒 Days and time (`a1-23`)
 
 **Goal:** Talk about days, parts of the day and simple clock times.
 
@@ -1324,7 +1332,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Il est huit heures du soir. | It is eight o’clock in the evening. | huit | neuf, sept, dix |  |
 | À midi, je mange du pain. | At noon I eat some bread. | midi | minuit, matin, soir |  |
 
-### A1 · Lesson 24 — 🥖 Some food: du, de la, des (`a1-17`)
+### A1 · Lesson 24 — 🥖 Some food: du, de la, des (`a1-24`)
 
 **Goal:** Talk about food and drink you have, buy or want, and say how much.
 
@@ -1371,7 +1379,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Nous buvons de l’eau. | We drink water. | l’eau | du, des, une |  |
 | Je voudrais un peu de confiture. | I would like a little jam. | de | du, des, une |  |
 
-### A1 · Lesson 25 — 🛒 Food shopping (`a1-18`)
+### A1 · Lesson 25 — 🛒 Food shopping (`a1-25`)
 
 **Goal:** Name everyday food, ask for quantities and understand simple prices.
 
@@ -1428,7 +1436,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Le fromage coûte cher. | The cheese is expensive. | fromage | pain, lait, viande |  |
 | Elle achète des tomates. | She buys tomatoes. | tomates | carottes, pommes, bananes |  |
 
-### A1 · Lesson 26 — 🏠 At home (`a1-19`)
+### A1 · Lesson 26 — 🏠 At home (`a1-26`)
 
 **Goal:** Name rooms and furniture and say where things are.
 
@@ -1485,7 +1493,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Nous mangeons dans la cuisine. | We eat in the kitchen. | mangeons | mangez, mangent, mange |  |
 | Il y a une chambre et un salon. | There is a bedroom and a living room. | salon | cuisine, lit, canapé |  |
 
-### A1 · Lesson 27 — 🎸 Likes and activities (`a1-20`)
+### A1 · Lesson 27 — 🎸 Likes and activities (`a1-27`)
 
 **Goal:** Say what you like, love or prefer doing, and talk about sports and hobbies.
 
@@ -1533,7 +1541,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Nous faisons de la natation. | We go swimming. | faisons | faites, font, fait |  |
 | Vous jouez au basket ? | Do you play basketball? | au | aux, à, en |  |
 
-### A1 · Lesson 28 — 🎸 Free time (`a1-21`)
+### A1 · Lesson 28 — 🎸 Free time (`a1-28`)
 
 **Goal:** Talk about hobbies, preferences and activities.
 
@@ -1594,7 +1602,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Le football est un loisir. | Football is a hobby. | football | cartes, vélo, film |  |
 | Tu nages bien ? | Do you swim well? | nages | nage, nageons, nagez |  |
 
-### A1 · Lesson 29 — 🌤️ Weather grammar (`a1-22`)
+### A1 · Lesson 29 — 🌤️ Weather grammar (`a1-29`)
 
 **Goal:** Describe the weather and the seasons.
 
@@ -1641,7 +1649,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | En automne, il fait souvent du vent. | In autumn, it is often windy. | vent | soleil, nuage, pluie |  |
 | Le printemps est beau. | Spring is beautiful. | printemps | été, automne, hiver |  |
 
-### A1 · Lesson 30 — 🌦️ Weather and seasons (`a1-23`)
+### A1 · Lesson 30 — 🌦️ Weather and seasons (`a1-30`)
 
 **Goal:** Describe the weather and name the four seasons.
 
@@ -2497,6 +2505,7 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 | Il en faut quatre pour ce gâteau. | You need four of them for this cake. | quatre | trois, cinq, deux |  |
 | Elle s’occupe de son frère malade. | She looks after her sick brother. | malade | malades, maladie, mal |  |
 | J’y ai déjà goûté. | I have already tasted it. | goûté | goûte, goûter, goûtais |  |
+| Merci beaucoup, monsieur. | Thank you very much, sir. | beaucoup | très, trop, assez |  |
 
 ### B1 · Lesson 7 — 💼 A job interview (`b1-07`)
 
@@ -3133,4 +3142,4 @@ Every Explore+ lesson, as shipped in `src/app/maps/explore-plus/lessons/`
 
 ---
 
-Totals: 62 lessons, 881 words, 1490 sentences.
+Totals: 62 lessons, 882 words, 1498 sentences.

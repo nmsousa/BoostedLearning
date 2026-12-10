@@ -279,6 +279,9 @@ export const LESSONS_B1: Lesson[] = [
       s('Il en faut quatre pour ce gâteau.', 'You need four of them for this cake.', 'quatre', ['trois', 'cinq', 'deux']),
       s('Elle s’occupe de son frère malade.', 'She looks after her sick brother.', 'malade', ['malades', 'maladie', 'mal']),
       s('J’y ai déjà goûté.', 'I have already tasted it.', 'goûté', ['goûte', 'goûter', 'goûtais']),
+      // Moved here from the greetings lesson: the option set only becomes readable
+      // once très (a1-16), trop (a2-07) and this lesson's beaucoup / assez are known.
+      s('Merci beaucoup, monsieur.', 'Thank you very much, sir.', 'beaucoup', ['très', 'trop', 'assez']),
     ],
   },
   {

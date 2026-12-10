@@ -136,6 +136,13 @@ const report = {
     band: lesson.band,
     title: lesson.title,
     words: lesson.words.map(w => ({ fr: w.fr, en: w.en })),
+    // The grammar spread, counted here so the studio never has to guess its shape.
+    teaching: lesson.teaching
+      ? {
+        pages: lesson.teaching.sections.length,
+        checks: lesson.teaching.sections.reduce((n, section) => n + (section.checks?.length ?? 0), 0),
+      }
+      : null,
   })),
 };
 

@@ -25,9 +25,11 @@ describe('Explore+ lessons content', () => {
   });
 
   it('gives each band fixed deck slots so a new lesson never shifts the next band', () => {
-    expect(levelOfLesson('st-01')).toBe(2);
-    // st-00 (un/une) and st-02b (être) open A1 before the former Starter lessons, so a1-01 is the seventh slot.
-    expect(levelOfLesson('a1-01')).toBe(7);
+    // A1 is one contiguous run of ids: lesson N of the band is level N.
+    const a1 = LESSONS.filter(l => l.band === 'a1').map(l => l.id);
+    expect(a1).toEqual(a1.map((_, i) => `a1-${String(i + 1).padStart(2, '0')}`));
+    expect(levelOfLesson('a1-01')).toBe(1);
+    expect(levelOfLesson(a1[a1.length - 1])).toBe(a1.length);
     expect(levelOfLesson('a2-01')).toBe(BAND_SLOTS + 1);
     expect(lessonAtLevel(BAND_SLOTS + 1)?.id).toBe('a2-01');
     expect(lessonAtLevel(LESSONS.filter(l => l.band === 'a1').length + 1)).toBeUndefined();
@@ -108,12 +110,14 @@ describe('Explore+ lessons content', () => {
     }
   });
 
-  it('has a focus word in every sentence and three different wrong options', () => {
+  it('has a focus word in every sentence and two or three different wrong options', () => {
     for (const l of LESSONS) {
       for (const x of l.sentences) {
         const where = `${l.id}: ${x.fr}`;
         expect(keyIndex(x), where).toBeGreaterThanOrEqual(0);
-        expect(new Set(x.wrong).size, where).toBe(3);
+        // A1 offers two wrong options (three choices), A2+ three (four choices).
+        expect(new Set(x.wrong).size, where).toBeGreaterThanOrEqual(2);
+        expect(new Set(x.wrong).size, where).toBeLessThanOrEqual(3);
         for (const w of x.wrong) {
           expect(w.toLowerCase(), where).not.toBe(x.key.toLowerCase());
           expect(w.trim(), where).not.toContain(' ');
@@ -137,13 +141,13 @@ describe('Explore+ lessons content', () => {
     }
   });
 
-  it('keeps the full 40-sentence family bank in My family (a1-05)', () => {
-    const family = LESSONS.find(l => l.id === 'a1-05');
+  it('keeps the full 40-sentence family bank in My family (a1-12)', () => {
+    const family = LESSONS.find(l => l.id === 'a1-12');
     expect(family?.sentences.length).toBeGreaterThanOrEqual(40);
   });
 
   it('carries accepted French alternatives and their context notes into the deck', () => {
-    const helloLevel = levelOfLesson('st-01');
+    const helloLevel = levelOfLesson('a1-02');
     const hello = lessonDeckGroups()[helloLevel - 1].words.find(w => w.fr === 'bonjour');
     // "hello" accepts the taught form plus the informal/familiar greetings.
     expect(hello?.accepted).toEqual(expect.arrayContaining(['salut', 'coucou']));
@@ -166,7 +170,7 @@ describe('Explore+ lessons content', () => {
   });
 
   it('shows a natural Write+ prompt and accepts the noun with or without its article', () => {
-    const chair = LESSONS.find(l => l.id === 'st-00')?.words.find(w => w.fr === 'une chaise');
+    const chair = LESSONS.find(l => l.id === 'a1-01')?.words.find(w => w.fr === 'une chaise');
     expect(chair).toBeTruthy();
     const question = lessonWriteWord(chair!);
     expect(question.en).toBe('a chair');
@@ -184,7 +188,7 @@ describe('Explore+ lessons content', () => {
     expect(lessonWriteWord(water!).accepted).toContain('eau');
     const apples = LESSONS.flatMap(l => l.words).find(w => w.fr === 'des pommes');
     expect(lessonWriteWord(apples!).accepted).toContain('pommes');
-    const un = LESSONS.find(l => l.id === 'st-00')?.words.find(w => w.fr === 'un');
+    const un = LESSONS.find(l => l.id === 'a1-01')?.words.find(w => w.fr === 'un');
     expect(lessonWriteWord(un!).accepted).toEqual(['un']);
     expect(lessonWriteWord(un!).en).toBe('a / an (masculine)');
 
@@ -205,7 +209,7 @@ describe('Explore+ lessons content', () => {
 
   it('carries accepted English answers into the lesson deck', () => {
     const groups = lessonDeckGroups();
-    const st02 = groups[levelOfLesson('st-02') - 1];
+    const st02 = groups[levelOfLesson('a1-03') - 1];
     const tu = st02.words.find(w => w.fr === 'tu t’appelles');
     const vous = st02.words.find(w => w.fr === 'vous vous appelez');
     expect(tu?.acceptedEn).toEqual(expect.arrayContaining(['you are called']));
@@ -221,7 +225,7 @@ describe('Explore+ lessons content', () => {
 
   it('recycles the first nouns in later A1 lessons', () => {
     const nouns = ['livre', 'maison', 'table', 'chaise', 'sac', 'ami', 'garçon', 'fille', 'homme', 'femme'];
-    const later = LESSONS.filter(l => l.id === 'st-03' || l.id === 'st-04');
+    const later = LESSONS.filter(l => l.id === 'a1-05' || l.id === 'a1-06');
     const text = later.flatMap(l => [...l.words.map(w => w.fr), ...l.sentences.map(x => x.fr)]).join(' ').toLowerCase();
     for (const noun of nouns) expect(text, noun).toContain(noun);
   });
@@ -242,6 +246,19 @@ describe('Explore+ lessons content', () => {
     expect(p.accepted).toEqual(['Bonjour, madame !', 'Salut, madame !']);
     expect(lessonPhrases(1, 5).length).toBe(5);
     expect(lessonPhrases(999)).toEqual([]);
+  });
+
+  it('shows every A1 sentence with two wrong options and A2+ with three', () => {
+    // A1 quizzes offer three choices, A2 and above four, so the taught gate must
+    // never pad an authored two-distractor sentence up to three.
+    for (const lesson of LESSONS) {
+      const level = levelOfLesson(lesson.id);
+      const phrases = lessonPhrases(level, lesson.sentences.length);
+      for (const p of phrases) {
+        if (p.blankIndex === undefined) continue;
+        expect(p.distractors?.length, `${lesson.id}: ${p.target}`).toBe(lesson.band === 'a1' ? 2 : 3);
+      }
+    }
     expect(lessonWriteItems(1, 3).length).toBe(3);
   });
 });
@@ -460,7 +477,7 @@ describe('lookupLessonWord', () => {
     expect(number?.note).toBeUndefined();
 
     const article = lookupLessonWord('un', 'a / an');
-    expect(article?.note).toContain('masculine');
+    expect(article?.note?.toLowerCase()).toContain('masculine');
     // The article is not the number one: no digit keycap on its card.
     expect(article?.icon).toBeUndefined();
   });

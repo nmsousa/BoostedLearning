@@ -48,7 +48,10 @@ export function validateCurriculum(lessons: readonly Lesson[] = LESSONS): Curric
       }
     }
     for (const sentence of lesson.sentences) {
-      if (sentence.wrong.length !== 3 || new Set(sentence.wrong).size !== 3) {
+      // Two options are valid when the lesson teaches a closed set (un/une/des);
+      // four remain the authored norm.
+      const count = sentence.wrong.length;
+      if (count < 2 || count > 3 || new Set(sentence.wrong).size !== count) {
         issues.push({ lessonId: lesson.id, message: `Sentence has invalid distractors: ${sentence.fr}` });
       }
     }
@@ -102,8 +105,9 @@ export function validateLessonContent(
       if (!tokens.includes(focus)) {
         issues.push({ lessonId: lesson.id, message: `Focus key “${sentence.key}” is not a sentence token: ${sentence.fr}` });
       }
-      if (sentence.wrong.length !== 3 || new Set(sentence.wrong).size !== 3 || sentence.wrong.some(value => /\s/.test(value.trim()))) {
-        issues.push({ lessonId: lesson.id, message: `Distractors must be three distinct single tokens: ${sentence.fr}` });
+      const count = sentence.wrong.length;
+      if (count < 2 || count > 3 || new Set(sentence.wrong).size !== count || sentence.wrong.some(value => /\s/.test(value.trim()))) {
+        issues.push({ lessonId: lesson.id, message: `Distractors must be two or three distinct single tokens: ${sentence.fr}` });
       }
     }
   }

@@ -2,7 +2,7 @@
   "target_directory": "src/app/maps/explore-plus/lessons/",
   "replacements": [
     "lesson-types.ts",
-    "lessons-starter.ts",
+    "lessons-a1-basics.ts",
     "lessons-a1.ts"
   ],
   "new_files": [
@@ -12,22 +12,22 @@
     "README-INTEGRATION.md"
   ],
   "preserved_lesson_ids": [
-    "st-01",
-    "st-02",
-    "st-03",
-    "st-04",
-    "a1-01",
     "a1-02",
     "a1-03",
-    "a1-04",
     "a1-05",
     "a1-06",
     "a1-07",
     "a1-08",
     "a1-09",
-    "a1-10",
     "a1-11",
-    "a1-12"
+    "a1-12",
+    "a1-13",
+    "a1-14",
+    "a1-15",
+    "a1-16",
+    "a1-17",
+    "a1-18",
+    "a1-19"
   ],
   "notes": [
     "A2-B2 lesson files remain unchanged and are included automatically by the vocabulary registry.",

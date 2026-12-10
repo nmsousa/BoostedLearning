@@ -1,20 +1,28 @@
 /* Content Studio client. Renders the report from scripts/content-check.mjs;
    it owns no content rule. Every label below is a title for a rule id. */
 
+import { bindPlan } from './plan-ui.js?v=__V__';
+
 const RULE_TITLES = {
   'sentence-key-missing': 'Focus word missing',
+  'check-answer-missing': 'Quick check has no answer',
+  'check-option-count': 'Quick check option count',
+  'check-option-untaught': 'Quick check option never taught',
+  'check-option-ahead': 'Quick check option from a later lesson',
   'sentence-distractor-count': 'Wrong option count',
   'sentence-distractor-key': 'An option is the answer',
   'sentence-distractor-in-sentence': 'Option already in the sentence',
   'sentence-distractor-also-valid': 'Option also completes the sentence',
   'sentence-distractor-untaught': 'Option never taught',
+  'sentence-distractor-ahead': 'Option from a later lesson',
+  'sentence-distractor-article-ahead': 'Article from a later lesson',
   'sentence-option-case-leak': 'Capitalisation gives it away',
   'sentence-duplicate': 'Duplicate sentence',
 };
 
 const ACTIVITY_HINTS = {
-  Blanks: 'offers these three options plus the answer',
-  Mix: 'offers these three options plus the answer',
+  Blanks: 'offers the answer plus its wrong options',
+  Mix: 'offers the answer plus its wrong options',
   Write: 'free text: no options, alternatives are accepted',
   Builder: 'no options: the words are the sentence',
   'Audio builder': 'no options: the words are the sentence',
@@ -32,6 +40,9 @@ const state = {
   composerKind: 'sentence',
 };
 
+// Exposed so sibling modules (plan-ui.js) read the same report.
+(window.contentStudio ??= {}).state = state;
+
 const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /** "Bonsoir, ___ ." — the sentence with its focus word blanked, for the list. */
@@ -43,8 +54,9 @@ function blanked(fr, key) {
   return `${esc(before)}<span class="blank"></span>${esc(after)}`;
 }
 
+/** "A1 · Lesson 2" — the numbering the learner sees; the id is an authoring handle. */
 function lessonLabel(item) {
-  return `${item.band.toUpperCase()} · ${item.lessonId}`;
+  return `${item.band.toUpperCase()} · Lesson ${item.level}`;
 }
 
 /* ── loading ──────────────────────────────────────────────────────────── */
@@ -58,6 +70,7 @@ async function load(fresh = false) {
     state.selected = null;
     buildFilters();
     render();
+    window.dispatchEvent(new CustomEvent('content-studio:report'));
   } catch (error) {
     setStatus('err', `Scan failed: ${error.message}`);
   } finally {
@@ -466,7 +479,7 @@ function renderDetail() {
   pane.innerHTML = `<div class="detail">
     <h3 class="sent">${blanked(item.fr, item.key)}</h3>
     <div class="where">
-      <span class="mono">${esc(lessonLabel(item))} · ${esc(item.lessonTitle)} · L${item.level}</span>
+      <span class="mono">${esc(lessonLabel(item))} · ${esc(item.lessonTitle)} · id ${esc(item.lessonId)}</span>
       ${sourceLink(item)}
       ${item.model ? '<span class="pill model">model sentence</span>' : ''}
     </div>
@@ -681,8 +694,10 @@ function bindFilters() {
   button.addEventListener('click', () => {
     el('section-tabs').querySelectorAll('[data-section]').forEach((b) => b.classList.toggle('on', b === button));
     el('section-audit').hidden = button.dataset.section !== 'audit';
+    el('section-plan').hidden = button.dataset.section !== 'plan';
     el('section-write').hidden = button.dataset.section !== 'write';
     if (button.dataset.section === 'write') renderComposer();
+    if (button.dataset.section === 'plan') window.contentStudio?.plan?.render();
   });
 });
 
@@ -714,4 +729,7 @@ el('f-search').addEventListener('input', (e) => { state.filters.search = e.targe
 }
 
 bindFilters();
+// The plan tab owns its own DOM: bindPlan() renders it now or when the report
+// arrives, so the report is never rendered into it twice.
+bindPlan();
 load();

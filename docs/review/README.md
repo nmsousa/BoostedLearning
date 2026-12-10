@@ -1,6 +1,6 @@
 # Explore+ lessons — review copy
 
-Source revision `ba0e307e` · 62 lessons · 881 words · 1490 sentences.
+Source revision `ebc3b9e3` · 62 lessons · 882 words · 1498 sentences.
 
 Everything a language reviewer needs to judge these lessons, and nothing else:
 every lesson, every word, every sentence with its answer and its options.
