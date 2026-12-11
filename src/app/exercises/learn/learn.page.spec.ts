@@ -125,12 +125,12 @@ describe('LearnPage', () => {
       component.index = 0;
     };
 
-    it('gives one tab per chapter, numbered rules and named closing pages', () => {
+    it('gives Start, Exercises, Word list and To remember tabs — never numbered rules', () => {
       twoRules();
-      // Rule headings are authored in French ("Règle 1") and numbered here.
-      expect(component.tabs.map(tab => tab.label))
-        .toEqual(['learn.ruleTab', 'learn.ruleTab', 'learn.wordsLabel', 'learn.recapLabel']);
-      expect(component.tabs.map(tab => tab.index)).toEqual([0, 2, 3, 4]);
+      // The numbered rule tabs meant nothing to the user: Start (first page),
+      // Exercises (first check), then the two closing pages.
+      expect(component.tabs.map(tab => tab.key)).toEqual(['start', 'exercises', 'words', 'remember']);
+      expect(component.tabs.map(tab => tab.index)).toEqual([0, 1, 3, 4]);
     });
 
     /** Turn pages like the reader does; the transition itself is time-based. */
@@ -147,32 +147,52 @@ describe('LearnPage', () => {
       twoRules();
       component.results = [true];   // the rule's check is answered, so tabs open
       expect(component.tabs.map(tab => tab.active)).toEqual([true, false, false, false]);
-      visit(1);   // the first rule's quick check
-      expect(component.tabs.map(tab => tab.active)).toEqual([true, false, false, false]);
+      visit(1);   // the first rule's quick check belongs to Exercises
+      expect(component.tabs.map(tab => tab.active)).toEqual([false, true, false, false]);
       visit(4);
       expect(component.tabs.map(tab => tab.active)).toEqual([false, false, false, true]);
       vi.useRealTimers();
     });
 
-    it('marks a chapter done only once all of its pages have been seen', () => {
+    it('marks a tab done only once all of its pages have been seen', () => {
       vi.useFakeTimers();
       twoRules();
       component.results = [true];
       visit(3);
-      // The word list is read; nothing else is.
+      // The word list is read; Start is never "done", and the remember tab is not.
       expect(component.tabs.map(tab => tab.done)).toEqual([false, false, true, false]);
       visit(1, 2, 4);
-      expect(component.tabs.map(tab => tab.done)).toEqual([true, true, true, true]);
+      expect(component.tabs.map(tab => tab.done)).toEqual([false, true, true, true]);
       vi.useRealTimers();
     });
 
-    it('gives every chapter its own icon', () => {
-      expect(component.chapterIcon('rule')).toBe('flash-outline');
-      expect(component.chapterIcon('other' as 'rule')).toBe('flash-outline');
-      expect(component.chapterIcon('review')).toBe('game-controller-outline');
+    it('gives every tab its own icon', () => {
+      expect(component.chapterIcon('start')).toBe('home-outline');
+      expect(component.chapterIcon('exercises')).toBe('game-controller-outline');
       expect(component.chapterIcon('words')).toBe('book-outline');
       expect(component.chapterIcon('remember')).toBe('pin');
     });
+  });
+
+  it('plays the lesson clip for a tapped word that is one of this lesson\'s words', async () => {
+    const audio = (component as unknown as {
+      audio: { playWord: (...args: unknown[]) => Promise<{ ok: boolean }> };
+    }).audio;
+    const play = vi.spyOn(audio, 'playWord').mockResolvedValue({ ok: true });
+    (component as unknown as { cards: unknown[] }).cards = [
+      { fr: 'un livre', en: 'book', audioUrl: 'book.mp3' },
+    ];
+    // Seed the word index the way ngOnInit does.
+    const page = component as unknown as {
+      wordByFr: Map<string, unknown>; normFr: (s: string) => string;
+    };
+    page.wordByFr.set(page.normFr('un livre'), { fr: 'un livre', en: 'book', audioUrl: 'book.mp3' });
+
+    await component.tapWord('un livre');
+    expect(play).toHaveBeenCalledWith('un livre', 'book.mp3', expect.anything());
+    play.mockClear();
+    await component.tapWord('livre');
+    expect(play).toHaveBeenCalledWith('un livre', 'book.mp3', expect.anything());
   });
 
   it('splits a rule body into one line per idea', () => {

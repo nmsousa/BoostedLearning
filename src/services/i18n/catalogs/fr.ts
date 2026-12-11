@@ -772,6 +772,8 @@ export const FR_MESSAGES: MessageCatalog = {
   'learn.contentsTitle': 'Dans cette leçon',
   'learn.wordsTitle': 'Les mots à apprendre ({n})',
   'learn.wordsHint': 'Touchez le haut-parleur pour réécouter un mot.',
+  'learn.tapHint': 'Touchez un mot français en pointillés pour l’entendre et voir sa signification.',
+  'learn.startLabel': 'Début',
   'learn.checkTitle': 'Exercice express',
   'learn.checkRight': 'Juste !',
   'learn.checkWrong': 'Presque :',

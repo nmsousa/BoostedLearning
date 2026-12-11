@@ -27,6 +27,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.13.2',
+    date: '2026-12-11T22:56:00Z',
+    notes: [
+      'Learn mode: the top tabs are now Start, Exercises, Word list and To remember. The numbered 1, 2, 3 tabs are gone — they meant nothing.',
+      'Learn mode: tap a dotted French word in an example or in a table to hear it and see what it means, in a small bubble right there.',
+      'Learn mode: one short line under the first rule teaches you that tap, so you know what to do.',
+    ],
+  },
+  {
     version: '1.13.1',
     date: '2026-12-11T22:35:00Z',
     notes: [

@@ -5,9 +5,11 @@
  * rule (body, speech-bubble examples, a table, a warning), then that rule's
  * quick checks answered in place, then the next rule, then a closing review
  * that mixes every rule, the word list and "À retenir". The reader starts on
- * rule 1; the header carries the lesson's chapter strip (one tab per rule,
- * then the word list and the recap), which shows where the reader is and opens
- * any chapter in one tap. A lesson without `teaching` keeps the single
+ * rule 1; the header carries four tabs — Start, Exercises, Word list and
+ * To remember — which show where the reader is and open those pages in one
+ * tap. The numbered rule tabs were removed because they meant nothing to
+ * the user; the rules are walked in order with Previous/Next and the
+ * arrow keys. A lesson without `teaching` keeps the single
  * word-list page it has always had, so the page works for every level.
  *
  * Words are shown EXACTLY as authored ("le thé"), matching the bundled audio
@@ -40,9 +42,9 @@ import { lookupCoreWord } from '../../maps/explore-core/explore-curriculum';
 import { lookupLessonWord, lessonAtLevel } from '../../maps/explore-plus/lessons/lessons';
 import type { Lesson, TeachingCheck } from '../../maps/explore-plus/lessons/lesson-types';
 import {
-  checkOptions, isCheckCorrect, isPracticeSection, ruleLines, tableView, teachingChapters,
+  checkOptions, isCheckCorrect, isPracticeSection, ruleLines, tableView, teachingChapters as chapterList,
   teachingPages, teachingTabs,
-  type TeachingChapter, type TeachingPage, type TeachingTab, type TeachingTableView,
+  type TeachingChapter, type TeachingPage, type TeachingTab, type TeachingTabKey, type TeachingTableView,
 } from '../../maps/explore-plus/lessons/lesson-teaching';
 import { hasOpenOverlay, hasShortcutModifier, isEnabledControl, isPageVisible, isTypingTarget } from '../../shared/keyboard';
 import { registerOf } from '../../shared/register';
@@ -138,6 +140,47 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
    *  (and its own speaker) animates. */
   private playingExample = '';
 
+  /** The lesson's word-list words: French, meaning and audio, so a tappable
+   *  word inside a rule (an example, a table cell) can be heard and translated
+   *  without leaving the page. Keyed by normalised French text. */
+  private readonly wordByFr = new Map<string, LearnCard>();
+
+  /** Whether a French word of the page is one of the lesson's words. */
+  private normFr(value: string): string {
+    return value.normalize('NFC').toLocaleLowerCase('fr').replace(/[’‘]/g, "'").trim();
+  }
+
+  /** The lesson word a tapped French word belongs to (exact, then a bare-noun
+   *  or plural match), so "livres" hears and shows "des livres". */
+  lessonWordOf(fr: string): LearnCard | undefined {
+    const key = this.normFr(fr);
+    if (!key) return undefined;
+    const exact = this.wordByFr.get(key);
+    if (exact) return exact;
+    // Bare noun without its article ("café" → "un café"), then a final-s plural.
+    const bare = key.replace(/^(le|la|les|un|une|des)\s+|^l'/i, '');
+    for (const card of this.wordByFr.values()) {
+      const bareCard = this.normFr(card.fr).replace(/^(le|la|les|un|une|des)\s+|^l'/i, '');
+      if (bareCard === bare) return card;
+      if (bare.endsWith('s') && bareCard === bare.slice(0, -1)) return card;
+    }
+    return undefined;
+  }
+
+  /** Hear a tapped word of this lesson, and open its meaning where one is
+   *  known. The word list match is best (it is the word as taught); the
+   *  app-wide glossary behind <app-tap-text> covers the rest. */
+  async tapWord(fr: string): Promise<void> {
+    const card = this.lessonWordOf(fr);
+    if (card) {
+      this.playingText = card.fr;
+      await this.report(await this.audio.playWord(card.fr, card.audioUrl, this.settings.learningLanguage()));
+    }
+    // The tappable component below already opens the meaning popup on tap;
+    // this handler only plays the sound, in the lesson's own recording where
+    // the word is one of its words.
+  }
+
   /** True during the brief page-change animation; gates Continue so a fast
    *  double-tap can't skip a page (and drives the slide/fade transition). */
   transitioning = false;
@@ -221,6 +264,8 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
           icon: meta?.icon,
         };
       });
+    this.wordByFr.clear();
+    for (const card of this.cards) this.wordByFr.set(this.normFr(card.fr), card);
 
     if (this.cards.length === 0 && this.pages.every(p => p.kind === 'words')) {
       // Nothing to teach (e.g. a placeholder level) — pass through immediately.
@@ -263,34 +308,53 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
     return section.table ? tableView(section.table) : null;
   }
 
-  /** The lesson read as chapters (a rule, the word list, the recap). */
-  get chapters(): TeachingChapter[] { return teachingChapters(this.pages); }
+  /** The lesson read as chapters (kept for the reader's outline helpers). */
+  get chapters(): TeachingChapter[] { return chapterList(this.pages); }
 
   /** The pages seen so far in this session: a tab is done once all of its own
    *  pages have been seen (a rule counts its quick checks too). */
   private visited = new Set<number>([0]);
 
   /**
-   * The chapter strip shown in the header: one tab per chapter, marking the
-   * one holding the current page. No page counts — a chapter's length depends
-   * on its checks, and a number there only invited counting.
+   * The chapter strip shown in the header: Start, Exercises, Word list and
+   * To remember. Numbered rule tabs meant nothing to the user, so the strip
+   * now has only the pages that need a shortcut of their own. The rules
+   * themselves are walked with Previous/Next, one after the other.
    */
-  get tabs(): (TeachingTab & { active: boolean })[] {
-    const chapters = this.chapters;
-    return teachingTabs(chapters, this.visited).map((tab, i) => ({
+  get tabs(): (TeachingTab & { active: boolean; label: string })[] {
+    return teachingTabs(this.pages, this.visited).map(tab => ({
       ...tab,
-      label: this.chapterLabel(tab),
-      active: chapters[i]?.pages.includes(this.index) ?? false,
+      label: this.tabLabel(tab.kind),
+      active: this.tabCovers(tab.kind, this.index),
     }));
   }
 
-  /** The icon of a chapter tab: a flash for rules, a game pad for practice,
+  /** Whether `page` belongs to the job a tab does (mirrors tabPages). */
+  private tabCovers(key: TeachingTabKey, page: number): boolean {
+    const kind = this.pages[page]?.kind;
+    if (!kind) return false;
+    if (key === 'exercises') return kind === 'check';
+    if (key === 'words') return kind === 'words';
+    if (key === 'remember') return kind === 'remember';
+    // Start is active only on the very first page of the lesson.
+    return page === 0 || (kind === 'lesson' && this.pages.findIndex(p => p.kind === 'lesson') === page);
+  }
+
+  /** The icon of a tab: home for the beginning, a game pad for the exercises,
    *  a book for the word list and a pin for the take-aways. */
-  chapterIcon(kind: TeachingChapter['kind']): string {
+  chapterIcon(kind: TeachingTabKey): string {
     if (kind === 'words') return 'book-outline';
     if (kind === 'remember') return 'pin';   // 📌, the take-away marker of the recap page
-    if (kind === 'review') return 'game-controller-outline';
-    return 'flash-outline';
+    if (kind === 'exercises') return 'game-controller-outline';
+    return 'home-outline';
+  }
+
+  /** A tab's heading in the reader's own language. */
+  private tabLabel(key: TeachingTabKey): string {
+    if (key === 'words') return this.t('learn.wordsLabel');
+    if (key === 'remember') return this.t('learn.recapLabel');
+    if (key === 'exercises') return this.t('learn.reviewLabel');
+    return this.t('learn.startLabel');
   }
 
   /**
@@ -307,17 +371,7 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
     return value;
   }
 
-  /** A chapter's tab heading: short enough for the strip, translated for the
-   *  closing pages. The rule pages keep their own "Rule 1" line. */
-  private chapterLabel(tab: TeachingTab): string {
-    if (tab.kind === 'words') return this.t('learn.wordsLabel');
-    if (tab.kind === 'remember') return this.t('learn.recapLabel');
-    if (tab.kind === 'review') return this.t('learn.reviewLabel');
-    // Rules are numbered in the strip: their titles are too long for a pill.
-    const rule = /^R[èe]gle\s*(\d+)$/i.exec(tab.label.trim());
-    return rule ? this.t('learn.ruleTab', { n: Number(rule[1]) }) : tab.label;
-  }
-
+  /** A chapter's tab heading is covered by tabLabel above. */
   get reviewLabel(): string { return this.t('learn.reviewLabel'); }
 
   /** The line shown on the first check of the closing review, so the reader

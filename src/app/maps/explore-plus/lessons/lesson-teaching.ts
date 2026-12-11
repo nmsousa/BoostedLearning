@@ -112,35 +112,74 @@ export function teachingChapters(pages: readonly TeachingPage[]): TeachingChapte
 }
 
 /**
- * One tab of the reader's chapter strip: a chapter that starts a page.
+ * The tabs of the reader's chapter strip.
  *
- * The strip is the lesson's map — it shows where the reader is and lets them
- * jump to any chapter — so a tab knows its own key, its label and whether every
- * page of the chapter has been seen. The reader adds its chapter kind for the
- * icon and decides what "active" means (the chapter holding the current page).
+ * The strip must not read as a row of equal-looking sections a learner has to
+ * decode before they can move: the user said the numbered rule tabs
+ * (1, 2, 3…) mean nothing to them. So the strip has exactly three jobs:
+ *  1. "Start" — back to the first page (the beginning);
+ *  2. "Exercises" — the first quick check (continuous, sequential: every
+ *     rule's checks follow its rule, so one tab reaches them all);
+ *  3. "Word list" and "To remember" — the two closing pages.
+ *
+ * Rules are walked through in order with Previous/Next as before; a rule
+ * tab only ever restated "Rule n", which teaches nothing. The reader adds
+ * its chapter kind for the icon and decides what "active" means (the tab
+ * whose pages hold the current page).
  */
 export interface TeachingTab {
-  /** Chapter key: 't1' for the first rule in the authored order… */
-  readonly key: string;
+  /** Tab key: 'start', 'exercises', 'words' or 'remember'. */
+  readonly key: TeachingTabKey;
   /** Page the tab opens. */
   readonly index: number;
-  readonly label: string;
-  readonly kind: TeachingChapter['kind'];
+  /** Which job the tab does (so the reader can pick its icon and label). */
+  readonly kind: TeachingTabKey;
+  /** True once every page the tab's job covers has been seen. */
   readonly done: boolean;
 }
 
-/** The chapter strip, in reading order (see TeachingTab). */
-export function teachingTabs(chapters: readonly TeachingChapter[], visited: ReadonlySet<number>): TeachingTab[] {
-  const counts = new Map<string, number>();
-  return chapters.map((chapter) => {
-    const count = (counts.get(chapter.kind) ?? 0) + 1;
-    counts.set(chapter.kind, count);
+export type TeachingTabKey = 'start' | 'exercises' | 'words' | 'remember';
+
+/**
+ * The pages a tab opens and covers, by job. `exercises` covers every check
+ * page (the rules' quick checks and the closing review, in one sequential
+ * run), so "done" for the tab means all of them have been answered-seen.
+ */
+function tabPages(key: TeachingTabKey, pages: readonly TeachingPage[]): number[] {
+  switch (key) {
+    case 'start': {
+      const first = pages.findIndex(p => p.kind === 'lesson' || p.kind === 'words');
+      return first >= 0 ? [first] : [];
+    }
+    case 'exercises':
+      return pages.map((p, i) => (p.kind === 'check' ? i : -1)).filter(i => i >= 0);
+    case 'words':
+      return pages.map((p, i) => (p.kind === 'words' ? i : -1)).filter(i => i >= 0);
+    case 'remember':
+      return pages.map((p, i) => (p.kind === 'remember' ? i : -1)).filter(i => i >= 0);
+  }
+}
+
+/**
+ * The chapter strip, in reading order (see TeachingTab). `visited` is the set
+ * of pages seen so far. Lessons without authored teaching (a single word-list
+ * page) get no strip at all.
+ */
+export function teachingTabs(pages: readonly TeachingPage[], visited: ReadonlySet<number>): TeachingTab[] {
+  if (pages.length <= 1) return [];
+  const keys: TeachingTabKey[] = [];
+  const start = tabPages('start', pages);
+  if (start.length) keys.push('start');
+  if (tabPages('exercises', pages).length) keys.push('exercises');
+  if (tabPages('words', pages).length) keys.push('words');
+  if (tabPages('remember', pages).length) keys.push('remember');
+  return keys.map(key => {
+    const covered = tabPages(key, pages);
     return {
-      key: `${chapter.kind}-${count}`,
-      index: chapter.pages[0],
-      label: chapter.label,
-      kind: chapter.kind,
-      done: chapter.pages.every(page => visited.has(page)),
+      key,
+      kind: key,
+      index: covered[0] ?? 0,
+      done: key === 'start' ? false : covered.every(page => visited.has(page)),
     };
   });
 }

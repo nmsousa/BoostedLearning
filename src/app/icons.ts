@@ -36,7 +36,7 @@ import {
   volumeMuteOutline, locate, add, arrowDown, barbellOutline, bookmarkOutline,
   checkboxOutline, construct, listOutline, personAddOutline, ribbonOutline,
   shieldCheckmarkOutline, shuffleOutline, sparkles, volumeHigh,
-  bugOutline, headsetOutline,
+  bugOutline, headsetOutline, handLeftOutline, homeOutline,
 } from 'ionicons/icons';
 
 /** Call once at bootstrap (before Angular renders). */
@@ -74,6 +74,8 @@ export function registerAppIcons(): void {
     'create-outline': createOutline,
     'bug-outline': bugOutline,
     'headset-outline': headsetOutline,
+    'hand-left-outline': handLeftOutline,
+    'home-outline': homeOutline,
     ellipse,
     'ellipse-outline': ellipseOutline,
     'ellipsis-vertical': ellipsisVertical,

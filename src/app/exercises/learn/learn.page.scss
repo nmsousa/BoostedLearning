@@ -69,6 +69,14 @@
 // as a single wall of prose.
 .rule-line { display: block; }
 .rule-line + .rule-line { margin-top: 8px; }
+// One small teaching line on the first rule page: tap a dotted French word to
+// hear it and see what it means. It sits under the rule text, above the
+// examples, so the lesson teaches the gesture before it is needed.
+.tap-hint {
+  display: flex; align-items: center; gap: 8px; margin: 0;
+  font-size: 0.85rem; line-height: 1.45; color: var(--app-muted);
+  ion-icon { flex: 0 0 auto; font-size: 1.1rem; color: var(--ion-color-primary); }
+}
 .rule-points { margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 6px; }
 .rule-points li { line-height: 1.45; }
 

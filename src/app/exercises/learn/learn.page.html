@@ -45,6 +45,7 @@
               <span class="rule-line">{{ line }}</span>
             }
           </div>
+          <p class="tap-hint"><ion-icon name="hand-left-outline" aria-hidden="true"></ion-icon><span>{{ 'learn.tapHint' | translate }}</span></p>
 
           @if (rule.points?.length) {
             <ul class="rule-points">
@@ -54,13 +55,17 @@
             </ul>
           }
 
+          <!-- Worked examples: each bubble is tappable French. Tapping a word
+               plays it and opens its meaning (the shared popup), so the user
+               learns where the sound and the translation live. The speaker
+               still plays the whole example. -->
           @if (rule.examples?.length) {
             <div class="examples">
               @for (ex of rule.examples; track $index; let i = $index) {
                 <div class="example">
                   <span class="example-avatar" aria-hidden="true">{{ lesson?.icon || '💬' }}</span>
                   <div class="example-bubble">
-                    <span class="example-fr">{{ ex.fr }}</span>
+                    <span class="example-fr"><app-tap-text [text]="ex.fr" (wordTapped)="tapWord($event)"></app-tap-text></span>
                     @if (ex.en) {
                       <span class="example-en">{{ ex.en }}</span>
                     }
@@ -96,7 +101,7 @@
                       <th scope="row" class="is-label">{{ row.label }}</th>
                     }
                     @for (cell of row.cells; track $index; let c = $index) {
-                      <td [class]="'tone-' + (view.tones[c] || 'none')">{{ cell }}</td>
+                      <td [class]="'tone-' + (view.tones[c] || 'none')"><app-tap-text [text]="cell" (wordTapped)="tapWord($event)"></app-tap-text></td>
                     }
                   </tr>
                 }

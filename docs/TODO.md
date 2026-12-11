@@ -377,6 +377,23 @@ Notes / open questions when picked up:
 
 ## In progress / recently decided
 
+### Teach the tap on a dotted word (Learn page)
+Status: **done in the last release** — this is the short note to keep the
+teaching idea visible, for when the gesture spreads to more pages.
+
+On a rule page the examples and the table are tappable French: tap a dotted
+word to hear it and see its meaning in a small bubble. The rule page also
+shows one short line under the rule text: “Tap a dotted French word to hear
+it and see what it means.”
+
+To do later, if the gesture spreads (word list, checks, other modes):
+- teach the gesture once, on the first page that uses it, in the user's
+  language;
+- keep the dotted underline and the bubble exactly as the shared tap
+  component draws them, so it feels the same everywhere;
+- where a word has its own lesson recording, play that clip, not a generic
+  voice (Learn's `tapWord` does this for the lesson's words).
+
 ### App UI language (i18n) — #3
 Make the "explanation language" into a real **app language**: English,
 Portuguese, Spanish, French. Default to the system language if it's one of

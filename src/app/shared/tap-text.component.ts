@@ -15,7 +15,7 @@
  * single shared popup (TapPopupService) with an arrow to the middle of the word.
  */
 import {
-  ChangeDetectionStrategy, Component, Input, OnChanges, OnDestroy, ViewEncapsulation, inject,
+  ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, OnDestroy, Output, ViewEncapsulation, inject,
 } from '@angular/core';
 import { NgFor, NgIf } from '@angular/common';
 import { GlossaryService } from './glossary.service';
@@ -66,6 +66,9 @@ export class TapTextComponent implements OnChanges, OnDestroy {
   @Input() context: readonly string[] = [];
   /** Language being learned; defaults to the user's current one. */
   @Input() lang?: string;
+  /** The tapped word/segment text, so a host page can play its own recording
+   *  (e.g. Learn uses the lesson clip that matches the word as taught). */
+  @Output() wordTapped = new EventEmitter<string>();
 
   segs: GlossSegment[] | null = null;
 
@@ -90,6 +93,7 @@ export class TapTextComponent implements OnChanges, OnDestroy {
   toggle(ev: Event, seg: GlossSegment): void {
     if (ev instanceof KeyboardEvent) ev.preventDefault();
     if (this.popup.isOpenFor(seg)) { this.popup.close(); return; }
+    this.wordTapped.emit(seg.text);
     // The tapped word is in the learning language only for dir="learning"; hear
     // it while its meaning opens (native prompts show the learning word, but
     // the tapped text itself is English, so it stays silent).

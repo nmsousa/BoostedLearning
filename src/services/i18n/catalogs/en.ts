@@ -772,6 +772,8 @@ export const EN_MESSAGES: MessageCatalog = {
   'learn.contentsTitle': 'In this lesson',
   'learn.wordsTitle': 'Words to learn ({n})',
   'learn.wordsHint': 'Tap the speaker to hear a word again.',
+  'learn.tapHint': 'Tap a dotted French word to hear it and see what it means.',
+  'learn.startLabel': 'Start',
   'learn.checkTitle': 'Quick check',
   'learn.checkRight': 'Right!',
   'learn.checkWrong': 'Not quite:',

@@ -118,22 +118,25 @@ describe('teaching pages as chapters', () => {
     }
   });
 
-  it('gives the reader one tab per chapter, opening its first page', () => {
+  it('gives the reader Start, Exercises, Word list and To remember tabs — never numbered rules', () => {
     const pages = teachingPages(lesson);
-    const chapters = teachingChapters(pages);
-    const tabs = teachingTabs(chapters, new Set());
-    expect(tabs.map(tab => tab.index)).toEqual(chapters.map(chapter => chapter.pages[0]));
-    expect(tabs.map(tab => tab.key)).toEqual(['rule-1', 'rule-2', 'rule-3', 'review-1', 'words-1', 'remember-1']);
+    const tabs = teachingTabs(pages, new Set());
+    expect(tabs.map(tab => tab.key)).toEqual(['start', 'exercises', 'words', 'remember']);
+    // Start opens the first page; Exercises opens the first check; the two
+    // closing tabs open their own pages.
+    expect(tabs[0].index).toBe(0);
+    expect(tabs[1].index).toBe(pages.findIndex(page => page.kind === 'check'));
+    expect(tabs[2].index).toBe(pages.findIndex(page => page.kind === 'words'));
+    expect(tabs[3].index).toBe(pages.findIndex(page => page.kind === 'remember'));
     expect(tabs.every(tab => !tab.done)).toBe(true);
   });
 
-  it('marks a tab done only once every one of its pages has been seen', () => {
+  it('marks Exercises done only once every check page has been seen', () => {
     const pages = teachingPages(lesson);
-    const chapters = teachingChapters(pages);
-    const rule = chapters[0];
-    // The rule page alone is not the chapter: its quick checks still wait.
-    expect(teachingTabs(chapters, new Set([rule.pages[0]]))[0].done).toBe(false);
-    expect(teachingTabs(chapters, new Set(rule.pages))[0].done).toBe(true);
+    const checks = pages.map((page, i) => (page.kind === 'check' ? i : -1)).filter(i => i >= 0);
+    const tabs = teachingTabs(pages, new Set(checks.slice(0, -1)));
+    expect(tabs.find(tab => tab.key === 'exercises')?.done).toBe(false);
+    expect(teachingTabs(pages, new Set(checks)).find(tab => tab.key === 'exercises')?.done).toBe(true);
   });
 
   it('gives every page exactly one chapter, so the outline always marks the reader', () => {
