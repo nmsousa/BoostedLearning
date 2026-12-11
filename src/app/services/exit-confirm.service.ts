@@ -13,8 +13,10 @@
  *     flash the confirm open-and-closed in one gesture, nor re-open it right
  *     after it closes — short time guards absorb the trailing ticks.
  *
- * Centralised here (rather than copied into each page) so all four modes behave
- * identically and the fiddly gesture timing lives in one place.
+ * The sheet itself is AppDialogService's — the one dialog body the whole app
+ * uses (see AppDialogSheetComponent), so it can never drift from the other
+ * confirms/messages. This service only owns the gesture timing and the
+ * stay/leave roles.
  *
  * The confirm sheet carries the `exit-confirm` class so the global back
  * handler (app.component.dismissTopOverlay) SKIPS it — a back press on the open
@@ -23,17 +25,16 @@
  * @module app/services
  */
 
-import { Injectable, Injector, inject } from '@angular/core';
-import { ModalController } from '@ionic/angular/lazy';
+import { Injectable, inject } from '@angular/core';
 import { I18nAngularService } from './i18n.service';
-import { ExitConfirmSheetComponent } from '../shared/exit-confirm-sheet.component';
+import { AppDialogService } from './app-dialog.service';
 
 /** Optional sheet copy; defaults to the study-session wording. */
 export interface ExitConfirmCopy { header: string; message: string; }
 
 @Injectable({ providedIn: 'root' })
 export class ExitConfirmService {
-  private injector = inject(Injector);
+  private dialogs = inject(AppDialogService);
   private i18n = inject(I18nAngularService);
 
   /** Marker class the global back handler looks for to skip auto-dismiss. */
@@ -94,20 +95,18 @@ export class ExitConfirmService {
 
     this.lastHeader = copy?.header ?? this.i18n.t('mode.endStudyHeader');
     this.lastMessage = copy?.message ?? this.i18n.t('mode.endStudyMessage');
-    // Resolved lazily: field-injecting ModalController here is unreliable (see tier-detail).
-    const modalCtrl = this.injector.get(ModalController);
-    const modal = await modalCtrl.create({
-      component: ExitConfirmSheetComponent,
-      componentProps: {
-        header: this.lastHeader,
-        message: this.lastMessage,
-        stayLabel: this.i18n.t('mode.stay'),
-        leaveLabel: this.i18n.t('mode.leave'),
-      },
-      cssClass: [ExitConfirmService.MARKER_CLASS, 'exit-confirm-sheet'],
-      ...this.sheetSizing(),
-      handle: true,
-      backdropDismiss: true,
+    // The SAME sheet every other confirm/message in the app uses
+    // (AppDialogService): one look, auto height, shared spacing. Choosing Stay
+    // dismisses with role 'stay' (the matrix the page's onStay expects);
+    // Leave runs onLeave below.
+    const modal = await this.dialogs.create({
+      header: this.lastHeader,
+      message: this.lastMessage,
+      cssClass: [ExitConfirmService.MARKER_CLASS],
+      buttons: [
+        { text: this.i18n.t('mode.stay'), handler: () => { void modal.dismiss(null, 'stay'); } },
+        { text: this.i18n.t('mode.leave'), role: 'cancel', handler: () => { void modal.dismiss(null, 'leave'); } },
+      ],
     });
     this.modal = modal;
     void modal.onDidDismiss().then(({ role }) => {
@@ -125,35 +124,6 @@ export class ExitConfirmService {
       if (!this.committed) stay?.();
     });
     await modal.present();
-  }
-
-  /**
-   * Breakpoints that fit the sheet to its content (Ionic can't auto-size a sheet,
-   * so the open height is a fraction of the sheet's own height). Measured from a
-   * probe render of the content, capped at half the screen. Falls back to 50%.
-   */
-  private sheetSizing(): { breakpoints: number[]; initialBreakpoint: number } {
-    const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c] ?? c));
-    const probe = document.createElement('div');
-    // Mirrors ExitConfirmSheetComponent's styles — including the two action
-    // buttons — so the measured height is the content's real height, not an
-    // estimate with a large fixed "chrome" allowance.
-    probe.style.cssText = 'position:fixed;visibility:hidden;left:-9999px;top:0;box-sizing:border-box;'
-      + 'width:min(100vw,640px);padding:22px 20px 20px;display:flex;flex-direction:column;gap:10px;'
-      + 'font-size:16px;line-height:1.4;font-family:inherit;';
-    probe.innerHTML = `<h2 style="margin:0;font-size:1.15rem;font-weight:700;text-align:center">${esc(this.lastHeader)}</h2>`
-      + `<p style="margin:0;text-align:center">${esc(this.lastMessage)}</p>`
-      + '<div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">'
-      + '<div style="min-height:48px"></div><div style="min-height:48px"></div></div>';
-    document.body.appendChild(probe);
-    // The sheet handle and bottom safe-area are the only extra chrome.
-    const chrome = 34;
-    const viewport = window.innerHeight || 800;
-    const contentHeight = probe.getBoundingClientRect().height;
-    probe.remove();
-    const h = Math.min(viewport * 0.5, contentHeight + chrome);
-    const ratio = Math.min(0.5, Math.max(0.3, h / viewport));
-    return { breakpoints: [0, ratio], initialBreakpoint: ratio };
   }
 
   /** Dismiss the confirm sheet if it's showing. */

@@ -5,7 +5,7 @@
  *
  *   node scripts/export-explore-content.mjs
  *
- * It compiles src/app/maps/tree/tree-curriculum.ts with esbuild (already in
+ * It compiles src/app/maps/explore-core/explore-curriculum.ts with esbuild (already in
  * node_modules via the Angular toolchain) and reads its exports, so the list is
  * always exactly what the app ships.
  */
@@ -16,16 +16,16 @@ import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const tmp = join(tmpdir(), `tree-curriculum-${Date.now()}.mjs`);
+const tmp = join(tmpdir(), `explore-curriculum-${Date.now()}.mjs`);
 await build({
-  entryPoints: [join(root, 'src/app/maps/tree/tree-curriculum.ts')],
+  entryPoints: [join(root, 'src/app/maps/explore-core/explore-curriculum.ts')],
   bundle: true, format: 'esm', platform: 'node', outfile: tmp, logLevel: 'error',
 });
 const cur = await import(pathToFileURL(tmp).href);
 rmSync(tmp, { force: true });
 
 const { CORE_TIERS, THEME_DEFS } = cur;
-if (!CORE_TIERS || !THEME_DEFS) throw new Error('tree-curriculum.ts no longer exports CORE_TIERS / THEME_DEFS');
+if (!CORE_TIERS || !THEME_DEFS) throw new Error('explore-curriculum.ts no longer exports CORE_TIERS / THEME_DEFS');
 
 // English topic names, from the i18n keys (best effort: fall back to the id).
 const names = {};
@@ -55,7 +55,7 @@ const wordTable = (words, withNote) => {
 let md = `# Explore content (French)
 
 Every word and example sentence in Explore, as shipped in
-\`src/app/maps/tree/tree-curriculum.ts\`. Regenerate with
+\`src/app/maps/explore-core/explore-curriculum.ts\`. Regenerate with
 \`node scripts/export-explore-content.mjs\`.
 
 - **French** is shown as the app displays it today (nouns WITH their article,

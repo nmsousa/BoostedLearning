@@ -32,7 +32,8 @@ export type ProgressResult = 'correct' | 'wrong' | null;
           class="gp-slice"
           [class.done]="i < filled"
           [class.is-right]="i < filled && results[i] === 'correct'"
-          [class.is-wrong]="i < filled && results[i] === 'wrong'"></span>
+          [class.is-wrong]="i < filled && results[i] === 'wrong'"
+          [class.is-full]="full"></span>
       }
     </div>
   `,
@@ -63,6 +64,8 @@ export type ProgressResult = 'correct' | 'wrong' | null;
     .gp-slice.done { background: var(--ion-color-primary); }
     .gp-slice.done.is-right { background: var(--ion-color-success); }
     .gp-slice.done.is-wrong { background: var(--ion-color-danger); }
+    // A finished session: every slice gold, whatever the individual results.
+    .gp-slice.done.is-full { background: var(--ion-color-warning, #ffc400); }
   `],
 })
 export class GameProgressComponent {
@@ -72,6 +75,8 @@ export class GameProgressComponent {
   @Input() filled = 0;
   /** Optional per-slice result, indexed like the exercises. */
   @Input() results: readonly ProgressResult[] = [];
+  /** True once the session is finished: every filled slice turns gold. */
+  @Input() full = false;
   /** Accessible name (localized "Progress"). */
   @Input() label = '';
 

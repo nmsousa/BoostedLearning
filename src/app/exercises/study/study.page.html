@@ -207,7 +207,8 @@
 
     <!-- Question: CHECK + hint. -->
     <div class="button-row" *ngIf="phase === 'question'">
-      <ion-button expand="block" (click)="submitAnswer()" [disabled]="!userAnswer.trim()" class="submit-button">
+      <ion-button expand="block" (click)="submitAnswer()" (appEnterAction)="submitAnswer()"
+        [disabled]="!userAnswer.trim()" class="submit-button">
         {{ 'mode.check' | translate }}
       </ion-button>
       <ion-button fill="outline" color="warning" (click)="showHint()" class="hint-button"
@@ -220,13 +221,14 @@
          their own pace. Green for a perfect answer; the same amber as the card
          when accepted with an accent or typo note. -->
     <ion-button *ngIf="phase === 'feedback' && feedbackResult === 'correct'"
-      expand="block" [color]="nearMiss === 'none' ? 'success' : 'warning'" (click)="nextCard()" class="submit-button">
+      expand="block" [color]="nearMiss === 'none' ? 'success' : 'warning'"
+      (click)="nextCard()" (appEnterAction)="nextCard()" class="submit-button">
       {{ 'mode.continue' | translate }}
     </ion-button>
 
     <!-- Incorrect: a Continue button so the user can read the right answer. -->
     <ion-button *ngIf="phase === 'feedback' && feedbackResult === 'incorrect'"
-      expand="block" color="danger" (click)="nextCard()" class="submit-button">
+      expand="block" color="danger" (click)="nextCard()" (appEnterAction)="nextCard()" class="submit-button">
       {{ 'mode.continue' | translate }}
     </ion-button>
 

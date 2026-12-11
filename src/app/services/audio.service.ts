@@ -300,9 +300,9 @@ export class AudioService {
     this.playSeq.update(n => n + 1);
 
     // 1. Bundled LOCAL file first — works offline, no device voice needed.
-    //    Covers Tree words AND example sentences, without each caller having to
+    //    Covers Explore words AND example sentences, without each caller having to
     //    pass a URL. If the passed audioUrl already points at a local asset
-    //    (Tree cards do), this is a cheap no-op lookup that finds the same file.
+    //    (Explore cards do), this is a cheap no-op lookup that finds the same file.
     await this.ensureLocalAudio(langCode);
     // A bundled slow clip plays at 1x (it was generated slow). Only when no slow
     // clip exists is the normal clip slowed down with the playback rate.

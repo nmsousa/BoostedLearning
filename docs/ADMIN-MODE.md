@@ -17,21 +17,21 @@ Gate used everywhere: `SettingsService.adminMode()`.
   to Explore, which only has an authored curriculum for **French**
   (`HomePage.EXPLORE_LANGS = {'fr'}`).
 
-- **Explore / Explore+ / Tree "complete level" double-tap:** double-tapping an
+- **Explore / Explore+ "complete level" double-tap:** double-tapping an
   active node/row on the Explore / Explore+ lists force-completes its next level
-  (`toggleNode`/`adminComplete`); on the shared **level page** (`TierDetailPage`)
+  (`toggleNode`/`adminComplete`); on the shared **lesson page** (`LessonDetailPage`)
   double-tapping an activity force-passes just that activity
   (`onModeTap`/`adminCompleteMode`). Single-tap opens/plays as normal.
 
-  > Level completion rule (shared by Explore, Explore+, the level page and the
-  > radial Tree — `tierProgress()` in `maps/tree/tree-modes.ts`): a level is
+  > Level completion rule (shared by Explore, Explore+ and the lesson page —
+  > `tierProgress()` in `maps/explore-core/explore-modes.ts`): a level is
   > complete when **Learn** is done and the **six required games** (quiz, match,
   > write, builder, blanks, mix) are passed, in any order. The games unlock once
   > Learn is done. The audio games (match audio, quiz audio) and the "+" modes are
   > optional. Flashcards is an optional review that never counts.
 
 - **Explore reset:** the red **"Reset progress"** button in the admin tip bar
-  wipes all Tree/Explore progress (shared `tree-v2-<lang>` deck).
+  wipes all Explore progress (the shared `lesson-<lang>` deck).
 
 - **Journey++ node double-tap-to-complete:** `onNodeTap`/`adminCompleteNode` in
   `journey-plus-plus.page.ts`.

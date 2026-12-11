@@ -70,7 +70,7 @@
     </div>
     <h1>{{ 'audioBuilder.complete' | translate }}</h1>
     <p>{{ 'mode.correctOfTotal' | translate:{ correct: cleanCount, total: total } }}</p>
-    <ion-button expand="block" class="ab-done" (click)="done()">{{ 'mode.done' | translate }}</ion-button>
+    <ion-button expand="block" class="ab-done" (click)="done()" (appEnterAction)="done()">{{ 'mode.done' | translate }}</ion-button>
   </div>
 </ion-content>
 

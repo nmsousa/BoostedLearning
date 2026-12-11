@@ -203,19 +203,22 @@ changes them. The map is a vertical list of **chapters**, and:
   composition mixes in weaker/earlier words, so later chapters naturally revisit
   earlier vocabulary.
 
-Each node uses its own progress namespace so Journey scoring stays fully
-independent of the standalone modes:
+Each node uses its own progress namespace, separate from the standalone modes
+(`quiz`, `write`, …). Explore lessons share the same keys, so a mode's progress
+carries across the maps and the lesson path:
 
 | Node | Mode key | Exercise route | Icon / colour |
 |------|----------|----------------|---------------|
-| Flashcards | `journey-flip`    | `/practice/flip`            | `albums-outline` / primary |
-| Quiz       | `journey-quiz`    | `/practice/quiz`            | `help-circle-outline` / success |
-| Write      | `journey-write`   | `/practice/journey-play`    | `create-outline` / secondary |
-| Match      | `journey-match`   | `/practice/match`           | `git-compare-outline` / tertiary |
-| Builder    | `journey-builder` | `/practice/journey-builder` | `construct-outline` / warning |
-| Blanks (FR only) | `journey-blanks` | `/practice/blanks`      | `reorder-four-outline` / danger |
+| Flashcards | `explore-flip`    | `/practice/flip`            | `albums-outline` / primary |
+| Quiz       | `explore-quiz`    | `/practice/quiz`            | `help-circle-outline` / success |
+| Write      | `explore-write`   | `/practice/journey-play`    | `create-outline` / secondary |
+| Match      | `explore-match`   | `/practice/match`           | `git-compare-outline` / tertiary |
+| Builder    | `explore-builder` | `/practice/journey-builder` | `construct-outline` / warning |
+| Blanks (FR only) | `explore-blanks` | `/practice/blanks`      | `reorder-four-outline` / danger |
 
-Each exercise reads `?mode=journey-*&level=N` from the route, runs one pass,
+These are the same progress keys Explore lessons use, so a mode's progress is
+shared across the map pages and the lesson path. Each exercise reads
+`?mode=explore-*&level=N` from the route, runs one pass,
 saves its result under the node mode via the normal `saveRoundProgress`
 (reusing `LevelProgressEntity` — no separate store), then returns to the map.
 
@@ -228,7 +231,7 @@ saves its result under the node mode via the normal `saveRoundProgress`
 - A **chapter** is reachable when the **previous chapter's nodes are all
   passed** (chapter 1 is always reachable). A chapter is **complete** when all
   its nodes are passed (5, or 6 on French decks), and gets a green accent.
-- Because the node modes are `journey-*`, `isLevelUnlocked` returns `true` for
+- Because the node modes are `explore-*`, `isLevelUnlocked` returns `true` for
   them (the Journey page owns the gating), so the per-mode round-unlock rule
   does not interfere.
 
@@ -463,7 +466,7 @@ use the most familiar ones. The later the stage, the more Write than Builder.
 - A French noun is **always** shown and spoken **with its article**, exactly as
   written: "le café" / "un café" (screen text = audio).
 - The English side mirrors it: "the coffee" / "a coffee" / "the hotel"
-  (`englishWithArticle`, applied when the Tree deck is registered).
+  (`englishWithArticle`, applied when the lesson deck is registered).
 - The gender is shown as a small badge — "Masculine · un" / "Feminine · une" —
   on the Learn card and the Write answer, instead of "(m.)" / "(f.)" in the text.
   For l’ / les nouns the gender comes from the authored note.

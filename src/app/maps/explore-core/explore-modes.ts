@@ -2,26 +2,26 @@
  * Lesson modes — the activities a level contains: a Learn step, then 8 games
  * (quiz, match, match-audio, quiz-audio, write, builder, blanks, mix).
  * A level is complete when Learn is done and the 6 REQUIRED games are passed, in any
- * order. The audio games are optional (see TreeModeDef.optional); see tierProgress below.
+ * order. The audio games are optional (see ExploreModeDef.optional); see tierProgress below.
  *
  * Flashcards (flip) is not one of them: it's offered as OPTIONAL review (see
  * FLASHCARDS_REVIEW_MODE) and never gates level completion.
  *
- * Each mode maps to an existing exercise route + its own progress namespace, so
- * they're tracked independently under one deck level (the Tree synthetic deck),
- * separate from the real Journey.
+ * Each mode owns its progress namespace (`explore-<mode>`) under the lesson
+ * deck, so an activity's result is tracked independently of the others and of
+ * Journey+/++.
  *
- * @module app/maps/tree
+ * Exercise URLs are built from the mode id by `lesson-route.ts`.
+ *
+ * @module app/maps/explore-core
  */
 import type { PracticeMode } from '../../services/vocabulary.service';
 
-export interface TreeModeDef {
+export interface ExploreModeDef {
   /** Stable id / order key. */
   id: 'learn' | 'flip' | 'quiz' | 'write' | 'match' | 'match-audio' | 'quiz-audio' | 'builder' | 'sentence-builder' | 'blanks' | 'mix';
   /** Progress namespace (independent per mode). */
   mode: PracticeMode;
-  /** Exercise route the node launches. */
-  route: string;
   /** Ionicon name for the mode node. */
   icon: string;
   /** i18n key for the mode label (reuses the shared journey.node.* keys). */
@@ -38,23 +38,23 @@ export interface TreeModeDef {
 }
 
 /** The modes of a level, in display order (Learn first, then the games). */
-export const TREE_MODES: readonly TreeModeDef[] = [
-  { id: 'learn',   mode: 'journey-learn',   route: '/practice/learn',           icon: 'school-outline',      labelKey: 'journey.node.learn', homeKey: 'home.mode.learn', accent: '' },
-  { id: 'quiz',    mode: 'journey-quiz',    route: '/practice/quiz',            icon: 'help',                labelKey: 'journey.node.quiz', homeKey: 'home.mode.quiz', accent: 'quiz' },
-  { id: 'match',   mode: 'journey-match',   route: '/practice/match',           icon: 'git-compare-outline', labelKey: 'journey.node.match', homeKey: 'home.mode.match', accent: 'match' },
-  { id: 'match-audio', mode: 'journey-match-audio', route: '/practice/match',    icon: 'volume-high-outline', labelKey: 'journey.node.matchAudio', homeKey: 'home.mode.matchAudio', accent: 'match-audio', optional: true },
+export const EXPLORE_MODES: readonly ExploreModeDef[] = [
+  { id: 'learn',   mode: 'explore-learn',             icon: 'school-outline',      labelKey: 'journey.node.learn', homeKey: 'home.mode.learn', accent: '' },
+  { id: 'quiz',    mode: 'explore-quiz',               icon: 'help',                labelKey: 'journey.node.quiz', homeKey: 'home.mode.quiz', accent: 'quiz' },
+  { id: 'match',   mode: 'explore-match',             icon: 'git-compare-outline', labelKey: 'journey.node.match', homeKey: 'home.mode.match', accent: 'match' },
+  { id: 'match-audio', mode: 'explore-match-audio',    icon: 'volume-high-outline', labelKey: 'journey.node.matchAudio', homeKey: 'home.mode.matchAudio', accent: 'match-audio', optional: true },
   // Quiz audio: hear the word, pick the word you heard (see quiz.page.ts audioMode).
-  { id: 'quiz-audio', mode: 'journey-quiz-audio', route: '/practice/quiz', icon: 'volume-high-outline', labelKey: 'journey.node.quizAudio', homeKey: 'home.mode.quizAudio', accent: 'quiz-audio', optional: true },
-  { id: 'write',   mode: 'journey-write',   route: '/practice/journey-play',    icon: 'create-outline',      labelKey: 'journey.node.write', homeKey: 'home.mode.write', accent: 'write' },
-  { id: 'builder', mode: 'journey-builder', route: '/practice/journey-builder', icon: 'construct-outline', labelKey: 'home.mode.audioBuilder', homeKey: 'home.mode.audioBuilder', accent: 'builder' },
+  { id: 'quiz-audio', mode: 'explore-quiz-audio', icon: 'volume-high-outline', labelKey: 'journey.node.quizAudio', homeKey: 'home.mode.quizAudio', accent: 'quiz-audio', optional: true },
+  { id: 'write',   mode: 'explore-write',      icon: 'create-outline',      labelKey: 'journey.node.write', homeKey: 'home.mode.write', accent: 'write' },
+  { id: 'builder', mode: 'explore-builder', icon: 'construct-outline', labelKey: 'home.mode.audioBuilder', homeKey: 'home.mode.audioBuilder', accent: 'builder' },
   // Builder: build the sentence from blocks, then rebuild its translation in the other
   // language. Optional, so it never gates level completion for existing progress.
-  { id: 'sentence-builder', mode: 'journey-sentence-builder', route: '/practice/sentence-builder', icon: 'construct-outline', labelKey: 'home.mode.builder', homeKey: 'home.mode.builder', accent: 'builder', optional: true },
+  { id: 'sentence-builder', mode: 'explore-sentence-builder', icon: 'construct-outline', labelKey: 'home.mode.builder', homeKey: 'home.mode.builder', accent: 'builder', optional: true },
   // Blanks: pick the missing word in a sentence (authored sentences in Explore+).
-  { id: 'blanks',  mode: 'journey-blanks',  route: '/practice/blanks',          icon: 'reorder-four-outline', labelKey: 'home.mode.blanks', homeKey: 'home.mode.blanks', accent: 'blanks' },
+  { id: 'blanks',  mode: 'explore-blanks',           icon: 'reorder-four-outline', labelKey: 'home.mode.blanks', homeKey: 'home.mode.blanks', accent: 'blanks' },
   // Mix is the LAST node: a mixed session of the level's activities. It counts
   // toward tier completion like the others and is double-tap-completable (admin).
-  { id: 'mix',     mode: 'journey-mix',     route: '/practice/mix',             icon: 'shuffle-outline',     labelKey: 'home.mode.mix', homeKey: 'home.mode.mix', accent: '' },
+  { id: 'mix',     mode: 'explore-mix',                 icon: 'shuffle-outline',     labelKey: 'home.mode.mix', homeKey: 'home.mode.mix', accent: '' },
 ];
 
 /**
@@ -76,26 +76,26 @@ export const GAME_ORDER: readonly string[] = GAME_GROUPS.flatMap(g => g.ids);
 // ── Completion rule ───────────────────────────────────────────────────────────
 // A level is complete when its Learn step is done AND every REQUIRED game is passed
 // — in ANY order. Optional games (audio games) and flashcards never gate completion.
-// One shared rule so Explore, Explore+, the level page and the radial Tree can never disagree.
+// One shared rule so the Explore list, the lesson page and the grammar index never disagree.
 
 /** Games that gate level completion: every game that is not optional. */
-export const REQUIRED_GAMES = TREE_MODES.filter(m => isGameMode(m) && !m.optional).length;
+export const REQUIRED_GAMES = EXPLORE_MODES.filter(m => isGameMode(m) && !m.optional).length;
 
 /** Learn is the teaching intro; every other mode is a "game". */
 export function isGameMode(m: { id: string }): boolean { return m.id !== 'learn'; }
 
 /** Number of game modes available per level, required and optional (8 today). */
-export const GAME_COUNT = TREE_MODES.filter(isGameMode).length;
+export const GAME_COUNT = EXPLORE_MODES.filter(isGameMode).length;
 
 /** Rough time a mode takes, for the "~4 min left" estimates on the level page. */
-export const MODE_MINUTES: Record<TreeModeDef['id'], number> = {
+export const MODE_MINUTES: Record<ExploreModeDef['id'], number> = {
   learn: 3, flip: 2, quiz: 2, write: 3, match: 2, 'match-audio': 3, 'quiz-audio': 2,
   builder: 3, 'sentence-builder': 3, blanks: 3, mix: 4,
 };
 
 /** Estimated minutes for a mode id (unknown ids fall back to 3). */
 export function modeMinutes(id: string): number {
-  return MODE_MINUTES[id as TreeModeDef['id']] ?? 3;
+  return MODE_MINUTES[id as ExploreModeDef['id']] ?? 3;
 }
 
 export type ModeState = 'done' | 'active' | 'locked';
@@ -114,9 +114,9 @@ export interface TierProgress {
 }
 
 /** Compute a level's progress; `passed(m)` says whether a mode is passed. */
-export function tierProgress(passed: (m: TreeModeDef) => boolean): TierProgress {
-  const learnDone = TREE_MODES.some(m => !isGameMode(m) && passed(m));
-  const gamesDone = TREE_MODES.filter(m => isGameMode(m) && !m.optional && passed(m)).length;
+export function tierProgress(passed: (m: ExploreModeDef) => boolean): TierProgress {
+  const learnDone = EXPLORE_MODES.some(m => !isGameMode(m) && passed(m));
+  const gamesDone = EXPLORE_MODES.filter(m => isGameMode(m) && !m.optional && passed(m)).length;
   const steps = 1 + REQUIRED_GAMES;
   const doneSteps = (learnDone ? 1 : 0) + Math.min(gamesDone, REQUIRED_GAMES);
   return {
@@ -127,13 +127,13 @@ export function tierProgress(passed: (m: TreeModeDef) => boolean): TierProgress 
 }
 
 /**
- * Per-mode state, aligned with TREE_MODES order: a passed mode is 'done'; Learn
+ * Per-mode state, aligned with EXPLORE_MODES order: a passed mode is 'done'; Learn
  * is always playable; the games open once Learn is done (then ALL are open, in
  * any order). An unauthored tier locks everything.
  */
-export function modeStates(passed: (m: TreeModeDef) => boolean, authored = true): ModeState[] {
-  const learnDone = TREE_MODES.some(m => !isGameMode(m) && passed(m));
-  return TREE_MODES.map(m => {
+export function modeStates(passed: (m: ExploreModeDef) => boolean, authored = true): ModeState[] {
+  const learnDone = EXPLORE_MODES.some(m => !isGameMode(m) && passed(m));
+  return EXPLORE_MODES.map(m => {
     if (!authored) return 'locked';
     if (passed(m)) return 'done';
     return isGameMode(m) && !learnDone ? 'locked' : 'active';
@@ -145,13 +145,13 @@ export function modeStates(passed: (m: TreeModeDef) => boolean, authored = true)
  * never counted toward level completion. Surfaced as a separate "Review"
  * action (e.g. on the Explore+ detail page).
  */
-export const FLASHCARDS_REVIEW_MODE: TreeModeDef = {
-  id: 'flip', mode: 'journey-flip', route: '/practice/flip', icon: 'albums-outline', labelKey: 'journey.node.flip',
+export const FLASHCARDS_REVIEW_MODE: ExploreModeDef = {
+  id: 'flip', mode: 'explore-flip', icon: 'albums-outline', labelKey: 'journey.node.flip',
   homeKey: 'home.mode.flashcards', accent: '',
 };
 
 /** Minimum score for a mode to count as passed (= 1 star). */
-const TREE_PASS_SCORE = 50;   // = 1 star (shared/star-rules.ts)
+const EXPLORE_PASS_SCORE = 50;   // = 1 star (shared/star-rules.ts)
 
 /**
  * Whether a mode is PASSED, from its saved progress. It is the BEST result that
@@ -161,5 +161,5 @@ const TREE_PASS_SCORE = 50;   // = 1 star (shared/star-rules.ts)
  * best round, so once you've earned a star the mode stays done.
  */
 export function isModePassed(p: { bestStars?: number; bestScore?: number } | undefined | null): boolean {
-  return (p?.bestStars ?? 0) >= 1 || (p?.bestScore ?? 0) >= TREE_PASS_SCORE;
+  return (p?.bestStars ?? 0) >= 1 || (p?.bestScore ?? 0) >= EXPLORE_PASS_SCORE;
 }

@@ -85,7 +85,7 @@ export interface GeneratedPhrase {
 /** Options for `generatePhrases`. */
 export interface GenerateOptions {
   /**
-   * 'v2' = the Tree-curriculum generator (french-v2.ts) for AUTHORED decks
+   * 'v2' = the Explore-curriculum generator (french-v2.ts) for AUTHORED decks
    * whose nouns carry their article/gender. Default 'legacy' keeps the
    * original behaviour for the scraped course decks (Journey, Blanks).
    */

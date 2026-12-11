@@ -5,7 +5,7 @@
  * options; the user taps the word that fits. Sentences come from the
  * phrase-builder core (the same generator the Builder uses), so no hand-authored
  * sentence list is needed. Scored like Quiz: first-try accuracy into stars under
- * the 'blanks' mode (or 'journey-blanks' as a Journey node).
+ * the 'blanks' mode (or 'explore-blanks' as a Journey node).
  *
  * Supported languages: the phrase-builder has closed-class vocabulary for
  * French and Dutch. For any other language it yields no phrases, so the mode is
@@ -26,6 +26,7 @@ import { ArcadeService, parseArcadeVariant } from '../../services/arcade.service
 import { AddWordService } from '../../services/add-word.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
+import { readLessonRoute } from '../../maps/explore-plus/lesson-route';
 import { stripGlossNotes } from '../../shared/gloss-text';
 import { optionLabel } from '../../shared/option-case';
 import { endMarkOf, joinSentence, wordsWithoutMark } from '../../shared/sentence-marks';
@@ -172,7 +173,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
   @ViewChild('wppInput') private wppInput?: ElementRef<HTMLInputElement>;
   /** Deck the session runs on (cached so a restart can rebuild it). */
   private deckId = '';
-  /** Progress namespace: 'blanks' normally, 'journey-blanks' as a Journey node. */
+  /** Progress namespace: 'blanks' normally, 'explore-blanks' as a Journey node. */
   private mode: PracticeMode = 'blanks';
   private backUrl = '/practice';
   /** True for a Journey node: one pass, back to the map. */
@@ -238,8 +239,9 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
   /** Read the route into this page's state and build the session's questions.
    *  Runs on entry and again on a restart (which reuses the same URL). */
   private async loadSession(): Promise<void> {
+    const lesson = readLessonRoute(this.route);
     const levelParam = this.route.snapshot.queryParamMap.get('level');
-    this.contentLevel = levelParam ? parseInt(levelParam, 10) : 0;
+    this.contentLevel = lesson?.level ?? (levelParam ? parseInt(levelParam, 10) : 0);
     this.levelNumber = this.contentLevel;
     const styleParam = this.route.snapshot.queryParamMap.get('style');
     if (styleParam === 'plus' || styleParam === 'write' || styleParam === 'typed') {
@@ -248,8 +250,13 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
       // from the URL so the exercise still shows the lesson the user picked.
       this.levelNumber = 0;
     }
-    if (this.route.snapshot.queryParamMap.get('mode') === 'journey-blanks') {
-      this.mode = 'journey-blanks';
+    if (lesson) {
+      this.deckId = lesson.deckId;
+      this.mode = lesson.mode;
+      this.backUrl = lesson.backUrl;
+      this.singlePass = true;
+    } else if (this.route.snapshot.queryParamMap.get('mode') === 'explore-blanks') {
+      this.mode = 'explore-blanks';
       this.backUrl = journeyBackUrl(this.route.snapshot.queryParamMap);
       this.singlePass = true;
     }
@@ -299,7 +306,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
     // Journey node, auto-pass so the chapter isn't blocked; standalone shows a
     // friendly empty complete screen.
     if (this.questions.length === 0) {
-      if (this.mode === 'journey-blanks' && this.levelNumber > 0) {
+      if (this.mode === 'explore-blanks' && this.levelNumber > 0) {
         await this.vocabularyService.saveRoundProgress(deckId, this.mode, this.levelNumber, 100);
         this.leaving = true;
         this.navCtrl.navigateBack(this.backUrl);
@@ -401,7 +408,7 @@ export class BlanksPage extends ExerciseSessionBase implements OnInit, OnDestroy
       // Explore+ lessons: the lesson's AUTHORED sentences (nothing generated).
       tokens = [];
       phrases = lessonPhrases(level, this.MAX_QUESTIONS * 2);
-    } else if (this.vocabularyService.isTreeDeckId(deckId)) {
+    } else if (this.vocabularyService.isCurriculumDeckId(deckId)) {
       // Explore: the v2 generator over this level + the levels in ?pool=.
       const poolParam = this.route.snapshot.queryParamMap.get('pool');
       const earlierLevels = poolParam

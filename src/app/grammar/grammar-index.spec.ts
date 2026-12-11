@@ -146,8 +146,8 @@ describe('grammarBackHref', () => {
   });
 
   it('returns the lesson URL that opened the hub', () => {
-    expect(grammarBackHref('/practice/tier/a1-01/1?origin=explore-plus'))
-      .toBe('/practice/tier/a1-01/1?origin=explore-plus');
+    expect(grammarBackHref('/practice/fr/lessons/a1-01'))
+      .toBe('/practice/fr/lessons/a1-01');
   });
 
   it('rejects anything that is not an in-app path', () => {

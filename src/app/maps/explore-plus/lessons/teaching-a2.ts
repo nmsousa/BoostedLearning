@@ -1,8 +1,8 @@
 /**
  * Teaching content for the A2 lessons, written as grammar-book spreads.
  *
- * Same shape as teaching-a1.ts: a lesson gets a table of contents, one page per
- * rule and the quick checks answered right under it. Every check uses only
+ * Same shape as teaching-a1.ts: one page per rule, then the quick checks
+ * answered right under it in one continuous flow. Every check uses only
  * words the course has taught by that lesson (npm run content:check flags any
  * option the learner has not met yet).
  *

@@ -8,7 +8,7 @@
  *    open more: every lesson up to the start lesson, and EVERY lesson of each
  *    band up to the highest band passed. Test results only ever RAISE this;
  *    a failed test never locks anything again;
- *  - implements LevelEngine so the shared level page (TierDetailPage) works
+ *  - implements LevelEngine so the shared lesson page (LessonDetailPage) works
  *    unchanged (node id = lesson id, always tier 1).
  *
  * French only for now (the lessons are French content).
@@ -16,10 +16,11 @@
  * @module app/maps/explore-plus
  */
 import { englishWithArticle } from '../../shared/articles';
+import { LESSON_DECK_PREFIX, LESSON_LANGS, lessonExerciseUrl, lessonUrlMode } from './lesson-route';
 import {
-  TREE_MODES, FLASHCARDS_REVIEW_MODE, tierProgress, modeStates, isModePassed, type TierProgress,
-} from '../tree/tree-modes';
-import type { LevelEngine, TreeEngineDeps, TreeModeView, TreeNode, TreeTier } from '../tree/tree-engine';
+  EXPLORE_MODES, tierProgress, modeStates, isModePassed, type TierProgress,
+} from '../explore-core/explore-modes';
+import type { LevelEngine, ExploreEngineDeps, ExploreModeView, ExploreNode, ExploreTier } from '../explore-core/explore-engine';
 import { BANDS, LESSONS, bandOf, levelOfLesson, lessonDeckGroups, type BandDef, type Lesson, type LessonBand } from './lessons/lessons';
 import type { VocabularyService } from '../../services/vocabulary.service';
 
@@ -43,13 +44,13 @@ export interface LessonCard {
 
 export class LessonEngine implements LevelEngine {
   /** Deck id prefix → "lesson-<lang>". */
-  static readonly DECK_PREFIX = 'lesson';
+  static readonly DECK_PREFIX = LESSON_DECK_PREFIX;
   /** localStorage key of the placement start (a lesson id). */
   static readonly START_KEY = 'boostionary.explorePlus.start';
   /** localStorage key of the highest band opened by a test (a band id). */
   static readonly OPEN_BAND_KEY = 'boostionary.explorePlus.openBand';
   /** Languages that have lessons. */
-  static readonly LANGS = ['fr'];
+  static readonly LANGS = LESSON_LANGS;
 
   deckId = '';
   private passedModes = new Set<string>();
@@ -58,7 +59,7 @@ export class LessonEngine implements LevelEngine {
   /** Every lesson of the bands up to this index is open (-1 = none). */
   private openBandIndex = -1;
 
-  constructor(private readonly deps: TreeEngineDeps) {}
+  constructor(private readonly deps: ExploreEngineDeps) {}
 
   /**
    * Registers the Explore lesson deck for every language with lessons. Called
@@ -67,7 +68,7 @@ export class LessonEngine implements LevelEngine {
    */
   static ensureDecks(vocabulary: VocabularyService): void {
     for (const lang of LessonEngine.LANGS) {
-      vocabulary.registerTreeDeck(lang, lessonDeckGroups(), LessonEngine.DECK_PREFIX);
+      vocabulary.registerCurriculumDeck(lang, lessonDeckGroups(), LessonEngine.DECK_PREFIX);
     }
   }
 
@@ -82,13 +83,13 @@ export class LessonEngine implements LevelEngine {
     this.readStart();
     if (!LessonEngine.LANGS.includes(lang)) { this.deckId = ''; this.passedModes.clear(); return; }
 
-    this.deckId = this.deps.vocabulary.registerTreeDeck(lang, lessonDeckGroups(), LessonEngine.DECK_PREFIX);
+    this.deckId = this.deps.vocabulary.registerCurriculumDeck(lang, lessonDeckGroups(), LessonEngine.DECK_PREFIX);
 
     const progress = await this.deps.vocabulary.getDeckLevelProgressMap(this.deckId);
     this.passedModes = new Set<string>();
     LESSONS.forEach((_l, i) => {
       const level = this.levelAt(i);
-      for (const m of TREE_MODES) {
+      for (const m of EXPLORE_MODES) {
         if (isModePassed(progress.get(`${m.mode}-${level}`))) this.passedModes.add(`${level}:${m.mode}`);
       }
     });
@@ -198,7 +199,7 @@ export class LessonEngine implements LevelEngine {
   // ── LevelEngine (the shared level page) ─────────────────────────────────────
   private indexOf(id: string): number { return LESSONS.findIndex(l => l.id === id); }
 
-  nodeById(id: string): TreeNode | null {
+  nodeById(id: string): ExploreNode | null {
     const i = this.indexOf(id);
     if (i < 0) return null;
     const lesson = LESSONS[i];
@@ -214,7 +215,7 @@ export class LessonEngine implements LevelEngine {
     return tier === 1 && this.indexOf(nodeId) >= 0;
   }
 
-  tiersFor(node: TreeNode, _maxTier: number): TreeTier[] {
+  tiersFor(node: ExploreNode, _maxTier: number): ExploreTier[] {
     const i = this.indexOf(node.id);
     if (i < 0) return [];
     const lesson = LESSONS[i];
@@ -222,8 +223,8 @@ export class LessonEngine implements LevelEngine {
     const numberInBand = LESSONS.slice(0, i + 1).filter(l => bandOf(l.band).cefr === band.cefr).length;
     const level = this.levelAt(i);
     const states = modeStates(m => this.passedModes.has(`${level}:${m.mode}`), true);
-    const modes: TreeModeView[] = TREE_MODES.map((m, mi) => ({
-      modeIndex: mi, id: m.id, mode: m.mode, route: m.route, icon: m.icon, labelKey: m.labelKey,
+    const modes: ExploreModeView[] = EXPLORE_MODES.map((m, mi) => ({
+      modeIndex: mi, id: m.id, mode: m.mode, icon: m.icon, labelKey: m.labelKey,
       homeKey: m.homeKey, accent: m.accent, state: states[mi],
     }));
     return [{
@@ -241,35 +242,32 @@ grammarExamples: lesson.grammarExamples,
   }
 
   launchMode(nodeId: string, _tier: number, modeIndex: number): void {
-    const level = levelOfLesson(nodeId);
-    const def = TREE_MODES[modeIndex];
-    if (!this.deckId || !level || !def) return;
-    void this.deps.nav.navigateForward([def.route, this.deckId], {
-      queryParams: { level, mode: def.mode, from: this.deps.from, ...(this.deps.extraQuery?.() ?? {}) },
-    });
+    const def = EXPLORE_MODES[modeIndex];
+    const urlMode = def ? lessonUrlMode(def.mode) : null;
+    if (!this.deckId || !urlMode) return;
+    void this.deps.nav.navigateForward(lessonExerciseUrl(nodeId, urlMode, this.deps.settings.learningLanguage()));
   }
 
   /** Optional Blanks+ / Write+ / Write++ practice on this lesson (no progress). */
   launchPlus(nodeId: string, _tier: number, style: 'plus' | 'write' | 'typed'): void {
-    const level = levelOfLesson(nodeId);
-    if (!this.deckId || !level) return;
-    void this.deps.nav.navigateForward(['/practice/blanks', this.deckId], {
-      queryParams: { level, mode: 'journey-blanks', style, from: this.deps.from, ...(this.deps.extraQuery?.() ?? {}) },
-    });
+    if (!this.deckId) return;
+    void this.deps.nav.navigateForward(
+      lessonExerciseUrl(nodeId, 'blanks', this.deps.settings.learningLanguage()),
+      { queryParams: { style } },
+    );
   }
 
   launchReview(nodeId: string, _tier: number): void {
-    const level = levelOfLesson(nodeId);
-    if (!this.deckId || !level) return;
-    void this.deps.nav.navigateForward([FLASHCARDS_REVIEW_MODE.route, this.deckId], {
-      queryParams: { level, mode: FLASHCARDS_REVIEW_MODE.mode, from: this.deps.from, ...(this.deps.extraQuery?.() ?? {}) },
-    });
+    if (!this.deckId) return;
+    void this.deps.nav.navigateForward(
+      lessonExerciseUrl(nodeId, 'flip', this.deps.settings.learningLanguage()),
+    );
   }
 
   // ── Admin ───────────────────────────────────────────────────────────────────
   async adminCompleteMode(nodeId: string, _tier: number, modeIndex: number): Promise<void> {
     const level = levelOfLesson(nodeId);
-    const def = TREE_MODES[modeIndex];
+    const def = EXPLORE_MODES[modeIndex];
     if (!this.adminMode || !this.deckId || !level || !def) return;
     await this.passMode(level, def.mode);
   }
@@ -277,7 +275,7 @@ grammarExamples: lesson.grammarExamples,
   /** Admin: complete a whole lesson (Learn + every game). */
   async adminCompleteLesson(index: number): Promise<void> {
     if (!this.adminMode || !this.deckId) return;
-    for (const m of TREE_MODES) await this.passMode(this.levelAt(index), m.mode);
+    for (const m of EXPLORE_MODES) await this.passMode(this.levelAt(index), m.mode);
   }
 
   /** Admin: complete every lesson in one CEFR level (e.g. all of A2). */

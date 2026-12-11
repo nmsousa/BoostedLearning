@@ -42,6 +42,8 @@ export type AuditRuleId =
   | 'sentence-duplicate'
   /** A quick check's answer is not among its own options. */
   | 'check-answer-missing'
+  /** A quick check does not have exactly one blank. */
+  | 'check-blank-count'
   /** A quick check has fewer than two or more than three distinct options. */
   | 'check-option-count'
   /** A check option is a word the course never teaches. */
@@ -244,6 +246,13 @@ export function auditLessons(lessons: readonly Lesson[]): AuditIssue[] {
   for (const lesson of lessons) {
     for (const section of lesson.teaching?.sections ?? []) {
       for (const check of section.checks ?? []) {
+        // One choice completes one blank. A prompt with two blanks leaves the
+        // second one open forever, because the check accepts a single answer.
+        const blanks = check.prompt.match(/_{3,}/g)?.length ?? 0;
+        if (blanks !== 1) {
+          push('check-blank-count', 'error', lesson.id, check.prompt,
+            `Expected exactly one "___" blank, found ${blanks}.`);
+        }
         const answer = normToken(check.answer);
         const options = check.options.map(normToken);
         if (!options.includes(answer)) {

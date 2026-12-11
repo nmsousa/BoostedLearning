@@ -1,7 +1,7 @@
 # Explore content (French)
 
 Every word and example sentence in Explore, as shipped in
-`src/app/maps/tree/tree-curriculum.ts`. Regenerate with
+`src/app/maps/explore-core/explore-curriculum.ts`. Regenerate with
 `node scripts/export-explore-content.mjs`.
 
 - **French** is shown as the app displays it today (nouns WITH their article,

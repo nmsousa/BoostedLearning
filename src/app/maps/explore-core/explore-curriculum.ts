@@ -1,5 +1,5 @@
-﻿/**
- * Tree curriculum — French Core Vocabulary + thematic progression.
+/**
+ * Explore curriculum — French Core Vocabulary + thematic progression.
  *
  * Implements the curriculum brief in
  * mockups/Boostionary_French_Core_Vocabulary_Curriculum_for_Kiro.md, with the
@@ -22,16 +22,15 @@
  *  - English prompts must be unique within a tier (the deck de-duplicates
  *    cards by English prompt inside a level).
  *
- * This is a DATA module (no Angular). The unlock engine (tree-progression.ts)
- * and the Tree page read from it. The number of tiers and the "distinct themes
- * to advance" threshold are config values here, never hard-coded in the UI.
+ * This is a DATA module (no Angular); the lesson engine and the exercise pages
+ * read from it. The number of tiers and the "distinct themes to advance"
+ * threshold are config values here, never hard-coded in the UI.
  *
  * ⚠️ CONTENT REVIEW: the French here is authored to be grammatically careful,
  * but it has NOT been validated by a native reviewer. Per the brief it must be
- * reviewed before being treated as final/production content. It ships behind
- * the experimental Tree mode as a reviewable first draft.
+ * reviewed before being treated as final/production content.
  *
- * @module app/maps/tree
+ * @module app/maps/explore-core
  */
 
 /** A single vocabulary item with the minimal French metadata we need. */
@@ -421,7 +420,7 @@ export const CORE_TIERS: CoreTierDef[] = [
 ];
 
 /** Config: tiers + the distinct-themes-per-tier threshold (brief §6.1). */
-export const TREE_CONFIG = {
+export const EXPLORE_CONFIG = {
   coreTiers: CORE_TIERS.length,
   /**
    * Distinct theme milestones at tier N needed to unlock Core tier N+1.
@@ -441,7 +440,7 @@ export const TREE_CONFIG = {
  *   Theme #i (0-based), t → level coreSlots + i*themeSlots + t
  * Slots without authored content are registered as a "—" placeholder level.
  */
-export const TREE_LAYOUT = {
+export const EXPLORE_LAYOUT = {
   coreSlots: 20,
   themeSlots: 20,
 };
@@ -453,18 +452,18 @@ export function coreLevelOf(tier: number): number {
 
 /** Deck level of a theme tier (theme index in THEME_DEFS, tier 1-based). */
 export function themeLevelOf(themeIndex: number, tier: number): number {
-  return TREE_LAYOUT.coreSlots + themeIndex * TREE_LAYOUT.themeSlots + tier;
+  return EXPLORE_LAYOUT.coreSlots + themeIndex * EXPLORE_LAYOUT.themeSlots + tier;
 }
 
 /**
  * The deck levels of the SAME topic (the Core, or one theme) up to and including
  * `level`: this level plus the topic's earlier tiers. E.g. Travel L2 → [Travel L1,
  * Travel L2]; Core L3 → [Core 1, 2, 3]. Used to keep quiz-style wrong answers on
- * topic (a travel word shouldn't be offered "head"). Empty if `level` isn't a
- * Tree layout level (e.g. a non-Tree deck).
+ * topic (a travel word shouldn't be offered "head"). Empty if `level` isn't an
+ * Explore layout level (e.g. a lesson deck level).
  */
 export function topicLevelsUpTo(level: number): number[] {
-  const { coreSlots, themeSlots } = TREE_LAYOUT;
+  const { coreSlots, themeSlots } = EXPLORE_LAYOUT;
   if (!Number.isInteger(level) || level < 1) return [];
   if (level <= coreSlots) return Array.from({ length: level }, (_v, i) => coreLevelOf(i + 1));
   const themeIndex = Math.floor((level - coreSlots - 1) / themeSlots);

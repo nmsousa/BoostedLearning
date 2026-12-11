@@ -27,6 +27,17 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.12.0',
+    date: '2026-12-11T02:31:40Z',
+    notes: [
+      'Learn mode now starts on Rule 1. The lesson index page and the top tabs are gone.',
+      'The progress bar is back at the top and uses one theme colour. It follows your place in the lesson, including when you go back.',
+      'A small outline button opens the lesson map at any time. Rules show one idea per line, and examples are speech bubbles with their own sound button.',
+      'A1 lesson 2 now teaches bonne journée, bonne soirée, bonne nuit and à bientôt before its quick checks ask about them.',
+      'Press Enter to continue or submit in the exercise screens.',
+    ],
+  },
+  {
     version: '1.11.0',
     date: '2026-12-10T02:25:00Z',
     notes: [

@@ -149,7 +149,8 @@
   <div class="footer-inner">
     <!-- Check: validate the arrangement only when the user is ready (the row
          must be full). Nothing turns red until this is pressed. -->
-    <ion-button *ngIf="!stage.done" expand="block" [color]="warning ? 'warning' : undefined" [disabled]="!canCheck" (click)="check()">
+    <ion-button *ngIf="!stage.done" expand="block" [color]="warning ? 'warning' : undefined" [disabled]="!canCheck"
+      (click)="check()" (appEnterAction)="check()">
       {{ (warning ? 'mode.continue' : 'builder.check') | translate }}
     </ion-button>
   </div>

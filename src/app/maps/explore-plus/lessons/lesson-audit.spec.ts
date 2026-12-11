@@ -134,6 +134,14 @@ describe('Explore+ content audit', () => {
     expect(auditErrors(issues)).toHaveLength(1);
   });
 
+  it('requires exactly one blank in a quick check', () => {
+    const broken = lesson('k-01', [], [{ fr: 'pomme', en: 'apple' }]);
+    broken.teaching = { sections: [{ label: 'Règle 1', title: 't', body: 'b', checks: [{ prompt: 'Je mange ___ pomme et ___ poire.', en: 'I eat an apple and a pear.', answer: 'une', options: ['une', 'un'] }] }] };
+    const issues = auditLessons([broken]);
+    expect(of(issues, 'check-blank-count')).toHaveLength(1);
+    expect(auditErrors(issues)).toHaveLength(1);
+  });
+
   it('requires two or three different options in a quick check', () => {
     const broken = lesson('k-01', [], [{ fr: 'pomme', en: 'apple' }]);
     broken.teaching = { sections: [{ label: 'Règle 1', title: 't', body: 'b', checks: [{ prompt: 'Je mange une ___.', en: 'I eat an apple.', answer: 'pomme', options: ['pomme', 'pomme'] }] }] };

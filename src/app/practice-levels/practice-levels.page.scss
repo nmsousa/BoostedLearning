@@ -1,5 +1,5 @@
 // Playroom banner (kept in its own file to spare the component style budget).
-@import './playroom-banner.scss';
+@use './playroom-banner.scss';
 
 // Mode title with its icon (matches the homepage mode icons).
 .mode-title {
@@ -62,7 +62,7 @@
   }
 }
 
-.flashcards-container {
+.practice-levels-container {
   // A touch more breathing room above the list (the deck header is hidden for
   // a lone bundled deck, so "Níveis" would otherwise sit tight to the toolbar).
   padding: 18px 12px 12px;

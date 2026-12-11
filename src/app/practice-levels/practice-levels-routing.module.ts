@@ -1,12 +1,13 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { exploreLessonGuard } from '../guards/explore-lesson.guard';
 
-import { FlashcardsPage } from './flashcards.page';
+import { PracticeLevelsPage } from './practice-levels.page';
 
 const routes: Routes = [
   {
     path: '',
-    component: FlashcardsPage
+    component: PracticeLevelsPage
   },
   {
     // Write mode (type-the-translation). Kept at both 'write' and the legacy
@@ -42,12 +43,12 @@ const routes: Routes = [
   },
   {
     // Blanks mode (fill-in-the-blank: pick the missing word in a sentence).
-    // Also serves the Journey 'blanks' node via ?mode=journey-blanks.
+    // Also serves the Journey 'blanks' node via ?mode=explore-blanks.
     path: 'blanks/:id',
     loadChildren: () => import('../exercises/blanks/blanks.module').then(m => m.BlanksPageModule)
   },
   {
-    // EXPERIMENTAL: Journey+ — redesigned map. Same journey-* progress.
+    // EXPERIMENTAL: Journey+ — redesigned map over the Explore progress keys.
     // (The classic "Journey" map was removed; Journey+/++ remain.)
     path: 'journey-plus',
     loadChildren: () => import('../maps/journey-plus/journey-plus.module').then(m => m.JourneyPlusPageModule)
@@ -62,11 +63,80 @@ const routes: Routes = [
     path: 'explore',
     loadChildren: () => import('../maps/explore-plus/explore-plus.module').then(m => m.ExplorePlusPageModule)
   },
+  // ── Explore lessons ────────────────────────────────────────────────────────
+  // /practice/fr/lessons/a1-01[/quiz]. The language identifies the lesson deck;
+  // the level is derived from the lesson id. The guard checks that the lesson is
+  // actually open, so editing the URL cannot unlock later content.
   {
-    // The level page used by Explore: one lesson's level (words, Learn, 8 games
-    // — 6 of them required, the 2 audio games optional). /practice/tier/<lessonId>/<tier>
-    path: 'tier/:nodeId/:tier',
-    loadChildren: () => import('../maps/tier-detail/tier-detail.module').then(m => m.TierDetailPageModule)
+    path: ':lang/lessons/:lessonId',
+    canActivate: [exploreLessonGuard],
+    loadChildren: () => import('../maps/lesson-detail/lesson-detail.module').then(m => m.LessonDetailPageModule)
+  },
+  {
+    path: ':lang/lessons/:lessonId/learn',
+    canActivate: [exploreLessonGuard],
+    data: { lessonMode: 'explore-learn' },
+    loadChildren: () => import('../exercises/learn/learn.module').then(m => m.LearnPageModule)
+  },
+  {
+    path: ':lang/lessons/:lessonId/quiz',
+    canActivate: [exploreLessonGuard],
+    data: { lessonMode: 'explore-quiz' },
+    loadChildren: () => import('../exercises/quiz/quiz.module').then(m => m.QuizPageModule)
+  },
+  {
+    path: ':lang/lessons/:lessonId/quiz-audio',
+    canActivate: [exploreLessonGuard],
+    data: { lessonMode: 'explore-quiz-audio' },
+    loadChildren: () => import('../exercises/quiz/quiz.module').then(m => m.QuizPageModule)
+  },
+  {
+    path: ':lang/lessons/:lessonId/match',
+    canActivate: [exploreLessonGuard],
+    data: { lessonMode: 'explore-match' },
+    loadChildren: () => import('../exercises/match/match.module').then(m => m.MatchPageModule)
+  },
+  {
+    path: ':lang/lessons/:lessonId/match-audio',
+    canActivate: [exploreLessonGuard],
+    data: { lessonMode: 'explore-match-audio' },
+    loadChildren: () => import('../exercises/match/match.module').then(m => m.MatchPageModule)
+  },
+  {
+    path: ':lang/lessons/:lessonId/write',
+    canActivate: [exploreLessonGuard],
+    data: { lessonMode: 'explore-write' },
+    loadChildren: () => import('../exercises/study/study.module').then(m => m.StudyPageModule)
+  },
+  {
+    path: ':lang/lessons/:lessonId/builder',
+    canActivate: [exploreLessonGuard],
+    data: { lessonMode: 'explore-builder' },
+    loadChildren: () => import('../exercises/audio-builder/audio-builder.module').then(m => m.AudioBuilderPageModule)
+  },
+  {
+    path: ':lang/lessons/:lessonId/sentence-builder',
+    canActivate: [exploreLessonGuard],
+    data: { lessonMode: 'explore-sentence-builder' },
+    loadChildren: () => import('../exercises/builder/builder.module').then(m => m.BuilderPageModule)
+  },
+  {
+    path: ':lang/lessons/:lessonId/blanks',
+    canActivate: [exploreLessonGuard],
+    data: { lessonMode: 'explore-blanks' },
+    loadChildren: () => import('../exercises/blanks/blanks.module').then(m => m.BlanksPageModule)
+  },
+  {
+    path: ':lang/lessons/:lessonId/mix',
+    canActivate: [exploreLessonGuard],
+    data: { lessonMode: 'explore-mix' },
+    loadChildren: () => import('../exercises/mix/mix.module').then(m => m.MixPageModule)
+  },
+  {
+    path: ':lang/lessons/:lessonId/flip',
+    canActivate: [exploreLessonGuard],
+    data: { lessonMode: 'explore-flip' },
+    loadChildren: () => import('../exercises/flip/flip.module').then(m => m.FlipPageModule)
   },
   {
     // Mix — a single session mixing several exercise types for a level.
@@ -81,7 +151,7 @@ const routes: Routes = [
   },
   {
     // EXPERIMENTAL: a Journey level reuses the Write exercise, scored under
-    // the 'journey' mode (via ?mode=journey).
+    // the 'explore-write' mode (via ?mode=explore-write).
     path: 'journey-play/:id',
     loadChildren: () => import('../exercises/study/study.module').then(m => m.StudyPageModule)
   },
@@ -97,8 +167,8 @@ const routes: Routes = [
     loadChildren: () => import('../exercises/audio-builder/audio-builder.module').then(m => m.AudioBuilderPageModule)
   },
   {
-    // Journey BUILDER node: the same audio-only phrase builder, scored under
-    // 'journey-builder' (via ?mode=journey-builder&level=N).
+    // Journey+ BUILDER node: the same audio-only phrase builder, scored under
+    // 'explore-builder' (via ?mode=explore-builder&level=N).
     path: 'journey-builder/:id',
     loadChildren: () => import('../exercises/audio-builder/audio-builder.module').then(m => m.AudioBuilderPageModule)
   },
@@ -110,7 +180,7 @@ const routes: Routes = [
   },
   {
     // Journey Builder node: the same block builder, scored under
-    // 'journey-sentence-builder' (via ?mode=journey-sentence-builder&level=N).
+    // 'explore-sentence-builder' (via ?mode=explore-sentence-builder&level=N).
     path: 'sentence-builder/:id',
     loadChildren: () => import('../exercises/builder/builder.module').then(m => m.BuilderPageModule)
   },
@@ -130,4 +200,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class FlashcardsPageRoutingModule {}
+export class PracticeLevelsPageRoutingModule {}

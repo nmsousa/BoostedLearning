@@ -10,20 +10,20 @@
  */
 
 /* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+@use "@ionic/angular/css/core.css";
 
 /* Basic CSS for apps built with Ionic */
-@import "@ionic/angular/css/normalize.css";
-@import "@ionic/angular/css/structure.css";
-@import "@ionic/angular/css/typography.css";
-@import "@ionic/angular/css/display.css";
+@use "@ionic/angular/css/normalize.css";
+@use "@ionic/angular/css/structure.css";
+@use "@ionic/angular/css/typography.css";
+@use "@ionic/angular/css/display.css";
 
 /* Optional CSS utils that can be commented out */
-@import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
-@import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
-@import "@ionic/angular/css/flex-utils.css";
+@use "@ionic/angular/css/padding.css";
+@use "@ionic/angular/css/float-elements.css";
+@use "@ionic/angular/css/text-alignment.css";
+@use "@ionic/angular/css/text-transformation.css";
+@use "@ionic/angular/css/flex-utils.css";
 
 /**
  * Ionic Dark Mode
@@ -35,13 +35,13 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* Dark mode is toggled via the `.ion-palette-dark` class on <html>,
    driven by the user's theme setting (see AppComponent / variables.scss). */
-@import "@ionic/angular/css/palettes/dark.class.css";
+@use "@ionic/angular/css/palettes/dark.class.css";
 
 /* Arcade game-mode skins (opt-in via data-arcade). */
-@import './theme/arcade.scss';
-@import './theme/arcade-home.scss';
+@use './theme/arcade';
+@use './theme/arcade-home';
 /* The Playroom: alternate games (riso print, deliberately not the Arcade). */
-@import './theme/playroom-home.scss';
+@use './theme/playroom-home';
 
 /**
  * Shared page surfaces
@@ -530,21 +530,9 @@ ion-modal.placement-result-modal {
 /* Lesson sheets: drag handle sits lower, clear of the top edge. */
 ion-modal.lesson-sheet-modal::part(handle) { top: 14px; }
 
-/* Exit confirm sheet: drag handle sits lower so the title clears it. */
-ion-modal.exit-confirm-sheet::part(handle) { top: 14px; }
-
-/* The sheet uses the raised card surface plus a hairline edge and shadow, so
-   its top boundary is visible even when the page behind is the same tone. */
-ion-modal.exit-confirm-sheet {
-  --background: var(--ion-color-light);
-  --border-radius: 20px 20px 0 0;
-}
-ion-modal.exit-confirm-sheet::part(content) {
-  border: 1px solid rgba(var(--ion-text-color-rgb), 0.16);
-  border-bottom: 0;
-  border-radius: 20px 20px 0 0;
-  box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.32);
-}
+/* The exit confirm (ExitConfirmService) IS an app-dialog: it carries
+   `app-dialog` plus its own `exit-confirm` marker class, so it needs no
+   styling of its own — the app-dialog block below applies to it too. */
 
 /* ── App dialogs (AppDialogService) ─────────────────────────────────────────
    Every confirm, message and prompt: the End Study sheet's look — full width,
@@ -572,12 +560,16 @@ ion-modal.app-dialog .ion-page {
   display: block;
   contain: content;
 }
+/* The sheet is sized to its content by definition (`--height: auto`), so the
+   padding below is the whole bottom margin — no fixed height, no empty band.
+   26px at the top clears the handle pill (10px down, 5px tall); the bottom
+   keeps the safe area plus one comfortable gap. */
 .ads-wrap {
   display: flex;
   flex-direction: column;
   gap: 10px;
   max-height: 90vh;
-  padding: 26px 20px calc(20px + var(--ion-safe-area-bottom, 0px));
+  padding: 30px 20px calc(18px + var(--ion-safe-area-bottom, 0px));
   box-sizing: border-box;
   color: var(--ion-text-color);
   /* The sheet owns vertical gestures: whatever it can't scroll itself is
@@ -655,54 +647,3 @@ ion-modal.app-dialog .ion-page {
 /* Admin dialogs keep their amber accent; rules text reads as a left-aligned list. */
 ion-modal.app-dialog.admin-alert .ads-title { color: var(--admin); }
 ion-modal.app-dialog.rules-alert .ads-message { text-align: left; font-size: 0.9rem; line-height: 1.45; }
-
-/* Exit confirm (shared by every exercise mode, incl. Write's study-end-confirm):
-   both buttons are centred and compact. Cancel is filled; End is outlined.
-   The alert wrapper takes focus when opened; hide its browser focus ring. */
-.exit-confirm, .study-end-confirm,
-.exit-confirm .alert-wrapper, .study-end-confirm .alert-wrapper {
-  outline: none !important;
-}
-.exit-confirm .alert-button-group,
-.study-end-confirm .alert-button-group {
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 16px 16px;
-}
-@media (min-width: 600px) {
-  .exit-confirm .alert-wrapper, .study-end-confirm .alert-wrapper { max-width: 280px; }
-}
-.exit-confirm .alert-button-group .alert-button,
-.study-end-confirm .alert-button-group .alert-button {
-  flex: 0 0 auto;
-  width: 100%;
-  justify-content: center;
-  text-align: center;
-  height: 40px;
-  margin: 0;
-  padding: 0 24px;
-  border-radius: 12px;
-  font-size: 0.95rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.exit-confirm .alert-button-group .alert-button .alert-button-inner,
-.study-end-confirm .alert-button-group .alert-button .alert-button-inner {
-  justify-content: center;
-}
-.exit-confirm .alert-button-group .alert-button:first-child,
-.study-end-confirm .alert-button-group .alert-button:first-child {
-  font-weight: 800;
-  background: var(--ion-color-primary, #3880ff);
-  color: #fff;
-  border: 1.5px solid transparent;
-}
-.exit-confirm .alert-button-group .alert-button:last-child,
-.study-end-confirm .alert-button-group .alert-button:last-child {
-  font-weight: 700;
-  background: transparent;
-  color: var(--ion-text-color, #fff);
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  opacity: 1;
-}

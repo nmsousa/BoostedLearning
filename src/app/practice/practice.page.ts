@@ -146,7 +146,7 @@ export class PracticePage implements OnInit, ViewWillEnter {
     const mode = this.modes.find(m => m.id === this.selectedModeId) ?? this.modes[0];
     // All practice words live in level 1 of the single-skill transient deck.
     // Match Audio reuses the Match page; the mode param switches it to audio
-    // (same pattern as FlashcardsPage / journey-model / tree-modes).
+    // (same pattern as PracticeLevelsPage / journey-model / explore-modes).
     const queryParams: Record<string, string | number> = { level: 1, from: 'practice' };
     if (mode.id === 'match-audio') queryParams['mode'] = 'match-audio';
     this.navCtrl.navigateForward([mode.route, deckId], { queryParams });

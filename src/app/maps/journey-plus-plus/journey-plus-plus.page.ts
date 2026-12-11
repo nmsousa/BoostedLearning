@@ -1,7 +1,7 @@
 /**
  * Journey++ Page (EXPERIMENTAL — high-fidelity pass of Journey+)
  *
- * Same data and behaviour as the classic Journey / Journey+ (shared `journey-*`
+ * Same data and behaviour as the classic Journey / Journey+ (shared `explore-*`
  * progress, same node exercises), rebuilt to match the design mockup
  * (src/assets/images/mockup-journey.png):
  *  - compact nodes on a gentle S-route, each with a pill-shaped info panel
@@ -280,7 +280,7 @@ export class JourneyPlusPlusPage implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
 
-    const levels = await this.vocabulary.getDeckLevels(this.deck.id, 'journey-flip');
+    const levels = await this.vocabulary.getDeckLevels(this.deck.id, 'explore-flip');
     const progress = await this.vocabulary.getDeckLevelProgressMap(this.deck.id);
     this.chapters = buildJourneyChapters(levels, progress, this.deck.languageCode === 'fr');
 

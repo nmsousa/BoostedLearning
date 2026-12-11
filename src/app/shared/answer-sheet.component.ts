@@ -10,10 +10,11 @@
  *
  * @module app/shared
  */
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, Output, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, HostListener, Input, OnChanges, Output, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular/lazy';
 import { I18nAngularService } from '../services/i18n.service';
+import { hasOpenOverlay, hasShortcutModifier, isEnabledControl, isPageVisible, isTypingTarget } from './keyboard';
 
 export type AnswerSheetResult = 'correct' | 'wrong';
 
@@ -167,12 +168,27 @@ export class AnswerSheetComponent implements OnChanges {
   sentenceParts: { before: string; after: string } | null = null;
 
   private i18n = inject(I18nAngularService);
+  private host = inject<ElementRef<HTMLElement>>(ElementRef);
   t(key: string): string { return this.i18n.t(key); }
 
   ngOnChanges(): void {
     this.sentenceParts = this.before !== null || this.after !== null
       ? { before: this.before ?? '', after: this.after ?? '' }
       : splitAround(this.sentence, this.answer);
+  }
+
+  /**
+   * On a laptop the sheet's button is the natural "press Enter to go on" —
+   * the learner answered, the result is in front of them, one key should clear
+   * it. Typing fields and focused controls keep their own Enter behaviour.
+   */
+  @HostListener('window:keydown', ['$event'])
+  onKeydown(event: KeyboardEvent): void {
+    if (!this.result || event.key !== 'Enter' || event.defaultPrevented || event.isComposing) return;
+    if (hasShortcutModifier(event) || hasOpenOverlay() || !isPageVisible(this.host.nativeElement)) return;
+    if (isTypingTarget(event.target) || isEnabledControl(event.target)) return;
+    event.preventDefault();
+    this.action.emit();
   }
 }
 

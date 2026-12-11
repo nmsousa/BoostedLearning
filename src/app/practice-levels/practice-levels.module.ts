@@ -7,9 +7,9 @@ import { HttpClientModule } from '@angular/common/http';
 
 import { IonicModule } from '@ionic/angular/lazy';
 
-import { FlashcardsPageRoutingModule } from './flashcards-routing.module';
+import { PracticeLevelsPageRoutingModule } from './practice-levels-routing.module';
 
-import { FlashcardsPage } from './flashcards.page';
+import { PracticeLevelsPage } from './practice-levels.page';
 
 @NgModule({
   imports: [
@@ -17,10 +17,10 @@ import { FlashcardsPage } from './flashcards.page';
     FormsModule,
     HttpClientModule,
     IonicModule,
-    FlashcardsPageRoutingModule,
+    PracticeLevelsPageRoutingModule,
     SharedModule
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-declarations: [FlashcardsPage]
+declarations: [PracticeLevelsPage]
 })
-export class FlashcardsPageModule {}
+export class PracticeLevelsPageModule {}

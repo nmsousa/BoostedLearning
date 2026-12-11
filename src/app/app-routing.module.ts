@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 import { sessionActiveGuard } from './guards/session-active.guard';
+import { legacyLessonGuard } from './guards/legacy-lesson.guard';
 
 const routes: Routes = [
   {
@@ -35,7 +36,10 @@ const routes: Routes = [
   },
   {
     path: 'practice',
-    loadChildren: () => import('./flashcards/flashcards.module').then( m => m.FlashcardsPageModule)
+    // Old Explore links (`?level=N` on the lesson deck) must not skip the
+    // lesson guard. Free practice without a level stays open.
+    canActivateChild: [legacyLessonGuard],
+    loadChildren: () => import('./practice-levels/practice-levels.module').then( m => m.PracticeLevelsPageModule)
   },
   {
     path: 'words',

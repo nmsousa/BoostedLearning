@@ -4,7 +4,7 @@
  * One big lesson card at a time in a horizontal, snapping carousel: the
  * previous and next cards peek at the edges, finished lessons are greyed out
  * and it opens on the lesson to do now. Tapping a card opens the shared level
- * page (TierDetailPage).
+ * page (LessonDetailPage).
  *
  * Tests (placement.ts):
  *  - the INITIAL placement (adaptive, 10–12 questions) is offered only at the
@@ -32,8 +32,8 @@ import { I18nAngularService } from '../../services/i18n.service';
 import { BackInterceptorService } from '../../services/back-interceptor.service';
 import { ExitConfirmService } from '../../services/exit-confirm.service';
 import { AudioService } from '../../services/audio.service';
-import { EXPLORE_FROM } from '../journey/journey-back';
 import { LessonEngine, type LessonCard } from './lesson-engine';
+import { lessonLevelUrl } from './lesson-route';
 import { headerCardIndex } from './explore-plus-focus';
 import { BANDS, LESSONS, bandOf, type BandDef, type LessonBand } from './lessons/lessons';
 import {
@@ -98,7 +98,6 @@ export class ExplorePlusPage implements OnInit, AfterViewInit, OnDestroy {
     settings: this.settings,
     nav: this.navCtrl,
     t: (k, p) => this.i18n.t(k, p),
-    from: EXPLORE_FROM,
   });
 
   private readonly onHardwareBack: () => Promise<boolean> = () => this.handleBack();
@@ -346,7 +345,7 @@ export class ExplorePlusPage implements OnInit, AfterViewInit, OnDestroy {
     }
     this.leftToDetail = true;
     this.openedIndex = c.index;
-    void this.navCtrl.navigateForward(['/practice/tier', c.lesson.id, 1]);
+    void this.navCtrl.navigateForward(lessonLevelUrl(c.lesson.id));
   }
 
   private async offerLevelTest(band: LessonBand): Promise<void> {

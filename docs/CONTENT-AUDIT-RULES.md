@@ -151,6 +151,11 @@ same contract, under their own ids:
 
 The check's `answer` is not one of its `options`. A learner would have no right answer to find.
 
+### `check-blank-count` — error
+
+A quick check has exactly one `___` blank. The check accepts one answer, so a prompt with two
+blanks leaves one blank open and cannot be completed. Fix the other word in the sentence.
+
 ### `check-option-count` — error
 
 Two or three distinct options. Duplicates and a one-option question both break the exercise.

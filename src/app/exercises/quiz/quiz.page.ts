@@ -28,10 +28,11 @@ import { AddWordService } from '../../services/add-word.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { VolumeWarningService } from '../../services/volume-warning.service';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
+import { readLessonRoute } from '../../maps/explore-plus/lesson-route';
 import { GameRulesService } from '../../services/game-rules.service';
 import { accuracyRulesText, tooManyMistakes } from '../../shared/star-rules';
 import { stripGlossNotes } from '../../shared/gloss-text';
-import { topicLevelsUpTo } from '../../maps/tree/tree-curriculum';
+import { topicLevelsUpTo } from '../../maps/explore-core/explore-curriculum';
 import { lessonQuizOptions } from '../../maps/explore-plus/lessons/lessons';
 
 type QuizPhase = 'play' | 'complete';
@@ -86,7 +87,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     this.enterSession();
     // Ionic caches + REUSES page instances in the nav stack, so ngOnInit runs
     // only once. Re-run setup on every entry for a reused instance (e.g. the
-    // Quiz was opened once via a direct F5 — before its Tree deck existed — and
+    // Quiz was opened once via a direct F5 — before its Explore deck existed — and
     // is now re-entered from Explore). Without this the spinner stays stuck on
     // the earlier aborted load.
     if (this.didSetup) await this.setup();
@@ -122,7 +123,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
   /** After hiding the current word, move to the next question. */
   deck: VocabularyDeck | null = null;
   levelNumber = 0;
-  /** Progress namespace: 'quiz' normally, 'journey-quiz' as a Journey node. */
+  /** Progress namespace: 'quiz' normally, 'explore-quiz' as a Journey node. */
   private mode: PracticeMode = 'quiz';
   private backUrl = '/practice';
   /** True for a Journey node: one pass, no round loop/interstitial. */
@@ -153,7 +154,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
 
   /** Tapping the prompt reveals its translation (a study aid). */
   get allowPromptPeek(): boolean {
-    // "—" is the Tree deck's placeholder for a meaning that is not authored yet.
+    // "—" is the Explore deck's placeholder for a meaning that is not authored yet.
     const meaning = this.translation.trim();
     return !this.audioMode && !!meaning && meaning !== '—';
   }
@@ -233,15 +234,18 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
 
     await this.vocabularyService.initialize();
 
-    const deckId = this.route.snapshot.paramMap.get('id');
+    // Explore lesson route: the lesson id carries the deck + level.
+    const lesson = readLessonRoute(this.route);
+    const deckId = lesson?.deckId ?? this.route.snapshot.paramMap.get('id');
     const levelParam = this.route.snapshot.queryParamMap.get('level');
-    this.levelNumber = levelParam ? parseInt(levelParam, 10) : 0;
-    // Journey Quiz node: score under 'journey-quiz', single pass, back to map.
-    const modeParam = this.route.snapshot.queryParamMap.get('mode');
-    if (modeParam === 'journey-quiz' || modeParam === 'journey-quiz-audio') {
+    this.levelNumber = lesson?.level ?? (levelParam ? parseInt(levelParam, 10) : 0);
+    const modeParam = lesson?.mode ?? this.route.snapshot.queryParamMap.get('mode');
+    if (lesson) this.backUrl = lesson.backUrl;
+    // Explore Quiz node: score under 'explore-quiz', single pass, back to the level.
+    if (modeParam === 'explore-quiz' || modeParam === 'explore-quiz-audio') {
       this.mode = modeParam;
-      this.audioMode = modeParam === 'journey-quiz-audio';
-      this.backUrl = journeyBackUrl(this.route.snapshot.queryParamMap);
+      this.audioMode = modeParam === 'explore-quiz-audio';
+      if (!lesson) this.backUrl = journeyBackUrl(this.route.snapshot.queryParamMap);
       this.singlePass = true;
     } else if (modeParam === 'quiz-audio') {
       // Standalone Quiz Audio from the practice list: 5 scored rounds, like
@@ -366,7 +370,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
 
     // Gather distractors from other cards in the deck (clean translations),
     // excluding any that equal the correct answer or the prompt word itself.
-    // "—" is the Tree deck's placeholder for not-yet-authored levels; it is
+    // "—" is the Explore deck's placeholder for not-yet-authored levels; it is
     // never a meaningful option.
     // Options show the gloss WITHOUT its authoring note, so two cards whose
     // notes differ ("which (m. sg.)" / "which (f. sg.)") would become the same
@@ -383,7 +387,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
       });
     const pool = usable(this.deck?.cards ?? []);
 
-    // Explore (Tree) lessons: take the wrong answers from the SAME TOPIC first
+    // Explore lessons: take the wrong answers from the SAME TOPIC first
     // (this level + the topic's earlier levels), so an answer can't be ruled out
     // just because it's about something else (a travel word offered "head").
     // Only if the topic can't supply enough do we top up from the rest of the deck.
@@ -392,7 +396,7 @@ export class QuizPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     // Explore+ lessons: the lesson itself is the topic (its own words).
     const topicLevels = !this.deck ? []
       : this.vocabularyService.isLessonDeckId(this.deck.id) ? [this.levelNumber]
-      : this.vocabularyService.isTreeDeckId(this.deck.id) ? topicLevelsUpTo(this.levelNumber) : [];
+      : this.vocabularyService.isCurriculumDeckId(this.deck.id) ? topicLevelsUpTo(this.levelNumber) : [];
     if (this.deck && topicLevels.length > 0) {
       const deckId = this.deck.id;
       const topicPool = usable(topicLevels.flatMap(n => this.vocabularyService.getLevelCards(deckId, n)));

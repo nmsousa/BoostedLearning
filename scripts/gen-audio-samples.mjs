@@ -32,7 +32,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(fileURLToPath(import.meta.url), '..', '..');
-const CURRICULUM = path.join(ROOT, 'src/app/maps/tree/tree-curriculum.ts');
+const CURRICULUM = path.join(ROOT, 'src/app/maps/explore-core/explore-curriculum.ts');
 const OUT = path.join(ROOT, 'src/assets/audio/_samples');
 const API_KEY = process.env.GOOGLE_TTS_API_KEY || '';
 const DUMMY_KEY = 'ABCDEF';

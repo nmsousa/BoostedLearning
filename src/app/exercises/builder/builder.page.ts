@@ -26,6 +26,7 @@ import { AddWordService } from '../../services/add-word.service';
 import { VocabularyService, type PracticeMode } from '../../services/vocabulary.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
+import { readLessonRoute } from '../../maps/explore-plus/lesson-route';
 import { GameRulesService } from '../../services/game-rules.service';
 import { builderRulesText } from '../../shared/star-rules';
 import {
@@ -102,18 +103,18 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
   }
 
   // ── Journey Builder node: generated phrases from a skill's words ───────────
-  /** True when opened as a Journey node (?mode=journey-builder&level=N). */
+  /** True when opened as a lesson/map node (?mode=explore-sentence-builder&level=N). */
   journeyMode = false;
   /** Map to return to (classic Journey or Journey+, via ?from=). */
   private get journeyBack(): string { return this.practiceList ? '/practice' : journeyBackUrl(this.route.snapshot.queryParamMap); }
   /**
    * True when opened from the Home Builder card (?mode=builder&level=N): the same
-   * generated phrases as the Journey node, but scored under the standalone
+   * generated phrases as the map node, but scored under the standalone
    * 'builder' mode and returning to the level list instead of a Journey map.
    */
   private practiceList = false;
   /** Progress namespace the finished session is saved under. */
-  private get progressMode(): PracticeMode { return this.practiceList ? 'builder' : 'journey-sentence-builder'; }
+  private get progressMode(): PracticeMode { return this.practiceList ? 'builder' : 'explore-sentence-builder'; }
   private journeyDeckId = '';
   private journeyLevel = 0;
   /** The generated phrases to play through, and our position in them. */
@@ -272,11 +273,12 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     this.stage = { kind: 'map' };
     this.cdr.detectChanges();
 
-    // Journey Builder node: generate phrases from a skill's words (+ earlier)
+    // Explore Builder node: generate phrases from a skill's words (+ earlier)
     // and play straight through them — no dataset/map.
-    const startMode = this.route.snapshot.queryParamMap.get('mode');
+    const lesson = readLessonRoute(this.route);
+    const startMode = lesson?.mode ?? this.route.snapshot.queryParamMap.get('mode');
     this.practiceList = startMode === 'builder';
-    if (startMode === 'journey-sentence-builder' || this.practiceList) {
+    if (startMode === 'explore-sentence-builder' || this.practiceList) {
       await this.startJourneyBuilder();
       return;
     }
@@ -299,15 +301,16 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
     await this.vocabulary.initialize();
     this.journeyMode = true;
     this.langCode = this.settings.learningLanguage();
-    const deckId = this.route.snapshot.paramMap.get('id') ?? '';
-    const level = Number(this.route.snapshot.queryParamMap.get('level') ?? 0);
+    const lesson = readLessonRoute(this.route);
+    const deckId = lesson?.deckId ?? this.route.snapshot.paramMap.get('id') ?? '';
+    const level = lesson?.level ?? Number(this.route.snapshot.queryParamMap.get('level') ?? 0);
     this.journeyDeckId = deckId;
     this.journeyLevel = level;
 
     const toSrc = (c: { text: string; translations: string[] }) => ({ text: c.text, translations: c.translations });
     const current = this.vocabulary.getLevelCards(deckId, level).map(toSrc);
     // Earlier words to combine with: the explicit `pool` levels when the
-    // caller provides them (the Tree's fixed-slot layout, where "earlier deck
+    // caller provides them (Explore's fixed-slot layout, where "earlier deck
     // levels" aren't earlier lessons), else every level before this one.
     const earlierLevels = this.poolLevels(level) ?? Array.from({ length: Math.max(0, level - 1) }, (_v, i) => i + 1);
     const earlier: { text: string; translations: string[] }[] = [];
@@ -320,8 +323,8 @@ export class BuilderPage extends ExerciseSessionBase implements OnInit, OnDestro
       this.journeyPhrases = lessonPhrases(level, 5);
       this.journeyWordPool = [];
       this.journeyEnglishPool = lessonEnglishPool(level);
-    } else if (this.vocabulary.isTreeDeckId(deckId)) {
-      // Tree: authored nouns with articles + Core chunks → the v2 generator
+    } else if (this.vocabulary.isCurriculumDeckId(deckId)) {
+      // Explore: authored nouns with articles + Core chunks → the v2 generator
       // (real phrases like "un professeur et un élève"). A random seed varies
       // the phrases between sessions.
       const tokens = buildTreeTokens(current, earlier);

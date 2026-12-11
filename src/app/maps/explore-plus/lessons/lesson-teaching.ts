@@ -4,11 +4,12 @@
  * The teaching schema lives on the lesson (`teaching`); the flow needs a flat,
  * ordered list of pages and a way to check an answer without any UI state.
  *
- * A lesson opens with a Table of contents, then one page per rule. A rule's
- * three quick checks are spread over the following single-check pages, so a
- * learner answers one thing at a time and the answer is confirmed right under
- * the question (the way a workbook is laid out). The lesson closes with the
- * word list and a "À retenir" page.
+ * A lesson reads as one continuous flow, with no separate index page in front:
+ * one page per rule (body, worked examples, table, warning), then that rule's
+ * quick checks on the following single-check pages, so a learner answers one
+ * thing at a time and the answer is confirmed right under the question (the
+ * way a workbook is laid out). The lesson closes with the word list and a "À
+ * retenir" page. The reader's outline is a shortcut in the header, not a page.
  *
  * @module explore-plus/lessons/lesson-teaching
  */
@@ -17,7 +18,6 @@ import { optionLabel } from '../../../shared/option-case';
 
 /** One page of the lesson. */
 export type TeachingPage =
-  | { readonly kind: 'contents' }
   | { readonly kind: 'lesson'; readonly section: TeachingSection }
   | { readonly kind: 'check'; readonly check: TeachingCheck; readonly section: TeachingSection }
   | { readonly kind: 'words' }
@@ -30,7 +30,7 @@ export type TeachingPage =
 export function teachingPages(lesson: Lesson): TeachingPage[] {
   const teaching = lesson.teaching;
   if (!teaching || teaching.sections.length === 0) return [{ kind: 'words' }];
-  const pages: TeachingPage[] = [{ kind: 'contents' }];
+  const pages: TeachingPage[] = [];
   for (const section of teaching.sections) {
     pages.push({ kind: 'lesson', section });
     for (const check of section.checks ?? []) pages.push({ kind: 'check', check, section });
@@ -38,6 +38,57 @@ export function teachingPages(lesson: Lesson): TeachingPage[] {
   if (lesson.words.length > 0) pages.push({ kind: 'words' });
   if (teaching.remember?.length) pages.push({ kind: 'remember' });
   return pages;
+}
+
+/**
+ * A rule's prose as separate lines, one idea per line. The authored body is a
+ * paragraph; a learner on a phone reads it as a wall of text when it covers
+ * several expressions. Splitting on sentence ends keeps every idea visible
+ * without rewriting the lesson data.
+ */
+export function ruleLines(body: string): string[] {
+  return body
+    .split(/(?<=[.!?])\s+(?=[A-ZÀ-ÖØ-Þ«“])/u)
+    .map(line => line.trim())
+    .filter(Boolean);
+}
+
+/**
+ * The lesson as chapters: one chapter per rule (its pages, in reading order),
+ * then the word list and the "À retenir" page. This is what the reader's
+ * outline lists, so a learner can jump back to a rule without losing the flow.
+ */
+export interface TeachingChapter {
+  /** Heading shown in the table of contents ("Règle 1", "À toi"). */
+  readonly label: string;
+  readonly title: string;
+  /** Pages of this chapter, in reading order. */
+  readonly pages: readonly number[];
+  /** 'rule' for authored rules; 'words' / 'remember' for the closing pages, whose
+   *  labels are translated by the reader rather than authored in French. */
+  readonly kind: 'rule' | 'words' | 'remember';
+}
+
+/** Chapters of a lesson, derived from its pages (so both always agree). */
+export function teachingChapters(pages: readonly TeachingPage[]): TeachingChapter[] {
+  const chapters: { label: string; title: string; pages: number[]; kind: TeachingChapter['kind'] }[] = [];
+  pages.forEach((page, index) => {
+    const owner = page.kind === 'lesson' || page.kind === 'check' ? page.section : null;
+    const last = chapters[chapters.length - 1];
+    if (owner && last && last.kind === 'rule' && last.label === owner.label && last.title === owner.title) {
+      // A check is answered under the rule it belongs to.
+      last.pages.push(index);
+      return;
+    }
+    if (page.kind === 'words') {
+      chapters.push({ label: 'Word list', title: 'Words to learn', pages: [index], kind: 'words' });
+    } else if (page.kind === 'remember') {
+      chapters.push({ label: 'Recap', title: 'To remember', pages: [index], kind: 'remember' });
+    } else {
+      chapters.push({ label: owner?.label ?? '', title: owner?.title ?? '', pages: [index], kind: 'rule' });
+    }
+  });
+  return chapters;
 }
 
 /** True when the lesson opens with a rule (so Learn shows "Learn" then "Practise"). */

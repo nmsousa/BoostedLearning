@@ -20,6 +20,7 @@ import { I18nAngularService } from '../../services/i18n.service';
 import { ArcadeService, parseArcadeVariant } from '../../services/arcade.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
+import { readLessonRoute } from '../../maps/explore-plus/lesson-route';
 import { stripGlossNotes } from '../../shared/gloss-text';
 
 type FlipPhase = 'card' | 'complete';
@@ -71,7 +72,7 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
   /** After hiding the current word, advance to the next card. */
   deck: VocabularyDeck | null = null;
   levelNumber = 0;
-  /** Progress namespace: 'flip' normally, 'journey-flip' as a Journey node. */
+  /** Progress namespace: 'flip' normally, 'explore-flip' as a Journey node. */
   private mode: PracticeMode = 'flip';
   /** Where the X / finish returns to. */
   private backUrl = '/practice';
@@ -111,14 +112,16 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     this.arcade.begin(parseArcadeVariant(this.route.snapshot.queryParamMap.get('variant')));
     await this.vocabularyService.initialize();
 
-    const deckId = this.route.snapshot.paramMap.get('id');
+    const lesson = readLessonRoute(this.route);
+    const deckId = lesson?.deckId ?? this.route.snapshot.paramMap.get('id');
     const levelParam = this.route.snapshot.queryParamMap.get('level');
-    this.levelNumber = levelParam ? parseInt(levelParam, 10) : 0;
-    const modeParam = this.route.snapshot.queryParamMap.get('mode');
-    // Journey Flashcards node: score under 'journey-flip', return to the map.
-    if (modeParam === 'journey-flip') {
-      this.mode = 'journey-flip';
-      this.backUrl = journeyBackUrl(this.route.snapshot.queryParamMap);
+    this.levelNumber = lesson?.level ?? (levelParam ? parseInt(levelParam, 10) : 0);
+    const modeParam = lesson?.mode ?? this.route.snapshot.queryParamMap.get('mode');
+    if (lesson) this.backUrl = lesson.backUrl;
+    // Explore Flashcards node: score under 'explore-flip', return to the level.
+    if (modeParam === 'explore-flip') {
+      this.mode = 'explore-flip';
+      if (!lesson) this.backUrl = journeyBackUrl(this.route.snapshot.queryParamMap);
     } else if (modeParam === 'unknowns') {
       // "Practice the words I don't know": a free session over the deck's red
       // cards. Scored under the normal 'flip' namespace so a "know it" here
@@ -185,7 +188,7 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
     const c = this.currentCard;
     if (!c) return '';
     // Authored (Explore / Explore+) cards show ONE meaning; the others live in the tap popup.
-    if (this.vocabularyService.isTreeDeckId(this.deck?.id)) return stripGlossNotes(this.vocabularyService.bestTranslation(c));
+    if (this.vocabularyService.isCurriculumDeckId(this.deck?.id)) return stripGlossNotes(this.vocabularyService.bestTranslation(c));
     return this.vocabularyService.displayTranslations(c, 4).map(stripGlossNotes).join(', ');
   }
 
@@ -285,7 +288,7 @@ export class FlipPage extends ExerciseSessionBase implements OnInit, OnDestroy, 
       // record a best score/stars for display via the simple single-pass save.
       // As a Journey node, flip has no real "fail" (it's self-rated), so going
       // through all cards passes the node — record at least the pass line.
-      const effectivePct = this.mode === 'journey-flip' ? Math.max(scorePercent, 70) : scorePercent;
+      const effectivePct = this.mode === 'explore-flip' ? Math.max(scorePercent, 70) : scorePercent;
       const effectiveCorrect = Math.round((effectivePct / 100) * total);
       const result = await this.vocabularyService.saveLevelProgress(
         this.deck.id,

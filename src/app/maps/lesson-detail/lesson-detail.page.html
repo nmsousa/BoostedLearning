@@ -128,11 +128,11 @@
 <!-- Pinned contextual action: names the next activity, or reviews a finished lesson. -->
 <ion-footer *ngIf="!isLoading && node && tierDef" class="td-footer">
   <div class="td-footer-inner">
-    <ion-button *ngIf="nextMode" expand="block" class="td-cta" (click)="continueNext()">
+    <ion-button *ngIf="nextMode" expand="block" class="td-cta" (click)="continueNext()" (appEnterAction)="continueNext()">
       {{ ctaLabel }}
       <ion-icon name="chevron-forward" slot="end" aria-hidden="true"></ion-icon>
     </ion-button>
-    <ion-button *ngIf="!nextMode" expand="block" color="success" class="td-cta" (click)="review()">
+    <ion-button *ngIf="!nextMode" expand="block" color="success" class="td-cta" (click)="review()" (appEnterAction)="review()">
       {{ 'tier.ctaReview' | translate }}
       <ion-icon name="albums-outline" slot="end" aria-hidden="true"></ion-icon>
     </ion-button>

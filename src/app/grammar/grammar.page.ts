@@ -17,7 +17,7 @@ import { VocabularyService } from '../services/vocabulary.service';
 import { SettingsService } from '../services/settings.service';
 import { LessonEngine } from '../maps/explore-plus/lesson-engine';
 import { LESSONS, lessonDeckGroups, levelOfLesson } from '../maps/explore-plus/lessons/lessons';
-import { isModePassed, tierProgress } from '../maps/tree/tree-modes';
+import { isModePassed, tierProgress } from '../maps/explore-core/explore-modes';
 import { stripGlossNotes } from '../shared/gloss-text';
 import {
   START_HERE, buildGrammarSections, grammarBackHref, recentGrammarIds, type GrammarSection,
@@ -72,7 +72,7 @@ export class GrammarPage implements OnInit {
   private async loadRecent(): Promise<void> {
     const lang = this.settings.learningLanguage();
     if (!LessonEngine.LANGS.includes(lang)) return;
-    const deckId = this.vocabulary.registerTreeDeck(lang, lessonDeckGroups(), LessonEngine.DECK_PREFIX);
+    const deckId = this.vocabulary.registerCurriculumDeck(lang, lessonDeckGroups(), LessonEngine.DECK_PREFIX);
     const progress = await this.vocabulary.getDeckLevelProgressMap(deckId);
     const completed = new Set<string>();
     for (const lesson of LESSONS) {

@@ -175,7 +175,7 @@
      sits at a CONSTANT position and never jumps as the options above change. -->
 <ion-footer *ngIf="!isLoading && phase === 'play' && current" class="blanks-footer">
   <div class="footer-inner">
-    <ion-button expand="block" [disabled]="!canCheck" (click)="check()">
+    <ion-button expand="block" [disabled]="!canCheck" (click)="check()" (appEnterAction)="check()">
       {{ 'mode.check' | translate }}
     </ion-button>
   </div>

@@ -48,7 +48,7 @@
     <p>{{ 'practice.loading' | translate }}</p>
   </div>
 
-  <div *ngIf="!isLoading" class="flashcards-container">
+  <div *ngIf="!isLoading" class="practice-levels-container">
     <!-- Content source: Explore lessons or Duolingo (Duome) decks.
          Native buttons instead of ion-segment: the segment's shadow styles
          were not loading reliably, which left the labels unstyled. -->
@@ -183,7 +183,12 @@
                   <ng-template #plainLevelName>{{ level.skill || ('practice.level' | translate:{ n: level.levelNumber }) }}</ng-template>
                 </span>
                 <span *ngIf="!level.isUnlocked" class="level-locked-hint">
-                  {{ 'practice.unlockHint' | translate }}
+                  <ng-container *ngIf="isLessonDeck(deck.id) && lessonLock(deck.id, level) === 'learn'; else previousLevel">
+                    {{ 'tier.gamesLocked' | translate:{ learn: ('journey.node.learn' | translate) } }}
+                  </ng-container>
+                  <ng-template #previousLevel>
+                    {{ (isLessonDeck(deck.id) ? 'practice.unlockLessonHint' : 'practice.unlockHint') | translate }}
+                  </ng-template>
                 </span>
 
                 <!-- Flashcards: count legend with a coloured dot before each

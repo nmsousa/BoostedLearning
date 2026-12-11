@@ -33,9 +33,14 @@ import type { ProgressResult } from './game-progress.component';
             [total]="total"
             [filled]="filled"
             [results]="results"
+            [full]="full"
             [label]="'mode.progress' | translate"></app-game-progress>
         </div>
       }
+      <!-- A page that needs its own header content instead of the bar (Learn's
+           progress row and outline button) projects it here; it shares the same
+           default slot, so it also sits to the right of the X. -->
+      <ng-content></ng-content>
     </ion-toolbar>
   `,
   styles: [`
@@ -59,6 +64,8 @@ export class SessionHeaderComponent {
   @Input() results: readonly ProgressResult[] = [];
   /** False while the session is loading or on its summary screen. */
   @Input() showProgress = true;
+  /** True once the session is finished: the bar turns gold. */
+  @Input() full = false;
   /** Header X. */
   @Output() closed = new EventEmitter<void>();
 }

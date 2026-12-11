@@ -4,7 +4,7 @@ import {
   type GeneratedPhrase, type SourceCard,
 } from './phrase-builder';
 import { elides, pluralFr, pluralEn } from './french-v2';
-import { CORE_TIERS, THEME_DEFS, type CoreWord } from '../../app/maps/tree/tree-curriculum';
+import { CORE_TIERS, THEME_DEFS, type CoreWord } from '../../app/maps/explore-core/explore-curriculum';
 
 const src = (w: CoreWord): SourceCard => ({ text: w.fr, translations: [w.en] });
 const core = (upTo: number): CoreWord[] => CORE_TIERS.filter(c => c.tier <= upTo && c.authored).flatMap(c => c.words);
@@ -16,7 +16,7 @@ function phrases(current: CoreWord[], earlier: CoreWord[], max = 60): GeneratedP
 }
 const targets = (ps: GeneratedPhrase[]) => ps.map(p => p.target);
 
-describe('phrase-builder v2 (Tree)', () => {
+describe('phrase-builder v2 (Explore)', () => {
   it('Core 1 alone builds phrases from its own words', () => {
     const ps = phrases(core(1), []);
     expect(ps.length).toBeGreaterThanOrEqual(5);
@@ -101,7 +101,7 @@ describe('phrase-builder v2 (Tree)', () => {
     }
   });
 
-  it('gives every authored Tree level at least 3 phrases', () => {
+  it('gives every authored Explore level at least 3 phrases', () => {
     const knownThemes = ['food', 'education', 'home'].flatMap(id => THEME_DEFS.find(t => t.id === id)!.tiers.flat());
     for (const ct of CORE_TIERS.filter(c => c.authored)) {
       const pool = [...core(ct.tier - 1), ...(ct.tier > 1 ? knownThemes : [])];

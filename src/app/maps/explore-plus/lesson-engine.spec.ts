@@ -1,15 +1,15 @@
 import { LessonEngine } from './lesson-engine';
 import { LESSONS } from './lessons/lessons';
-import { TREE_MODES } from '../tree/tree-modes';
+import { EXPLORE_MODES } from '../explore-core/explore-modes';
 
 /** Engine with fake services; `passed` = lesson indexes whose every mode is passed. */
 function makeEngine(passed: number[] = [], lang = 'fr') {
   const progress = new Map<string, { bestStars: number; bestScore: number }>();
-  for (const i of passed) for (const m of TREE_MODES) progress.set(`${m.mode}-${i + 1}`, { bestStars: 3, bestScore: 100 });
+  for (const i of passed) for (const m of EXPLORE_MODES) progress.set(`${m.mode}-${i + 1}`, { bestStars: 3, bestScore: 100 });
   const nav = { navigateForward: vi.fn() };
   const deps = {
     vocabulary: {
-      registerTreeDeck: (l: string, _g: unknown, prefix: string) => `${prefix}-${l}`,
+      registerCurriculumDeck: (l: string, _g: unknown, prefix: string) => `${prefix}-${l}`,
       getDeckLevelProgressMap: async () => progress,
     },
     settings: { learningLanguage: () => lang, adminMode: () => false },
@@ -96,9 +96,7 @@ describe('LessonEngine', () => {
     expect(tier.label).toContain('A1');
     expect(tier.modes[0].state).toBe('active'); // Learn
     engine.launchMode(id, 1, 0);
-    expect(nav.navigateForward).toHaveBeenCalledWith(['/practice/learn', 'lesson-fr'], expect.objectContaining({
-      queryParams: expect.objectContaining({ level: 1, mode: 'journey-learn', from: 'explore' }),
-    }));
+    expect(nav.navigateForward).toHaveBeenCalledWith(`/practice/fr/lessons/${id}/learn`);
     expect(engine.nodeById('nope')).toBeNull();
   });
 

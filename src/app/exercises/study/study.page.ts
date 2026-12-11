@@ -22,6 +22,7 @@ import { FeedbackSoundService } from '../../services/feedback-sound.service';
 import { BackInterceptorService } from '../../services/back-interceptor.service';
 import { ExitConfirmService } from '../../services/exit-confirm.service';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
+import { readLessonRoute } from '../../maps/explore-plus/lesson-route';
 import { gradeAnswer } from '../../../core/answer-validator/typo-grader';
 import { GameRulesService } from '../../services/game-rules.service';
 import { accuracyRulesText, tooManyMistakes } from '../../shared/star-rules';
@@ -184,18 +185,16 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
   async ngOnInit() {
     await this.vocabularyService.initialize();
     
-    const deckId = this.route.snapshot.paramMap.get('id');
+    const lesson = readLessonRoute(this.route);
+    const deckId = lesson?.deckId ?? this.route.snapshot.paramMap.get('id');
     const levelParam = this.route.snapshot.queryParamMap.get('level');
-    this.levelNumber = levelParam ? parseInt(levelParam, 10) : 0;
-    // Journey reuses this page under its own mode namespace + return route.
-    const modeParam = this.route.snapshot.queryParamMap.get('mode');
-    if (modeParam === 'journey') {
-      this.mode = 'journey';
-      this.backUrl = journeyBackUrl(this.route.snapshot.queryParamMap);
-    } else if (modeParam === 'journey-write') {
-      // Journey WRITE node: a single pass (no 5-round loop), back to the map.
-      this.mode = 'journey-write';
-      this.backUrl = journeyBackUrl(this.route.snapshot.queryParamMap);
+    this.levelNumber = lesson?.level ?? (levelParam ? parseInt(levelParam, 10) : 0);
+    // Explore Write node: a single pass (no 5-round loop), back to the level.
+    const modeParam = lesson?.mode ?? this.route.snapshot.queryParamMap.get('mode');
+    if (lesson) this.backUrl = lesson.backUrl;
+    if (modeParam === 'explore-write') {
+      this.mode = 'explore-write';
+      if (!lesson) this.backUrl = journeyBackUrl(this.route.snapshot.queryParamMap);
       this.singlePass = true;
     }
     
@@ -233,7 +232,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
         this.round = 1;
         this.roundsCompleted = 0;
         cards = this.vocabularyService.getRoundCards(deckId, this.levelNumber, 1);
-        // Tree Write past Core 1: also ask the learner to TYPE a few short
+        // Explore Write past Core 1: also ask the learner to TYPE a few short
         // phrases built from this level's words + earlier ones (e.g.
         // "le médecin" for "the doctor"), so Write isn't only single words.
         cards = [...cards, ...this.buildPhraseCards(deckId)];
@@ -271,7 +270,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
    * direction based on the user's setting.
    */
   /**
-   * Build a few "type the phrase" cards for the Tree Write mode: short phrases
+   * Build a few "type the phrase" cards for the Explore Write mode: short phrases
    * combining this level's words with earlier Core/theme words (e.g. "le
    * médecin" for "the doctor"). Returns [] for non-tree decks, for Core 1 (too
    * little grammar), or when there's no earlier pool to borrow grammar from.
@@ -295,7 +294,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
         acceptedForms: p.accepted,
       } as VocabularyCard));
     }
-    if (!this.vocabularyService.isTreeDeckId(deckId)) return [];
+    if (!this.vocabularyService.isCurriculumDeckId(deckId)) return [];
     if ((this.deck?.languageCode ?? '') !== 'fr') return [];
     const level = this.levelNumber;
 
@@ -327,7 +326,7 @@ export class StudyPage implements OnInit, OnDestroy, ViewDidEnter, ViewWillEnter
     } as VocabularyCard));
   }
 
-  /** How many phrase cards to append in the Tree Write mode. */
+  /** How many phrase cards to append in the Explore Write mode. */
   private readonly PHRASE_WRITE_COUNT = 3;
 
   private buildStudyCards(cards: VocabularyCard[]): StudyCard[] {

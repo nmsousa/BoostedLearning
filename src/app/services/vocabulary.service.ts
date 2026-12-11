@@ -28,37 +28,37 @@ export type FlashcardRating = 'hard' | 'medium' | 'easy';
 /**
  * A practice mode. Level stars/progress are tracked PER MODE so that, e.g.,
  * clearing a level in Flashcards does not mark it complete in Match.
- * 'journey' and 'builder' are EXPERIMENTAL modes added alongside the originals.
+ * 'explore-write' and 'builder' are EXPERIMENTAL modes added alongside the originals.
  *
- * The `journey-*` modes are the Journey redesign: a chapter is ONE skill played
+ * The `explore-*` modes are shared by Explore and the Journey maps: a chapter is ONE skill played
  * as five fixed SINGLE-PASS nodes (flip → quiz → match → write → builder). Each
  * node records its own LevelProgress under its own mode, so the standalone
  * flip/quiz/match/write mode lists keep their 5-round behaviour untouched. The
- * old single 'journey' mode is kept for back-compat (unused by the new page).
+ * old single 'explore-write' mode is kept for back-compat (unused by the new page).
  */
 export type PracticeMode =
   // Match Audio (listen → pick translation): standalone + Journey node.
-  | 'match-audio' | 'journey-match-audio'
-  // Learn (intro: meaning + grammar/emoji) — a Tree node, first in a level.
-  | 'journey-learn'
+  | 'match-audio' | 'explore-match-audio'
+  // Learn (intro: meaning + grammar/emoji) — an Explore node, first in a level.
+  | 'explore-learn'
   // Standalone Learn (teach a level's words) and Mix (several activity types in
   // one session), both launched from the home mode list / Explore.
   | 'learn' | 'mix'
   // Audio-only practice lists (Explore/Duome): Quiz Audio (hear a word, pick
   // it) and Audio Builder (hear a sentence, then build it from blocks).
   | 'quiz-audio' | 'audio-builder'
-  | 'flip' | 'write' | 'match' | 'quiz' | 'journey' | 'builder' | 'blanks'
-  | 'journey-flip' | 'journey-quiz' | 'journey-match' | 'journey-write' | 'journey-builder' | 'journey-sentence-builder' | 'journey-blanks'
-  | 'journey-mix' | 'journey-quiz-audio';
+  | 'flip' | 'write' | 'match' | 'quiz' | 'builder' | 'blanks'
+  | 'explore-flip' | 'explore-quiz' | 'explore-match' | 'explore-write' | 'explore-builder' | 'explore-sentence-builder' | 'explore-blanks'
+  | 'explore-mix' | 'explore-quiz-audio';
 
 /** The Journey chapter node modes, in play order (French chapters add Blanks).
- *  'journey-match-audio' is a single-pass node too (used by the Tree). */
-export const JOURNEY_NODE_MODES: PracticeMode[] =
-  ['journey-learn', 'journey-flip', 'journey-quiz', 'journey-write', 'journey-match', 'journey-match-audio', 'journey-quiz-audio', 'journey-builder', 'journey-sentence-builder', 'journey-blanks', 'journey-mix'];
+ *  'explore-match-audio' is a single-pass node too (used by Explore). */
+export const EXPLORE_NODE_MODES: PracticeMode[] =
+  ['explore-learn', 'explore-flip', 'explore-quiz', 'explore-write', 'explore-match', 'explore-match-audio', 'explore-quiz-audio', 'explore-builder', 'explore-sentence-builder', 'explore-blanks', 'explore-mix'];
 
 /** True for any Journey single-pass node mode. */
-export function isJourneyNodeMode(mode: PracticeMode): boolean {
-  return (JOURNEY_NODE_MODES as string[]).includes(mode);
+export function isExploreNodeMode(mode: PracticeMode): boolean {
+  return (EXPLORE_NODE_MODES as string[]).includes(mode);
 }
 
 /**
@@ -124,7 +124,7 @@ export interface VocabularyCard {
    */
   priority?: WordPriority;
 
-  /** Grammatical gender of an article + noun (Tree decks). Drives the gender badge. */
+  /** Grammatical gender of an article + noun (lesson decks). Drives the gender badge. */
   gender?: 'm' | 'f';
 
   /**
@@ -316,7 +316,7 @@ export class VocabularyService {
   /**
    * Bundled offline pronunciation audio, loaded from
    * assets/audio/<lang>/manifest.json: normalized text → asset path. Lets the
-   * Tree decks play a LOCAL file (works with no internet, no device voice)
+   * Curriculum decks play a LOCAL file (works with no internet, no device voice)
    * instead of the streamed course URL or device TTS. Empty until loaded.
    */
   private localAudioManifest = new Map<string, Map<string, string>>();
@@ -363,7 +363,7 @@ export class VocabularyService {
         this.loadProgress(userDecks),
       ]);
 
-      // Keep any curriculum decks registered while loading (Tree/lesson decks
+      // Keep any curriculum decks registered while loading (lesson decks
       // register synchronously from their pages) instead of overwriting them.
       const loaded = [...bundledDecks, ...userDecks];
       const loadedIds = new Set(loaded.map(d => d.id));
@@ -426,8 +426,8 @@ export class VocabularyService {
   }
 
   /**
-   * Load the bundled offline-audio manifests (one per language) so Tree words
-   * can play a local MP3 offline. A missing manifest is fine — the Tree simply
+   * Load the bundled offline-audio manifests (one per language) so curriculum words
+   * can play a local MP3 offline. A missing manifest is fine — the deck simply
    * falls back to the streamed course clip / device TTS. Generated on the dev
    * machine by scripts/gen-audio.mjs.
    */
@@ -919,30 +919,29 @@ export class VocabularyService {
   }
 
   /**
-   * Build & register (idempotently) the synthetic "Tree" curriculum deck for a
+   * Build & register (idempotently) the synthetic curriculum deck for a
    * language, from the provided skill groups. Each group becomes a `skill` so
    * the existing skill-based level/exercise/progress engine works unchanged.
    *
-   * The deck id is `<idPrefix>-<lang>` (default "tree-<lang>"; the prefix must
-   * start with "tree" or be "lesson" so the curriculum-deck rules apply) so its `journey-*` progress
-   * is fully separate from the real course deck — the Tree curriculum never
-   * collides with the Journey maps. A new prefix (e.g. "tree-v2") starts a
-   * fresh progress namespace when the level layout changes. Cards are keyed by
-   * a stable id derived from the group + word position so progress survives
-   * across rebuilds. Returns the deck id.
+   * The deck id is `<idPrefix>-<lang>`; the prefix must start with "tree" or be
+   * "lesson" so the curriculum-deck rules apply (`isCurriculumDeckId`). Keeping
+   * it separate from the real course deck ensures the Explore progress never
+   * collides with the Journey maps. Cards are keyed by a stable id derived from
+   * the group + word position so progress survives across rebuilds. Returns the
+   * deck id.
    */
-  registerTreeDeck(
+  registerCurriculumDeck(
     languageCode: string,
     groups: {
       skill: string;
       words: { fr: string; en: string; accepted?: string[]; notes?: Record<string, string>; acceptedEn?: string[] }[];
     }[],
-    idPrefix = 'tree',
+    idPrefix: string,
   ): string {
     const deckId = `${idPrefix}-${languageCode}`;
     // Borrow real recordings from the course deck of the same language: most
-    // Tree words also exist there with an audioUrl, so they play a clip instead
-    // of relying on device TTS (which may have no voice for the language).
+    // curriculum words also exist there with an audioUrl, so they play a clip
+    // instead of relying on device TTS (which may have no voice for the language).
     const audioByText = this.recordingIndexFor(languageCode);
     const cards: VocabularyCard[] = [];
     groups.forEach((g, gi) => {
@@ -980,7 +979,7 @@ export class VocabularyService {
 
     const deck: VocabularyDeck = {
       id: deckId,
-      name: 'Tree',
+      name: 'Explore',
       languageCode,
       description: 'Core Vocabulary + thematic curriculum',
       isBundled: true,
@@ -1043,12 +1042,12 @@ export class VocabularyService {
   }
 
   /**
-   * True for the synthetic authored-curriculum decks: Explore's Tree decks
-   * ("tree-<lang>", "tree-v2-<lang>") and Explore+'s lesson deck
-   * ("lesson-<lang>"). They share the curriculum rules (per-skill de-dupe, no
-   * cross-level review pool, not used as an audio source).
+   * True for the synthetic authored-curriculum decks: the lesson deck
+   * ("lesson-<lang>") and the legacy Explore curriculum decks ("tree-<lang>").
+   * They share the curriculum rules (per-skill de-dupe, no cross-level review
+   * pool, not used as an audio source).
    */
-  isTreeDeckId(deckId: string | null | undefined): boolean {
+  isCurriculumDeckId(deckId: string | null | undefined): boolean {
     return !!deckId && (deckId.startsWith('tree-') || this.isLessonDeckId(deckId));
   }
 
@@ -1133,8 +1132,8 @@ export class VocabularyService {
 
   /**
    * Build (once) a map of normalized word → audioUrl from the bundled COURSE
-   * deck(s) of a language, so the synthetic Tree deck can reuse real
-   * recordings. Excludes other tree decks. Cached per language.
+   * deck(s) of a language, so the synthetic curriculum deck can reuse real
+   * recordings. Excludes other curriculum decks. Cached per language.
    */
   private recordingIndexCache = new Map<string, Map<string, string>>();
   private recordingIndexFor(languageCode: string): Map<string, string> {
@@ -1142,7 +1141,7 @@ export class VocabularyService {
     if (cached && cached.size > 0) return cached;
     const map = new Map<string, string>();
     for (const deck of this.decksSignal()) {
-      if (deck.languageCode !== languageCode || this.isTreeDeckId(deck.id)) continue;
+      if (deck.languageCode !== languageCode || this.isCurriculumDeckId(deck.id)) continue;
       for (const c of deck.cards) {
         if (!c.audioUrl) continue;
         const k = this.audioKey(c.text);
@@ -1157,20 +1156,20 @@ export class VocabularyService {
 
   /**
    * Every card of the real course decks of a language (text + translations),
-   * for dictionary lookups (tap-to-translate). The synthetic Tree / lesson /
+   * for dictionary lookups (tap-to-translate). The synthetic curriculum / lesson /
    * practice decks are skipped: they only repeat authored words.
    */
   languageCards(languageCode: string): { text: string; translations: string[] }[] {
     const out: { text: string; translations: string[] }[] = [];
     for (const deck of this.decksSignal()) {
-      if (deck.languageCode !== languageCode || this.isTreeDeckId(deck.id) || this.isPracticeDeckId(deck.id)) continue;
+      if (deck.languageCode !== languageCode || this.isCurriculumDeckId(deck.id) || this.isPracticeDeckId(deck.id)) continue;
       for (const c of deck.cards) out.push({ text: c.text, translations: c.translations });
     }
     return out;
   }
 
   /**
-   * Find a recording for a Tree word: exact match first, then the bare noun
+   * Find a recording for a curriculum word: exact match first, then the bare noun
    * after dropping a leading article (le/la/les/un/une/des/l’), so "le café"
    * borrows the clip recorded for "café". Returns undefined when none exists
    * (the word then falls back to device TTS).
@@ -1185,8 +1184,8 @@ export class VocabularyService {
 
   /**
    * The bundled LOCAL audio file for a word, if one was pre-generated. Tried
-   * before the streamed course clip so Tree audio works offline. Exact match
-   * only — the manifest already keys every word/sentence the Tree uses
+   * before the streamed course clip so bundled audio works offline. Exact match
+   * only — the manifest already keys every word/sentence the deck uses
    * (including articled forms like "le café"), so no article-stripping here.
    */
   private localAudioFor(languageCode: string, fr: string): string | undefined {
@@ -1400,7 +1399,7 @@ export class VocabularyService {
     const deck = this.getDeck(deckId);
     if (!deck) return;
 
-    // Clear the LEVEL progress FIRST — tier completion (and the Tree/Explore
+    // Clear the LEVEL progress FIRST — tier completion (and the Explore
     // level display) is computed only from these rows, so doing this up front
     // means a single reset immediately shows Level 1. (Previously this ran
     // AFTER a slow, thousands-strong per-card write loop, so the map still
@@ -1762,12 +1761,12 @@ export class VocabularyService {
   }
 
   /**
-   * Curated English override for a card, if any. Tree decks are authored
+   * Curated English override for a card, if any. Lesson decks are authored
    * content with deliberate glosses ("the (m.)", "my (f.)"), so the curated
    * fixes for scraped course data never apply to them.
    */
   private curatedTranslation(card: VocabularyCard): string | undefined {
-    if (this.isTreeDeckId(card.deckId)) return undefined;
+    if (this.isCurriculumDeckId(card.deckId)) return undefined;
     const langCode = this.getDeck(card.deckId)?.languageCode ?? '';
     return this.CURATED_TRANSLATIONS[langCode]?.[card.text.trim().toLowerCase()];
   }
@@ -2322,14 +2321,14 @@ export class VocabularyService {
       raw.set(skill, g);
     }
 
-    // The synthetic "Tree" curriculum deck (id "tree-*") is authored content
+    // The synthetic curriculum deck (id "lesson-*") is authored content
     // where the SAME word deliberately recurs across skills (core words reused
     // across themes). For it we de-duplicate only WITHIN a skill and never drop
     // a skill — otherwise a theme sharing a word with an earlier skill would
     // lose cards or collapse, shifting every level's index (the reported
     // "Travel opens Education" bug). For normal course decks we keep the global
     // de-dup that prevents a word reappearing in later levels.
-    const isTreeDeck = this.isTreeDeckId(deckId);
+    const isCurriculumDeck = this.isCurriculumDeckId(deckId);
 
     const seen = new Set<string>();
     const result = [...raw.values()]
@@ -2339,7 +2338,7 @@ export class VocabularyService {
         const localSeen = new Set<string>();
         for (const card of g.cards) {
           const key = this.promptKeyOf(card);
-          if (isTreeDeck) {
+          if (isCurriculumDeck) {
             if (localSeen.has(key)) continue;
             localSeen.add(key);
           } else {
@@ -2351,9 +2350,9 @@ export class VocabularyService {
         return cards;
       })
       // A skill whose every prompt was already taught earlier collapses to
-      // nothing — drop it so levels stay contiguous (no empty levels). The tree
+      // nothing — drop it so levels stay contiguous (no empty levels). The lesson
       // deck never collapses skills (each is a distinct curriculum milestone).
-      .filter(cards => isTreeDeck || cards.length > 0);
+      .filter(cards => isCurriculumDeck || cards.length > 0);
     this.skillLevelsCache.set(deckId, { cards: deck.cards, result });
     return result;
   }
@@ -2483,10 +2482,10 @@ export class VocabularyService {
   getMatchSessionCards(deckId: string, levelNumber: number): VocabularyCard[] {
     const levelCards = this.getLevelCards(deckId, levelNumber);
     if (levelNumber <= 1) return levelCards; // no earlier levels to review
-    // Tree decks: earlier deck levels are NOT "earlier lessons" (the layout
+    // Curriculum decks: earlier deck levels are NOT "earlier lessons" (the layout
     // reserves fixed slots: unlearned Core tiers, other themes, "—"
     // placeholders), so Match plays only the level's own words.
-    if (this.isTreeDeckId(deckId)) return levelCards;
+    if (this.isCurriculumDeckId(deckId)) return levelCards;
 
     const levelIds = new Set(levelCards.map(c => c.id));
 
@@ -2647,7 +2646,7 @@ export class VocabularyService {
   /**
    * Identity of a word across all its duplicate cards: normalized target text +
    * primary English prompt. The SAME word (e.g. "une") is registered as many
-   * separate cards across tree levels; mastery is judged on the word, not one
+   * separate cards across curriculum levels; mastery is judged on the word, not one
    * card, so a word known anywhere is known everywhere.
    */
   wordIdentity(card: { text: string; translations: string[] }): string {
@@ -2660,11 +2659,11 @@ export class VocabularyService {
    * identity AND not currently due for review (so spaced repetition still
    * resurfaces them on schedule instead of hiding them forever). Used to drop
    * already-known REVIEW words from exercises; a word in its OWN level is never
-   * gated by the caller. Empty for non-tree decks (course decks are unchanged).
+   * gated by the caller. Empty for non-curriculum decks (course decks are unchanged).
    */
   masteredWordIdentities(deckId: string): Set<string> {
     const deck = this.getDeck(deckId);
-    if (!deck || !this.isTreeDeckId(deckId)) return new Set();
+    if (!deck || !this.isCurriculumDeckId(deckId)) return new Set();
     const now = Date.now();
     // Aggregate per identity across every copy of the word:
     //   bestStreak — the strongest run on any copy,
@@ -2696,9 +2695,9 @@ export class VocabularyService {
   private getReviewPool(deckId: string, levelNumber: number): VocabularyCard[] {
     const deck = this.getDeck(deckId);
     if (!deck || levelNumber <= 1) return [];
-    // Tree decks: other levels are fixed curriculum slots (unlearned tiers,
+    // Curriculum decks: other levels are fixed curriculum slots (unlearned tiers,
     // other themes, "—" placeholders), not earlier lessons — no review pool.
-    if (this.isTreeDeckId(deckId)) return [];
+    if (this.isCurriculumDeckId(deckId)) return [];
     const deduped = this.getDedupedCards(deckId);
     const levelIds = new Set(this.getLevelCards(deckId, levelNumber).map(c => c.id));
     // Candidate review = everything not in the current level.
@@ -2875,8 +2874,9 @@ export class VocabularyService {
     if (mode === 'flip') return true;
     // Journey node modes: the Journey PAGE gates node/chapter unlocking, so the
     // exercise page itself shouldn't block on the generic rule.
-    if (isJourneyNodeMode(mode)) return true;
-    // Explore lesson deck: every lesson is open to try from the practice modes.
+    if (isExploreNodeMode(mode)) return true;
+    // Explore lesson deck: the lesson route guard owns access; free practice
+    // modes (quick study, unknowns) stay open.
     if (this.isLessonDeckId(deckId)) return true;
 
     const previousProgress = await this.getLevelProgress(deckId, mode, levelNumber - 1);

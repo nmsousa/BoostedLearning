@@ -124,7 +124,7 @@
     </div>
 
     <!-- No right / wrong or explanation: answers stay secret, so retakes are fair. -->
-    <button type="button" class="xp-btn primary wide" [disabled]="selected === null" (click)="check()">{{ 'common.next' | translate }}</button>
+    <button type="button" class="xp-btn primary wide" [disabled]="selected === null" (click)="check()" (appEnterAction)="check()">{{ 'common.next' | translate }}</button>
     <button type="button" class="xp-btn ghost wide" (click)="check(true)">{{ 'xp.dontKnow' | translate }}</button>
   </div>
 

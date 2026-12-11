@@ -1,7 +1,3 @@
-// Learn reads like a printed grammar: a rule page has a label, a headline, the
-// rule, worked examples, a tinted table and a warning; a check page is a
-// question answered in place. Colours come from the app tokens, so the spread
-// follows the reader's theme.
 :host {
   // Gender tones for the rule tables. They mark the COLUMN (the header says
   // masculin / féminin / pluriel in words), never the answer.
@@ -33,51 +29,96 @@
   to { opacity: 1; transform: none; }
 }
 
-// ── Cover / table of contents ───────────────────────────────────────────────
-.cover {
-  position: relative;
-  display: flex; flex-direction: column; gap: 10px;
-  padding: 22px 20px 14px;
-  border-radius: 22px;
-  background: var(--app-card-bg);
-  border: 1px solid var(--app-line);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+// ── Header: progress bar + lesson outline shortcut ──────────────────────────
+// The bar takes the space to the right of the X (instead of the old chapter
+// tabs), so the reader sees one continuous lesson, not a set of sections.
+.learn-head {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; min-width: 0;
+  padding-inline: 8px 14px;
 }
-.cover-top { display: flex; align-items: center; gap: 10px; }
-.cover-icon { font-size: 1.9rem; line-height: 1; }
-.cover-rule { flex: 1 1 auto; height: 1px; background: var(--app-line); }
-.cover-kicker {
+.learn-head app-game-progress { flex: 1 1 auto; min-width: 0; }
+.learn-outline-btn {
+  flex: 0 0 auto; width: 36px; height: 36px;
+  display: inline-grid; place-items: center; padding: 0;
+  border-radius: 12px; border: 1px solid var(--app-line);
+  background: var(--app-glass); color: var(--app-on-page);
+  font-size: 1.15rem; cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, transform 120ms ease;
+  &:active { transform: scale(0.94); }
+  &:focus-visible { outline: 2px solid var(--ion-color-primary); outline-offset: 2px; }
+  &.is-open {
+    background: var(--ion-color-primary); color: var(--ion-color-primary-contrast);
+    border-color: transparent;
+  }
+}
+
+// The progress bar keeps the theme colour (no red/green slices): Learn is a
+// reading flow, and result colours made every page look like an exercise.
+
+// The outline sheet: a compact list of the lesson's chapters. It overlays the
+// reader (fixed, above the content) and closes on a backdrop tap or Escape.
+.outline-backdrop {
+  position: fixed; inset: 0; z-index: 40;
+  background: rgba(6, 10, 20, 0.55);
+  animation: outline-fade 160ms ease-out;
+}
+.outline-panel {
+  position: fixed; z-index: 41;
+  top: calc(58px + var(--ion-safe-area-top, 0px));
+  left: 50%; transform: translateX(-50%);
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100vh - 150px); overflow-y: auto;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 18px 18px 12px;
+  border-radius: 22px;
+  background: var(--app-card-bg, var(--ion-background-color));
+  border: 1px solid var(--app-line);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  animation: outline-in 180ms ease-out;
+}
+@keyframes outline-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes outline-in {
+  from { opacity: 0; transform: translate(-50%, -6px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.outline-head { display: flex; align-items: center; gap: 10px; }
+.outline-kicker {
+  flex: 1 1 auto;
   font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
   color: var(--app-muted); font-weight: 700;
 }
-.cover-title {
-  margin: 0; font-size: 1.6rem; line-height: 1.2; font-weight: 800;
+.outline-close {
+  flex: 0 0 auto; width: 32px; height: 32px;
+  display: inline-grid; place-items: center; padding: 0;
+  border-radius: 10px; border: 1px solid var(--app-line);
+  background: var(--app-glass); color: var(--app-muted);
+  font-size: 1.1rem; cursor: pointer;
+  &:active { transform: scale(0.94); }
+}
+.outline-title {
+  margin: 0; font-size: 1.3rem; line-height: 1.25; font-weight: 800;
   letter-spacing: -0.01em;
 }
-.cover-goal { margin: 0; color: var(--app-muted); font-size: 0.95rem; line-height: 1.4; }
-
-.toc { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
-.toc-row {
-  display: flex; align-items: baseline; gap: 10px; width: 100%;
-  padding: 11px 2px; border: 0; background: none; cursor: pointer;
-  border-top: 1px dotted var(--app-line);
-  color: var(--app-on-page); text-align: start; font: inherit;
+.outline-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.outline-row {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 11px 12px; border: 0; border-radius: 12px;
+  background: none; color: var(--app-on-page);
+  font: inherit; text-align: start; cursor: pointer;
+  &:hover { background: var(--app-glass); }
+  ion-icon { flex: 0 0 auto; color: var(--ion-color-primary); font-size: 1rem; }
 }
-.toc li:first-child .toc-row { border-top: 0; }
-.toc-row:hover .toc-title { color: var(--ion-color-primary); }
-.toc-num {
-  flex: 0 0 auto; min-width: 4.5rem; font-size: 0.7rem; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--ion-color-primary); font-weight: 800;
+.outline-num {
+  flex: 0 0 auto; min-width: 4.6em;
+  font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--app-muted); font-weight: 800;
 }
-.toc-title { flex: 0 1 auto; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.toc-dots {
-  flex: 1 1 auto; border-bottom: 1px dotted var(--app-line); transform: translateY(-3px);
+.outline-row-title { flex: 1 1 auto; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.outline-row.is-current {
+  background: var(--app-glass-strong);
+  .outline-num { color: var(--ion-color-primary); }
 }
-.toc-count {
-  flex: 0 0 auto; min-width: 1.4rem; text-align: end; color: var(--app-muted);
-  font-variant-numeric: tabular-nums; font-size: 0.85rem;
-}
-.toc-row.is-words { border-top: 1px dotted var(--app-line); }
 
 // ── Rule page ───────────────────────────────────────────────────────────────
 .book-page {
@@ -88,29 +129,70 @@
   border: 1px solid var(--app-line);
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
 }
-.rule-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.rule-head { display: flex; align-items: center; gap: 10px; }
+// A round tile with the lesson's own icon reads as a page header and gives the
+// plain label a face, so a rule no longer arrives as a bare text row.
+.rule-avatar {
+  flex: 0 0 auto; width: 38px; height: 38px;
+  display: inline-grid; place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(111, 140, 255, 0.28), rgba(255, 143, 199, 0.18));
+  border: 1px solid var(--app-line);
+  font-size: 1.25rem; line-height: 1;
+}
+.rule-avatar.is-check, .rule-avatar.is-words, .rule-avatar.is-remember {
+  background: var(--app-glass-strong);
+}
 .rule-label {
   font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
   font-weight: 800; color: var(--ion-color-primary);
-}
-.rule-count {
-  font-size: 0.72rem; letter-spacing: 0.08em; color: var(--app-muted);
-  font-variant-numeric: tabular-nums;
+  margin-inline-end: auto;
 }
 .rule-title { margin: 0; font-size: 1.45rem; line-height: 1.25; font-weight: 800; }
-.rule-body { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--app-on-page); }
+.rule-body {
+  margin: 0; font-size: 1rem; line-height: 1.55; color: var(--app-on-page);
+  padding: 12px 14px; border-radius: 14px;
+  background: var(--app-glass);
+  border-inline-start: 3px solid var(--ion-color-primary);
+}
+// One idea per line: a rule that mentions three expressions no longer reads
+// as a single wall of prose.
+.rule-line { display: block; }
+.rule-line + .rule-line { margin-top: 8px; }
 .rule-points { margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 6px; }
 .rule-points li { line-height: 1.45; }
 
-// Worked examples: the French in the reading face, the meaning underneath.
-.examples { display: flex; flex-direction: column; gap: 8px; }
+// Worked examples as speech bubbles: the lesson's mascot says the French line,
+// the meaning sits under it, and each bubble has its own speaker.
+.examples { display: flex; flex-direction: column; gap: 10px; }
 .example {
-  display: flex; flex-direction: column; gap: 1px;
-  padding: 9px 12px; border-radius: 12px;
-  background: var(--app-glass); border-inline-start: 3px solid var(--ion-color-primary);
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: start; gap: 8px;
+}
+.example-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: inline-grid; place-items: center;
+  background: var(--app-glass-strong); border: 1px solid var(--app-line);
+  font-size: 1.1rem; line-height: 1;
+}
+.example-bubble {
+  position: relative;
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 10px 13px; border-radius: 4px 14px 14px 14px;
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-line);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  &::before {
+    content: ''; position: absolute; inset-inline-start: -5px; top: 11px;
+    width: 9px; height: 9px; transform: rotate(45deg);
+    background: var(--app-card-bg);
+    border-inline-start: 1px solid var(--app-line);
+    border-block-end: 1px solid var(--app-line);
+  }
 }
 .example-fr { font-size: 1.02rem; font-weight: 700; }
 .example-en { font-size: 0.82rem; color: var(--app-muted); }
+.example-audio { margin-top: 4px; }
 
 // The rule's table, tinted per gender column. Colour never carries meaning on
 // its own: the header says masculin/féminin/pluriel in words.
@@ -156,11 +238,22 @@
 .check-en { margin: 0; font-size: 0.9rem; color: var(--app-muted); }
 .check-options { display: flex; flex-direction: column; gap: 10px; }
 .check-option {
+  display: flex; align-items: center; gap: 11px;
   padding: 13px 16px; border-radius: 14px; font: inherit; font-size: 1.05rem; font-weight: 700;
   text-align: start; cursor: pointer;
   background: var(--app-glass); border: 1px solid var(--app-line); color: var(--app-on-page);
   transition: transform 120ms ease, background 160ms ease;
 }
+// A neutral letter marker: it shows the options are tappable and keeps the
+// labels aligned, without giving the answer away.
+.check-letter {
+  flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px;
+  display: inline-grid; place-items: center;
+  background: var(--app-glass-strong); border: 1px solid var(--app-line);
+  color: var(--app-muted); font-size: 0.74rem; font-weight: 800;
+}
+.check-option.is-correct .check-letter { background: rgba(46, 196, 122, 0.28); color: var(--app-on-page); }
+.check-option.is-wrong .check-letter { background: rgba(255, 84, 84, 0.24); color: var(--app-on-page); }
 .check-option:hover:not([disabled]) { transform: translateY(-1px); background: var(--app-glass-strong); }
 .check-option[disabled] { cursor: default; }
 .check-option.is-correct {
@@ -208,15 +301,47 @@
 .remember ion-icon { flex: 0 0 auto; color: var(--ion-color-primary); margin-top: 3px; }
 
 // ── Footer ────────────────────────────────────────────────────────────────
-.learn-footer { border-top: 0; background: transparent; }
-.footer-inner { display: flex; gap: 10px; align-items: center; padding: 10px 16px 16px; }
-.learn-prev { flex: 0 0 auto; }
-.learn-next { flex: 1 1 auto; }
+// Same pinned action bar as the other exercise pages (study): an opaque sheet
+// matches the bottom of the page gradient, so the words scrolling underneath
+// never show through the buttons. The inner column matches the page content
+// width, and the content keeps a spacer so the last line stays reachable.
+.learn-footer {
+  background: var(--ion-background-color);
+  &::before { display: none; }
+}
+.learn-footer-inner {
+  max-width: 480px; margin: 0 auto;
+  padding: 8px 14px calc(10px + var(--ion-safe-area-bottom, 0px));
+}
+.learn-nav { display: flex; align-items: stretch; gap: 6px; }
+.learn-prev {
+  --border-radius: 14px;
+  --color: var(--app-on-page);
+  --padding-start: 10px;
+  --padding-end: 12px;
+  flex: 0 0 auto;
+  min-height: 52px;
+  font-weight: 700;
+  opacity: 0.82;
+  &[disabled] { opacity: 0.35; }
+}
+.learn-next {
+  --border-radius: 14px;
+  flex: 1 1 auto;
+  font-weight: 700;
+  min-height: 52px;
+}
+.learn-footer-spacer { height: 104px; }
 
 // ── Recap ─────────────────────────────────────────────────────────────────
 .learn-recap {
   display: flex; flex-direction: column; align-items: center; gap: 14px;
-  width: 100%; max-width: 560px; margin: 0 auto; padding: 24px 0 40px;
+  width: 100%; max-width: 560px; margin: 0 auto; padding: 24px 0 8px;
+}
+.recap-label {
+  align-self: flex-start;
+  font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+  font-weight: 800; color: var(--ion-color-primary);
 }
 .recap-head { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
 .recap-spark { font-size: 2.6rem; color: #ffd36a; }

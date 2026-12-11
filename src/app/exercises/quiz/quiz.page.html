@@ -90,7 +90,7 @@
     <div class="round-badge"><ion-icon name="checkmark"></ion-icon></div>
     <h1>{{ 'mode.roundComplete' | translate:{ n: roundsCompleted, total: totalRounds } }}</h1>
     <p class="complete-sub">{{ (nextRoundFocusesOnMissed ? 'mode.roundNext' : 'mode.roundNextReview') | translate }}</p>
-    <ion-button expand="block" (click)="nextRound()" class="finish-button">
+    <ion-button expand="block" (click)="nextRound()" (appEnterAction)="nextRound()" class="finish-button">
       {{ 'mode.continue' | translate }}
     </ion-button>
   </div>
@@ -109,7 +109,7 @@
       {{ 'mode.correctOfTotal' | translate:{ correct: correctCount, total: total } }}
     </p>
 
-    <ion-button expand="block" (click)="finish()" class="finish-button">
+    <ion-button expand="block" (click)="finish()" (appEnterAction)="finish()" class="finish-button">
       {{ 'mode.done' | translate }}
     </ion-button>
   </div>

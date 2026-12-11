@@ -120,7 +120,7 @@
     </div>
     <h1 class="mix-done-title">{{ 'mix.doneTitle' | translate }}</h1>
     <p class="mix-done-sub">{{ 'mix.doneScore' | translate:{ n: correctCount, total: total } }}</p>
-    <ion-button expand="block" (click)="finish()" class="mix-done-btn">{{ 'mode.done' | translate }}</ion-button>
+    <ion-button expand="block" (click)="finish()" (appEnterAction)="finish()" class="mix-done-btn">{{ 'mode.done' | translate }}</ion-button>
   </div>
 </ion-content>
 

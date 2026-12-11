@@ -1,17 +1,26 @@
 import { describe, it, expect } from 'vitest';
-import { convertToParamMap } from '@angular/router';
+import type { ParamMap } from '@angular/router';
 import {
-  TREE_MODES, REQUIRED_GAMES, GAME_COUNT, GAME_GROUPS, GAME_ORDER, isGameMode, tierProgress,
-  modeStates, isModePassed, modeMinutes, type TreeModeDef,
-} from './tree-modes';
-import { journeyBackUrl, tierDetailUrl, tierOriginUrl } from '../journey/journey-back';
-import { topicLevelsUpTo, themeLevelOf } from './tree-curriculum';
+  EXPLORE_MODES, FLASHCARDS_REVIEW_MODE, REQUIRED_GAMES, GAME_COUNT, GAME_GROUPS, GAME_ORDER, isGameMode,
+  tierProgress, modeStates, isModePassed, modeMinutes, type ExploreModeDef,
+} from './explore-modes';
+import { LESSON_URL_MODES, lessonExerciseUrl, lessonLevelUrl, lessonUrlMode } from '../explore-plus/lesson-route';
+import { journeyBackUrl, exploreOriginUrl } from '../journey/journey-back';
+import { topicLevelsUpTo, themeLevelOf } from './explore-curriculum';
+
+/** Stand-in for Angular's convertToParamMap (that module needs JIT in this runner). */
+const paramMap = (params: Record<string, string>): ParamMap => ({
+  keys: Object.keys(params),
+  has: (k: string) => k in params,
+  get: (k: string) => params[k] ?? null,
+  getAll: (k: string) => (k in params ? [params[k]] : []),
+});
 
 /** A `passed` predicate from a list of mode ids. */
-const passing = (ids: string[]) => (m: TreeModeDef) => ids.includes(m.id);
-const GAMES = TREE_MODES.filter(isGameMode).map(m => m.id);
+const passing = (ids: string[]) => (m: ExploreModeDef) => ids.includes(m.id);
+const GAMES = EXPLORE_MODES.filter(isGameMode).map(m => m.id);
 
-const REQUIRED = TREE_MODES.filter(m => isGameMode(m) && !m.optional).map(m => m.id);
+const REQUIRED = EXPLORE_MODES.filter(m => isGameMode(m) && !m.optional).map(m => m.id);
 
 describe('level completion rule (Learn + the 6 required games)', () => {
   it('has Learn plus 9 games; the 3 optional games (2 audio + Sentence Builder) do not gate, the other 6 are required', () => {
@@ -20,7 +29,7 @@ describe('level completion rule (Learn + the 6 required games)', () => {
     expect(GAME_COUNT).toBe(9);
     expect(GAMES).toContain('blanks');
     expect(GAMES).not.toContain('builder-plus');
-    expect(TREE_MODES.filter(m => !isGameMode(m)).map(m => m.id)).toEqual(['learn']);
+    expect(EXPLORE_MODES.filter(m => !isGameMode(m)).map(m => m.id)).toEqual(['learn']);
   });
 
   it('is incomplete with nothing passed', () => {
@@ -74,7 +83,7 @@ describe('game groups drive the "next activity" order', () => {
   });
 
   it('uses the requested lesson order: Learn, Quiz, Match, Match Audio, Write, Builder, Sentence Builder, Blanks, Mix', () => {
-    expect(TREE_MODES.map(m => m.id)).toEqual([
+    expect(EXPLORE_MODES.map(m => m.id)).toEqual([
       'learn', 'quiz', 'match', 'match-audio', 'quiz-audio', 'write', 'builder', 'sentence-builder', 'blanks', 'mix',
     ]);
     expect(GAME_ORDER.indexOf('quiz')).toBeLessThan(GAME_ORDER.indexOf('match'));
@@ -84,7 +93,7 @@ describe('game groups drive the "next activity" order', () => {
 });
 
 describe('mode states', () => {
-  const idx = (id: string) => TREE_MODES.findIndex(m => m.id === id);
+  const idx = (id: string) => EXPLORE_MODES.findIndex(m => m.id === id);
 
   it('before Learn: Learn is playable, the games are locked', () => {
     const s = modeStates(passing([]));
@@ -104,23 +113,33 @@ describe('mode states', () => {
   });
 });
 
-describe('level page return route', () => {
-  it('builds the level page URL for a lesson + tier', () => {
-    expect(tierDetailUrl('a1-01', 2)).toBe('/practice/tier/a1-01/2');
-  });
-
-  it('an exercise started from the level page returns to that exact page', () => {
-    const q = convertToParamMap({ from: 'tier-detail', tierNode: 'a1-01', tierTier: '3' });
-    expect(journeyBackUrl(q)).toBe('/practice/tier/a1-01/3');
-  });
-
-  it('falls back to the list if the level details are missing', () => {
-    expect(journeyBackUrl(convertToParamMap({ from: 'tier-detail' }))).toBe('/practice/explore');
-  });
-
+describe('map return route', () => {
   it('an exercise started from the Explore list returns to the list', () => {
-    expect(journeyBackUrl(convertToParamMap({ from: 'explore' }))).toBe('/practice/explore');
-    expect(tierOriginUrl()).toBe('/practice/explore');
+    expect(journeyBackUrl(paramMap({ from: 'explore' }))).toBe('/practice/explore');
+    expect(exploreOriginUrl()).toBe('/practice/explore');
+  });
+
+  it('an unknown `from` goes to the practice home', () => {
+    expect(journeyBackUrl(paramMap({ from: 'tier-detail' }))).toBe('/practice');
+  });
+});
+
+describe('lesson URLs', () => {
+  it('builds the level and exercise URLs from the lesson id', () => {
+    expect(lessonLevelUrl('a1-01')).toBe('/practice/fr/lessons/a1-01');
+    expect(lessonExerciseUrl('a1-01', 'quiz')).toBe('/practice/fr/lessons/a1-01/quiz');
+  });
+
+  it('maps every activity to its progress mode', () => {
+    expect(LESSON_URL_MODES.quiz).toBe('explore-quiz');
+    expect(LESSON_URL_MODES['sentence-builder']).toBe('explore-sentence-builder');
+  });
+
+  it('every authored Explore mode has a URL segment and none mentions Journey', () => {
+    for (const m of [...EXPLORE_MODES, FLASHCARDS_REVIEW_MODE]) {
+      expect(lessonUrlMode(m.mode), m.mode).not.toBeNull();
+      expect(m.mode.startsWith('explore-'), m.mode).toBe(true);
+    }
   });
 });
 
@@ -136,7 +155,7 @@ describe('topicLevelsUpTo (same-topic wrong answers)', () => {
     expect(topicLevelsUpTo(themeLevelOf(1, 3))).toEqual([themeLevelOf(1, 1), themeLevelOf(1, 2), themeLevelOf(1, 3)]);
   });
 
-  it('is empty for levels outside the Tree layout', () => {
+  it('is empty for levels outside the Explore layout', () => {
     expect(topicLevelsUpTo(0)).toEqual([]);
     expect(topicLevelsUpTo(-4)).toEqual([]);
     expect(topicLevelsUpTo(99999)).toEqual([]);
@@ -163,7 +182,7 @@ describe('isModePassed (an activity stays completed once you earn a star)', () =
 
 describe('modeMinutes (time estimates on the level page)', () => {
   it('gives every activity a positive, sane estimate', () => {
-    for (const m of TREE_MODES) {
+    for (const m of EXPLORE_MODES) {
       expect(modeMinutes(m.id), m.id).toBeGreaterThanOrEqual(1);
       expect(modeMinutes(m.id), m.id).toBeLessThanOrEqual(10);
     }

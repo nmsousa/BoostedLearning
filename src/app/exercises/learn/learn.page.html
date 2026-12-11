@@ -1,196 +1,314 @@
 <ion-header [translucent]="true" [attr.data-arcade]="arcade.variant()">
-  <app-session-header
-    [showProgress]="phase === 'learning'"
-    [total]="pages.length"
-    [filled]="index"
-    (closed)="close()"></app-session-header>
+  <!-- The progress bar replaces the old chapter tabs: it shows where the
+       reader is in the lesson and follows them back when they go back. -->
+  <app-session-header [showProgress]="false" (closed)="close()">
+    @if (!isLoading) {
+      <div class="learn-head">
+        <app-game-progress
+          [total]="pages.length"
+          [filled]="progressFilled"
+          [results]="progressResults"
+          [full]="phase === 'done'"
+          [label]="'mode.progress' | translate"></app-game-progress>
+        @if (phase === 'learning' && chapters.length > 1) {
+          <button type="button"
+            class="learn-outline-btn" [class.is-open]="outlineOpen"
+            [attr.aria-expanded]="outlineOpen"
+            [attr.aria-label]="'learn.outline' | translate"
+            (click)="toggleOutline()">
+            <ion-icon name="list-outline" aria-hidden="true"></ion-icon>
+          </button>
+        }
+      </div>
+    }
+  </app-session-header>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="learn-content" [attr.data-arcade]="arcade.variant()">
-  <div *ngIf="isLoading" class="mode-loading"><ion-spinner name="crescent"></ion-spinner></div>
+  @if (isLoading) {
+    <div class="mode-loading"><ion-spinner name="crescent"></ion-spinner></div>
+  }
+
+  <!-- The lesson outline: a sheet opened from the header, never a page of its
+       own, so the lesson starts on rule 1 and keeps one continuous flow. -->
+  @if (outlineOpen && phase === 'learning') {
+    <div class="outline-backdrop" (click)="closeOutline()"></div>
+    <section class="outline-panel"
+      role="dialog" aria-modal="true" [attr.aria-label]="'learn.contentsTitle' | translate">
+      <header class="outline-head">
+        <span class="outline-kicker">{{ 'learn.contentsTitle' | translate }}</span>
+        <button type="button" class="outline-close" (click)="closeOutline()"
+          [attr.aria-label]="'common.close' | translate">
+          <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+        </button>
+      </header>
+      <h2 class="outline-title">{{ levelTitle || lesson?.title }}</h2>
+      <ol class="outline-list">
+        @for (row of contents; track row.index) {
+          <li>
+            <button type="button" class="outline-row" [class.is-current]="row.active" (click)="openSection(row.index)">
+              <span class="outline-num">{{ row.label }}</span>
+              <span class="outline-row-title">{{ row.title }}</span>
+              @if (row.active) {
+                <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+              }
+            </button>
+          </li>
+        }
+      </ol>
+    </section>
+  }
 
   <!-- The lesson, read page by page -->
-  <div *ngIf="!isLoading && phase === 'learning'" class="book" [class.is-entering]="transitioning">
+  @if (!isLoading && phase === 'learning') {
+    <div class="book" [class.is-entering]="transitioning">
 
-    <!-- Cover: table of contents -->
-    <section *ngIf="kind === 'contents'" class="book-page">
-      <div class="cover">
-        <div class="cover-top">
-          <span class="cover-icon" aria-hidden="true">{{ lesson?.icon || '📖' }}</span>
-          <span class="cover-rule" aria-hidden="true"></span>
-          <span class="cover-kicker">{{ 'learn.contentsTitle' | translate }}</span>
-        </div>
-        <h1 class="cover-title">{{ levelTitle || lesson?.title }}</h1>
-        <p class="cover-goal" *ngIf="lesson?.goal">{{ lesson?.goal }}</p>
-        <ol class="toc">
-          <li *ngFor="let row of contents">
-            <button type="button" class="toc-row" (click)="openSection(row.index)">
-              <span class="toc-num" aria-hidden="true">{{ row.label }}</span>
-              <span class="toc-title">{{ row.title }}</span>
-              <span class="toc-dots" aria-hidden="true"></span>
-              <span class="toc-count" *ngIf="row.checks">{{ row.checks }}</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="toc-row is-words" (click)="openSection(wordsPage)">
-              <span class="toc-num" aria-hidden="true">📚</span>
-              <span class="toc-title">{{ 'learn.wordsTitle' | translate:{ n: cards.length } }}</span>
-            </button>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- A rule -->
-    <section *ngIf="kind === 'lesson' && section" class="book-page">
-      <header class="rule-head">
-        <span class="rule-label">{{ section.label }}</span>
-        <span class="rule-count" *ngIf="kindCount > 1">{{ 'learn.pageOf' | translate:{ i: kindIndex, n: kindCount } }}</span>
-      </header>
-      <h1 class="rule-title">{{ section.title }}</h1>
-      <p class="rule-body">{{ section.body }}</p>
-
-      <ul *ngIf="section.points?.length" class="rule-points">
-        <li *ngFor="let point of section.points">{{ point }}</li>
-      </ul>
-
-      <div *ngIf="section.examples?.length" class="examples">
-        <div class="example" *ngFor="let ex of section.examples">
-          <span class="example-fr">{{ ex.fr }}</span>
-          <span class="example-en" *ngIf="ex.en">{{ ex.en }}</span>
-        </div>
-      </div>
-
-      <ng-container *ngIf="tableOf(section) as view">
-        <table class="rule-table">
-          <thead>
-            <tr>
-              <th scope="col" class="is-label">{{ view.head[0] }}</th>
-              <th scope="col" *ngFor="let head of view.head.slice(1); let c = index" [class]="'tone-' + (view.tones[c] || 'none')">{{ head }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let row of view.rows">
-              <th scope="row" class="is-label">{{ row.label }}</th>
-              <td *ngFor="let cell of row.cells; let c = index" [class]="'tone-' + (view.tones[c] || 'none')">{{ cell }}</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="table-note" *ngIf="view.note">{{ view.note }}</p>
-      </ng-container>
-
-      <aside *ngIf="section.watch" class="watch">
-        <ion-icon name="alert-circle-outline" aria-hidden="true"></ion-icon>
-        <span>{{ section.watch }}</span>
-      </aside>
-    </section>
-
-    <!-- A quick check, answered right under the rule -->
-    <section *ngIf="kind === 'check' && check" class="book-page">
-      <header class="rule-head">
-        <span class="rule-label">{{ 'learn.checkTitle' | translate }}</span>
-        <span class="rule-count">{{ checkIndex + 1 }} / {{ checks.length }}</span>
-      </header>
-      <p class="check-ref" *ngIf="section">{{ section.label }} · {{ section.title }}</p>
-      <p class="check-prompt">{{ check.prompt }}</p>
-      <p class="check-en" *ngIf="check.en">{{ check.en }}</p>
-      <div class="check-options">
-        <button type="button" *ngFor="let option of check.options; let i = index"
-          class="check-option"
-          [class.is-correct]="optionState(i) === 'is-correct'"
-          [class.is-wrong]="optionState(i) === 'is-wrong'"
-          [class.is-muted]="optionState(i) === 'is-muted'"
-          [disabled]="checkResult !== null"
-          (click)="answer(option, i)">{{ option }}</button>
-      </div>
-      <div *ngIf="checkResult !== null" class="check-feedback" [class.is-right]="checkResult" [class.is-wrong]="!checkResult">
-        <ion-icon [name]="checkResult ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
-        <div class="feedback-text">
-          <span class="feedback-line">{{ checkResult ? ('learn.checkRight' | translate) : ('learn.checkWrong' | translate) }}
-            <strong>{{ check.answer }}</strong></span>
-          <span class="feedback-why" *ngIf="check.why">{{ check.why }}</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Word list -->
-    <section *ngIf="kind === 'words'" class="book-page">
-      <header class="rule-head">
-        <span class="rule-label">{{ 'learn.wordsTitle' | translate:{ n: cards.length } }}</span>
-      </header>
-      <h1 class="rule-title">{{ lesson?.title || levelTitle }}</h1>
-      <p class="words-hint" *ngIf="lesson?.teaching">{{ 'learn.wordsHint' | translate }}</p>
-      <ul class="word-list">
-        <li class="word-row" *ngFor="let c of cards">
-          <span class="word-icon" *ngIf="anyIcon" aria-hidden="true">{{ c.icon || '' }}</span>
-          <div class="word-text">
-            <span class="word-fr">{{ c.fr }}</span>
-            <span class="word-en">{{ c.en }}</span>
-            <span class="word-note" *ngIf="c.note">{{ c.note }}</span>
+      <!-- A rule -->
+      @if (kind === 'lesson' && section; as rule) {
+        <section class="book-page rule-page">
+          <header class="rule-head">
+            <span class="rule-avatar" aria-hidden="true">{{ lesson?.icon || '📖' }}</span>
+            <span class="rule-label">{{ label(rule.label) }}</span>
+          </header>
+          <h1 class="rule-title">{{ rule.title }}</h1>
+          <div class="rule-body">
+            @for (line of bodyLines(rule.body); track $index) {
+              <span class="rule-line">{{ line }}</span>
+            }
           </div>
-          <app-gender-badge *ngIf="c.gender" [gender]="c.gender"></app-gender-badge>
-          <button type="button" class="word-audio audio-wave-btn app-audio-btn"
-            [class.playing]="playing()"
-            (click)="playCard(c)" [attr.aria-label]="'mode.playPronunciation' | translate">
-            <app-audio-play-icon tone="inherit" [active]="!!playKind()" [playToken]="playSeq()"></app-audio-play-icon>
-          </button>
-        </li>
-      </ul>
-    </section>
 
-    <!-- Take-aways -->
-    <section *ngIf="kind === 'remember'" class="book-page">
-      <header class="rule-head"><span class="rule-label">{{ 'learn.rememberTitle' | translate }}</span></header>
-      <h1 class="rule-title">{{ 'learn.rememberSub' | translate }}</h1>
-      <ul class="remember">
-        <li *ngFor="let line of lesson?.teaching?.remember">
-          <ion-icon name="bookmark-outline" aria-hidden="true"></ion-icon>
-          <span>{{ line }}</span>
-        </li>
-      </ul>
-    </section>
-  </div>
+          @if (rule.points?.length) {
+            <ul class="rule-points">
+              @for (point of rule.points; track $index) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+          }
+
+          @if (rule.examples?.length) {
+            <div class="examples">
+              @for (ex of rule.examples; track $index; let i = $index) {
+                <div class="example">
+                  <span class="example-avatar" aria-hidden="true">{{ lesson?.icon || '💬' }}</span>
+                  <div class="example-bubble">
+                    <span class="example-fr">{{ ex.fr }}</span>
+                    @if (ex.en) {
+                      <span class="example-en">{{ ex.en }}</span>
+                    }
+                  </div>
+                  <button type="button" class="example-audio audio-wave-btn app-audio-btn"
+                    [class.playing]="isExamplePlaying(i) && playing()"
+                    (click)="playExample(i)" [attr.aria-label]="'mode.playPronunciation' | translate">
+                    <app-audio-play-icon tone="inherit" [active]="isExamplePlaying(i)" [playToken]="playSeq()"></app-audio-play-icon>
+                  </button>
+                </div>
+              }
+            </div>
+          }
+
+          @if (tableOf(rule); as view) {
+            <table class="rule-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="is-label">{{ view.head[0] }}</th>
+                  @for (head of view.head.slice(1); track $index; let c = $index) {
+                    <th scope="col" [class]="'tone-' + (view.tones[c] || 'none')">{{ head }}</th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of view.rows; track $index) {
+                  <tr>
+                    <th scope="row" class="is-label">{{ row.label }}</th>
+                    @for (cell of row.cells; track $index; let c = $index) {
+                      <td [class]="'tone-' + (view.tones[c] || 'none')">{{ cell }}</td>
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+            @if (view.note) {
+              <p class="table-note">{{ view.note }}</p>
+            }
+          }
+
+          @if (rule.watch) {
+            <aside class="watch">
+              <ion-icon name="alert-circle-outline" aria-hidden="true"></ion-icon>
+              <span>{{ rule.watch }}</span>
+            </aside>
+          }
+        </section>
+      }
+
+      <!-- A quick check, answered right under the rule -->
+      @if (kind === 'check' && check; as q) {
+        <section class="book-page">
+          <header class="rule-head">
+            <span class="rule-avatar is-check" aria-hidden="true">✍️</span>
+            <span class="rule-label">{{ 'learn.checkTitle' | translate }}</span>
+          </header>
+          @if (section; as owner) {
+            <p class="check-ref">{{ label(owner.label) }} · {{ owner.title }}</p>
+          }
+          <p class="check-prompt">{{ q.prompt }}</p>
+          @if (q.en) {
+            <p class="check-en">{{ q.en }}</p>
+          }
+          <div class="check-options">
+            @for (option of q.options; track $index; let i = $index) {
+              <button type="button"
+                class="check-option"
+                [class.is-correct]="optionState(i) === 'is-correct'"
+                [class.is-wrong]="optionState(i) === 'is-wrong'"
+                [class.is-muted]="optionState(i) === 'is-muted'"
+                [disabled]="checkResult !== null"
+                (click)="answer(option, i)">
+                <span class="check-letter" aria-hidden="true">{{ letters[i] }}</span>
+                <span>{{ option }}</span>
+              </button>
+            }
+          </div>
+          @if (checkResult !== null) {
+            <div class="check-feedback" [class.is-right]="checkResult" [class.is-wrong]="!checkResult">
+              <ion-icon [name]="checkResult ? 'checkmark-circle' : 'close-circle'" aria-hidden="true"></ion-icon>
+              <div class="feedback-text">
+                <span class="feedback-line">{{ checkResult ? ('learn.checkRight' | translate) : ('learn.checkWrong' | translate) }}
+                  <strong>{{ q.answer }}</strong></span>
+                @if (q.why) {
+                  <span class="feedback-why">{{ q.why }}</span>
+                }
+              </div>
+            </div>
+          }
+        </section>
+      }
+
+      <!-- Word list -->
+      @if (kind === 'words') {
+        <section class="book-page">
+          <header class="rule-head">
+            <span class="rule-avatar is-words" aria-hidden="true">📚</span>
+            <span class="rule-label">{{ 'learn.wordsTitle' | translate:{ n: cards.length } }}</span>
+          </header>
+          <h1 class="rule-title">{{ lesson?.title || levelTitle }}</h1>
+          @if (lesson?.teaching) {
+            <p class="words-hint">{{ 'learn.wordsHint' | translate }}</p>
+          }
+          <ul class="word-list">
+            @for (c of cards; track c.fr) {
+              <li class="word-row">
+                @if (anyIcon) {
+                  <span class="word-icon" aria-hidden="true">{{ c.icon || '' }}</span>
+                }
+                <div class="word-text">
+                  <span class="word-fr">{{ c.fr }}</span>
+                  <span class="word-en">{{ c.en }}</span>
+                  @if (c.note) {
+                    <span class="word-note">{{ c.note }}</span>
+                  }
+                </div>
+                @if (c.gender) {
+                  <app-gender-badge [gender]="c.gender"></app-gender-badge>
+                }
+                <button type="button" class="word-audio audio-wave-btn app-audio-btn"
+                  [class.playing]="isPlaying(c) && playing()"
+                  (click)="playCard(c)" [attr.aria-label]="'mode.playPronunciation' | translate">
+                  <app-audio-play-icon tone="inherit" [active]="isPlaying(c)" [playToken]="playSeq()"></app-audio-play-icon>
+                </button>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      <!-- Take-aways -->
+      @if (kind === 'remember') {
+        <section class="book-page">
+          <header class="rule-head">
+            <span class="rule-avatar is-remember" aria-hidden="true">📌</span>
+            <span class="rule-label">{{ 'learn.rememberTitle' | translate }}</span>
+          </header>
+          <h1 class="rule-title">{{ 'learn.rememberSub' | translate }}</h1>
+          @if (lesson?.teaching?.remember; as lines) {
+            <ul class="remember">
+              @for (line of lines; track $index) {
+                <li>
+                  <ion-icon name="bookmark-outline" aria-hidden="true"></ion-icon>
+                  <span>{{ line }}</span>
+                </li>
+              }
+            </ul>
+          }
+        </section>
+      }
+    </div>
+  }
 
   <!-- Recap: what this lesson taught -->
-  <div *ngIf="!isLoading && phase === 'done'" class="learn-recap">
-    <div class="recap-head">
-      <ion-icon name="sparkles" class="recap-spark" aria-hidden="true"></ion-icon>
-      <h1 class="recap-title">{{ "learn.recapTitle" | translate }}</h1>
-      <p class="recap-sub">{{ "learn.recapSub" | translate:{ n: cards.length } }}</p>
-      <p class="recap-score" *ngIf="checks.length">
-        {{ "learn.recapScore" | translate:{ right: correctCount, n: checks.length } }}
-      </p>
-    </div>
-    <div class="recap-list">
-      <div class="recap-row" *ngFor="let c of cards">
-        <!-- Reserve the fixed emoji box for EVERY row only when at least one
-             word in the set has an icon (keeps the text column aligned). If no
-             word has an icon, drop the box entirely so text is left-aligned. -->
-        <span class="recap-emoji" *ngIf="anyIcon" aria-hidden="true">{{ c.icon || '' }}</span>
-        <div class="recap-text">
-          <span class="recap-fr">{{ c.fr }}</span>
-          <span class="recap-en">{{ c.en }}</span>
-        </div>
+  @if (!isLoading && phase === 'done') {
+    <div class="learn-recap">
+      <div class="recap-label">{{ 'learn.recapLabel' | translate }}</div>
+      <div class="recap-head">
+        <ion-icon name="sparkles" class="recap-spark" aria-hidden="true"></ion-icon>
+        <h1 class="recap-title">{{ "learn.recapTitle" | translate }}</h1>
+        <p class="recap-sub">{{ "learn.recapSub" | translate:{ n: cards.length } }}</p>
+        @if (checks.length) {
+          <p class="recap-score">
+            {{ "learn.recapScore" | translate:{ right: correctCount, n: checks.length } }}
+          </p>
+        }
+      </div>
+      <div class="recap-list">
+        @for (c of cards; track c.fr) {
+          <div class="recap-row">
+            <!-- Reserve the fixed emoji box for EVERY row only when at least one
+                 word in the set has an icon (keeps the text column aligned). If no
+                 word has an icon, drop the box entirely so text is left-aligned. -->
+            @if (anyIcon) {
+              <span class="recap-emoji" aria-hidden="true">{{ c.icon || '' }}</span>
+            }
+            <div class="recap-text">
+              <span class="recap-fr">{{ c.fr }}</span>
+              <span class="recap-en">{{ c.en }}</span>
+            </div>
+          </div>
+        }
       </div>
     </div>
-  </div>
+  }
+  <!-- Keeps the last line clear of the pinned footer (same as the level page). -->
+  @if (!isLoading) {
+    <div class="learn-footer-spacer" aria-hidden="true"></div>
+  }
 </ion-content>
 
-<ion-footer *ngIf="!isLoading && phase === 'learning'" class="learn-footer">
-  <div class="footer-inner">
-    <ion-button fill="clear" color="medium" (click)="prev()" [disabled]="atStart || transitioning" class="learn-prev">
-      {{ "common.back" | translate }}
-    </ion-button>
-    <ion-button expand="block" (click)="next()" [disabled]="transitioning || (kind === 'check' && checkResult === null)" class="learn-next">
-      {{ (isLast ? "mode.done" : "mode.continue") | translate }}
-    </ion-button>
-  </div>
-</ion-footer>
+<!-- Pinned footer (same strip and inner column as the level page): Previous on
+     the left, Next on the right. The header keeps the progress bar and the
+     outline shortcut, and the Android back gesture also works. -->
+@if (!isLoading && phase === 'learning') {
+  <ion-footer class="learn-footer">
+    <div class="learn-footer-inner learn-nav">
+      <ion-button fill="clear" class="learn-prev" (click)="prev()"
+        [disabled]="transitioning || index === 0">
+        <ion-icon slot="start" name="arrow-back" aria-hidden="true"></ion-icon>
+        {{ 'common.previous' | translate }}
+      </ion-button>
+      <ion-button class="learn-next" (click)="next()"
+        [disabled]="transitioning || (kind === 'check' && checkResult === null)">
+        {{ (isLast ? 'mode.done' : 'common.next') | translate }}
+        <ion-icon slot="end" [name]="isLast ? 'checkmark' : 'arrow-forward'" aria-hidden="true"></ion-icon>
+      </ion-button>
+    </div>
+  </ion-footer>
+}
 
-<ion-footer *ngIf="!isLoading && phase === 'done'" class="learn-footer">
-  <div class="footer-inner">
-    <ion-button expand="block" (click)="finish()" class="learn-next">
-      {{ "mode.done" | translate }}
-    </ion-button>
-  </div>
-</ion-footer>
+@if (!isLoading && phase === 'done') {
+  <ion-footer class="learn-footer">
+    <div class="learn-footer-inner">
+      <ion-button expand="block" (click)="finish()" class="learn-next">
+        {{ "mode.done" | translate }}
+      </ion-button>
+    </div>
+  </ion-footer>
+}

@@ -1,6 +1,6 @@
 # Explore+ lessons — review copy
 
-Source revision `ebc3b9e3` · 62 lessons · 882 words · 1498 sentences.
+Source revision `85b2d062` · 62 lessons · 882 words · 1498 sentences.
 
 ---
 

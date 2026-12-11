@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { lookupCoreWord, CORE_TIERS, THEME_DEFS } from './tree-curriculum';
+import { lookupCoreWord, CORE_TIERS, THEME_DEFS } from './explore-curriculum';
 
 /** The Learn step looks words up by French text to show their note / emoji. */
 describe('lookupCoreWord (Learn step metadata)', () => {

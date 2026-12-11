@@ -9,7 +9,7 @@
  *
  * The item generators are pure-ish: they take the level's cards (+ earlier for
  * phrases) and produce plain data. Progress for the Mix node is saved by the
- * page under 'journey-mix' when launched for a real level.
+ * page under 'explore-mix' when launched for a real level.
  *
  * @module app/exercises/mix
  */

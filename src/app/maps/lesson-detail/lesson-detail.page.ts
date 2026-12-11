@@ -1,5 +1,5 @@
 /**
- * Tier Detail Page — the Explore lesson level page.
+ * Lesson Detail Page — the Explore lesson level page.
  *
  * Tapping a lesson card opens this page for that lesson's level: its words
  * (hidden behind a toggle), the Learn step, and the 8 games. A level is
@@ -8,11 +8,11 @@
  * the next activity; an optional Flashcards review sits underneath.
  *
  * It runs its own LessonEngine over the shared lesson deck, so progress never
- * drifts from the Explore list. Exercises launched from here return to THIS page
- * (see journeyBackUrl's 'tier-detail'), and once a finished level comes back it
- * returns to the list so the next thing to do is highlighted there.
+ * drifts from the Explore list. Exercises launched from here use the lesson's
+ * URL and return to THIS page; once a finished level comes back it returns to
+ * the list so the next thing to do is highlighted there.
  *
- * @module app/maps/tier-detail
+ * @module app/maps/lesson-detail
  */
 
 import {
@@ -25,9 +25,9 @@ import { VocabularyService } from '../../services/vocabulary.service';
 import { SettingsService } from '../../services/settings.service';
 import { I18nAngularService } from '../../services/i18n.service';
 import { BackInterceptorService } from '../../services/back-interceptor.service';
-import { JOURNEY_TIER_DETAIL_FROM, tierOriginUrl } from '../journey/journey-back';
-import type { LevelEngine, TreeNode, TreeTier, TreeModeView } from '../tree/tree-engine';
-import { GAME_GROUPS, GAME_ORDER, modeMinutes } from '../tree/tree-modes';
+import { exploreOriginUrl } from '../journey/journey-back';
+import type { LevelEngine, ExploreNode, ExploreTier, ExploreModeView } from '../explore-core/explore-engine';
+import { GAME_GROUPS, GAME_ORDER, modeMinutes } from '../explore-core/explore-modes';
 import { LessonEngine } from '../explore-plus/lesson-engine';
 import { lookupLessonWord } from '../explore-plus/lessons/lessons';
 import { grammarForLesson } from '../explore-plus/lessons/grammar';
@@ -37,13 +37,13 @@ import { stripGlossNotes } from '../../shared/gloss-text';
 import { genderFromNote, genderOf } from '../../shared/articles';
 
 @Component({
-  selector: 'app-tier-detail',
-  templateUrl: './tier-detail.page.html',
-  styleUrls: ['./tier-detail.page.scss'],
+  selector: 'app-lesson-detail',
+  templateUrl: './lesson-detail.page.html',
+  styleUrls: ['./lesson-detail.page.scss'],
   standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TierDetailPage implements OnInit, OnDestroy {
+export class LessonDetailPage implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);
   private navCtrl = inject(NavController);
   private vocabulary = inject(VocabularyService);
@@ -65,9 +65,6 @@ export class TierDetailPage implements OnInit, OnDestroy {
       settings: this.settings,
       nav: this.navCtrl,
       t: (k: string, p?: Record<string, string | number>) => this.i18n.t(k, p),
-      from: JOURNEY_TIER_DETAIL_FROM,
-      // Launched exercises return to this exact level page.
-      extraQuery: () => ({ tierNode: this.nodeId, tierTier: this.tier }),
     });
   }
 
@@ -75,8 +72,8 @@ export class TierDetailPage implements OnInit, OnDestroy {
   get heroSub(): string { return this.tierDef?.label ?? ''; }
 
   isLoading = true;
-  node: TreeNode | null = null;
-  tierDef: TreeTier | null = null;
+  node: ExploreNode | null = null;
+  tierDef: ExploreTier | null = null;
   /** Tiers of this node that are open to play (for the level switcher). */
   tierChoices: number[] = [];
   /** Header button: open the word list (a sheet, not inline clutter). */
@@ -139,7 +136,7 @@ export class TierDetailPage implements OnInit, OnDestroy {
   private readonly onHardwareBack: () => boolean = () => { this.back(); return true; };
 
   get adminMode(): boolean { return this.engine.adminMode; }
-  get originUrl(): string { return tierOriginUrl(); }
+  get originUrl(): string { return exploreOriginUrl(); }
 
   t(key: string, params?: Record<string, string | number>): string { return this.i18n.t(key, params); }
 
@@ -147,10 +144,10 @@ export class TierDetailPage implements OnInit, OnDestroy {
   get progress() { return this.tierDef?.progress ?? null; }
   /** Learn + enough games passed: the level is complete. */
   get complete(): boolean { return !!this.tierDef?.progress.complete; }
-  get learnMode(): TreeModeView | null { return this.tierDef?.modes.find(m => m.id === 'learn') ?? null; }
-  get gameModes(): TreeModeView[] { return (this.tierDef?.modes ?? []).filter(m => m.id !== 'learn'); }
+  get learnMode(): ExploreModeView | null { return this.tierDef?.modes.find(m => m.id === 'learn') ?? null; }
+  get gameModes(): ExploreModeView[] { return (this.tierDef?.modes ?? []).filter(m => m.id !== 'learn'); }
   /** The games grouped by the skill they train, in display order. */
-  get gameGroups(): { key: string; labelKey: string; modes: TreeModeView[] }[] {
+  get gameGroups(): { key: string; labelKey: string; modes: ExploreModeView[] }[] {
     const games = this.gameModes;
     return GAME_GROUPS
       .map(g => ({ key: g.key, labelKey: g.labelKey, modes: games.filter(m => g.ids.includes(m.id)) }))
@@ -172,12 +169,12 @@ export class TierDetailPage implements OnInit, OnDestroy {
     return (this.tierDef?.modes ?? []).filter(m => m.state !== 'done')
       .reduce((sum, m) => sum + modeMinutes(m.id), 0);
   }
-  modeMinutes(m: TreeModeView): number { return modeMinutes(m.id); }
-  groupMinutes(g: { modes: TreeModeView[] }): number {
+  modeMinutes(m: ExploreModeView): number { return modeMinutes(m.id); }
+  groupMinutes(g: { modes: ExploreModeView[] }): number {
     return g.modes.reduce((sum, m) => sum + modeMinutes(m.id), 0);
   }
   /** Explicit text state, so the colour/outline is never the only signal. */
-  stateLabel(m: TreeModeView): string {
+  stateLabel(m: ExploreModeView): string {
     if (m.state === 'done') return this.t('tier.state.done');
     if (m.state === 'locked') return this.t('tier.state.locked');
     return this.isNext(m) ? this.t('tier.state.recommended') : this.t('tier.state.available');
@@ -189,27 +186,26 @@ export class TierDetailPage implements OnInit, OnDestroy {
   /** What Continue plays: the first playable, not-passed activity, walking the
    *  page top to bottom (Learn, then every game group in order). None once the
    *  level is complete. */
-  get nextMode(): TreeModeView | null {
+  get nextMode(): ExploreModeView | null {
     if (this.complete) return null;
     const modes = this.tierDef?.modes ?? [];
     const learn = modes.find(m => m.id === 'learn' && m.state === 'active');
     if (learn) return learn;
     return [...GAME_ORDER]
       .map(id => modes.find(m => m.id === id && m.state === 'active'))
-      .find((m): m is TreeModeView => !!m) ?? null;
+      .find((m): m is ExploreModeView => !!m) ?? null;
   }
-  isNext(m: TreeModeView): boolean { return this.nextMode?.id === m.id; }
+  isNext(m: ExploreModeView): boolean { return this.nextMode?.id === m.id; }
   /** After completing, the games not yet played are just extra practice. */
-  isOptional(m: TreeModeView): boolean { return this.complete && m.state !== 'done'; }
+  isOptional(m: ExploreModeView): boolean { return this.complete && m.state !== 'done'; }
   /** The games stay locked until Learn is done. */
   get gamesLocked(): boolean { return !!this.progress && !this.progress.learnDone; }
 
   // ── Lifecycle ───────────────────────────────────────────────────────────────
   async ngOnInit(): Promise<void> {
-    const p = this.route.snapshot.paramMap;
-    this.nodeId = p.get('nodeId') ?? '';
-    // parseInt (not Number) so trailing junk still reads as the leading number.
-    this.tier = Math.max(1, parseInt(p.get('tier') ?? '1', 10) || 1);
+    this.nodeId = this.route.snapshot.paramMap.get('lessonId') ?? '';
+    // Explore lessons are authored once: there is no tier selector.
+    this.tier = 1;
     await this.vocabulary.initialize();
     await this.load();
   }
@@ -289,7 +285,7 @@ export class TierDetailPage implements OnInit, OnDestroy {
     this.engine.launchReview(this.nodeId, this.earlierTier);
   }
 
-  onModeTap(m: TreeModeView): void {
+  onModeTap(m: ExploreModeView): void {
     if (m.state === 'locked') return;
     if (this.adminMode) {
       this.handleAdminDoubleTap(
@@ -302,7 +298,7 @@ export class TierDetailPage implements OnInit, OnDestroy {
     this.launch(m);
   }
 
-  private launch(m: TreeModeView): void {
+  private launch(m: ExploreModeView): void {
     this.launched = true;
     this.completeAtLaunch = this.complete;
     this.engine.launchMode(this.nodeId, this.tier, m.modeIndex);
@@ -323,10 +319,10 @@ export class TierDetailPage implements OnInit, OnDestroy {
     this.pendingTapKey = key;
     this.tapTimer = setTimeout(() => {
       this.tapTimer = null; this.pendingTapKey = null; single();
-    }, TierDetailPage.DOUBLE_TAP_MS);
+    }, LessonDetailPage.DOUBLE_TAP_MS);
   }
 
-  private async adminCompleteMode(m: TreeModeView): Promise<void> {
+  private async adminCompleteMode(m: ExploreModeView): Promise<void> {
     await this.engine.adminCompleteMode(this.nodeId, this.tier, m.modeIndex);
     await this.load();
   }

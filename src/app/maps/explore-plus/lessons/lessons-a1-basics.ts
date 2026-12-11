@@ -152,11 +152,11 @@ export const LESSONS_A1_BASICS: Lesson[] = [
               why: 'tables is plural: des, whatever the gender.',
             },
             {
-              prompt: '___ femme regarde ___ homme.',
+              prompt: '___ femme regarde un homme.',
               en: 'A woman is looking at a man.',
               answer: 'une',
               options: ['un', 'une', 'des'],
-              why: 'First blank: femme is feminine singular.',
+              why: 'femme is feminine singular.',
             },
           ],
         },

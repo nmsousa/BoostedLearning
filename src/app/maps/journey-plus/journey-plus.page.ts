@@ -6,7 +6,7 @@
  * glass info panel beside each node, and a floating progress HUD with the
  * primary "Keep going" action.
  *
- * It reads and writes exactly the same `journey-*` progress as the classic
+ * It reads and writes exactly the same `explore-*` progress as the classic
  * Journey page (shared model in ../journey/journey-model.ts), so the two pages
  * can be compared side by side. Node exercises are launched with
  * `?from=journey-plus` so they return here.
@@ -220,7 +220,7 @@ export class JourneyPlusPage implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
 
-    const levels = await this.vocabulary.getDeckLevels(this.deck.id, 'journey-flip');
+    const levels = await this.vocabulary.getDeckLevels(this.deck.id, 'explore-flip');
     const progress = await this.vocabulary.getDeckLevelProgressMap(this.deck.id);
     this.chapters = buildJourneyChapters(levels, progress, this.deck.languageCode === 'fr');
 

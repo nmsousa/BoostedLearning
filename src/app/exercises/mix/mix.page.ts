@@ -3,7 +3,7 @@
  * builder, one blank, … woven together and all rendered/graded inline on this
  * one page (no sub-exercise navigation, so nothing can cascade/stack).
  *
- * Counts toward Explore tier completion via the 'journey-mix' node when
+ * Counts toward Explore tier completion via the 'explore-mix' node when
  * launched for a real level. Scored by first-try accuracy into stars.
  *
  * @module app/exercises/mix
@@ -22,6 +22,7 @@ import { AudioService } from '../../services/audio.service';
 import { FeedbackSoundService } from '../../services/feedback-sound.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
+import { readLessonRoute } from '../../maps/explore-plus/lesson-route';
 import { gradeAnswer } from '../../../core/answer-validator/typo-grader';
 import type { SourceCard } from '../../../core/phrase-builder/phrase-builder';
 import { lessonPhrases } from '../../maps/explore-plus/lessons/lessons';
@@ -123,13 +124,14 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
   async ngOnInit(): Promise<void> {
     this.arcade.begin(parseArcadeVariant(this.route.snapshot.queryParamMap.get('variant')));
     await this.vocabulary.initialize();
-    const deckId = this.route.snapshot.paramMap.get('id');
-    this.level = Number(this.route.snapshot.queryParamMap.get('level') ?? 0);
+    const lesson = readLessonRoute(this.route);
+    const deckId = lesson?.deckId ?? this.route.snapshot.paramMap.get('id');
+    this.level = lesson?.level ?? Number(this.route.snapshot.queryParamMap.get('level') ?? 0);
     if (!deckId) { this.router.navigate(['/practice']); return; }
     this.deck = this.vocabulary.getDeck(deckId);
     if (!this.deck) { this.router.navigate(['/practice']); return; }
     const from = this.route.snapshot.queryParamMap.get('from');
-    this.backUrl = from ? journeyBackUrl(this.route.snapshot.queryParamMap) : '/practice?mode=mix';
+    this.backUrl = lesson?.backUrl ?? (from ? journeyBackUrl(this.route.snapshot.queryParamMap) : '/practice?mode=mix');
 
     // Source cards for the session.
     const cards: VocabularyCard[] = this.level > 0
@@ -412,7 +414,7 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
     const pct = this.total > 0 ? Math.round((this.correctCount / this.total) * 100) : 0;
     this.earnedStars = this.vocabulary.calculateStars(pct);
     if (this.deck && this.level > 0) {
-      try { await this.vocabulary.saveRoundProgress(this.deck.id, 'journey-mix', this.level, pct); }
+      try { await this.vocabulary.saveRoundProgress(this.deck.id, 'explore-mix', this.level, pct); }
       catch { /* best-effort */ }
     }
     this.mix.clear();
@@ -426,7 +428,7 @@ export class MixPage extends ExerciseSessionBase implements OnInit, OnDestroy, V
 
   private async adminFinish(stars: 0 | 1 | 2 | 3): Promise<void> {
     if (this.deck && this.level > 0) {
-      await this.vocabulary.adminForceComplete(this.deck.id, 'journey-mix', this.level, stars);
+      await this.vocabulary.adminForceComplete(this.deck.id, 'explore-mix', this.level, stars);
     }
     this.leave();
   }

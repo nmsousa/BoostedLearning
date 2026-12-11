@@ -2,19 +2,19 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
 
-import { FlashcardsPageModule } from './flashcards.module';
-import { FlashcardsPage } from './flashcards.page';
+import { PracticeLevelsPageModule } from './practice-levels.module';
+import { PracticeLevelsPage } from './practice-levels.page';
 
-describe('FlashcardsPage', () => {
-  let component: FlashcardsPage;
-  let fixture: ComponentFixture<FlashcardsPage>;
+describe('PracticeLevelsPage', () => {
+  let component: PracticeLevelsPage;
+  let fixture: ComponentFixture<PracticeLevelsPage>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FlashcardsPageModule, RouterModule.forRoot([])]
+      imports: [PracticeLevelsPageModule, RouterModule.forRoot([])]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(FlashcardsPage);
+    fixture = TestBed.createComponent(PracticeLevelsPage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

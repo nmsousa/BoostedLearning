@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { AnswerSheetComponent, splitAround } from './answer-sheet.component';
 
 describe('splitAround', () => {
@@ -51,5 +51,29 @@ describe('AnswerSheetComponent inputs', () => {
       before: null, after: null, sentence: 'Une femme regarde un homme', answer: 'un', sentenceParts: null,
     };
     expect(parts(sheet)).toEqual({ before: 'Une femme regarde', after: 'homme' });
+  });
+});
+
+describe('AnswerSheetComponent keyboard', () => {
+  type Keyed = { result: 'correct' | 'wrong' | null; action: { emit: () => void }; host: { nativeElement: Element } };
+  const press = (sheet: Keyed) => (AnswerSheetComponent.prototype.onKeydown as (e: KeyboardEvent) => void)
+    .call(sheet as never, new KeyboardEvent('keydown', { key: 'Enter' }));
+
+  const sheetWith = (result: Keyed['result']) => {
+    const emit = vi.fn();
+    const sheet: Keyed = { result, action: { emit }, host: { nativeElement: document.createElement('div') } };
+    return { sheet, emit };
+  };
+
+  it('presses the sheet action with Enter while a result is showing', () => {
+    const { sheet, emit } = sheetWith('correct');
+    press(sheet);
+    expect(emit).toHaveBeenCalledTimes(1);
+  });
+
+  it('does nothing once the sheet is gone', () => {
+    const { sheet, emit } = sheetWith(null);
+    press(sheet);
+    expect(emit).not.toHaveBeenCalled();
   });
 });

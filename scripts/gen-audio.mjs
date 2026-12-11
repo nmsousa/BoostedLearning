@@ -48,7 +48,7 @@ import { build } from 'esbuild';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(fileURLToPath(import.meta.url), '..', '..');
-const CURRICULUM = path.join(ROOT, 'src/app/maps/tree/tree-curriculum.ts');
+const CURRICULUM = path.join(ROOT, 'src/app/maps/explore-core/explore-curriculum.ts');
 const FRENCH_DECK = path.join(ROOT, 'src/assets/decks/french.json');
 const OUT_DIR = path.join(ROOT, 'src/assets/audio/fr');
 const MANIFEST = path.join(OUT_DIR, 'manifest.json');

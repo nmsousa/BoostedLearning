@@ -13,7 +13,7 @@ Android app with over-the-air (OTA) web updates.
   (listen → pick), Write (typed translation, word + phrase), Blanks
   (fill-in-the-blank), Builder, and a teaching "Learn" step.
 - **Spaced repetition** — FSRS scheduling (`ts-fsrs`) plus a per-mode mastery
-  engine for the Tree drills.
+  engine for the Explore drills.
 - **Offline-first** — all progress lives in IndexedDB (Dexie). Pronunciation
   audio is being moved to bundled files so it works with no internet (see
   [Pronunciation audio](#pronunciation-audio-tts)).
@@ -84,12 +84,12 @@ Real environment variables override the `.env` file, so you can still do
 The Core levels + topic levels (words, English, notes, icons and example
 sentences) live in ONE source file:
 
-- **Source (edit this):** `src/app/maps/tree/tree-curriculum.ts`
+- **Source (edit this):** `src/app/maps/explore-core/explore-curriculum.ts`
 - **Readable export (generated, don't edit by hand):** `docs/EXPLORE-CONTENT.md`
   — a Markdown list of every level, ready to hand to an AI to suggest more
   words, sentences or icons.
 
-### Step 1 — Edit the words in `tree-curriculum.ts`
+### Step 1 — Edit the words in `explore-curriculum.ts`
 
 - **Core levels:** `CORE_TIERS` — each level has `title`, `outcome` (the goal),
   `example` (its example sentences in one string, separated by ` / `) and
@@ -133,7 +133,7 @@ npm test
 
 ### Step 5 — Commit and (optionally) release
 
-Commit `tree-curriculum.ts`, `docs/EXPLORE-CONTENT.md` and the new files under
+Commit `explore-curriculum.ts`, `docs/EXPLORE-CONTENT.md` and the new files under
 `src/assets/audio/`, then follow [Releasing a new version](#releasing-a-new-version-ota-update).
 
 ### Using an AI to add content
@@ -141,7 +141,7 @@ Commit `tree-curriculum.ts`, `docs/EXPLORE-CONTENT.md` and the new files under
 1. Regenerate the export (Step 2).
 2. Give the AI `docs/EXPLORE-CONTENT.md` plus the authoring rules above, and ask
    for more words / sentences / icons per level in the same format.
-3. Paste the result back into `tree-curriculum.ts` (or ask Kiro to merge it),
+3. Paste the result back into `explore-curriculum.ts` (or ask Kiro to merge it),
    then do Steps 2–5.
 
 ## Explore lessons (editing the lessons)
@@ -330,7 +330,7 @@ The rules are in `docs/LEVEL-ALGORITHM.md` §12.
 
 ## Pronunciation audio (TTS)
 
-The Tree curriculum needs audio for its words and example sentences. To make it
+The Explore curriculum needs audio for its words and example sentences. To make it
 work **offline**, we pre-generate small MP3s on the dev machine and bundle them
 under `src/assets/audio/<lang>/`, with a `manifest.json` mapping each normalized
 text to its file. The app prefers a bundled local clip, then a streamed course
@@ -344,7 +344,7 @@ node scripts/gen-audio.mjs --dry-run   # list what would be generated
 node scripts/gen-audio.mjs             # generate missing clips
 ```
 
-The text covered is every Tree word and example sentence, plus the French words
+The text covered is every Explore word and example sentence, plus the French words
 and sentences of the Explore+ lessons. If a word has no clip and the device has
 no voice, playback fails silently (no toast).
 
@@ -386,7 +386,7 @@ node scripts/gen-audio.mjs --replace-duolingo
 ```
 
 Re-voices **every** clip (including the borrowed Duolingo ones) with the TTS
-voice, so the whole Tree sounds consistent end to end. Downside: you lose the
+voice, so the whole Explore deck sounds consistent end to end. Downside: you lose the
 human recordings. You can switch from A to B at any time — this command rebuilds
 the clips currently tagged `duolingo` and retags them `tts`.
 
@@ -404,7 +404,7 @@ Useful flags:
 | `node scripts/gen-audio.mjs`              | Words **and** example sentences.                                    |
 | `node scripts/gen-audio.mjs --words`      | Words only (skip example sentences).                                |
 | `node scripts/gen-audio.mjs --dry-run`    | List what *would* be generated; writes nothing.                     |
-| `node scripts/gen-audio.mjs --replace-duolingo` | Re-voice every borrowed Duolingo clip with our TTS voice, for one consistent voice across the Tree. |
+| `node scripts/gen-audio.mjs --replace-duolingo` | Re-voice every borrowed Duolingo clip with our TTS voice, for one consistent voice across Explore. |
 
 ### Compare voices first (optional)
 
@@ -614,8 +614,8 @@ Run.
 src/
 ├── app/
 │   ├── exercises/      # Exercise pages: flip, quiz, match, learn, study, builder, blanks
-│   ├── maps/           # Curriculum maps (tree/, journey-plus/, journey-plus-plus/)
-│   │   └── tree/       # Tree curriculum data + engine (tree-curriculum.ts, ...)
+│   ├── maps/           # Curriculum maps (explore-core/, explore-plus/, journey-plus/)
+│   │   └── explore-core/ # Explore curriculum data + modes (explore-curriculum.ts, ...)
 │   ├── flashcards/     # Flashcards landing + routing
 │   ├── home/ course/ progress/ session/ settings/ words/
 │   └── services/       # Angular services (flashcard, audio, settings, i18n, ...)
@@ -633,7 +633,7 @@ All live in `scripts/`. Audio and release scripts are described above.
 
 | Script                     | Purpose                                                                 |
 | -------------------------- | ----------------------------------------------------------------------- |
-| `gen-audio.mjs`            | Pre-generate bundled Tree pronunciation audio (download Duolingo clips + TTS the rest). |
+| `gen-audio.mjs`            | Pre-generate bundled Explore pronunciation audio (download Duolingo clips + TTS the rest). |
 | `gen-audio-samples.mjs`    | Generate per-voice sample clips to A/B compare TTS voices (throwaway).  |
 | `publish-ota.ps1`          | Build, package, and publish an OTA web update as a GitHub Release.       |
 | `gen-build-info.mjs`       | Write `src/build-info.ts` (version + build date) and sync Android version. Runs automatically on prebuild/prestart. |
@@ -722,7 +722,7 @@ The rules are in `docs/LEVEL-ALGORITHM.md` §12.
 
 ## Pronunciation audio (TTS)
 
-The Tree curriculum needs audio for its words and example sentences. To make it
+The Explore curriculum needs audio for its words and example sentences. To make it
 work **offline**, we pre-generate small MP3s on the dev machine and bundle them
 under `src/assets/audio/<lang>/`, with a `manifest.json` mapping each normalized
 text to its file. The app prefers a bundled local clip, then a streamed course
@@ -736,7 +736,7 @@ node scripts/gen-audio.mjs --dry-run   # list what would be generated
 node scripts/gen-audio.mjs             # generate missing clips
 ```
 
-The text covered is every Tree word and example sentence, plus the French words
+The text covered is every Explore word and example sentence, plus the French words
 and sentences of the Explore+ lessons. If a word has no clip and the device has
 no voice, playback fails silently (no toast).
 
@@ -778,7 +778,7 @@ node scripts/gen-audio.mjs --replace-duolingo
 ```
 
 Re-voices **every** clip (including the borrowed Duolingo ones) with the TTS
-voice, so the whole Tree sounds consistent end to end. Downside: you lose the
+voice, so the whole Explore deck sounds consistent end to end. Downside: you lose the
 human recordings. You can switch from A to B at any time — this command rebuilds
 the clips currently tagged `duolingo` and retags them `tts`.
 
@@ -796,7 +796,7 @@ Useful flags:
 | `node scripts/gen-audio.mjs`              | Words **and** example sentences.                                    |
 | `node scripts/gen-audio.mjs --words`      | Words only (skip example sentences).                                |
 | `node scripts/gen-audio.mjs --dry-run`    | List what *would* be generated; writes nothing.                     |
-| `node scripts/gen-audio.mjs --replace-duolingo` | Re-voice every borrowed Duolingo clip with our TTS voice, for one consistent voice across the Tree. |
+| `node scripts/gen-audio.mjs --replace-duolingo` | Re-voice every borrowed Duolingo clip with our TTS voice, for one consistent voice across Explore. |
 
 ### Compare voices first (optional)
 
@@ -1006,8 +1006,8 @@ Run.
 src/
 ├── app/
 │   ├── exercises/      # Exercise pages: flip, quiz, match, learn, study, builder, blanks
-│   ├── maps/           # Curriculum maps (tree/, journey-plus/, journey-plus-plus/)
-│   │   └── tree/       # Tree curriculum data + engine (tree-curriculum.ts, ...)
+│   ├── maps/           # Curriculum maps (explore-core/, explore-plus/, journey-plus/)
+│   │   └── explore-core/ # Explore curriculum data + modes (explore-curriculum.ts, ...)
 │   ├── flashcards/     # Flashcards landing + routing
 │   ├── home/ course/ progress/ session/ settings/ words/
 │   └── services/       # Angular services (flashcard, audio, settings, i18n, ...)
@@ -1025,7 +1025,7 @@ All live in `scripts/`. Audio and release scripts are described above.
 
 | Script                     | Purpose                                                                 |
 | -------------------------- | ----------------------------------------------------------------------- |
-| `gen-audio.mjs`            | Pre-generate bundled Tree pronunciation audio (download Duolingo clips + TTS the rest). |
+| `gen-audio.mjs`            | Pre-generate bundled Explore pronunciation audio (download Duolingo clips + TTS the rest). |
 | `gen-audio-samples.mjs`    | Generate per-voice sample clips to A/B compare TTS voices (throwaway).  |
 | `publish-ota.ps1`          | Build, package, and publish an OTA web update as a GitHub Release.       |
 | `gen-build-info.mjs`       | Write `src/build-info.ts` (version + build date) and sync Android version. Runs automatically on prebuild/prestart. |

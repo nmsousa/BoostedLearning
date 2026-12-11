@@ -1,9 +1,12 @@
 /**
- * Where a Journey node exercise returns to when it finishes / closes.
+ * Where a map exercise returns to when it finishes / closes.
  *
- * Journey+ and Journey++ launch the SAME node exercises (journey-flip,
- * journey-quiz, …). The maps add `?from=<page>` to the node route so the
+ * Journey+ and Journey++ launch the SAME node exercises (explore-flip,
+ * explore-quiz, …). The maps add `?from=<page>` to the node route so the
  * exercise returns to the page that started it.
+ *
+ * Explore lesson exercises do NOT use this: their route already names the
+ * lesson, so they return to the lesson's level page (see lesson-route.ts).
  *
  * @module app/maps/journey
  */
@@ -15,34 +18,20 @@ export const JOURNEY_PLUS_FROM = 'journey-plus';
 export const JOURNEY_PLUS_PLUS_FROM = 'journey-plus-plus';
 /** `from` value passed by the Explore lesson list. */
 export const EXPLORE_FROM = 'explore';
-/** `from` value passed by the shared level page. */
-export const JOURNEY_TIER_DETAIL_FROM = 'tier-detail';
 
-/** Route of the shared level page for a lesson + tier. */
-export function tierDetailUrl(lessonId: string, tier: number): string {
-  return `/practice/tier/${encodeURIComponent(lessonId)}/${tier}`;
-}
-
-/** The list page a level page returns to (Explore). */
-export function tierOriginUrl(): string {
+/** The Explore list page (the origin of a lesson's level page). */
+export function exploreOriginUrl(): string {
   return '/practice/explore';
 }
 
-/** Return route for a Journey node exercise. */
+/** Return route for a node exercise launched by a map or the practice list. */
 export function journeyBackUrl(query: ParamMap): string {
   switch (query.get('from')) {
-    // Launched from the shared level page: come back to that exact level page
-    // (it carries which lesson/tier it was, as extra query params).
-    case JOURNEY_TIER_DETAIL_FROM: {
-      const node = query.get('tierNode');
-      const tier = Number(query.get('tierTier'));
-      return node && tier > 0 ? tierDetailUrl(node, tier) : tierOriginUrl();
-    }
     // Practice launcher (/practice/custom) starts every exercise with from=practice.
     case 'practice': return '/practice/custom';
     case JOURNEY_PLUS_FROM: return '/practice/journey-plus';
     case JOURNEY_PLUS_PLUS_FROM: return '/practice/journey-plus-plus';
-    case EXPLORE_FROM: return '/practice/explore';
+    case EXPLORE_FROM: return exploreOriginUrl();
     // Mix orchestrator: it passes `mixReturn=/practice/mix/<deckId>` so each
     // sub-exercise returns to the Mix page, which then advances to the next.
     case 'mix': return query.get('mixReturn') ?? '/practice';

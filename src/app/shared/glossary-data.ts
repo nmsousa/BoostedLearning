@@ -5,7 +5,7 @@
 import { Glossary, type GlossEntry } from './glossary';
 import { COMMON_FRENCH } from './french-glosses';
 import { LESSONS } from '../maps/explore-plus/lessons/lessons';
-import { CORE_TIERS, THEME_DEFS } from '../maps/tree/tree-curriculum';
+import { CORE_TIERS, THEME_DEFS } from '../maps/explore-core/explore-curriculum';
 import { withoutRegister } from './register';
 
 const real = (e: GlossEntry): boolean => !!e.fr && e.fr !== '—';

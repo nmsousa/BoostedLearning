@@ -24,6 +24,7 @@ import { FeedbackSoundService } from '../../services/feedback-sound.service';
 import { SettingsService } from '../../services/settings.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
+import { readLessonRoute } from '../../maps/explore-plus/lesson-route';
 import { lessonMatchEnglishLeft, lessonMatchPairs } from '../../maps/explore-plus/lessons/lessons';
 import { GameRulesService } from '../../services/game-rules.service';
 import { MATCH_SECONDS_PER_PAIR, matchScorePercent, matchRulesText, tooManyMistakes } from '../../shared/star-rules';
@@ -104,7 +105,7 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
 
   deck: VocabularyDeck | null = null;
   levelNumber = 0;
-  /** Progress namespace: 'match'/'journey-match', or the audio variants. */
+  /** Progress namespace: 'match'/'explore-match', or the audio variants. */
   private mode: PracticeMode = 'match';
   /** Match Audio: left tiles play the word's audio instead of showing text. */
   isAudio = false;
@@ -172,21 +173,23 @@ export class MatchPage extends ExerciseSessionBase implements OnInit, OnDestroy,
     this.arcade.begin(parseArcadeVariant(this.route.snapshot.queryParamMap.get('variant')));
     await this.vocabularyService.initialize();
 
-    const deckId = this.route.snapshot.paramMap.get('id');
+    // Explore lesson route: the lesson id carries the deck + level.
+    const lesson = readLessonRoute(this.route);
+    const deckId = lesson?.deckId ?? this.route.snapshot.paramMap.get('id');
     const levelParam = this.route.snapshot.queryParamMap.get('level');
-    this.levelNumber = levelParam ? parseInt(levelParam, 10) : 0;
-    // Mode from the query param. 'journey-match[-audio]' are Journey nodes
-    // (back to the map); the '-audio' variants turn the left column into
-    // listen-and-match tiles. Standalone audio reuses this page with
-    // ?mode=match-audio.
-    const modeParam = this.route.snapshot.queryParamMap.get('mode');
-    if (modeParam === 'journey-match' || modeParam === 'journey-match-audio') {
+    this.levelNumber = lesson?.level ?? (levelParam ? parseInt(levelParam, 10) : 0);
+    // 'explore-match[-audio]' are Explore nodes; the '-audio' variants turn the
+    // left column into listen-and-match tiles. Standalone audio reuses this page
+    // with ?mode=match-audio.
+    const modeParam = lesson?.mode ?? this.route.snapshot.queryParamMap.get('mode');
+    if (lesson) this.backUrl = lesson.backUrl;
+    if (modeParam === 'explore-match' || modeParam === 'explore-match-audio') {
       this.mode = modeParam;
-      this.backUrl = journeyBackUrl(this.route.snapshot.queryParamMap);
+      if (!lesson) this.backUrl = journeyBackUrl(this.route.snapshot.queryParamMap);
     } else if (modeParam === 'match-audio') {
       this.mode = 'match-audio';
     }
-    this.isAudio = this.mode === 'match-audio' || this.mode === 'journey-match-audio';
+    this.isAudio = this.mode === 'match-audio' || this.mode === 'explore-match-audio';
     const isLessonDeck = this.vocabularyService.isLessonDeckId(deckId);
     this.englishLeft = !this.isAudio && this.levelNumber > 0
       && isLessonDeck && lessonMatchEnglishLeft(this.levelNumber);

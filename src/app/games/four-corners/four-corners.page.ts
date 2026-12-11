@@ -173,7 +173,7 @@ export class FourCornersPage extends ExerciseSessionBase implements OnInit, OnDe
     if (this.deck) {
       const levels = this.vocabulary.isLessonDeckId(this.deck.id)
         ? [this.levelNumber]
-        : this.vocabulary.isTreeDeckId(this.deck.id)
+        : this.vocabulary.isCurriculumDeckId(this.deck.id)
           ? Array.from({ length: Math.max(1, this.levelNumber) }, (_, i) => i + 1)
           : [];
       if (levels.length) {

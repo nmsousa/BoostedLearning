@@ -1,12 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 import { ModalController } from '@ionic/angular/lazy';
 import { ExitConfirmService } from './exit-confirm.service';
+import { AppDialogService } from './app-dialog.service';
 import { I18nAngularService } from './i18n.service';
+import { AppDialogSheetComponent } from '../shared/app-dialog-sheet.component';
 
 type FakeModal = {
   present: () => Promise<void>;
   dismiss: (data?: unknown, role?: string) => Promise<boolean>;
   onDidDismiss: () => Promise<{ role?: string }>;
+  onWillDismiss: () => Promise<{ role?: string }>;
 };
 
 function makeFakeModal(): FakeModal {
@@ -16,26 +19,31 @@ function makeFakeModal(): FakeModal {
     present: vi.fn(async () => {}),
     dismiss: vi.fn(async (_data?: unknown, role?: string) => { resolveDidDismiss({ role }); return true; }),
     onDidDismiss: vi.fn(() => didDismiss),
+    onWillDismiss: vi.fn(() => didDismiss),
   };
 }
 
 describe('ExitConfirmService', () => {
   let service: ExitConfirmService;
   let modals: FakeModal[];
-  let modalConfigs: any[];
+  /** Configs of the app dialogs the exit confirm opens (the real service wraps them). */
+  let dialogConfigs: any[];
 
   const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
   beforeEach(() => {
     modals = [];
-    modalConfigs = [];
+    dialogConfigs = [];
     TestBed.configureTestingModule({
       providers: [
+        // The REAL dialog service (so the test proves the confirm goes through
+        // it) over a fake ModalController that records what it was asked for.
+        AppDialogService,
         {
           provide: ModalController,
           useValue: {
             create: vi.fn(async (config: any) => {
-              modalConfigs.push(config);
+              dialogConfigs.push(config);
               const modal = makeFakeModal();
               modals.push(modal);
               return modal;
@@ -62,16 +70,30 @@ describe('ExitConfirmService', () => {
     expect(handled).toBe(true);
     expect(modals).toHaveLength(1);
     expect(modals[0].present).toHaveBeenCalledTimes(1);
-    const config = modalConfigs[0];
+    const config = dialogConfigs[0];
     expect(config.cssClass).toContain(ExitConfirmService.MARKER_CLASS);
-    // Content-sized: a short confirm opens below half the screen, never above it.
-    expect(config.breakpoints[0]).toBe(0);
-    expect(config.initialBreakpoint).toBeGreaterThanOrEqual(0.3);
-    expect(config.initialBreakpoint).toBeLessThanOrEqual(0.5);
-    expect(config.breakpoints).toContain(config.initialBreakpoint);
-    expect(config.handle).toBe(true);
+    // ...and it IS the shared app dialog: one sheet body, auto height, no
+    // bespoke component, no measured breakpoints, no sheet handle.
+    expect(config.cssClass).toContain(AppDialogService.CSS_CLASS);
+    expect(config.component).toBe(AppDialogSheetComponent);
+    expect(config.breakpoints).toBeUndefined();
+    expect(config.handle).toBeUndefined();
     expect(config.backdropDismiss).toBe(true);
+    // Stay first (filled primary), Leave second (outlined).
+    expect(config.componentProps.buttons.map((b: any) => b.text)).toEqual(['mode.stay', 'mode.leave']);
     expect(onLeave).not.toHaveBeenCalled();
+  });
+
+  it('Leave dismisses with the leave role so the page navigates away', async () => {
+    const onLeave = vi.fn();
+    await service.request(true, onLeave);
+    const buttons = dialogConfigs[0].componentProps.buttons as any[];
+
+    buttons[1].handler();
+
+    await flush();
+    expect(modals[0].dismiss).toHaveBeenCalledWith(null, 'leave');
+    expect(onLeave).toHaveBeenCalledTimes(1);
   });
 
   it('Stay (or drag/backdrop dismiss) keeps the page and runs onStay', async () => {

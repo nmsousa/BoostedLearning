@@ -1,10 +1,10 @@
 /**
  * Teaching content for the A1 lessons, written as grammar-book spreads.
  *
- * A lesson with a `teaching` block (authored inline or here) opens with a table
- * of contents, reads one page per rule and answers that rule's quick checks
- * straight away (see lesson-teaching.ts). Lessons without one keep the plain
- * word list, so this file can grow lesson by lesson without breaking anything.
+ * A lesson with a `teaching` block (authored inline or here) reads one page per
+ * rule and answers that rule's quick checks straight away, in one continuous
+ * flow (see lesson-teaching.ts). Lessons without one keep the plain word list,
+ * so this file can grow lesson by lesson without breaking anything.
  *
  * Every check uses ONLY words the course has taught by that lesson, and every
  * option is a plausible rival of the answer — never a word from a later lesson.
@@ -32,13 +32,50 @@ export const TEACHING_A1: Record<string, LessonTeaching> = {
           },
           watch: 'Salut with a shop assistant sounds too familiar: keep bonjour for people you do not know.',
           checks: [
-            check('___, madame.', 'Good morning, madam.', 'Bonjour', ['Bonjour', 'Salut', 'Bonne nuit'], 'A stranger gets bonjour.'),
+            check('___, madame.', 'Good morning, madam.', 'Bonjour', ['Bonjour', 'Salut'], 'A stranger gets bonjour.'),
             check('___, ça va?', 'Hi, how are you?', 'Salut', ['Bonjour', 'Salut', 'Bonsoir'], 'Between friends, salut.'),
           ],
         },
       ),
       rule(
         'Règle 2',
+        'Saying goodbye',
+        'Au revoir is the neutral goodbye, for everyone. Salut also means bye, but only with friends. Bonne journée wishes someone a good day when you leave during the day, and bonne soirée wishes a good evening when you leave at night. Bonne nuit is only for bedtime. À bientôt means see you soon.',
+        {
+          examples: [
+            {
+              fr: 'Au revoir, madame !',
+              en: 'Goodbye, madam!',
+            },
+            {
+              fr: 'Bonne journée !',
+              en: 'Have a good day!',
+            },
+            {
+              fr: 'Bonne soirée, monsieur.',
+              en: 'Have a good evening, sir.',
+            },
+            {
+              fr: 'À bientôt !',
+              en: 'See you soon!',
+            },
+          ],
+          table: {
+            head: ['Expression', 'When to use it'],
+            rows: [
+              ['au revoir', 'any time, with anyone'],
+              ['salut', 'with friends; it also means hello'],
+              ['bonne journée', 'when you leave during the day'],
+              ['bonne soirée', 'when you leave in the evening'],
+              ['bonne nuit', 'when someone goes to bed'],
+              ['à bientôt', 'when you expect to meet again'],
+            ],
+          },
+          watch: 'Bonjour and bonsoir greet someone; bonne journée and bonne soirée say goodbye.',
+        },
+      ),
+      rule(
+        'Règle 3',
         'Merci and the polite reply',
         'Merci thanks someone, and de rien answers it, a little like no problem. S’il vous plaît adds the please that French keeps for requests.',
         {

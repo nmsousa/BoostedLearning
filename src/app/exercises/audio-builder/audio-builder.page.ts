@@ -19,6 +19,7 @@ import { I18nAngularService } from '../../services/i18n.service';
 import { AddWordService } from '../../services/add-word.service';
 import { ExerciseSessionBase } from '../exercise-session.base';
 import { journeyBackUrl } from '../../maps/journey/journey-back';
+import { readLessonRoute } from '../../maps/explore-plus/lesson-route';
 import {
   buildTokens, buildTreeTokens, generatePhrases, type GeneratedPhrase,
 } from '../../../core/phrase-builder/phrase-builder';
@@ -162,18 +163,20 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
     await this.vocabulary.initialize();
     this.langCode = this.settings.learningLanguage();
 
-    const deckId = this.route.snapshot.paramMap.get('id');
-    const modeParam = this.route.snapshot.queryParamMap.get('mode');
-    this.journeyMode = modeParam === 'journey-builder';
-    this.mode = this.journeyMode ? 'journey-builder' : 'audio-builder';
+    const lesson = readLessonRoute(this.route);
+    const deckId = lesson?.deckId ?? this.route.snapshot.paramMap.get('id');
+    const modeParam = lesson?.mode ?? this.route.snapshot.queryParamMap.get('mode');
+    this.journeyMode = modeParam === 'explore-builder';
+    this.mode = this.journeyMode ? 'explore-builder' : 'audio-builder';
     this.backUrl = deckId ? '/practice' : '/home';
 
-    if (this.journeyMode) {
+    if (lesson) this.backUrl = lesson.backUrl;
+    if (this.journeyMode && !lesson) {
       this.journeyBack = journeyBackUrl(this.route.snapshot.queryParamMap);
       this.backUrl = this.journeyBack;
     }
 
-    this.level = Number(this.route.snapshot.queryParamMap.get('level') ?? 0) || 0;
+    this.level = lesson?.level ?? (Number(this.route.snapshot.queryParamMap.get('level') ?? 0) || 0);
 
     if (!deckId) {
       this.leaving = true;
@@ -211,7 +214,7 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
 
   /**
    * Load the session's phrases using exactly the same sources as the old
-   * Journey Builder: authored Explore sentences, authored Tree nouns (v2), or
+   * Journey Builder: authored Explore sentences, authored Explore nouns (v2), or
    * generated phrases from a Duome deck.
    */
   private buildPhrases(deckId: string, level: number): GeneratedPhrase[] {
@@ -225,7 +228,7 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
     const earlier: VocabularyCard[] = [];
     for (const n of earlierLevels) earlier.push(...this.vocabulary.getLevelCards(deckId, n));
 
-    if (this.vocabulary.isTreeDeckId(deckId)) {
+    if (this.vocabulary.isCurriculumDeckId(deckId)) {
       const tokens = buildTreeTokens(current, earlier);
       return generatePhrases(tokens, 5, this.langCode === 'nl' ? 'nl' : 'fr', {
         engine: 'v2',
@@ -327,7 +330,7 @@ export class AudioBuilderPage extends ExerciseSessionBase implements OnInit, OnD
     if (!this.saved && this.deck) {
       this.saved = true;
       if (this.journeyMode) {
-        await this.vocabulary.saveRoundProgress(this.deck.id, 'journey-builder', this.level, 100);
+        await this.vocabulary.saveRoundProgress(this.deck.id, 'explore-builder', this.level, 100);
       } else if (this.level > 0) {
         await this.vocabulary.saveRoundProgress(this.deck.id, 'audio-builder', this.level, this.scorePercent);
       }

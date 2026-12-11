@@ -104,7 +104,7 @@
       </div>
     </div>
 
-    <ion-button expand="block" (click)="finish()" class="finish-button">
+    <ion-button expand="block" (click)="finish()" (appEnterAction)="finish()" class="finish-button">
       {{ 'mode.done' | translate }}
     </ion-button>
   </div>

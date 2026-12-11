@@ -5,16 +5,16 @@ import { RouterModule } from '@angular/router';
 import { IonicModule } from '@ionic/angular/lazy';
 
 import { SharedModule } from '../../shared/shared.module';
-import { TierDetailPage } from './tier-detail.page';
+import { LessonDetailPage } from './lesson-detail.page';
 
 @NgModule({
   imports: [
     CommonModule,
     IonicModule,
     SharedModule,
-    RouterModule.forChild([{ path: '', component: TierDetailPage }]),
+    RouterModule.forChild([{ path: '', component: LessonDetailPage }]),
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-declarations: [TierDetailPage],
+declarations: [LessonDetailPage],
 })
-export class TierDetailPageModule {}
+export class LessonDetailPageModule {}

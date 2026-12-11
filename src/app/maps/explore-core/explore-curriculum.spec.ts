@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
-  CORE_TIERS, THEME_DEFS, TREE_CONFIG, TREE_LAYOUT, coreLevelOf, themeLevelOf, type CoreWord,
-} from './tree-curriculum';
+  CORE_TIERS, THEME_DEFS, EXPLORE_CONFIG, EXPLORE_LAYOUT, coreLevelOf, themeLevelOf, type CoreWord,
+} from './explore-curriculum';
 
 /** Same normalisation the deck uses to de-duplicate prompts inside a level. */
 const promptKey = (en: string) => en.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -18,7 +18,7 @@ function expectWriteSafe(words: CoreWord[], label: string): void {
   expect(new Set(keys).size, `${label}: duplicate English prompts`).toBe(keys.length);
 }
 
-describe('tree-curriculum', () => {
+describe('explore-curriculum', () => {
   it('splits the Core into small authored tiers (about a dozen words)', () => {
     const authored = CORE_TIERS.filter(c => c.authored);
     expect(authored.map(c => c.tier)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
@@ -55,7 +55,7 @@ describe('tree-curriculum', () => {
 
   it('keeps the last Core tiers as not-yet-authored (coming soon)', () => {
     for (const ct of CORE_TIERS.filter(c => c.tier > 14)) expect(ct.authored).toBe(false);
-    expect(TREE_CONFIG.coreTiers).toBe(CORE_TIERS.length);
+    expect(EXPLORE_CONFIG.coreTiers).toBe(CORE_TIERS.length);
   });
 
   it('every theme has three authored, Write-safe levels', () => {
@@ -76,10 +76,10 @@ describe('tree-curriculum', () => {
   });
 
   it('uses a fixed level layout with room to grow', () => {
-    expect(CORE_TIERS.length).toBeLessThanOrEqual(TREE_LAYOUT.coreSlots);
-    for (const th of THEME_DEFS) expect(th.tiers.length).toBeLessThanOrEqual(TREE_LAYOUT.themeSlots);
+    expect(CORE_TIERS.length).toBeLessThanOrEqual(EXPLORE_LAYOUT.coreSlots);
+    for (const th of THEME_DEFS) expect(th.tiers.length).toBeLessThanOrEqual(EXPLORE_LAYOUT.themeSlots);
     expect(coreLevelOf(1)).toBe(1);
-    expect(themeLevelOf(0, 1)).toBe(TREE_LAYOUT.coreSlots + 1);
-    expect(themeLevelOf(1, 1)).toBe(TREE_LAYOUT.coreSlots + TREE_LAYOUT.themeSlots + 1);
+    expect(themeLevelOf(0, 1)).toBe(EXPLORE_LAYOUT.coreSlots + 1);
+    expect(themeLevelOf(1, 1)).toBe(EXPLORE_LAYOUT.coreSlots + EXPLORE_LAYOUT.themeSlots + 1);
   });
 });

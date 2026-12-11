@@ -3,7 +3,7 @@
  *
  * A chapter is ONE skill level, played as a fixed sequence of activity nodes
  * (Flashcards → Quiz → Write → Match → Builder, + Blanks on French decks).
- * Both pages read the same `journey-*` progress, so they always agree on what
+ * Both pages read the same `explore-*` progress, so they always agree on what
  * is passed / unlocked.
  *
  * @module app/maps/journey
@@ -22,7 +22,7 @@ export function journeyNodeKey(type: JourneyNodeType): string {
 /** One node (activity) within a chapter. */
 export interface JourneyNode {
   type: JourneyNodeType;
-  /** The per-node progress mode ('journey-flip', …). */
+  /** The per-node progress mode ('explore-flip', …). */
   mode: PracticeMode;
   /** The exercise route to navigate to. */
   route: string;
@@ -61,17 +61,17 @@ interface NodeDef {
 
 /** Node definitions in play order. */
 export const JOURNEY_NODE_DEFS: readonly NodeDef[] = [
-  { type: 'flip',    mode: 'journey-flip',    route: '/practice/flip',            icon: 'albums-outline',      color: 'primary' },
-  { type: 'quiz',    mode: 'journey-quiz',    route: '/practice/quiz',            icon: 'help', color: 'success' },
-  { type: 'write',   mode: 'journey-write',   route: '/practice/journey-play',    icon: 'create-outline',      color: 'secondary' },
-  { type: 'match',   mode: 'journey-match',   route: '/practice/match',           icon: 'git-compare-outline', color: 'tertiary' },
-  { type: 'match-audio', mode: 'journey-match-audio', route: '/practice/match',    icon: 'volume-high-outline', color: 'tertiary' },
-  { type: 'builder', mode: 'journey-builder', route: '/practice/journey-builder', icon: 'construct-outline',   color: 'warning' },
+  { type: 'flip',    mode: 'explore-flip',    route: '/practice/flip',            icon: 'albums-outline',      color: 'primary' },
+  { type: 'quiz',    mode: 'explore-quiz',    route: '/practice/quiz',            icon: 'help', color: 'success' },
+  { type: 'write',   mode: 'explore-write',   route: '/practice/journey-play',    icon: 'create-outline',      color: 'secondary' },
+  { type: 'match',   mode: 'explore-match',   route: '/practice/match',           icon: 'git-compare-outline', color: 'tertiary' },
+  { type: 'match-audio', mode: 'explore-match-audio', route: '/practice/match',    icon: 'volume-high-outline', color: 'tertiary' },
+  { type: 'builder', mode: 'explore-builder', route: '/practice/journey-builder', icon: 'construct-outline',   color: 'warning' },
 ];
 
 /** The French-only Blanks node, appended to each chapter on French decks. */
 export const JOURNEY_BLANKS_NODE_DEF: NodeDef = {
-  type: 'blanks', mode: 'journey-blanks', route: '/practice/blanks', icon: 'reorder-four-outline', color: 'danger',
+  type: 'blanks', mode: 'explore-blanks', route: '/practice/blanks', icon: 'reorder-four-outline', color: 'danger',
 };
 
 /** A node is passed once its best score reaches this. */

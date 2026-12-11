@@ -1,9 +1,14 @@
 /**
- * Flashcards Page - Quizlet-style deck management and study
- * 
- * Shows imported decks with levels, allows import from Duolingo, and starts study sessions.
- * 
- * @module app/flashcards
+ * Practice levels — the level list of ONE practice mode.
+ *
+ * This is not the Flashcards game (that is `exercises/flip`). Every mode on the
+ * home screen opens here first, either at `/practice` or with `?mode=…`: the
+ * page lists Explore lesson levels (or Duolingo decks imported from Duome),
+ * shows each level's progress or knowledge ring, and launches the chosen
+ * exercise. It also hosts the module route table for everything under
+ * `/practice/*` (the exercises themselves live in `app/exercises/…`).
+ *
+ * @module app/practice-levels
  */
 
 import { Component, OnInit, inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
@@ -19,6 +24,9 @@ import {
 import { SettingsService } from '../services/settings.service';
 import { BAND_SLOTS, BANDS, bandOf, lessonAtLevel } from '../maps/explore-plus/lessons/lessons';
 import { LessonEngine } from '../maps/explore-plus/lesson-engine';
+import {
+  lessonExerciseUrl, lessonLevelUrl, lessonUrlMode, type LessonUrlMode,
+} from '../maps/explore-plus/lesson-route';
 
 /** Deck list ordering preference. */
 type DeckOrder = 'builtinFirst' | 'customFirst';
@@ -29,13 +37,13 @@ interface LangOption { code: string; name: string; flagUrl: string; }
 export type ContentSource = 'explore' | 'duome';
 
 @Component({
-  selector: 'app-flashcards',
-  templateUrl: './flashcards.page.html',
-  styleUrls: ['./flashcards.page.scss'],
+  selector: 'app-practice-levels',
+  templateUrl: './practice-levels.page.html',
+  styleUrls: ['./practice-levels.page.scss'],
   standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class FlashcardsPage implements OnInit {
+export class PracticeLevelsPage implements OnInit {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private navCtrl = inject(NavController);
@@ -121,7 +129,7 @@ export class FlashcardsPage implements OnInit {
   /** Human label for the active mode, shown in the header. */
   get modeLabel(): string {
     // Only the practice-list modes use this page; journey/builder have their
-    // own pages. The journey-* node modes never route here. Partial map + a
+    // own pages. The explore-* node modes never route here. Partial map + a
     // sensible fallback covers the whole PracticeMode union.
     if (this.mode === 'blanks') {
       if (this.blanksStyle === 'plus') {
@@ -134,7 +142,7 @@ export class FlashcardsPage implements OnInit {
     const labels: Partial<Record<PracticeMode, string>> = {
       flip: 'Flashcards', write: 'Write', match: 'Match', 'match-audio': 'Match Audio', quiz: 'Quiz',
       'quiz-audio': 'Quiz Audio', 'audio-builder': 'Audio Builder',
-      journey: 'Journey', builder: 'Builder', blanks: 'Blanks', learn: 'Learn', mix: 'Mix',
+      builder: 'Builder', blanks: 'Blanks', learn: 'Learn', mix: 'Mix',
     };
     if (this.playroomGame) return PLAYROOM_GAME_LABELS[this.playroomGame];
     const suffix = this.arcadeVariant === 'neon' ? '+' : this.arcadeVariant === 'aurora' ? '++' : '';
@@ -148,7 +156,7 @@ export class FlashcardsPage implements OnInit {
       flip: 'albums-outline', write: 'create-outline', match: 'git-compare-outline',
       'match-audio': 'volume-high-outline',
       quiz: 'help', 'quiz-audio': 'headset-outline', 'audio-builder': 'construct-outline',
-      journey: 'map-outline', builder: 'construct-outline',
+      builder: 'construct-outline',
       blanks: 'reorder-four-outline', learn: 'school-outline', mix: 'shuffle-outline',
     };
     return icons[this.mode] ?? 'albums-outline';
@@ -160,7 +168,7 @@ export class FlashcardsPage implements OnInit {
     const colors: Partial<Record<PracticeMode, string>> = {
       flip: 'primary', write: 'secondary', match: 'tertiary', 'match-audio': 'tertiary',
       quiz: 'success', 'quiz-audio': 'success', 'audio-builder': 'tertiary',
-      journey: 'warning', builder: 'tertiary', blanks: 'danger',
+      builder: 'tertiary', blanks: 'danger',
       learn: 'primary', mix: 'tertiary',
     };
     return colors[this.mode] ?? 'primary';
@@ -173,7 +181,7 @@ export class FlashcardsPage implements OnInit {
 
   private loadContentSource(): ContentSource {
     try {
-      if (localStorage.getItem(FlashcardsPage.SOURCE_KEY) === 'duome') return 'duome';
+      if (localStorage.getItem(PracticeLevelsPage.SOURCE_KEY) === 'duome') return 'duome';
     } catch {
       // Ignore unavailable storage.
     }
@@ -185,7 +193,7 @@ export class FlashcardsPage implements OnInit {
     if (next === this.contentSource) return;
     this.contentSource = next;
     try {
-      localStorage.setItem(FlashcardsPage.SOURCE_KEY, next);
+      localStorage.setItem(PracticeLevelsPage.SOURCE_KEY, next);
     } catch {
       // Ignore storage errors.
     }
@@ -194,6 +202,8 @@ export class FlashcardsPage implements OnInit {
   }
 
   deckLevels: Map<string, DeckLevel[]> = new Map();
+  /** Why a lesson row is locked: the lesson itself, or its Learn step. */
+  private lessonLocks = new Map<string, 'lesson' | 'learn'>();
   /**
    * Deck ids the user has explicitly collapsed. Decks default to OPEN, so we
    * only need to remember which ones were closed. Persisted in localStorage.
@@ -209,7 +219,7 @@ export class FlashcardsPage implements OnInit {
 
   private loadDeckOrder(): DeckOrder {
     try {
-      const raw = localStorage.getItem(FlashcardsPage.ORDER_KEY);
+      const raw = localStorage.getItem(PracticeLevelsPage.ORDER_KEY);
       if (raw === 'customFirst' || raw === 'builtinFirst') return raw;
     } catch {
       // Ignore unavailable storage.
@@ -228,7 +238,7 @@ export class FlashcardsPage implements OnInit {
 
   private loadCollapsed(): Set<string> {
     try {
-      const raw = localStorage.getItem(FlashcardsPage.COLLAPSED_KEY);
+      const raw = localStorage.getItem(PracticeLevelsPage.COLLAPSED_KEY);
       if (raw) return new Set(JSON.parse(raw) as string[]);
     } catch {
       // Ignore malformed/unavailable storage.
@@ -239,7 +249,7 @@ export class FlashcardsPage implements OnInit {
   private saveCollapsed(): void {
     try {
       localStorage.setItem(
-        FlashcardsPage.COLLAPSED_KEY,
+        PracticeLevelsPage.COLLAPSED_KEY,
         JSON.stringify([...this.collapsedDecks])
       );
     } catch {
@@ -264,7 +274,7 @@ export class FlashcardsPage implements OnInit {
       await this.vocabularyService.initialize();
       await this.loadDecks();
     } catch (e) {
-      console.error('[FlashcardsPage] Error during init:', e);
+      console.error('[PracticeLevelsPage] Error during init:', e);
     }
     this.isLoading = false;
     this.cdr.detectChanges();
@@ -298,7 +308,7 @@ export class FlashcardsPage implements OnInit {
     // Explore = authored lesson deck; Duolingo = every other (non-curriculum) deck.
     this.decks = langDecks.filter(d => this.contentSource === 'explore'
       ? this.vocabularyService.isLessonDeckId(d.id)
-      : !this.vocabularyService.isTreeDeckId(d.id));
+      : !this.vocabularyService.isCurriculumDeckId(d.id));
     // Fallback: if nothing matches (e.g. a user deck with a different code),
     // show everything so the screen isn't empty.
     if (langDecks.length === 0) this.decks = all;
@@ -306,17 +316,45 @@ export class FlashcardsPage implements OnInit {
     // Apply the user's deck-order preference.
     this.sortDecks();
 
+    // Lesson rows follow Explore's own progression. The launch below uses the
+    // guarded lesson URLs, so a locked lesson cannot be opened from this list.
+    const lessonEngine = this.decks.some(d => this.vocabularyService.isLessonDeckId(d.id))
+      ? new LessonEngine({
+          vocabulary: this.vocabularyService,
+          settings: this.settings,
+          nav: this.navCtrl,
+          t: (key: string) => this.t(key),
+        })
+      : null;
+    if (lessonEngine) await lessonEngine.load();
+
     // Load levels for each deck, and precompute the header stats ONCE so the
     // template binds to plain data instead of calling methods every change
     // detection cycle (which was recomputing deduped cards / star totals per
     // tick for every deck).
     this.deckStats.clear();
+    this.lessonLocks.clear();
     for (const deck of this.decks) {
       let levels = await this.vocabularyService.getDeckLevels(deck.id, this.mode);
-      // Explore lesson deck: one row per real lesson slot (placeholders hidden),
-      // all unlocked so every lesson can be tried from any practice mode.
+      // Explore lesson deck: one row per real lesson slot (placeholders hidden).
       if (this.vocabularyService.isLessonDeckId(deck.id)) {
-        levels = levels.filter(l => !!lessonAtLevel(l.levelNumber)).map(l => ({ ...l, isUnlocked: true }));
+        levels = levels
+          .filter(l => !!lessonAtLevel(l.levelNumber))
+          .map(l => {
+            const lesson = lessonAtLevel(l.levelNumber);
+            const node = lesson && lessonEngine ? lessonEngine.nodeById(lesson.id) ?? null : null;
+            const tier = node && lessonEngine ? lessonEngine.tiersFor(node, 1)[0] : null;
+            const progressMode = this.lessonProgressMode(this.mode);
+            const modeLocked = !!progressMode
+              && tier?.modes.find(m => m.mode === progressMode)?.state === 'locked';
+            // A later lesson is locked by its place in the path; an open
+            // lesson can still lock one game until its Learn step is done.
+            const lock: 'lesson' | 'learn' | null = !node || node.state === 'locked'
+              ? 'lesson'
+              : modeLocked ? 'learn' : null;
+            if (lock) this.lessonLocks.set(`${deck.id}:${l.levelNumber}`, lock);
+            return { ...l, isUnlocked: lock === null };
+          });
       }
 
       // Header stats reflect the REAL levels only (exclude the test row below).
@@ -495,6 +533,11 @@ export class FlashcardsPage implements OnInit {
     return lessonAtLevel(level.levelNumber);
   }
 
+  /** Why a lesson row is locked, or null when it is open. */
+  lessonLock(deckId: string, level: DeckLevel): 'lesson' | 'learn' | null {
+    return this.lessonLocks.get(`${deckId}:${level.levelNumber}`) ?? null;
+  }
+
   /** CEFR band label of a lesson row, e.g. "A1". */
   lessonCefr(level: DeckLevel): string {
     const lesson = lessonAtLevel(level.levelNumber);
@@ -612,7 +655,69 @@ export class FlashcardsPage implements OnInit {
 
   async startLevel(deck: VocabularyDeck, level: DeckLevel) {
     if (!level.isUnlocked) return;
+    if (this.vocabularyService.isLessonDeckId(deck.id)) {
+      this.openLessonLevel(deck, level);
+      return;
+    }
     await this.launchMode(deck, level.levelNumber);
+  }
+
+  /**
+   * Open a lesson-deck row at its clean lesson URL. Explore's route guard then
+   * checks the lesson is open, so the old `?level=` link cannot skip a lock.
+   * Playroom games have no lesson variant: open the lesson page instead.
+   */
+  private openLessonLevel(deck: VocabularyDeck, level: DeckLevel): void {
+    const lesson = lessonAtLevel(level.levelNumber);
+    if (!lesson) return;
+    const segment = this.playroomGame ? null : this.lessonSegment(this.mode);
+    if (!segment) {
+      this.navCtrl.navigateForward(lessonLevelUrl(lesson.id, deck.languageCode));
+      return;
+    }
+    const queryParams: Record<string, string> = {};
+    if (segment === 'blanks' && this.blanksStyle) queryParams['style'] = this.blanksStyle;
+    if (this.arcadeVariant) queryParams['variant'] = this.arcadeVariant;
+    this.navCtrl.navigateForward(
+      lessonExerciseUrl(lesson.id, segment, deck.languageCode),
+      { queryParams },
+    );
+  }
+
+  /** Explore progress mode for a practice mode (null = free review). */
+  private lessonProgressMode(mode: PracticeMode): string | null {
+    switch (mode) {
+      case 'flip': return null;
+      case 'write': return 'explore-write';
+      case 'match': return 'explore-match';
+      case 'quiz': return 'explore-quiz';
+      case 'match-audio': return 'explore-match-audio';
+      case 'quiz-audio': return 'explore-quiz-audio';
+      case 'audio-builder': return 'explore-builder';
+      case 'builder': return 'explore-sentence-builder';
+      case 'blanks': return 'explore-blanks';
+      case 'learn': return 'explore-learn';
+      case 'mix': return 'explore-mix';
+      default: return mode.startsWith('explore-') ? mode : null;
+    }
+  }
+
+  /** Lesson URL segment for a practice mode. */
+  private lessonSegment(mode: PracticeMode): LessonUrlMode | null {
+    switch (mode) {
+      case 'flip': return 'flip';
+      case 'write': return 'write';
+      case 'match': return 'match';
+      case 'quiz': return 'quiz';
+      case 'match-audio': return 'match-audio';
+      case 'quiz-audio': return 'quiz-audio';
+      case 'audio-builder': return 'builder';
+      case 'builder': return 'sentence-builder';
+      case 'blanks': return 'blanks';
+      case 'learn': return 'learn';
+      case 'mix': return 'mix';
+      default: return lessonUrlMode(mode);
+    }
   }
 
   /**
