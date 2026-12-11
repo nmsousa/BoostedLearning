@@ -74,7 +74,7 @@ const RAW: ReadonlyArray<readonly [string, string]> = [
   ['sors', 'go out (I, you)'], ['sort', 'goes out / fate'], ['sortir', 'to go out'], ['sorti', 'gone out'], ['restons', 'stay (we)'], ['reste', 'stay / stays'], ['rester', 'to stay'],
   // ── -er verbs (je / tu / il, nous, vous, ils) and participles ──
   ['parle', 'speak / speaks'], ['parles', 'speak (you)'], ['parlons', 'speak (we)'], ['parlez', 'speak (you)'], ['parlent', 'speak (they)'], ['parler', 'to speak'], ['parlé', 'spoken'],
-  ['habite', 'live / lives'], ['habites', 'live (you)'], ['habitons', 'live (we)'], ['habitez', 'live (you)'], ['habitent', 'live (they)'], ['habiter', 'to live'], ['habitais', 'lived / used to live'],
+  ['habite', 'live / lives'], ['habites', 'live (you)'], ['habitons', 'live (we)'], ['habitez', 'live (you)'], ['habitent', 'live (they)'], ['habiter', 'live / to live'], ['j’habite', 'I live'], ['j’habite à', 'I live in'], ['habitais', 'lived / used to live'],
   ['travaille', 'work / works'], ['travailles', 'work (you)'], ['travaillons', 'work (we)'], ['travaillez', 'work (you)'], ['travaillent', 'work (they)'], ['travailler', 'to work'], ['travaillais', 'used to work'], ['travaillaient', 'used to work (they)'],
   ['regarde', 'watch / watches'], ['regardes', 'watch (you)'], ['regardons', 'watch (we)'], ['regardez', 'watch (you)'], ['regarder', 'to watch'], ['regardé', 'watched'],
   ['écoute', 'listen / listens'], ['écoutes', 'listen (you)'], ['écoutons', 'listen (we)'], ['écouter', 'to listen'],
@@ -95,7 +95,7 @@ const RAW: ReadonlyArray<readonly [string, string]> = [
   ['coûte', 'costs'], ['coûtent', 'cost (they)'], ['pleut', 'rains / is raining'], ['pleuvait', 'was raining'], ['pleuve', 'rain (subjunctive)'], ['pleuvra', 'will rain'], ['pleuvrait', 'would rain'], ['neige', 'snows / snow'],
   ['faut', 'is necessary / must'], ['il faut', 'it is necessary / you must'], ['vaut', 'is worth'], ['vaudrait', 'would be worth'], ['permet', 'allows'], ['entraîne', 'leads to'],
   // ── Adjectives & common nouns often seen ──
-  ['petit', 'small / little'], ['petite', 'small / little (f.)'], ['grand', 'big / tall'], ['grande', 'big / tall (f.)'], ['bon', 'good'], ['bonne', 'good (f.)'], ['beau', 'beautiful'], ['belle', 'beautiful (f.)'],
+  ['petit', 'small / little'], ['petite', 'small / little (f.)'], ['grand', 'big / tall'], ['grande', 'big / tall (f.)'], ['bon', 'good'], ['bonne', 'good (f.)'], ['beau', 'beautiful'], ['belle', 'beautiful (f.)'], ['vieux', 'old'], ['vieille', 'old (f.)'], ['vieil', 'old'],
   ['nouveau', 'new'], ['vieux', 'old'], ['jeune', 'young'], ['content', 'happy'], ['contente', 'happy (f.)'], ['fatigué', 'tired'], ['fatiguée', 'tired (f.)'], ['libre', 'free'], ['prêt', 'ready'],
   ['gentil', 'kind'], ['gentille', 'kind (f.)'], ['difficile', 'difficult'], ['facile', 'easy'], ['cher', 'expensive / dear'], ['chère', 'expensive (f.)'], ['vrai', 'true'], ['faux', 'false / wrong'],
   ['chaud', 'hot'], ['froid', 'cold'], ['fort', 'strong'], ['seul', 'alone / only'], ['premier', 'first'], ['dernier', 'last'], ['prochain', 'next'], ['prochaine', 'next (f.)'],

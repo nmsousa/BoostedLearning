@@ -5,7 +5,7 @@
  * expressing uncertainty.
  * Reviewed B2 draft: preserves lesson IDs and the game-facing Lesson/s() schema.
  */
-import { type Lesson, s } from './lesson-types';
+import { type Lesson, type LessonTeaching, s } from './lesson-types';
 
 export const LESSONS_B2: Lesson[] = [
   {
@@ -16,6 +16,139 @@ export const LESSONS_B2: Lesson[] = [
     grammarExplanation: 'Concession means ‘even though’. Bien que and quoique are followed by the subjunctive: bien que je sois fatigué (although I am tired). Même si is followed by the indicative: même s’il pleut (even if it rains). Malgré is followed by a noun: malgré la pluie (despite the rain). To contrast ideas in a main clause, use pourtant, cependant or néanmoins (however), and en revanche (on the other hand).',
     grammarExamples: ['Bien qu’il soit fatigué, il travaille. — Although he is tired, he works.', 'Même s’il pleut, nous sortirons. — Even if it rains, we will go out.', 'Malgré la pluie, nous sommes sortis. — Despite the rain, we went out.', 'Il est doué ; pourtant, il travaille peu. — He is gifted; however, he works little.'],
     grammarPoints: ['concession-and-contrast'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'Admit it, then answer',
+          body: 'Bien que and même si both concede a point before you defend your view. Bien que takes the subjunctive, même si the indicative, and malgré does the same job with a noun instead of a clause.',
+          examples: [
+            { fr: 'Bien qu’il soit fatigué, il continue à travailler.', en: 'Although he is tired, he keeps working.' },
+            { fr: 'Même s’il pleut, le match aura lieu.', en: 'Even if it rains, the match will take place.' },
+            { fr: 'Malgré la pluie, nous sommes sortis.', en: 'Despite the rain, we went out.' },
+          ],
+          table: {
+            head: ['Structure', 'English', 'Followed by'],
+            rows: [
+              ['bien que', 'although', 'subjunctive: bien qu’il soit fatigué'],
+              ['même si', 'even if', 'indicative: même s’il pleut'],
+              ['malgré', 'despite', 'a noun: malgré la pluie'],
+              ['quoique', 'although', 'subjunctive: quoique la ville soit chère'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          watch: 'Malgré never takes a clause: malgré la pluie, not malgré il pleut.',
+          checks: [
+            {
+              prompt: 'Bien qu’il ___ fatigué, il continue.',
+              en: 'Although he is tired, he keeps working.',
+              answer: 'soit',
+              options: ['soit', 'est', 'sera'],
+              why: 'bien que + subjunctive.',
+            },
+            {
+              prompt: 'Même s’il ___, le match aura lieu.',
+              en: 'Even if it rains, the match will take place.',
+              answer: 'pleut',
+              options: ['pleut', 'pleuve'],
+              why: 'même si + indicative.',
+            },
+            {
+              prompt: '___ la pluie, nous sommes sortis.',
+              en: 'Despite the rain, we went out.',
+              answer: 'Malgré',
+              options: ['Malgré', 'Même', 'Pourtant'],
+              why: 'malgré + a noun.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'Weighing two sides',
+          body: 'Certes opens the part you grant, then pourtant, cependant, néanmoins or en revanche introduces the side you defend. Admettre and nuancer let you qualify a claim instead of rejecting it outright.',
+          examples: [
+            { fr: 'Certes, cette solution a des avantages, mais elle a aussi des inconvénients.', en: 'Admittedly, this solution has advantages, but it also has drawbacks.' },
+            { fr: 'Ce restaurant est cher ; néanmoins, il est excellent.', en: 'This restaurant is expensive; nevertheless, it is excellent.' },
+            { fr: 'Il faut nuancer cette affirmation.', en: 'This statement needs to be qualified.' },
+          ],
+          table: {
+            head: ['Connector', 'English', 'Role'],
+            rows: [
+              ['certes', 'admittedly', 'grants a first point'],
+              ['pourtant', 'yet', 'contrasts'],
+              ['cependant', 'however', 'contrasts'],
+              ['néanmoins', 'nevertheless', 'contrasts'],
+              ['en revanche', 'on the other hand', 'introduces the opposite side'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          checks: [
+            {
+              prompt: 'Ce loyer est élevé ; en ___, le quartier est calme.',
+              en: 'The rent is high; on the other hand, the neighbourhood is quiet.',
+              answer: 'revanche',
+              options: ['revanche', 'pourtant', 'néanmoins'],
+              why: 'The fixed phrase is en revanche.',
+            },
+            {
+              prompt: 'Le projet coûte cher ; ___, il est nécessaire.',
+              en: 'The project is expensive; yet it is necessary.',
+              answer: 'pourtant',
+              options: ['pourtant', 'malgré', 'quoique'],
+              why: 'pourtant contrasts the two ideas.',
+            },
+            {
+              prompt: 'J’___ que ce n’est pas parfait.',
+              en: 'I admit it is not perfect.',
+              answer: 'admets',
+              options: ['admets', 'admet', 'nuance'],
+              why: 'admettre, je: j’admets.',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Weigh both sides',
+          body: 'An advantage, a drawback, a nuance.',
+          checks: [
+            {
+              prompt: 'Ce projet a un grand ___.',
+              en: 'This project has a great advantage.',
+              answer: 'avantage',
+              options: ['avantage', 'inconvénient', 'nuance'],
+              why: 'un avantage = an advantage.',
+            },
+            {
+              prompt: 'Ce poste a un ___ : il est très loin.',
+              en: 'This position has one drawback: it is very far.',
+              answer: 'inconvénient',
+              options: ['inconvénient', 'avantage', 'certes'],
+              why: 'un inconvénient = a drawback.',
+            },
+            {
+              prompt: 'Je dois ___ mes propos.',
+              en: 'I must qualify what I said.',
+              answer: 'nuancer',
+              options: ['nuancer', 'nuance', 'admettre'],
+              why: 'After devoir comes the infinitive: nuancer.',
+            },
+            {
+              prompt: '___ , c’est difficile, mais c’est possible.',
+              en: 'Admittedly it is difficult, but it is possible.',
+              answer: 'Certes',
+              options: ['Certes', 'Malgré', 'Même'],
+              why: 'certes grants the point before the answer.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'bien que / quoique + subjunctive.',
+        'même si + indicative.',
+        'malgré + a noun.',
+        'certes… mais…, pourtant, néanmoins, en revanche.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'bien que', en: 'although', note: '+ subjunctive: bien qu’il soit tard.' },
       { fr: 'même si', en: 'even if', note: '+ indicative.' },
@@ -62,6 +195,134 @@ export const LESSONS_B2: Lesson[] = [
     grammarExplanation: 'Cause links: parce que (because) is the everyday choice; puisque (since) is used when the reason is already obvious; grâce à is used for positive causes and à cause de for negative ones. Consequence links: donc (so), par conséquent (therefore), c’est pourquoi (that’s why) and si bien que (so that, as a result).',
     grammarExamples: ['Je reste à la maison parce que je suis malade. — I’m staying home because I’m ill.', 'Grâce à toi, j’ai réussi. — Thanks to you, I succeeded.', 'À cause de la grève, le train est annulé. — Because of the strike, the train is cancelled.', 'Il pleuvait, donc nous sommes restés. — It was raining, so we stayed.'],
     grammarPoints: ['cause-and-consequence'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'Naming the cause',
+          body: 'Parce que links any cause, while puisque states one the reader already knows; comme opens the sentence with it, and étant donné que presents it as a given fact. Grâce à keeps the cause positive, à cause de makes it negative, and both take a noun.',
+          examples: [
+            { fr: 'Comme il pleuvait, nous sommes restés à la maison.', en: 'As it was raining, we stayed at home.' },
+            { fr: 'Puisque tu es là, aide-moi un peu.', en: 'Since you’re here, help me a little.' },
+            { fr: 'Le vol a été annulé à cause de la neige.', en: 'The flight was cancelled because of the snow.' },
+          ],
+          table: {
+            head: ['Connector', 'English', 'Shade'],
+            rows: [
+              ['parce que', 'because', 'a plain cause'],
+              ['puisque', 'since', 'a reason already known'],
+              ['comme', 'as', 'opens the sentence'],
+              ['étant donné que', 'given that', 'an established fact'],
+              ['grâce à', 'thanks to', 'a positive cause + noun'],
+              ['à cause de', 'because of', 'a negative cause + noun'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          watch: 'Comme introduces the cause at the beginning of the sentence, never the result.',
+          checks: [
+            {
+              prompt: '___ il pleuvait, nous sommes restés à la maison.',
+              en: 'As it was raining, we stayed at home.',
+              answer: 'Comme',
+              options: ['Comme', 'Donc', 'Grâce'],
+              why: 'comme opens the sentence with the cause.',
+            },
+            {
+              prompt: '___ ton aide, j’ai réussi.',
+              en: 'Thanks to your help, I succeeded.',
+              answer: 'Grâce à',
+              options: ['Grâce à', 'À cause de'],
+              why: 'A positive cause takes grâce à.',
+            },
+            {
+              prompt: 'Le vol a été annulé à ___ de la neige.',
+              en: 'The flight was cancelled because of the snow.',
+              answer: 'cause',
+              options: ['cause', 'grâce'],
+              why: 'A cancelled flight is a negative cause: à cause de.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'Drawing the consequence',
+          body: 'Donc states the result directly, par conséquent and c’est pourquoi are its more formal and more explicit versions, and si bien que adds a result that follows naturally. The verb entraîner does the same job inside the sentence: a rise in prices entraîne a fall in consumption.',
+          examples: [
+            { fr: 'Il était malade, donc il n’est pas venu.', en: 'He was ill, so he didn’t come.' },
+            { fr: 'Les trains étaient en grève, si bien que tout le monde était en retard.', en: 'The trains were on strike, so everyone was late.' },
+            { fr: 'La hausse des prix entraîne une baisse de la consommation.', en: 'The rise in prices leads to a fall in consumption.' },
+          ],
+          table: {
+            head: ['Connector', 'English', 'Example'],
+            rows: [
+              ['donc', 'so / therefore', 'il était malade, donc il n’est pas venu'],
+              ['par conséquent', 'consequently', 'par conséquent, la réunion est reportée'],
+              ['c’est pourquoi', 'that is why', 'les prix montent, c’est pourquoi nous changeons'],
+              ['si bien que', 'with the result that', 'les trains étaient en grève, si bien que…'],
+              ['entraîner', 'to lead to', 'la hausse entraîne une baisse'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          checks: [
+            {
+              prompt: 'Il ne faut pas confondre cause et ___.',
+              en: 'Do not confuse cause and consequence.',
+              answer: 'conséquence',
+              options: ['conséquence', 'conséquent'],
+              why: 'The noun is la conséquence.',
+            },
+            {
+              prompt: 'Il pleuvait, ___ nous sommes restés à la maison.',
+              en: 'It was raining, so we stayed at home.',
+              answer: 'donc',
+              options: ['donc', 'puisque', 'comme'],
+              why: 'donc introduces the result.',
+            },
+            {
+              prompt: 'Le prix a baissé, ___ que tout le monde achète.',
+              en: 'The price went down, with the result that everyone is buying.',
+              answer: 'si bien',
+              options: ['si bien', 'étant donné', 'c’est pourquoi'],
+              why: 'The fixed connector is si bien que.',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Explain a chain',
+          body: 'A rise, a company and a consequence.',
+          checks: [
+            {
+              prompt: 'Cette décision ___ une hausse des prix.',
+              en: 'This decision leads to a rise in prices.',
+              answer: 'entraîne',
+              options: ['entraîne', 'entraîné', 'entraîner'],
+              why: 'entraîner, third person singular: entraîne.',
+            },
+            {
+              prompt: 'Étant ___ que le budget est limité, il faut choisir.',
+              en: 'Given that the budget is limited, we have to choose.',
+              answer: 'donné',
+              options: ['donné', 'donne', 'donner'],
+              why: 'The fixed phrase is étant donné que.',
+            },
+            {
+              prompt: '___ le mauvais temps, l’événement est annulé.',
+              en: 'Because of the bad weather, the event is cancelled.',
+              answer: 'À cause de',
+              options: ['À cause de', 'Grâce à'],
+              why: 'A negative cause takes à cause de.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'parce que, puisque, comme, étant donné que.',
+        'grâce à (good), à cause de (bad), both + a noun.',
+        'donc, par conséquent, c’est pourquoi, si bien que.',
+        'entraîner une hausse = to lead to a rise.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'puisque', en: 'since', note: 'An obvious reason.' },
       { fr: 'comme', en: 'as', note: 'At the start of a sentence.' },
@@ -108,6 +369,138 @@ export const LESSONS_B2: Lesson[] = [
     grammarExplanation: 'When both verbs have the same subject, use pour or afin de + infinitive: je travaille pour réussir (I work to succeed). When the subjects differ, use pour que or afin que + subjunctive: je t’aide pour que tu réussisses (I help you so that you succeed). À condition que and à moins que also take the subjunctive.',
     grammarExamples: ['Je fais du sport afin de rester en forme. — I exercise to stay in shape.', 'Je te prête mon livre pour que tu puisses l’étudier. — I lend you my book so that you can study it.', 'Je viendrai à condition qu’il fasse beau. — I’ll come on condition the weather is nice.', 'Je ne sors pas, à moins qu’il ne pleuve. — I won’t go out, unless it rains.'],
     grammarPoints: ['purpose-pour-afin'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'Same subject, different subject',
+          body: 'Pour and afin de introduce a purpose done by the same person, so they take an infinitive: je travaille pour réussir. When somebody else must succeed, pour que and afin que introduce a new subject and take the subjunctive: je t’aide pour que tu réussisses.',
+          examples: [
+            { fr: 'Je parle lentement pour que tu comprennes.', en: 'I’m speaking slowly so that you understand.' },
+            { fr: 'Nous travaillons afin d’atteindre nos objectifs.', en: 'We are working in order to reach our goals.' },
+            { fr: 'Préviens-moi pour que je puisse m’organiser.', en: 'Let me know so that I can get organised.' },
+          ],
+          table: {
+            head: ['Structure', 'English', 'Followed by'],
+            rows: [
+              ['pour / afin de', 'in order to', 'infinitive: travailler pour réussir'],
+              ['pour que / afin que', 'so that', 'subjunctive: pour que tu comprennes'],
+              ['un objectif', 'a goal', 'atteindre son objectif'],
+              ['permettre de', 'to allow', 'cette carte permet d’éviter les files'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          watch: 'If both clauses have the same subject, the infinitive is enough: je travaille pour réussir, not pour que je réussisse.',
+          checks: [
+            {
+              prompt: 'Je parle lentement pour que tu ___.',
+              en: 'I’m speaking slowly so that you understand.',
+              answer: 'comprennes',
+              options: ['comprennes', 'comprends', 'comprendras'],
+              why: 'pour que + subjunctive.',
+            },
+            {
+              prompt: 'Nous travaillons afin d’___ nos objectifs.',
+              en: 'We are working in order to reach our goals.',
+              answer: 'atteindre',
+              options: ['atteindre', 'atteignons', 'atteint'],
+              why: 'afin de + infinitive.',
+            },
+            {
+              prompt: 'Cette carte permet d’___ les files d’attente.',
+              en: 'This card lets you avoid the queues.',
+              answer: 'éviter',
+              options: ['éviter', 'évite', 'évité'],
+              why: 'permettre de + infinitive.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'Conditions and fears',
+          body: 'À condition que sets a condition and à moins que excludes a risk; both take the subjunctive. De peur de expresses a fear about your own action and takes an infinitive, while de peur que introduces another subject and the subjunctive.',
+          examples: [
+            { fr: 'Je viendrai à condition que tu sois là.', en: 'I will come provided that you are there.' },
+            { fr: 'Nous partirons à moins qu’il fasse mauvais.', en: 'We will leave unless the weather is bad.' },
+            { fr: 'Il a pris un taxi de peur d’être en retard.', en: 'He took a taxi for fear of being late.' },
+          ],
+          table: {
+            head: ['Structure', 'English', 'Followed by'],
+            rows: [
+              ['à condition que', 'provided that', 'subjunctive: à condition que tu sois là'],
+              ['à moins que', 'unless', 'subjunctive: à moins qu’il fasse mauvais'],
+              ['de peur de', 'for fear of', 'infinitive: de peur d’être en retard'],
+              ['de peur que', 'for fear that', 'subjunctive: de peur que tu oublies'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          checks: [
+            {
+              prompt: 'Je viendrai à condition que tu ___ là.',
+              en: 'I will come provided that you are there.',
+              answer: 'sois',
+              options: ['sois', 'es', 'seras'],
+              why: 'à condition que + subjunctive.',
+            },
+            {
+              prompt: 'Nous partirons à moins qu’il ___ mauvais.',
+              en: 'We will leave unless the weather is bad.',
+              answer: 'fasse',
+              options: ['fasse', 'fait', 'fera'],
+              why: 'à moins que + subjunctive.',
+            },
+            {
+              prompt: 'Il a pris un taxi de peur d’___ en retard.',
+              en: 'He took a taxi for fear of being late.',
+              answer: 'être',
+              options: ['être', 'soit'],
+              why: 'de peur de + infinitive.',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Set a goal',
+          body: 'An aim, a condition and a warning.',
+          checks: [
+            {
+              prompt: 'Notre ___ est de réduire le gaspillage.',
+              en: 'Our goal is to reduce waste.',
+              answer: 'objectif',
+              options: ['objectif', 'objet', 'objection'],
+              why: 'un objectif = a goal.',
+            },
+            {
+              prompt: 'Elle a tout préparé pour ___ les problèmes.',
+              en: 'She prepared everything to avoid problems.',
+              answer: 'éviter',
+              options: ['éviter', 'évite', 'évité'],
+              why: 'pour + infinitive.',
+            },
+            {
+              prompt: 'Je t’appelle afin que tu ___ prévenu.',
+              en: 'I’m calling you so that you are informed.',
+              answer: 'sois',
+              options: ['sois', 'es', 'seras'],
+              why: 'afin que + subjunctive.',
+            },
+            {
+              prompt: 'Il s’___ pour arriver à temps.',
+              en: 'He is getting organised to arrive on time.',
+              answer: 'organise',
+              options: ['organise', 'organiser', 'organisé'],
+              why: 's’organiser, il: il s’organise.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'pour / afin de + infinitive: same subject.',
+        'pour que / afin que + subjunctive: different subjects.',
+        'à condition que, à moins que + subjunctive.',
+        'de peur de + infinitive, de peur que + subjunctive.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'pour que', en: 'so that', note: '+ subjunctive.' },
       { fr: 'afin de', en: 'in order to', note: '+ infinitive.' },
@@ -154,6 +547,130 @@ export const LESSONS_B2: Lesson[] = [
     grammarExplanation: 'The conditionnel passé expresses regrets and hypothetical situations in the past. Form it with the conditionnel of avoir or être, plus the past participle: j’aurais dû (I should have), je serais venu (I would have come). In si-sentences about the past, use si + plus-que-parfait, then conditionnel passé: si j’avais su, je serais venu (if I had known, I would have come).',
     grammarExamples: ['J’aurais dû partir plus tôt. — I should have left earlier.', 'Elle serait venue si elle avait pu. — She would have come if she had been able to.', 'Si j’avais su, je ne serais pas allé. — If I had known, I wouldn’t have gone.', 'Nous aurions aimé vous voir. — We would have liked to see you.'],
     grammarPoints: ['conditionnel-passe'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'The conditionnel passé',
+          body: 'Avoir or être in the conditionnel plus a past participle forms the conditionnel passé, the tense of everything that did not happen. It gives regret and missed chances: j’aurais dû, j’aurais pu, j’aurais aimé, je serais venu.',
+          examples: [
+            { fr: 'J’aurais dû partir plus tôt.', en: 'I should have left earlier.' },
+            { fr: 'J’aurais aimé te voir avant ton départ.', en: 'I would have liked to see you before you left.' },
+            { fr: 'Nous aurions pu gagner le match.', en: 'We could have won the match.' },
+          ],
+          table: {
+            head: ['Form', 'English', 'Auxiliary'],
+            rows: [
+              ['j’aurais dû', 'I should have', 'avoir'],
+              ['j’aurais pu', 'I could have', 'avoir'],
+              ['j’aurais aimé', 'I would have liked', 'avoir'],
+              ['je serais venu', 'I would have come', 'être'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          watch: 'The participle follows the auxiliary of the verb: j’ai aimé gives j’aurais aimé, but je suis venu gives je serais venu.',
+          checks: [
+            {
+              prompt: 'J’___ dû partir plus tôt.',
+              en: 'I should have left earlier.',
+              answer: 'aurais',
+              options: ['aurais', 'avais', 'aurai'],
+              why: 'Regret takes the conditionnel of avoir: j’aurais.',
+            },
+            {
+              prompt: 'Je ___ venu plus tôt.',
+              en: 'I would have come earlier.',
+              answer: 'serais',
+              options: ['serais', 'suis', 'serai'],
+              why: 'venir takes être: je serais venu.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'Si + plus-que-parfait',
+          body: 'To imagine a different past, the condition takes the plus-que-parfait and the result the conditionnel passé: si j’avais su, je serais venu. This is how French states a regret about what did not happen: si j’avais su, j’aurais accepté.',
+          examples: [
+            { fr: 'Si j’avais su, je serais venu.', en: 'If I had known, I would have come.' },
+            { fr: 'Si nous avions réservé, nous aurions eu une place.', en: 'If we had booked, we would have had a seat.' },
+            { fr: 'Tu aurais pu me prévenir.', en: 'You could have warned me.' },
+          ],
+          table: {
+            head: ['Condition', 'English', 'Result'],
+            rows: [
+              ['si j’avais su', 'if I had known', 'j’aurais accepté'],
+              ['si tu m’avais prévenu', 'if you had told me', 'je t’aurais aidé'],
+              ['si elle avait pu', 'if she had been able to', 'elle serait venue'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          checks: [
+            {
+              prompt: 'Si j’avais ___, je serais venu.',
+              en: 'If I had known, I would have come.',
+              answer: 'su',
+              options: ['su', 'sais', 'savais'],
+              why: 'The plus-que-parfait is j’avais su.',
+            },
+            {
+              prompt: 'Si tu m’avais prévenu, je t’___ aidé.',
+              en: 'If you had told me, I would have helped you.',
+              answer: 'aurais',
+              options: ['aurais', 'avais', 'aurai'],
+              why: 'The result takes the conditionnel passé.',
+            },
+            {
+              prompt: 'Sans ton aide, je n’aurais jamais ___.',
+              en: 'Without your help, I would never have succeeded.',
+              answer: 'réussi',
+              options: ['réussi', 'réussir', 'réussirai'],
+              why: 'The participe passé follows the auxiliary: réussi.',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Regrets',
+          body: 'A missed chance, a late departure, a regret.',
+          checks: [
+            {
+              prompt: 'Elle regrette d’avoir ___ cette occasion.',
+              en: 'She regrets having missed that opportunity.',
+              answer: 'raté',
+              options: ['raté', 'rater', 'rata'],
+              why: 'The past infinitive takes the participle: avoir raté.',
+            },
+            {
+              prompt: 'Il est arrivé trop ___ pour le concert.',
+              en: 'He arrived too late for the concert.',
+              answer: 'tard',
+              options: ['tard', 'tôt', 'vite'],
+              why: 'trop tard = too late.',
+            },
+            {
+              prompt: 'Le ___ est prévu à huit heures.',
+              en: 'Departure is scheduled for eight o’clock.',
+              answer: 'départ',
+              options: ['départ', 'regret', 'occasion'],
+              why: 'le départ = the departure.',
+            },
+            {
+              prompt: 'Je ___ d’avoir raté cette occasion.',
+              en: 'I regret having missed that opportunity.',
+              answer: 'regrette',
+              options: ['regrette', 'regret', 'regretter'],
+              why: 'regretter is the verb; un regret is the noun.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'avoir / être in the conditionnel + participle.',
+        'j’aurais dû, j’aurais pu, j’aurais aimé, je serais venu.',
+        'si + plus-que-parfait → conditionnel passé.',
+        'regretter d’avoir raté une occasion.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'j’aurais dû', en: 'I should have', icon: '😔' },
       { fr: 'j’aurais pu', en: 'I could have' },
@@ -199,6 +716,119 @@ export const LESSONS_B2: Lesson[] = [
     grammarExplanation: 'The passive is formed with être + past participle, and the participle agrees with the subject: la loi a été votée (the law was passed). The agent is introduced with par (by). French often avoids the passive and uses on (they / people) instead: on a retrouvé le sac (the bag was found). Use se faire + infinitive for something that happens to someone: il s’est fait voler son sac (his bag was stolen).',
     grammarExamples: ['Le film a été tourné à Paris. — The film was shot in Paris.', 'Le livre a été écrit par un journaliste. — The book was written by a journalist.', 'On a retrouvé les clés. — The keys were found.', 'Elle s’est fait opérer hier. — She had an operation yesterday.'],
     grammarPoints: ['passive-voice'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'The passive',
+          body: 'Être + past participle reports what happens to the subject, and the participle agrees with it: la loi a été votée, deux personnes ont été blessées. Par names the agent when it matters: le suspect a été arrêté par la police.',
+          examples: [
+            { fr: 'La loi a été votée hier.', en: 'The law was passed yesterday.' },
+            { fr: 'Le bâtiment a été détruit par un incendie.', en: 'The building was destroyed by a fire.' },
+            { fr: 'Les résultats des élections seront publiés demain.', en: 'The election results will be published tomorrow.' },
+          ],
+          table: {
+            head: ['Active', 'English', 'Passive'],
+            rows: [
+              ['on vote la loi', 'the law is passed', 'la loi a été votée'],
+              ['on arrête le suspect', 'the suspect is arrested', 'le suspect a été arrêté'],
+              ['on blesse deux personnes', 'two people are injured', 'deux personnes ont été blessées'],
+            ],
+          },
+          watch: 'The participle is an adjective here: blessé becomes blessées for deux personnes.',
+          checks: [
+            {
+              prompt: 'La loi a été ___.',
+              en: 'The law was passed.',
+              answer: 'votée',
+              options: ['votée', 'voté', 'voter'],
+              why: 'loi is feminine: votée.',
+            },
+            {
+              prompt: 'Deux personnes ont été ___.',
+              en: 'Two people were injured.',
+              answer: 'blessées',
+              options: ['blessées', 'blessés', 'blesser'],
+              why: 'personnes is feminine plural: blessées.',
+            },
+            {
+              prompt: 'Le suspect a été arrêté ___ la police.',
+              en: 'The suspect was arrested by the police.',
+              answer: 'par',
+              options: ['par', 'de', 'pour'],
+              why: 'The agent is introduced with par.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'Avoiding the passive',
+          body: 'French often prefers on + an active verb, which keeps the agent unnamed: on a retrouvé un témoin. Se faire + infinitive puts the subject on the receiving end: il s’est fait voler son portefeuille, his wallet was stolen from him.',
+          examples: [
+            { fr: 'On a retrouvé un témoin.', en: 'A witness has been found.' },
+            { fr: 'Il s’est fait voler son portefeuille.', en: 'He had his wallet stolen.' },
+            { fr: 'Le suspect est interrogé par les policiers.', en: 'The suspect is being questioned by the police.' },
+          ],
+          table: {
+            head: ['Passive', 'English', 'Alternative'],
+            rows: [
+              ['un témoin a été retrouvé', 'a witness was found', 'on a retrouvé un témoin'],
+              ['son portefeuille a été volé', 'his wallet was stolen', 'il s’est fait voler son portefeuille'],
+            ],
+          },
+          checks: [
+            {
+              prompt: '___ a retrouvé un témoin.',
+              en: 'A witness has been found.',
+              answer: 'On',
+              options: ['On', 'Il', 'Nous'],
+              why: 'on leaves the agent unnamed.',
+            },
+            {
+              prompt: 'Il s’est ___ voler son portefeuille.',
+              en: 'He had his wallet stolen.',
+              answer: 'fait',
+              options: ['fait', 'faire', 'faite'],
+              why: 'se faire + infinitive: s’est fait voler.',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Report the news',
+          body: 'An investigation, a witness and the fire brigade.',
+          checks: [
+            {
+              prompt: 'Une ___ a été ouverte.',
+              en: 'An investigation was opened.',
+              answer: 'enquête',
+              options: ['enquête', 'incendie', 'témoin'],
+              why: 'une enquête = an investigation.',
+            },
+            {
+              prompt: 'Les ___ ont été appelés tout de suite.',
+              en: 'The firefighters were called immediately.',
+              answer: 'pompiers',
+              options: ['pompiers', 'témoins', 'suspects'],
+              why: 'les pompiers = the firefighters.',
+            },
+            {
+              prompt: 'Un ___ a tout vu.',
+              en: 'A witness saw everything.',
+              answer: 'témoin',
+              options: ['témoin', 'suspect'],
+              why: 'un témoin = a witness.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'être + participle, agreeing with the subject.',
+        'par introduces the agent.',
+        'on + an active verb avoids the passive.',
+        'se faire + infinitive: il s’est fait voler.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'être voté', en: 'to be passed', icon: '🗳️', note: 'A law: la loi a été votée.' },
       { fr: 'être arrêté', en: 'to be arrested', icon: '🚔' },
@@ -245,6 +875,135 @@ export const LESSONS_B2: Lesson[] = [
     grammarExplanation: 'Lequel and its forms refer back to a noun after a preposition and agree with it: lequel, laquelle, lesquels, lesquelles (avec lequel / avec laquelle). After à they contract: auquel, à laquelle, auxquels, auxquelles. After de: duquel, de laquelle, desquels, desquelles. Ce qui (what, as subject), ce que (what, as object) and ce dont (after a verb with de) refer to an idea rather than a named noun.',
     grammarExamples: ['La maison dans laquelle j’habite est ancienne. — The house I live in is old.', 'Les amis avec lesquels je pars en vacances. — The friends I’m going on holiday with.', 'Le sujet auquel je pense est important. — The subject I’m thinking about is important.', 'Ce qui m’intéresse, c’est la musique. — What interests me is music.', 'Je sais ce que tu veux. — I know what you want.'],
     grammarPoints: ['lequel-prepositional-relatives'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'Lequel after a preposition',
+          body: 'When a relative clause needs a preposition, lequel replaces the relative pronoun and agrees with the noun it refers to: lequel, laquelle, lesquels, lesquelles. With à it contracts to auquel, à laquelle, auxquels, auxquelles, and with de to duquel, de laquelle, desquels, desquelles.',
+          examples: [
+            { fr: 'C’est l’outil avec lequel je travaille.', en: 'It’s the tool I work with.' },
+            { fr: 'Le projet auquel je pense est ambitieux.', en: 'The project I’m thinking of is ambitious.' },
+            { fr: 'Les personnes auxquelles je pense sont absentes.', en: 'The people I am thinking of are away.' },
+          ],
+          table: {
+            head: ['Preposition', 'English', 'Forms'],
+            rows: [
+              ['with a preposition', 'which', 'lequel, laquelle, lesquels, lesquelles'],
+              ['à', 'to which', 'auquel, à laquelle, auxquels, auxquelles'],
+              ['de', 'of which', 'duquel, de laquelle, desquels, desquelles'],
+            ],
+            tones: ['masc', 'fem', 'plur'],
+          },
+          watch: 'The form follows the noun, not the preposition: l’entreprise pour laquelle, le collègue avec lequel.',
+          checks: [
+            {
+              prompt: 'L’entreprise pour ___ elle travaille est française.',
+              en: 'The company she works for is French.',
+              answer: 'laquelle',
+              options: ['laquelle', 'lequel', 'auxquelles'],
+              why: 'entreprise is feminine singular.',
+            },
+            {
+              prompt: 'Le projet ___ je pense est ambitieux.',
+              en: 'The project I’m thinking of is ambitious.',
+              answer: 'auquel',
+              options: ['auquel', 'duquel', 'lequel'],
+              why: 'penser à + a masculine noun gives auquel.',
+            },
+            {
+              prompt: 'Les raisons pour ___ il est parti restent floues.',
+              en: 'The reasons why he left remain unclear.',
+              answer: 'lesquelles',
+              options: ['lesquelles', 'lesquels', 'laquelle'],
+              why: 'raisons is feminine plural.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'Ce qui, ce que, ce dont',
+          body: 'Ce qui is the subject of “what”, ce que is its object, and ce dont stands for de + “what” with verbs such as avoir besoin de. All three point at an idea rather than a named noun.',
+          examples: [
+            { fr: 'Ce qui m’intéresse, c’est la musique.', en: 'What interests me is music.' },
+            { fr: 'Ce que tu dis est vrai.', en: 'What you are saying is true.' },
+            { fr: 'Ce dont j’ai besoin, c’est de repos.', en: 'What I need is rest.' },
+          ],
+          table: {
+            head: ['Pronoun', 'English', 'Role'],
+            rows: [
+              ['ce qui', 'what', 'subject: ce qui m’intéresse'],
+              ['ce que', 'what', 'object: ce que tu dis'],
+              ['ce dont', 'what… of', 'de + noun: ce dont j’ai besoin'],
+            ],
+          },
+          checks: [
+            {
+              prompt: '___ m’intéresse, c’est l’histoire.',
+              en: 'What interests me is history.',
+              answer: 'Ce qui',
+              options: ['Ce qui', 'Ce que', 'Ce dont'],
+              why: 'The subject of the clause is ce qui.',
+            },
+            {
+              prompt: '___ tu dis est vrai.',
+              en: 'What you are saying is true.',
+              answer: 'Ce que',
+              options: ['Ce que', 'Ce qui', 'Ce dont'],
+              why: 'tu dis needs its object: ce que.',
+            },
+            {
+              prompt: '___ j’ai besoin, c’est de repos.',
+              en: 'What I need is rest.',
+              answer: 'Ce dont',
+              options: ['Ce dont', 'Ce que', 'Ce qui'],
+              why: 'avoir besoin de gives ce dont.',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Be precise',
+          body: 'A tool, a company and a discovery.',
+          checks: [
+            {
+              prompt: 'Le parc près ___ j’habite est immense.',
+              en: 'The park I live near is huge.',
+              answer: 'duquel',
+              options: ['duquel', 'auquel', 'lesquels'],
+              why: 'près de + a masculine noun gives duquel.',
+            },
+            {
+              prompt: 'La raison pour ___ je suis venu est simple.',
+              en: 'The reason why I came is simple.',
+              answer: 'laquelle',
+              options: ['laquelle', 'lequel', 'duquel'],
+              why: 'raison is feminine singular.',
+            },
+            {
+              prompt: 'Il ne se rend pas compte de ce ___ il fait.',
+              en: 'He doesn’t realise what he is doing.',
+              answer: 'qu’',
+              options: ['qu’', 'qui', 'dont'],
+              why: '“what” as the object is ce que, here ce qu’ before a vowel.',
+            },
+            {
+              prompt: 'C’est l’outil avec ___ je travaille.',
+              en: 'It’s the tool I work with.',
+              answer: 'lequel',
+              options: ['lequel', 'laquelle', 'desquels'],
+              why: 'outil is masculine singular.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'lequel / laquelle / lesquels / lesquelles agree with the noun.',
+        'à + lequel = auquel; de + lequel = duquel.',
+        'ce qui = subject, ce que = object, ce dont = de + what.',
+        'penser à → auquel.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'lequel', en: 'which', note: 'Masculine singular.', gender: 'masculine' },
       { fr: 'laquelle', en: 'which', note: 'Feminine singular.', gender: 'feminine' },
@@ -299,6 +1058,125 @@ export const LESSONS_B2: Lesson[] = [
     grammarExplanation: 'Formal and written French often turns verbs into nouns, which makes the style more formal and compact: réduire → la réduction (reduction), augmenter → l’augmentation (increase), protéger → la protection (protection). Many of these nouns end in -tion, -sion or -ment. Learning these pairs helps you understand articles and reports on society and the environment.',
     grammarExamples: ['la réduction des déchets — the reduction of waste', 'la protection de la nature — the protection of nature', 'l’augmentation du prix — the rise in price', 'la production d’énergie — the production of energy'],
     grammarPoints: ['nominalisation'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'From verb to noun',
+          body: 'Formal French often replaces a verb with its noun to make a statement more compact: réduire becomes la réduction, augmenter l’augmentation, protéger la protection. Most of these nouns are feminine, so the article matters as much as the ending.',
+          examples: [
+            { fr: 'La réduction des émissions est urgente.', en: 'Reducing emissions is urgent.' },
+            { fr: 'L’augmentation des températures inquiète les scientifiques.', en: 'The rise in temperatures worries scientists.' },
+            { fr: 'Nous devons protéger la planète.', en: 'We must protect the planet.' },
+          ],
+          table: {
+            head: ['Verb', 'English', 'Noun'],
+            rows: [
+              ['réduire', 'to reduce', 'la réduction'],
+              ['augmenter', 'to increase', 'l’augmentation'],
+              ['protéger', 'to protect', 'la protection'],
+              ['recycler', 'to recycle', 'le recyclage'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          watch: 'The ending usually gives the gender away: -tion and -sion are feminine, -ment is masculine.',
+          checks: [
+            {
+              prompt: 'La ___ des déchets est nécessaire.',
+              en: 'The reduction of waste is necessary.',
+              answer: 'réduction',
+              options: ['réduction', 'réduire', 'réduit'],
+              why: 'The noun of réduire is la réduction.',
+            },
+            {
+              prompt: 'L’___ des prix inquiète les clients.',
+              en: 'The rise in prices worries customers.',
+              answer: 'augmentation',
+              options: ['augmentation', 'augmenter', 'augmenté'],
+              why: 'The noun of augmenter is l’augmentation.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'The environment’s words',
+          body: 'Les déchets are the waste and la sécheresse the drought; une inondation is the flood that follows heavy rain. Une espèce menacée names an endangered species, and les énergies renouvelables the answer the text argues for.',
+          examples: [
+            { fr: 'Il faut réduire nos déchets.', en: 'We must reduce our waste.' },
+            { fr: 'Cette région souffre de la sécheresse.', en: 'This region suffers from drought.' },
+            { fr: 'De nombreuses espèces sont menacées.', en: 'Many species are endangered.' },
+          ],
+          table: {
+            head: ['French', 'English', 'Sentence'],
+            rows: [
+              ['la planète', 'planet', 'nous devons protéger la planète'],
+              ['les déchets', 'waste', 'il faut réduire nos déchets'],
+              ['la sécheresse', 'drought', 'cette région souffre de la sécheresse'],
+              ['une inondation', 'flood', 'cette inondation a causé des dégâts'],
+              ['les énergies renouvelables', 'renewable energy', 'les énergies renouvelables remplacent le charbon'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          checks: [
+            {
+              prompt: 'Cette région souffre de la ___.',
+              en: 'This region suffers from drought.',
+              answer: 'sécheresse',
+              options: ['sécheresse', 'inondation', 'protection'],
+              why: 'la sécheresse = the drought.',
+            },
+            {
+              prompt: 'Les énergies ___ remplacent le charbon.',
+              en: 'Renewable energy is replacing coal.',
+              answer: 'renouvelables',
+              options: ['renouvelables', 'renouvelable'],
+              why: 'énergies is feminine plural.',
+            },
+            {
+              prompt: 'Une espèce ___ doit être protégée.',
+              en: 'An endangered species must be protected.',
+              answer: 'menacée',
+              options: ['menacée', 'menacé', 'menacer'],
+              why: 'espèce is feminine: menacée.',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Make the case',
+          body: 'A problem, an action and its result.',
+          checks: [
+            {
+              prompt: 'Je ___ le verre et le plastique.',
+              en: 'I recycle glass and plastic.',
+              answer: 'recycle',
+              options: ['recycle', 'recyclé', 'recycler'],
+              why: 'recycler, je: je recycle.',
+            },
+            {
+              prompt: 'Les déchets plastiques ___ les océans.',
+              en: 'Plastic waste pollutes the oceans.',
+              answer: 'polluent',
+              options: ['polluent', 'pollue', 'polluer'],
+              why: 'The subject les déchets is plural: polluent.',
+            },
+            {
+              prompt: 'Il faut ___ nos déchets.',
+              en: 'We must reduce our waste.',
+              answer: 'réduire',
+              options: ['réduire', 'réduit', 'réduction'],
+              why: 'After il faut comes the infinitive.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'réduire → la réduction, augmenter → l’augmentation.',
+        'protéger → la protection, recycler → le recyclage.',
+        'les déchets, la sécheresse, une inondation.',
+        'une espèce menacée.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'la planète', en: 'planet', icon: '🌍' },
       { fr: 'les déchets', en: 'waste', gender: 'masculine', icon: '🗑️' },
@@ -344,6 +1222,116 @@ export const LESSONS_B2: Lesson[] = [
     grammarExplanation: 'The gérondif is en + present participle. It describes two things happening at the same time, or the means by which something is done: en travaillant (while working, or by working). To form the present participle, take the nous form, remove -ons and add -ant: nous parlons → parlant. Some are irregular: étant (être), ayant (avoir), sachant (savoir).',
     grammarExamples: ['Il écoute la radio en cuisinant. — He listens to the radio while cooking.', 'On apprend en pratiquant. — You learn by practising.', 'En sortant, n’oublie pas tes clés. — When you go out, don’t forget your keys.', 'Elle a réussi en travaillant beaucoup. — She succeeded by working hard.'],
     grammarPoints: ['gerondif'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'The gérondif',
+          body: 'En + the present participle says that two actions happen at the same time, or that one is the means of the other: en travaillant, j’écoute de la musique; on apprend en faisant des erreurs. Build the participle from the nous form of the present: nous faisons becomes faisant.',
+          examples: [
+            { fr: 'J’écoute de la musique en travaillant.', en: 'I listen to music while working.' },
+            { fr: 'On apprend beaucoup en faisant des erreurs.', en: 'You learn a lot by making mistakes.' },
+            { fr: 'En utilisant cette application, on gagne du temps.', en: 'By using this app, you save time.' },
+          ],
+          table: {
+            head: ['Infinitive', 'English', 'Gérondif'],
+            rows: [
+              ['travailler', 'to work', 'en travaillant'],
+              ['faire', 'to do', 'en faisant'],
+              ['utiliser', 'to use', 'en utilisant'],
+            ],
+          },
+          watch: 'The participle never agrees: en faisant, even when the subject is plural.',
+          checks: [
+            {
+              prompt: 'Il écoute la radio en ___.',
+              en: 'He listens to the radio while cooking.',
+              answer: 'cuisinant',
+              options: ['cuisinant', 'cuisiné', 'cuisine'],
+              why: 'nous cuisinons → en cuisinant.',
+            },
+            {
+              prompt: 'Nous apprenons en ___ des erreurs.',
+              en: 'We learn by making mistakes.',
+              answer: 'faisant',
+              options: ['faisant', 'fait', 'faisons'],
+              why: 'nous faisons → en faisant.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'The words of digital life',
+          body: 'Un écran is the screen, un réseau social a social network, and les données personnelles your personal data. Un mot de passe is a password, se connecter logs in and télécharger downloads; someone dépendant cannot do without it.',
+          examples: [
+            { fr: 'Beaucoup de jeunes sont dépendants des écrans.', en: 'Many young people are addicted to screens.' },
+            { fr: 'Ne partagez jamais votre mot de passe.', en: 'Never share your password.' },
+            { fr: 'Il faut télécharger la mise à jour avant de se connecter.', en: 'You must download the update before logging in.' },
+          ],
+          table: {
+            head: ['French', 'English', 'Sentence'],
+            rows: [
+              ['un écran', 'screen', 'trop d’écrans nuisent au sommeil'],
+              ['un réseau social', 'social network', 'je passe trop de temps sur les réseaux sociaux'],
+              ['les données personnelles', 'personal data', 'il faut protéger ses données personnelles'],
+              ['un mot de passe', 'password', 'ne partagez jamais votre mot de passe'],
+              ['se connecter', 'to log in', 'téléchargez l’application pour vous connecter'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          checks: [
+            {
+              prompt: 'Ce réseau social collecte nos données ___.',
+              en: 'This social network collects our personal data.',
+              answer: 'personnelles',
+              options: ['personnelles', 'personnels', 'personne'],
+              why: 'données is feminine plural.',
+            },
+            {
+              prompt: 'Il faut ___ la mise à jour.',
+              en: 'You must download the update.',
+              answer: 'télécharger',
+              options: ['télécharger', 'téléchargé', 'téléchargez'],
+              why: 'After il faut comes the infinitive.',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Talk about technology',
+          body: 'A habit, a means and a risk.',
+          checks: [
+            {
+              prompt: '___ faisant attention, on évite les erreurs.',
+              en: 'By being careful, we avoid mistakes.',
+              answer: 'En',
+              options: ['En', 'À', 'Avec'],
+              why: 'The gérondif starts with en.',
+            },
+            {
+              prompt: 'Il passe ses soirées ___ sur son écran.',
+              en: 'He spends his evenings scrolling on his screen.',
+              answer: 'à scroller',
+              options: ['à scroller', 'en scroller'],
+              why: 'passer son temps à + infinitive.',
+            },
+            {
+              prompt: 'Elle discute avec ses amis en ___ ses devoirs.',
+              en: 'She chats with her friends while doing her homework.',
+              answer: 'faisant',
+              options: ['faisant', 'fait', 'faisait'],
+              why: 'en + the present participle of faire.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'en + present participle.',
+        'nous faisons → en faisant.',
+        'étant, ayant, sachant are the irregular ones.',
+        'un écran, un mot de passe, les données personnelles.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'en travaillant', en: 'while working / by working' },
       { fr: 'en faisant', en: 'while doing / by doing' },
@@ -389,6 +1377,131 @@ export const LESSONS_B2: Lesson[] = [
     grammarExplanation: 'Formal emails use vous and a formal tone. Useful structures include veuillez + infinitive (veuillez trouver ci-joint… — please find attached…), je vous prie de… (I kindly ask you to…) and je me permets de… (I take the liberty of…). Open with Madame or Monsieur, and close with a formula such as Je vous prie d’agréer, Madame, mes salutations distinguées (Yours faithfully).',
     grammarExamples: ['Veuillez trouver ci-joint mon CV. — Please find my CV attached.', 'Je vous prie de bien vouloir m’excuser. — Please accept my apologies.', 'Je me permets de vous contacter. — I am taking the liberty of contacting you.', 'Je vous prie d’agréer, Madame, mes salutations distinguées. — Yours faithfully.'],
     grammarPoints: ['formal-register-writing'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'Open and close',
+          body: 'A formal email opens with Madame, Monsieur, when the recipient is unknown, and closes with cordialement or a longer salutation formula. Je me permets de + infinitive announces why you write, and à la suite de refers back to an earlier exchange.',
+          examples: [
+            { fr: 'Je me permets de vous écrire au sujet de ma commande.', en: 'I am writing to you about my order.' },
+            { fr: 'À la suite de notre conversation, je vous envoie le document.', en: 'Following our conversation, I am sending you the document.' },
+            { fr: 'Cordialement, Marie Dupont', en: 'Kind regards, Marie Dupont' },
+          ],
+          table: {
+            head: ['Formula', 'English', 'Place'],
+            rows: [
+              ['Madame, Monsieur,', 'Dear Sir or Madam', 'the opening'],
+              ['je me permets de…', 'I am writing to…', 'the first sentence'],
+              ['à la suite de…', 'following…', 'the reference to the last exchange'],
+              ['cordialement', 'kind regards', 'the closing'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          checks: [
+            {
+              prompt: 'Je me permets de vous ___ au sujet de ma commande.',
+              en: 'I am writing to you about my order.',
+              answer: 'écrire',
+              options: ['écrire', 'écrivez', 'écrit'],
+              why: 'je me permets de + infinitive.',
+            },
+            {
+              prompt: '___ , Monsieur,',
+              en: 'Dear Sir,',
+              answer: 'Madame',
+              options: ['Madame', 'Cordialement', 'Veuillez'],
+              why: 'The opening pairs madame and monsieur.',
+            },
+            {
+              prompt: 'À la ___ de votre courriel, je vous confirme la date.',
+              en: 'Following your email, I confirm the date.',
+              answer: 'suite',
+              options: ['suite', 'cause', 'fin'],
+              why: 'The formal phrase is à la suite de.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'Requests and attachments',
+          body: 'Veuillez + infinitive is the polite way to ask, and je vous prie de + infinitive the most formal one. Dans l’attente de votre réponse closes the wait, ci-joint announces an attachment, and une pièce jointe or un délai tell the reader what to expect.',
+          examples: [
+            { fr: 'Veuillez trouver ci-joint mon CV.', en: 'Please find my CV attached.' },
+            { fr: 'Je vous prie de bien vouloir me répondre rapidement.', en: 'I kindly ask you to reply quickly.' },
+            { fr: 'Dans l’attente de votre réponse, je vous prie d’agréer mes salutations distinguées.', en: 'Looking forward to your reply, yours faithfully.' },
+          ],
+          table: {
+            head: ['Formula', 'English', 'Example'],
+            rows: [
+              ['veuillez', 'please', 'veuillez trouver ci-joint mon CV'],
+              ['je vous prie de', 'I kindly ask you to', 'je vous prie de bien vouloir excuser mon absence'],
+              ['dans l’attente de', 'looking forward to', 'dans l’attente de votre réponse'],
+              ['ci-joint', 'attached', 'veuillez trouver ci-joint la facture'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          watch: 'Cordialement closes a neutral email; a formal letter ends with je vous prie d’agréer, Madame, mes salutations distinguées.',
+          checks: [
+            {
+              prompt: '___ trouver ci-joint mon CV.',
+              en: 'Please find my CV attached.',
+              answer: 'Veuillez',
+              options: ['Veuillez', 'Voulez', 'Vouliez'],
+              why: 'veuillez + infinitive is the formal request.',
+            },
+            {
+              prompt: 'Je vous ___ de bien vouloir excuser mon absence.',
+              en: 'I ask you to kindly excuse my absence.',
+              answer: 'prie',
+              options: ['prie', 'prié', 'prier'],
+              why: 'je vous prie de + infinitive.',
+            },
+            {
+              prompt: 'Vous trouverez en pièce ___ le contrat signé.',
+              en: 'You will find the signed contract attached.',
+              answer: 'jointe',
+              options: ['jointe', 'joint', 'joindre'],
+              why: 'The fixed phrase is en pièce jointe.',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Write the email',
+          body: 'A request, an attachment and a deadline.',
+          checks: [
+            {
+              prompt: 'Notre ___ a bien été enregistrée.',
+              en: 'Your request has been registered.',
+              answer: 'demande',
+              options: ['demande', 'réponse', 'délai'],
+              why: 'une demande = a request.',
+            },
+            {
+              prompt: 'Dans l’attente de votre ___, je reste disponible.',
+              en: 'Awaiting your reply, I remain available.',
+              answer: 'réponse',
+              options: ['réponse', 'demande', 'pièce'],
+              why: 'une réponse = a reply.',
+            },
+            {
+              prompt: 'Je me permets de ___ ma demande.',
+              en: 'Allow me to follow up on my request.',
+              answer: 'relancer',
+              options: ['relancer', 'relance', 'relancé'],
+              why: 'je me permets de + infinitive.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'Madame, Monsieur… cordialement.',
+        'veuillez + infinitive: the polite request.',
+        'je vous prie de + infinitive.',
+        'à la suite de, dans l’attente de, ci-joint.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'Madame, Monsieur', en: 'Dear Sir or Madam', icon: '✉️' },
       { fr: 'je me permets de', en: 'I am writing to / allow me to' },
@@ -434,6 +1547,140 @@ export const LESSONS_B2: Lesson[] = [
     grammarExplanation: 'Expressions of doubt and possibility are usually followed by the subjunctive: il se peut que, il est possible que and je doute que (I doubt that). Il est probable que is usually followed by the indicative. Peut-être que takes the indicative. Sans doute means ‘probably’, while sans aucun doute means ‘without any doubt’.',
     grammarExamples: ['Il se peut qu’il soit en retard. — He may be late.', 'Je doute que ce soit vrai. — I doubt that it is true.', 'Il est probable qu’il viendra. — He will probably come.', 'Peut-être qu’elle connaît la réponse. — Maybe she knows the answer.', 'Il viendra sans doute demain. — He will probably come tomorrow.'],
     grammarPoints: ['subjunctive-possibility-doubt'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'Possibility, doubt and likelihood',
+          body: 'Il est possible que, il se peut que and je doute que leave the outcome open, so the verb goes into the subjunctive: qu’il pleuve, que nous soyons. Il est probable que commits you further and usually takes the indicative, and peut-être que does the same.',
+          examples: [
+            { fr: 'Il est possible qu’il pleuve demain.', en: 'It’s possible that it will rain tomorrow.' },
+            { fr: 'Il se peut que nous soyons en retard.', en: 'We may be late.' },
+            { fr: 'Il est probable qu’elle viendra.', en: 'She will probably come.' },
+          ],
+          table: {
+            head: ['Expression', 'English', 'Mood'],
+            rows: [
+              ['il est possible que', 'it is possible that', 'subjunctive: qu’il pleuve'],
+              ['il se peut que', 'it may be that', 'subjunctive: que nous soyons'],
+              ['je doute que', 'I doubt that', 'subjunctive: qu’il ait raison'],
+              ['il est probable que', 'it is likely that', 'indicative: qu’elle viendra'],
+              ['peut-être que', 'maybe', 'indicative: qu’ils ont raté'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          checks: [
+            {
+              prompt: 'Il est possible qu’il ___ demain.',
+              en: 'It’s possible that it will rain tomorrow.',
+              answer: 'pleuve',
+              options: ['pleuve', 'pleut', 'pleuvra'],
+              why: 'il est possible que + subjunctive.',
+            },
+            {
+              prompt: 'Il est probable qu’elle ___ demain.',
+              en: 'She will probably come tomorrow.',
+              answer: 'viendra',
+              options: ['viendra', 'vienne', 'venait'],
+              why: 'il est probable que usually takes the indicative.',
+            },
+            {
+              prompt: 'Je doute qu’il ___ raison.',
+              en: 'I doubt he is right.',
+              answer: 'ait',
+              options: ['ait', 'a', 'avait'],
+              why: 'je doute que + subjunctive.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'Sans doute means probably',
+          body: 'Sans doute hedges: it usually means probably, not certainly. Sans aucun doute is the strong one and means without any doubt. Apparemment and vraisemblablement add the same shade, while prouver demands the evidence a hypothesis still lacks.',
+          examples: [
+            { fr: 'Il a sans doute oublié le rendez-vous.', en: 'He has probably forgotten the appointment.' },
+            { fr: 'Sans doute est-il déjà parti.', en: 'He has probably already left.' },
+            { fr: 'Cette hypothèse reste à prouver.', en: 'This hypothesis remains to be proven.' },
+          ],
+          table: {
+            head: ['Adverb', 'English', 'Strength'],
+            rows: [
+              ['sans doute', 'probably', 'a hedge'],
+              ['sans aucun doute', 'without any doubt', 'certainty'],
+              ['apparemment', 'apparently', 'what it seems'],
+              ['vraisemblablement', 'in all likelihood', 'a strong probability'],
+              ['peut-être', 'maybe', 'the weakest'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          watch: 'Sans doute is not “without doubt”: without aucun, it means probably.',
+          checks: [
+            {
+              prompt: 'Il a sans ___ oublié le rendez-vous.',
+              en: 'He has probably forgotten the appointment.',
+              answer: 'doute',
+              options: ['doute', 'douté', 'douter'],
+              why: 'The adverb is sans doute, here probably.',
+            },
+            {
+              prompt: 'Peut-être qu’ils ___ le train.',
+              en: 'Maybe they missed the train.',
+              answer: 'ont raté',
+              options: ['ont raté', 'aient raté'],
+              why: 'peut-être que takes the indicative.',
+            },
+            {
+              prompt: 'Cette hypothèse reste à ___.',
+              en: 'This hypothesis remains to be proven.',
+              answer: 'prouver',
+              options: ['prouver', 'prouvé', 'preuve'],
+              why: 'rester à + infinitive.',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Weigh the evidence',
+          body: 'A hypothesis, a doubt and a very probable fact.',
+          checks: [
+            {
+              prompt: 'Ce n’est qu’une ___.',
+              en: 'It is only a hypothesis.',
+              answer: 'hypothèse',
+              options: ['hypothèse', 'preuve', 'doute'],
+              why: 'une hypothèse = a hypothesis.',
+            },
+            {
+              prompt: 'Les experts ___ de cette conclusion.',
+              en: 'The experts doubt this conclusion.',
+              answer: 'doutent',
+              options: ['doutent', 'doute', 'douter'],
+              why: 'les experts is plural: doutent.',
+            },
+            {
+              prompt: 'Il est incertain que nous ___ venir.',
+              en: 'It is uncertain whether we can come.',
+              answer: 'puissions',
+              options: ['puissions', 'pouvons', 'pourrons'],
+              why: 'Uncertainty takes the subjunctive.',
+            },
+            {
+              prompt: '___ , la réunion est annulée.',
+              en: 'Apparently, the meeting is cancelled.',
+              answer: 'Apparemment',
+              options: ['Apparemment', 'Apparence', 'Apparent'],
+              why: 'apparemment = apparently.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'il est possible que, il se peut que, je doute que + subjunctive.',
+        'il est probable que, peut-être que + indicative.',
+        'sans doute = probably; sans aucun doute = certainly.',
+        'une hypothèse reste à prouver.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'il est possible que', en: 'it is possible that', note: '+ subjunctive.' },
       { fr: 'il se peut que', en: 'it may be that', note: '+ subjunctive.' },

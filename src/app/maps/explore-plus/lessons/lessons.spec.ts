@@ -209,7 +209,7 @@ describe('Explore+ lessons content', () => {
 
   it('carries accepted English answers into the lesson deck', () => {
     const groups = lessonDeckGroups();
-    const st02 = groups[levelOfLesson('a1-03') - 1];
+    const st02 = groups[levelOfLesson('a1-04') - 1];
     const tu = st02.words.find(w => w.fr === 'tu t’appelles');
     const vous = st02.words.find(w => w.fr === 'vous vous appelez');
     expect(tu?.acceptedEn).toEqual(expect.arrayContaining(['you are called']));
@@ -225,7 +225,7 @@ describe('Explore+ lessons content', () => {
 
   it('recycles the first nouns in later A1 lessons', () => {
     const nouns = ['livre', 'maison', 'table', 'chaise', 'sac', 'ami', 'garçon', 'fille', 'homme', 'femme'];
-    const later = LESSONS.filter(l => l.id === 'a1-05' || l.id === 'a1-06');
+    const later = LESSONS.filter(l => l.id === 'a1-04' || l.id === 'a1-05');
     const text = later.flatMap(l => [...l.words.map(w => w.fr), ...l.sentences.map(x => x.fr)]).join(' ').toLowerCase();
     for (const noun of nouns) expect(text, noun).toContain(noun);
   });

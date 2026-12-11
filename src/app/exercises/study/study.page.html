@@ -104,7 +104,7 @@
           </button>
         </span>
       </div>
-      <app-gender-badge *ngIf="currentCard?.gender" class="pair-gender" [gender]="currentCard?.gender"></app-gender-badge>
+      <app-gender-badge *ngIf="currentCard?.gender" class="pair-gender" [gender]="currentCard?.gender" [fr]="targetWord"></app-gender-badge>
 <app-register-badge *ngIf="currentCard?.register" class="pair-register" [register]="currentCard?.register ?? null"></app-register-badge>
     </div>
   </ng-template>

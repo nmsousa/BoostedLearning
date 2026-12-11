@@ -13,7 +13,7 @@
   --background: var(--app-page-bg);
   color: var(--app-on-page);
   --padding-top: 8px;
-  --padding-bottom: 96px;
+  --padding-bottom: 22px;
   --padding-start: 16px;
   --padding-end: 16px;
 }
@@ -29,98 +29,8 @@
   to { opacity: 1; transform: none; }
 }
 
-// ── Header: progress bar + lesson outline shortcut ──────────────────────────
-// The bar takes the space to the right of the X (instead of the old chapter
-// tabs), so the reader sees one continuous lesson, not a set of sections.
-.learn-head {
-  display: flex; align-items: center; gap: 8px;
-  width: 100%; min-width: 0;
-  padding-inline: 8px 14px;
-}
-.learn-head app-game-progress { flex: 1 1 auto; min-width: 0; }
-.learn-outline-btn {
-  flex: 0 0 auto; width: 36px; height: 36px;
-  display: inline-grid; place-items: center; padding: 0;
-  border-radius: 12px; border: 1px solid var(--app-line);
-  background: var(--app-glass); color: var(--app-on-page);
-  font-size: 1.15rem; cursor: pointer;
-  transition: background 160ms ease, color 160ms ease, transform 120ms ease;
-  &:active { transform: scale(0.94); }
-  &:focus-visible { outline: 2px solid var(--ion-color-primary); outline-offset: 2px; }
-  &.is-open {
-    background: var(--ion-color-primary); color: var(--ion-color-primary-contrast);
-    border-color: transparent;
-  }
-}
 
-// The progress bar keeps the theme colour (no red/green slices): Learn is a
-// reading flow, and result colours made every page look like an exercise.
-
-// The outline sheet: a compact list of the lesson's chapters. It overlays the
-// reader (fixed, above the content) and closes on a backdrop tap or Escape.
-.outline-backdrop {
-  position: fixed; inset: 0; z-index: 40;
-  background: rgba(6, 10, 20, 0.55);
-  animation: outline-fade 160ms ease-out;
-}
-.outline-panel {
-  position: fixed; z-index: 41;
-  top: calc(58px + var(--ion-safe-area-top, 0px));
-  left: 50%; transform: translateX(-50%);
-  width: min(420px, calc(100vw - 32px));
-  max-height: calc(100vh - 150px); overflow-y: auto;
-  display: flex; flex-direction: column; gap: 12px;
-  padding: 18px 18px 12px;
-  border-radius: 22px;
-  background: var(--app-card-bg, var(--ion-background-color));
-  border: 1px solid var(--app-line);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
-  animation: outline-in 180ms ease-out;
-}
-@keyframes outline-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes outline-in {
-  from { opacity: 0; transform: translate(-50%, -6px); }
-  to { opacity: 1; transform: translate(-50%, 0); }
-}
-.outline-head { display: flex; align-items: center; gap: 10px; }
-.outline-kicker {
-  flex: 1 1 auto;
-  font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--app-muted); font-weight: 700;
-}
-.outline-close {
-  flex: 0 0 auto; width: 32px; height: 32px;
-  display: inline-grid; place-items: center; padding: 0;
-  border-radius: 10px; border: 1px solid var(--app-line);
-  background: var(--app-glass); color: var(--app-muted);
-  font-size: 1.1rem; cursor: pointer;
-  &:active { transform: scale(0.94); }
-}
-.outline-title {
-  margin: 0; font-size: 1.3rem; line-height: 1.25; font-weight: 800;
-  letter-spacing: -0.01em;
-}
-.outline-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-.outline-row {
-  display: flex; align-items: center; gap: 10px; width: 100%;
-  padding: 11px 12px; border: 0; border-radius: 12px;
-  background: none; color: var(--app-on-page);
-  font: inherit; text-align: start; cursor: pointer;
-  &:hover { background: var(--app-glass); }
-  ion-icon { flex: 0 0 auto; color: var(--ion-color-primary); font-size: 1rem; }
-}
-.outline-num {
-  flex: 0 0 auto; min-width: 4.6em;
-  font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--app-muted); font-weight: 800;
-}
-.outline-row-title { flex: 1 1 auto; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
-.outline-row.is-current {
-  background: var(--app-glass-strong);
-  .outline-num { color: var(--ion-color-primary); }
-}
-
-// ── Rule page ───────────────────────────────────────────────────────────────
+// ── Rule page ──────────────────────────────────────────────────────────────
 .book-page {
   display: flex; flex-direction: column; gap: 14px;
   padding: 20px 20px 24px;
@@ -229,8 +139,11 @@
 }
 .watch ion-icon { flex: 0 0 auto; font-size: 1.15rem; color: #ffd36a; margin-top: 3px; }
 
-// ── Check page ──────────────────────────────────────────────────────────────
+// ── Check page ─────────────────────────────────────────────────────────────
 .check-ref { margin: 0; font-size: 0.82rem; color: var(--app-muted); }
+// Shown once on the first check of the closing review: says these checks mix
+// every rule, so they do not arrive as "another quick check" out of nowhere.
+.check-note { margin: 0; font-size: 0.9rem; line-height: 1.45; color: var(--app-on-page); }
 .check-prompt {
   margin: 0; font-size: 1.5rem; line-height: 1.4; font-weight: 800;
   letter-spacing: -0.01em;
@@ -295,6 +208,58 @@
 .word-note { font-size: 0.8rem; color: var(--app-muted); opacity: 0.85; }
 .word-audio { flex: 0 0 auto; }
 
+// ── Chapter strip (in the header) ──────────────────────────────────────────
+// The lesson's map, in the place the progress bar used to be: one pill per
+// rule, then the word list and the recap. It shows where the reader is AND
+// opens any chapter in one tap, so no page counter can go stale.
+.learn-rail {
+  position: relative;
+  display: flex; align-items: center; gap: 6px;
+  width: 100%; min-width: 0;
+  padding-inline: 8px 12px;
+  overflow-x: auto; overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+.learn-tab {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 36px; padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--app-line);
+  background: var(--app-glass);
+  color: var(--app-muted);
+  font: inherit; font-size: 0.78rem; font-weight: 700;
+  white-space: nowrap; cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+  ion-icon { font-size: 0.95rem; }
+  &:active { transform: scale(0.97); }
+  &:focus-visible { outline: 2px solid var(--ion-color-primary); outline-offset: 2px; }
+}
+.learn-tab.is-active {
+  color: #fff; background: var(--ion-color-primary); border-color: transparent;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+.learn-tab.is-done:not(.is-active) { color: var(--app-on-page); }
+.learn-tab.is-done ion-icon { color: #52d79a; }
+
+// The check page's own Continue, under the feedback: the answer should not
+// send the reader's eyes to the far corner of the screen to move on.
+.check-next {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 2px; padding: 11px 18px;
+  border: 0; border-radius: 14px;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast, #fff);
+  font: inherit; font-size: 0.9rem; font-weight: 700;
+  cursor: pointer;
+  ion-icon { font-size: 1rem; }
+  &:disabled { opacity: 0.5; cursor: default; }
+  &:focus-visible { outline: 2px solid var(--ion-color-primary); outline-offset: 2px; }
+}
+
 // ── Take-aways ────────────────────────────────────────────────────────────
 .remember { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .remember li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; }
@@ -304,7 +269,8 @@
 // Same pinned action bar as the other exercise pages (study): an opaque sheet
 // matches the bottom of the page gradient, so the words scrolling underneath
 // never show through the buttons. The inner column matches the page content
-// width, and the content keeps a spacer so the last line stays reachable.
+// width. Ionic adds the footer's own height as `--offset-bottom` to the
+// content, so this page padding is the only gap left under the last card.
 .learn-footer {
   background: var(--ion-background-color);
   &::before { display: none; }
@@ -331,9 +297,9 @@
   font-weight: 700;
   min-height: 52px;
 }
-.learn-footer-spacer { height: 104px; }
 
-// ── Recap ─────────────────────────────────────────────────────────────────
+
+// ── Recap ─────────────────────────────────────────────────────────────────â”€
 .learn-recap {
   display: flex; flex-direction: column; align-items: center; gap: 14px;
   width: 100%; max-width: 560px; margin: 0 auto; padding: 24px 0 8px;

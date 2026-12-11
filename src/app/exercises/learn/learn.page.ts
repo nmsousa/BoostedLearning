@@ -3,10 +3,12 @@
  *
  * A lesson that authors `teaching` reads as one continuous flow: one page per
  * rule (body, speech-bubble examples, a table, a warning), then that rule's
- * quick checks answered in place, then the next rule, the word list and "À
- * retenir". The reader starts on rule 1; the lesson outline is a small button
- * in the header, not a page in the flow. A lesson without `teaching` keeps the
- * single word-list page it has always had, so the page works for every level.
+ * quick checks answered in place, then the next rule, then a closing review
+ * that mixes every rule, the word list and "À retenir". The reader starts on
+ * rule 1; the header carries the lesson's chapter strip (one tab per rule,
+ * then the word list and the recap), which shows where the reader is and opens
+ * any chapter in one tap. A lesson without `teaching` keeps the single
+ * word-list page it has always had, so the page works for every level.
  *
  * Words are shown EXACTLY as authored ("le thé"), matching the bundled audio
  * clip and every other mode (Flashcards/Write): audio must always match the
@@ -20,7 +22,7 @@
 
 import {
   Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy,
-  ElementRef, HostListener,
+  ElementRef, HostListener, ViewChild,
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NavController, ViewWillEnter, ViewWillLeave } from '@ionic/angular';
@@ -38,10 +40,10 @@ import { lookupCoreWord } from '../../maps/explore-core/explore-curriculum';
 import { lookupLessonWord, lessonAtLevel } from '../../maps/explore-plus/lessons/lessons';
 import type { Lesson, TeachingCheck } from '../../maps/explore-plus/lessons/lesson-types';
 import {
-  checkOptions, isCheckCorrect, ruleLines, tableView, teachingChapters, teachingPages,
-  type TeachingChapter, type TeachingPage, type TeachingTableView,
+  checkOptions, isCheckCorrect, isPracticeSection, ruleLines, tableView, teachingChapters,
+  teachingPages, teachingTabs,
+  type TeachingChapter, type TeachingPage, type TeachingTab, type TeachingTableView,
 } from '../../maps/explore-plus/lessons/lesson-teaching';
-import type { ProgressResult } from '../../shared/game-progress.component';
 import { hasOpenOverlay, hasShortcutModifier, isEnabledControl, isPageVisible, isTypingTarget } from '../../shared/keyboard';
 import { registerOf } from '../../shared/register';
 import { stripGlossNotes } from '../../shared/gloss-text';
@@ -80,6 +82,8 @@ interface LearnCheck {
 })
 export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy, ViewWillEnter, ViewWillLeave {
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
+  /** The chapter strip in the header, kept scrolled to the active tab. */
+  @ViewChild('rail') private rail?: ElementRef<HTMLElement>;
   private route = inject(ActivatedRoute);
   readonly arcade = inject(ArcadeService);
   private router = inject(Router);
@@ -128,8 +132,6 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   results: (boolean | null)[] = [];
   /** Which checks have already been counted for the in-lesson score. */
   private counted = new Set<number>();
-  /** The lesson outline (a sheet over the reader), closed by default. */
-  outlineOpen = false;
   /** Legend letters for the quick-check options. */
   readonly letters = ['A', 'B', 'C', 'D'];
   /** The example sentence whose audio was last started, so only its bubble
@@ -197,7 +199,7 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
     this.checks = this.pages
       .filter((page): page is TeachingPage & { kind: 'check'; check: TeachingCheck } => page.kind === 'check')
       .map(page => this.toCheck(page.check));
-    this.outlineOpen = false;
+    this.visited = new Set([this.index]);
     this.answers = this.checks.map(() => null);
     this.results = this.checks.map(() => null);
     this.cards = levelCards
@@ -264,20 +266,31 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   /** The lesson read as chapters (a rule, the word list, the recap). */
   get chapters(): TeachingChapter[] { return teachingChapters(this.pages); }
 
-  /** The chapters, for the reader's outline. No page counts: a chapter's
-   *  length depends on its checks and a number there only invited counting. */
-  get contents(): { label: string; title: string; index: number; kind: TeachingChapter['kind']; active: boolean }[] {
-    return this.chapters.map(chapter => ({
-      label: this.chapterLabel(chapter),
-      title: chapter.kind === 'words'
-        ? this.t('learn.wordsTitle', { n: this.cards.length })
-        : chapter.kind === 'remember'
-          ? this.t('learn.recapChapterTitle')
-          : chapter.title,
-      index: chapter.pages[0],
-      kind: chapter.kind,
-      active: chapter.pages.includes(this.index),
+  /** The pages seen so far in this session: a tab is done once all of its own
+   *  pages have been seen (a rule counts its quick checks too). */
+  private visited = new Set<number>([0]);
+
+  /**
+   * The chapter strip shown in the header: one tab per chapter, marking the
+   * one holding the current page. No page counts — a chapter's length depends
+   * on its checks, and a number there only invited counting.
+   */
+  get tabs(): (TeachingTab & { active: boolean })[] {
+    const chapters = this.chapters;
+    return teachingTabs(chapters, this.visited).map((tab, i) => ({
+      ...tab,
+      label: this.chapterLabel(tab),
+      active: chapters[i]?.pages.includes(this.index) ?? false,
     }));
+  }
+
+  /** The icon of a chapter tab: a flash for rules, a game pad for practice,
+   *  a book for the word list and a pin for the take-aways. */
+  chapterIcon(kind: TeachingChapter['kind']): string {
+    if (kind === 'words') return 'book-outline';
+    if (kind === 'remember') return 'pin';   // 📌, the take-away marker of the recap page
+    if (kind === 'review') return 'game-controller-outline';
+    return 'flash-outline';
   }
 
   /**
@@ -290,43 +303,49 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   label(value: string): string {
     const rule = /^R[èe]gle\s*(\d+)$/i.exec(value.trim());
     if (rule) return this.t('learn.ruleLabel', { n: Number(rule[1]) });
-    if (value.trim() === 'À toi') return this.t('learn.practiceLabel');
+    if (value.trim() === 'À toi') return this.reviewLabel;
     return value;
   }
 
-  /** A chapter's heading: authored for rules, translated for the closing pages. */
-  private chapterLabel(chapter: TeachingChapter): string {
-    if (chapter.kind === 'words') return this.t('learn.wordsLabel');
-    if (chapter.kind === 'remember') return this.t('learn.recapLabel');
-    return this.label(chapter.label);
+  /** A chapter's tab heading: short enough for the strip, translated for the
+   *  closing pages. The rule pages keep their own "Rule 1" line. */
+  private chapterLabel(tab: TeachingTab): string {
+    if (tab.kind === 'words') return this.t('learn.wordsLabel');
+    if (tab.kind === 'remember') return this.t('learn.recapLabel');
+    if (tab.kind === 'review') return this.t('learn.practiceLabel');
+    // Rules are numbered in the strip: their titles are too long for a pill.
+    const rule = /^R[èe]gle\s*(\d+)$/i.exec(tab.label.trim());
+    return rule ? this.t('learn.ruleTab', { n: Number(rule[1]) }) : tab.label;
   }
 
-  /** Open or close the lesson outline (the small button in the header). */
-  toggleOutline(): void { this.outlineOpen = !this.outlineOpen; }
-  closeOutline(): void { this.outlineOpen = false; }
+  get reviewLabel(): string { return this.t('learn.reviewLabel'); }
 
-  /** Jump to a rule from the outline. The outline closes first, so the reader
-   *  arrives straight on the page instead of on top of the sheet. */
+  /** The line shown on the first check of the closing review, so the reader
+   *  knows these checks mix every rule instead of arriving from nowhere. */
+  get reviewIntro(): string | null {
+    const owner = this.section;
+    if (!owner || !isPracticeSection(owner)) return null;
+    const previous = this.pages[this.index - 1];
+    if (previous?.kind === 'check' && previous.section === owner) return null;
+    return owner.body;
+  }
+
+  /** Jump to a chapter from its tab in the header. */
   openSection(target: number): void {
-    this.closeOutline();
     if (this.transitioning || target < 0 || target >= this.pages.length) return;
     if (target === this.index) return;
     this.animateTo(target);
   }
 
-  /** The top bar shows where the reader is NOW, so it moves back with them
-   *  (unlike a "furthest page reached" bar). It uses the theme colour only:
-   *  Learn is mostly reading, so a red/green result per page confused the
-   *  reader into thinking every page was an exercise. */
-  get progressFilled(): number {
-    if (this.phase === 'done') return this.pages.length;
-    return Math.min(this.index + 1, this.pages.length);
-  }
-
-  /** The bar has no per-page result colours: Learn is mostly reading, and a
-   *  red/green slice on every page made it look like an exercise. */
-  get progressResults(): ProgressResult[] {
-    return this.pages.map(() => null);
+  /** Keep the active tab visible in the strip without moving the page.
+   *  Assigns scrollLeft (instant): smooth scrolling is ignored inside the
+   *  toolbar's shadow tree in some engines. */
+  private centerActiveTab(): void {
+    const rail = this.rail?.nativeElement;
+    const tab = rail?.querySelector<HTMLElement>('.learn-tab.is-active');
+    if (!rail || !tab) return;
+    const centered = tab.offsetLeft - (rail.clientWidth - tab.offsetWidth) / 2;
+    rail.scrollLeft = Math.max(0, Math.min(centered, rail.scrollWidth - rail.clientWidth));
   }
 
   /** A rule body split into one line per idea (see ruleLines). */
@@ -434,8 +453,48 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
 
   async next(): Promise<void> {
     if (this.transitioning) return;           // debounce: ignore a quick 2nd tap
+    // A quick check is answered before the reader may move on, by button,
+    // keyboard or swipe alike.
+    if (this.kind === 'check' && this.checkResult === null) return;
     if (this.isLast) { this.phase = 'done'; this.cdr.detectChanges(); return; }
     this.animateTo(this.index + 1);
+  }
+
+  // ── Swipe ─────────────────────────────────────────────────────────────────
+
+  /** Where the current drag started, so a mostly vertical drag (scrolling the
+   *  page) never turns it. */
+  private dragStart: { x: number; y: number; id: number } | null = null;
+  /** Shortest horizontal drag that counts as a page swipe, in px. */
+  private static readonly SWIPE_MIN_PX = 56;
+
+  @HostListener('touchstart', ['$event'])
+  onTouchStart(event: TouchEvent): void {
+    const touch = event.touches[0];
+    this.dragStart = event.touches.length === 1 && touch
+      ? { x: touch.clientX, y: touch.clientY, id: touch.identifier }
+      : null;
+  }
+
+  /** Swipe left = Next, swipe right = Previous — the same pages the footer
+   *  buttons open, with the same guards. */
+  @HostListener('touchend', ['$event'])
+  onTouchEnd(event: TouchEvent): void {
+    const start = this.dragStart;
+    this.dragStart = null;
+    const active = this.phase === 'learning' && !this.isLoading;
+    if (!start || !active || hasOpenOverlay()) return;
+    let touch: Touch | null = null;
+    for (let i = 0; i < event.changedTouches.length; i++) {
+      const candidate = event.changedTouches.item(i);
+      if (candidate && candidate.identifier === start.id) { touch = candidate; break; }
+    }
+    if (!touch) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    // Ignore scrolling: the drag must be mostly horizontal and long enough.
+    if (Math.abs(dx) < LearnPage.SWIPE_MIN_PX || Math.abs(dx) <= Math.abs(dy) * 1.5) return;
+    if (dx < 0) void this.next(); else this.prev();
   }
 
   /** Change the visible page with a short transition, blocking further taps
@@ -446,8 +505,10 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
     this.cdr.detectChanges();
     setTimeout(() => {
       this.index = newIndex;
+      this.visited.add(newIndex);
       this.transitioning = false;
       this.cdr.detectChanges();
+      this.centerActiveTab();
       if (play || this.page.kind === 'words') this.playWord(true);   // auto-play: normal speed
     }, LearnPage.TRANSITION_MS);
   }
@@ -460,11 +521,6 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   @HostListener('window:keydown', ['$event'])
   onKeydown(event: KeyboardEvent): void {
     if (this.isLoading || !isPageVisible(this.host.nativeElement)) return;
-    // The outline owns the keyboard while it is open: Escape closes it.
-    if (this.outlineOpen) {
-      if (event.key === 'Escape') { event.preventDefault(); this.closeOutline(); }
-      return;
-    }
     if (event.defaultPrevented || event.isComposing || hasShortcutModifier(event) || hasOpenOverlay()) return;
 
     if (this.phase === 'done') {
@@ -483,8 +539,6 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
 
     if (event.key !== 'Enter') return;
     if (isTypingTarget(event.target) || isEnabledControl(event.target)) return;
-    // A quick check is answered before the reader may move on.
-    if (this.kind === 'check' && this.checkResult === null) return;
     event.preventDefault();
     void this.next();
   }

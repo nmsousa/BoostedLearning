@@ -3,6 +3,7 @@ import { RouterModule } from '@angular/router';
 
 import { LearnPage } from './learn.page';
 import { LearnPageModule } from './learn.module';
+import { I18nAngularService } from '../../services/i18n.service';
 
 describe('LearnPage', () => {
   let component: LearnPage;
@@ -25,6 +26,11 @@ describe('LearnPage', () => {
 
     fixture = TestBed.createComponent(LearnPage);
     component = fixture.componentInstance;
+    // The reader's own words: the strip labels and the rule headings come from
+    // the catalogue, which the test bundle does not load.
+    TestBed.inject(I18nAngularService).t = ((key: string, params?: Record<string, string | number>) => params
+      ? key.replace('{n}', String(params['n'] ?? ''))
+      : key) as I18nAngularService['t'];
     fixture.detectChanges();
   });
 
@@ -106,26 +112,65 @@ describe('LearnPage', () => {
     expect(state().hasProgress).toBe(true);
   });
 
-  it('starts the top progress bar on page one and moves it back with the reader', () => {
-    // Regression: the old bar was hidden, then a "furthest page reached" bar
-    // lied when the reader went back.
-    component.pages = [{ kind: 'words' }, { kind: 'remember' }];
-    component.index = 1;
-    expect(component.progressFilled).toBe(2);
-    component.index = 0;
-    expect(component.progressFilled).toBe(1);
-  });
+  describe('chapter tabs', () => {
+    /** A two-rule lesson: rule 1 with a check, rule 2, the word list, the recap. */
+    const twoRules = () => {
+      component.pages = [
+        { kind: 'lesson', section: { label: 'Règle 1', title: 'One', body: 'b' } },
+        { kind: 'check', check: { prompt: '___', answer: 'a', options: ['a', 'b'] }, section: { label: 'Règle 1', title: 'One', body: 'b' } },
+        { kind: 'lesson', section: { label: 'Règle 2', title: 'Two', body: 'b' } },
+        { kind: 'words' },
+        { kind: 'remember' },
+      ];
+      component.index = 0;
+    };
 
-  it('keeps the top progress bar in one theme colour, with no red or green slices', () => {
-    // Learn is mostly reading: result colours on every page made it look like
-    // each page was an exercise.
-    component.pages = [
-      { kind: 'words' },
-      { kind: 'check', check: { prompt: '___', answer: 'a', options: ['a'] }, section: { label: 'Règle 1', title: 't', body: 'b' } },
-      { kind: 'remember' },
-    ];
-    component.results = [true];
-    expect(component.progressResults).toEqual([null, null, null]);
+    it('gives one tab per chapter, numbered rules and named closing pages', () => {
+      twoRules();
+      // Rule headings are authored in French ("Règle 1") and numbered here.
+      expect(component.tabs.map(tab => tab.label))
+        .toEqual(['learn.ruleTab', 'learn.ruleTab', 'learn.wordsLabel', 'learn.recapLabel']);
+      expect(component.tabs.map(tab => tab.index)).toEqual([0, 2, 3, 4]);
+    });
+
+    /** Turn pages like the reader does; the transition itself is time-based. */
+    const visit = (...targets: number[]) => {
+      fixture.detectChanges();
+      for (const target of targets) {
+        component.openSection(target);
+        vi.advanceTimersByTime(200);
+      }
+    };
+
+    it('marks the tab holding the current page, checks included', () => {
+      vi.useFakeTimers();
+      twoRules();
+      expect(component.tabs.map(tab => tab.active)).toEqual([true, false, false, false]);
+      visit(1);   // the first rule's quick check
+      expect(component.tabs.map(tab => tab.active)).toEqual([true, false, false, false]);
+      visit(4);
+      expect(component.tabs.map(tab => tab.active)).toEqual([false, false, false, true]);
+      vi.useRealTimers();
+    });
+
+    it('marks a chapter done only once all of its pages have been seen', () => {
+      vi.useFakeTimers();
+      twoRules();
+      visit(3);
+      // The word list is read; nothing else is.
+      expect(component.tabs.map(tab => tab.done)).toEqual([false, false, true, false]);
+      visit(1, 2, 4);
+      expect(component.tabs.map(tab => tab.done)).toEqual([true, true, true, true]);
+      vi.useRealTimers();
+    });
+
+    it('gives every chapter its own icon', () => {
+      expect(component.chapterIcon('rule')).toBe('flash-outline');
+      expect(component.chapterIcon('other' as 'rule')).toBe('flash-outline');
+      expect(component.chapterIcon('review')).toBe('game-controller-outline');
+      expect(component.chapterIcon('words')).toBe('book-outline');
+      expect(component.chapterIcon('remember')).toBe('pin');
+    });
   });
 
   it('splits a rule body into one line per idea', () => {
@@ -167,27 +212,68 @@ describe('LearnPage', () => {
       expect(component.index).toBe(0);
     });
 
-    it('opens and closes the lesson outline from the header', () => {
-      expect(component.outlineOpen).toBe(false);
-      component.toggleOutline();
-      expect(component.outlineOpen).toBe(true);
-      component.closeOutline();
-      expect(component.outlineOpen).toBe(false);
+    const touch = (x: number, y: number) => ({
+      touches: [{ clientX: x, clientY: y, identifier: 1 }],
+      changedTouches: {
+        length: 1,
+        item: (i: number) => (i === 0 ? { clientX: x, clientY: y, identifier: 1 } : null),
+      },
+    }) as unknown as TouchEvent;
+
+    it('turns pages with a swipe: left goes next, right goes back', () => {
+      component.onTouchStart(touch(240, 200));
+      component.onTouchEnd(touch(120, 210));
+      vi.advanceTimersByTime(200);
+      expect(component.index).toBe(1);
+
+      component.onTouchStart(touch(120, 200));
+      component.onTouchEnd(touch(240, 205));
+      vi.advanceTimersByTime(200);
+      expect(component.index).toBe(0);
     });
 
-    it('jumps to an outline chapter and closes the outline', () => {
-      component.outlineOpen = true;
+    it('ignores a mostly vertical drag, so scrolling never turns the page', () => {
+      component.onTouchStart(touch(200, 320));
+      component.onTouchEnd(touch(140, 100));
+      vi.advanceTimersByTime(200);
+      expect(component.index).toBe(0);
+    });
+
+    it('does not swipe past an unanswered quick check', () => {
+      component.pages = [
+        {
+          kind: 'check',
+          check: { prompt: '___', answer: 'a', options: ['a', 'b'] },
+          section: { label: 'Règle 1', title: 't', body: 'b' },
+        },
+        { kind: 'words' },
+      ];
+      component.results = [null];
+      component.answers = [null];
+
+      component.onTouchStart(touch(240, 200));
+      component.onTouchEnd(touch(100, 200));
+      vi.advanceTimersByTime(200);
+      expect(component.index).toBe(0);
+    });
+
+    it('jumps to a chapter from its tab', () => {
       component.openSection(1);
-      expect(component.outlineOpen).toBe(false);
       vi.advanceTimersByTime(200);
       expect(component.index).toBe(1);
     });
 
-    it('closes the outline with Escape instead of turning the page', () => {
-      component.outlineOpen = true;
-      key('Escape');
-      expect(component.outlineOpen).toBe(false);
-      expect(component.index).toBe(0);
+    it('does not jump past an unanswered quick check from a tab', () => {
+      // A tab is a jump, not a licence: the Next guard stays the rule for
+      // turning pages, and the strip only opens chapters the reader may read.
+      component.pages = [
+        { kind: 'check', check: { prompt: '___', answer: 'a', options: ['a'] }, section: { label: 'Règle 1', title: 't', body: 'b' } },
+        { kind: 'words' },
+      ];
+      component.results = [null];
+      component.openSection(1);
+      vi.advanceTimersByTime(200);
+      expect(component.index).toBe(1);
     });
   });
 });

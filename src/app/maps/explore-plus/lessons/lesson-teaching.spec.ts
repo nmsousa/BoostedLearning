@@ -1,5 +1,7 @@
 import { LESSONS } from './lessons';
-import { ruleLines, teachingChapters, teachingPages } from './lesson-teaching';
+import {
+  isPracticeSection, ruleLines, tableView, teachingChapters, teachingPages, teachingTabs,
+} from './lesson-teaching';
 import type { Lesson } from './lesson-types';
 import type { TeachingPage } from './lesson-teaching';
 
@@ -19,9 +21,13 @@ describe('teaching pages as chapters', () => {
   it('groups every quick check under the rule it belongs to', () => {
     const pages = teachingPages(lesson);
     const chapters = teachingChapters(pages);
-    // One chapter per authored rule, plus the word list and the recap.
-    const rules = lesson.teaching!.sections.length;
-    expect(chapters.filter(c => c.kind === 'rule')).toHaveLength(rules);
+    // One chapter per authored rule, one for the closing review, plus the word
+    // list and the recap.
+    const sections = lesson.teaching!.sections;
+    expect(chapters.filter(c => c.kind === 'rule'))
+      .toHaveLength(sections.filter(section => !isPracticeSection(section)).length);
+    expect(chapters.filter(c => c.kind === 'review'))
+      .toHaveLength(sections.filter(isPracticeSection).length);
     expect(chapters.filter(c => c.kind === 'words')).toHaveLength(1);
     expect(chapters.filter(c => c.kind === 'remember')).toHaveLength(1);
 
@@ -57,6 +63,27 @@ describe('teaching pages as chapters', () => {
     expect(pages[1 + checks.length].kind).toBe('lesson');
   });
 
+  it('closes with a review of checks only, never a second "practise now" page', () => {
+    // Regression: "À toi" was a rule page with its own body, so the reader met
+    // a quick-check page, then a heading that looked like practice starts, then
+    // more quick checks — after practice had already begun.
+    const pages = teachingPages(lesson);
+    const review = lesson.teaching!.sections.find(section => isPracticeSection(section))!;
+    expect(review).toBeTruthy();
+    expect(pages.some(page => page.kind === 'lesson' && page.section === review)).toBe(false);
+    const checks = pages.filter(page => page.kind === 'check' && page.section === review);
+    expect(checks).toHaveLength(review.checks?.length ?? 0);
+    expect(teachingChapters(pages).filter(c => c.kind === 'review')).toHaveLength(1);
+  });
+
+  it('hides a table label column that repeats the same label on every row', () => {
+    // Regression: the gender table printed "un / une" three times in a first
+    // column that carried no information; the two data columns are enough.
+    const a1_01 = LESSONS.find(l => l.id === 'a1-01')!;
+    expect(tableView(a1_01.teaching!.sections[0].table!).showLabels).toBe(false);
+    expect(tableView(a1_01.teaching!.sections[1].table!).showLabels).toBe(true);
+  });
+
   it('gives a lesson without authored teaching the single word-list page', () => {
     const plain: Lesson = {
       id: 'plain', band: 'a1', icon: '📖', title: 'Plain lesson', goal: '',
@@ -89,6 +116,24 @@ describe('teaching pages as chapters', () => {
     for (const term of ['bonne journée', 'bonne soirée', 'bonne nuit', 'à bientôt', 'au revoir']) {
       expect(taught).toContain(term);
     }
+  });
+
+  it('gives the reader one tab per chapter, opening its first page', () => {
+    const pages = teachingPages(lesson);
+    const chapters = teachingChapters(pages);
+    const tabs = teachingTabs(chapters, new Set());
+    expect(tabs.map(tab => tab.index)).toEqual(chapters.map(chapter => chapter.pages[0]));
+    expect(tabs.map(tab => tab.key)).toEqual(['rule-1', 'rule-2', 'rule-3', 'review-1', 'words-1', 'remember-1']);
+    expect(tabs.every(tab => !tab.done)).toBe(true);
+  });
+
+  it('marks a tab done only once every one of its pages has been seen', () => {
+    const pages = teachingPages(lesson);
+    const chapters = teachingChapters(pages);
+    const rule = chapters[0];
+    // The rule page alone is not the chapter: its quick checks still wait.
+    expect(teachingTabs(chapters, new Set([rule.pages[0]]))[0].done).toBe(false);
+    expect(teachingTabs(chapters, new Set(rule.pages))[0].done).toBe(true);
   });
 
   it('gives every page exactly one chapter, so the outline always marks the reader', () => {

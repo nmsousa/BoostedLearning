@@ -4,7 +4,7 @@
  * problems at home, opinions (subjunctive) and reported speech.
  * Reviewed B1 draft: preserves lesson IDs and the game-facing Lesson/s() schema.
  */
-import { type Lesson, s } from './lesson-types';
+import { type Lesson, type LessonTeaching, s } from './lesson-types';
 
 export const LESSONS_B1: Lesson[] = [
   {
@@ -15,6 +15,139 @@ export const LESSONS_B1: Lesson[] = [
     grammarExplanation: 'Use the imparfait for the background of a story: descriptions, weather, habits and things that were going on (il faisait beau, je marchais). Use the passé composé for events that happened once and move the story forward. The two often appear together: je marchais quand j’ai vu Paul (I was walking when I saw Paul). The background is in the imparfait; the sudden event is in the passé composé.',
     grammarExamples: ['Il faisait froid et il pleuvait. — It was cold and it was raining.', 'Soudain, j’ai entendu un bruit. — Suddenly, I heard a noise.', 'Je lisais quand le téléphone a sonné. — I was reading when the phone rang.', 'Elle habitait à Lyon à cette époque. — She lived in Lyon at that time.'],
     grammarPoints: ['imparfait-vs-passe-compose'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'The scene and the event',
+          body: 'The imparfait paints the background of a story: descriptions, the weather, d’habitude and what was going on. The passé composé brings the event that moves the story forward, often after soudain or tout à coup. The two tenses share one sentence: the imparfait sets the scene, the passé composé breaks it.',
+          examples: [
+            { fr: 'D’habitude, nous allions à la mer en août.', en: 'We usually went to the seaside in August.' },
+            { fr: 'Soudain, il a commencé à pleuvoir.', en: 'Suddenly, it started to rain.' },
+            { fr: 'Je marchais dans la rue quand j’ai vu Paul.', en: 'I was walking down the street when I saw Paul.' },
+          ],
+          table: {
+            head: ['Signal', 'English', 'Tense'],
+            rows: [
+              ['d’habitude', 'usually', 'imparfait: nous allions'],
+              ['pendant que', 'while', 'imparfait: je cuisinais'],
+              ['soudain / tout à coup', 'suddenly', 'passé composé: il a commencé'],
+              ['finalement', 'in the end', 'passé composé: elle a trouvé'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          checks: [
+            {
+              prompt: 'Soudain, la lumière s’___ éteinte.',
+              en: 'Suddenly, the light went out.',
+              answer: 'est',
+              options: ['est', 'était', 'sera'],
+              why: 'soudain marks a finished event: passé composé, s’est éteinte.',
+            },
+            {
+              prompt: 'D’habitude, nous ___ le bus à sept heures.',
+              en: 'We usually took the bus at seven.',
+              answer: 'prenions',
+              options: ['prenions', 'prenons', 'prendrons'],
+              why: 'd’habitude describes a habit in the imparfait: nous prenions.',
+            },
+            {
+              prompt: 'Pendant que je ___, le téléphone a sonné.',
+              en: 'While I was cooking, the phone rang.',
+              answer: 'cuisinais',
+              options: ['cuisinais', 'ai cuisiné'],
+              why: 'The action going on when the phone rang is in the imparfait.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'Raconte-moi une histoire',
+          body: 'The opening of a story combines both tenses: ce jour-là or pendant que sets the scene in the imparfait, when the event arrives in the passé composé. Raconte-moi is the imperative of raconter, “tell me”. A bon souvenir, une histoire and ce qui s’est passé are the words you need to ask for one.',
+          examples: [
+            { fr: 'Raconte-moi une histoire de ton enfance.', en: 'Tell me a story from your childhood.' },
+            { fr: 'Ce jour-là, je suis tombé dans l’escalier.', en: 'That day, I fell down the stairs.' },
+            { fr: 'Qu’est-ce qui s’est passé hier soir ?', en: 'What happened last night?' },
+          ],
+          table: {
+            head: ['Expression', 'English', 'Structure'],
+            rows: [
+              ['une histoire', 'story', 'raconter une histoire'],
+              ['un souvenir', 'memory', 'j’ai un bon souvenir'],
+              ['se passer', 'to happen', 'qu’est-ce qui s’est passé ?'],
+              ['tomber', 'to fall', 'je suis tombé'],
+              ['ce jour-là', 'that day', 'ce jour-là, il pleuvait'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          watch: 'Tomber and se passer use être in the passé composé: je suis tombé, il s’est passé.',
+          checks: [
+            {
+              prompt: 'Qu’est-ce qui s’___ passé ?',
+              en: 'What happened?',
+              answer: 'est',
+              options: ['est', 'a', 'sera'],
+              why: 'se passer takes the auxiliary être: il s’est passé.',
+            },
+            {
+              prompt: 'Il m’a ___ son voyage au Maroc.',
+              en: 'He told me about his trip to Morocco.',
+              answer: 'raconté',
+              options: ['raconté', 'raconte', 'racontait'],
+              why: 'The passé composé of raconter is a raconté, so raconté.',
+            },
+            {
+              prompt: 'Ce jour-là, il ___ et nous sommes restés à la maison.',
+              en: 'That day it was raining and we stayed at home.',
+              answer: 'pleuvait',
+              options: ['pleuvait', 'a plu', 'pleuvra'],
+              why: 'The weather sets the scene in the imparfait: il pleuvait.',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Scene, event, ending',
+          body: 'Three short choices: the background, the jolt and the closing event of a story.',
+          checks: [
+            {
+              prompt: 'Finalement, elle a ___ ses clés sous le canapé.',
+              en: 'In the end, she found her keys under the sofa.',
+              answer: 'trouvé',
+              options: ['trouvé', 'trouvait', 'trouvera'],
+              why: 'A closing event takes the passé composé: elle a trouvé.',
+            },
+            {
+              prompt: 'Tout à coup, une voiture ___ à droite.',
+              en: 'All of a sudden, a car turned right.',
+              answer: 'a tourné',
+              options: ['a tourné', 'tournait', 'tournera'],
+              why: 'tout à coup introduces a sudden finished event.',
+            },
+            {
+              prompt: 'Nous marchions depuis une heure quand il ___ à neiger.',
+              en: 'We had been walking for an hour when it started to snow.',
+              answer: 'a commencé',
+              options: ['a commencé', 'commençait', 'commence'],
+              why: 'The event that interrupts the background is in the passé composé.',
+            },
+            {
+              prompt: 'Je suis ___ dans l’escalier.',
+              en: 'I fell down the stairs.',
+              answer: 'tombé',
+              options: ['tombé', 'tombais'],
+              why: 'tomber forms its passé composé with être: je suis tombé.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'Imparfait: the scene, the weather and d’habitude.',
+        'Passé composé: the event, often after soudain or tout à coup.',
+        'je marchais dans la rue quand j’ai vu Paul.',
+        'tomber and se passer take être in the passé composé.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'soudain', en: 'suddenly', icon: '⚡' },
       { fr: 'tout à coup', en: 'all of a sudden', icon: '💥' },
@@ -61,6 +194,120 @@ export const LESSONS_B1: Lesson[] = [
     grammarExplanation: 'The futur simple is used for future events and plans. For most -er and -ir verbs, add -ai, -as, -a, -ons, -ez, -ont to the infinitive (je parlerai, je finirai). For -re verbs, drop the final -e first (je prendrai). Some verbs have irregular stems you must learn: aller → ir- (j’irai), être → ser- (je serai), avoir → aur- (j’aurai), faire → fer- (je ferai).',
     grammarExamples: ['Demain, je travaillerai à la maison. — Tomorrow, I will work at home.', 'Tu finiras ton travail ce soir ? — Will you finish your work tonight?', 'Nous prendrons le train. — We will take the train.', 'Il sera là à huit heures. — He will be there at eight o’clock.'],
     grammarPoints: ['futur-simple'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'Infinitive + future endings',
+          body: 'The futur simple takes the whole infinitive and adds -ai, -as, -a, -ons, -ez, -ont: je parlerai, tu finiras. Regular -re verbs drop their final e before the endings: je prendrai, elle aura.',
+          table: {
+            head: ['Subject', 'English', 'Prendre'],
+            rows: [
+              ['je', 'I will take', 'je prendrai'],
+              ['tu', 'you will take', 'tu prendras'],
+              ['il / elle', 'he will take', 'il prendra'],
+              ['nous', 'we will take', 'nous prendrons'],
+              ['vous', 'you will take', 'vous prendrez'],
+              ['ils / elles', 'they will take', 'ils prendront'],
+            ],
+            tones: ['masc', 'masc'],
+          },
+          checks: [
+            {
+              prompt: 'Nous ___ le train.',
+              en: 'We will take the train.',
+              answer: 'prendrons',
+              options: ['prendrons', 'prendrez', 'prendront'],
+              why: 'nous prend + -ons, without the -e of prendre.',
+            },
+            {
+              prompt: 'Ils ___ à Lyon la semaine prochaine.',
+              en: 'They will go to Lyon next week.',
+              answer: 'iront',
+              options: ['iront', 'vont', 'irai'],
+              why: 'aller uses the stem ir-: ils iront.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'The irregular stems',
+          body: 'Six stems carry most of the irregular future forms: ser-, aur-, ir-, fer-, pourr-. They take exactly the same endings, so je serai and j’aimerai follow one pattern.',
+          examples: [
+            { fr: 'L’année prochaine, j’irai au Canada.', en: 'Next year, I will go to Canada.' },
+            { fr: 'Nous pourrons venir samedi.', en: 'We will be able to come on Saturday.' },
+            { fr: 'Il fera chaud ce week-end.', en: 'It will be hot this weekend.' },
+          ],
+          table: {
+            head: ['Verb', 'English', 'Futur simple'],
+            rows: [
+              ['être', 'to be', 'je serai'],
+              ['avoir', 'to have', 'j’aurai'],
+              ['aller', 'to go', 'j’irai'],
+              ['faire', 'to do', 'je ferai'],
+              ['pouvoir', 'to be able to', 'je pourrai'],
+            ],
+          },
+          checks: [
+            {
+              prompt: 'Dans dix ans, je ___ médecin.',
+              en: 'In ten years, I will be a doctor.',
+              answer: 'serai',
+              options: ['serai', 'suis', 'serais'],
+              why: 'être uses the stem ser-: je serai.',
+            },
+            {
+              prompt: 'À l’avenir, je ___ plus de sport.',
+              en: 'In the future, I will do more sport.',
+              answer: 'ferai',
+              options: ['ferai', 'fais', 'faisais'],
+              why: 'faire uses the stem fer-: je ferai.',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Plans and predictions',
+          body: 'A date, a decision, a promise: choose the future form the sentence needs.',
+          checks: [
+            {
+              prompt: 'Bientôt, nous ___ en vacances.',
+              en: 'We will go on holiday soon.',
+              answer: 'partirons',
+              options: ['partirons', 'partons', 'partirions'],
+              why: 'bientôt announces a future action: nous partirons.',
+            },
+            {
+              prompt: 'Dans dix ans, elle ___ une belle carrière.',
+              en: 'In ten years, she will have a great career.',
+              answer: 'aura',
+              options: ['aura', 'a', 'aurait'],
+              why: 'avoir uses the stem aur-: elle aura.',
+            },
+            {
+              prompt: 'Vous ___ visiter le musée gratuitement.',
+              en: 'You will be able to visit the museum for free.',
+              answer: 'pourrez',
+              options: ['pourrez', 'pouvez', 'pourraient'],
+              why: 'vous + the stem pourr- gives pourrez.',
+            },
+            {
+              prompt: 'Quand elle aura vingt ans, elle ___ seule.',
+              en: 'When she is twenty, she will travel alone.',
+              answer: 'voyagera',
+              options: ['voyagera', 'voyage', 'voyageait'],
+              why: 'A regular -er verb keeps its infinitive: elle voyagera.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'infinitive + -ai, -as, -a, -ons, -ez, -ont.',
+        'je prendrai: a -re verb loses its final e.',
+        'ser-, aur-, ir-, fer-, pourr-, viendr-.',
+        'Dans dix ans, je serai médecin.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'je serai', en: 'I will be' },
       { fr: 'j’aurai', en: 'I will have' },
@@ -107,6 +354,125 @@ export const LESSONS_B1: Lesson[] = [
     grammarExplanation: 'The conditionnel présent expresses what would happen, advice and polite requests. Form it with the future stem and the imparfait endings: -ais, -ais, -ait, -ions, -iez, -aient (je pourrais, tu devrais, ce serait). Use it for hypothetical situations, for advice (tu devrais dormir — you should sleep) and for softer requests (je voudrais… — I would like…).',
     grammarExamples: ['Je pourrais venir demain. — I could come tomorrow.', 'Tu devrais parler au médecin. — You should speak to the doctor.', 'Ce serait mieux. — That would be better.', 'Vous pourriez fermer la porte ? — Could you close the door?'],
     grammarPoints: ['conditionnel-present'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'The conditionnel présent',
+          body: 'The conditionnel keeps the future stem and swaps the endings for the ones of the imparfait: -ais, -ais, -ait, -ions, -iez, -aient. Je pourrai becomes je pourrais, tu devras becomes tu devrais: the form describes what would happen, not what will.',
+          table: {
+            head: ['Subject', 'English', 'Devoir'],
+            rows: [
+              ['je', 'I should', 'je devrais'],
+              ['tu', 'you should', 'tu devrais'],
+              ['il / elle', 'he should', 'il devrait'],
+              ['nous', 'we should', 'nous devrions'],
+              ['vous', 'you should', 'vous devriez'],
+            ],
+          },
+          checks: [
+            {
+              prompt: 'Vous ___ prendre rendez-vous chez le médecin.',
+              en: 'You should make an appointment with the doctor.',
+              answer: 'devriez',
+              options: ['devriez', 'devez', 'devrez'],
+              why: 'Advice uses the conditionnel: vous devriez.',
+            },
+            {
+              prompt: 'Il ___ mieux partir tôt.',
+              en: 'It would be better to leave early.',
+              answer: 'vaudrait',
+              options: ['vaudrait', 'vaut', 'vaudra'],
+              why: 'The fixed advice phrase is il vaudrait mieux.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'Advice and soft requests',
+          body: 'Tu devrais and vous devriez give advice; à ta place + the conditionnel does the same impersonally. Pourriez-vous asks a favour without insisting, and j’aimerais, je pourrais or ce serait keep a request polite. Volontiers accepts one with pleasure.',
+          examples: [
+            { fr: 'À ta place, je prendrais le train.', en: 'If I were you, I would take the train.' },
+            { fr: 'Pourriez-vous m’aider à porter ma valise ?', en: 'Could you help me carry my suitcase?' },
+            { fr: 'Ce serait génial de partir ensemble.', en: 'It would be great to go away together.' },
+          ],
+          table: {
+            head: ['Expression', 'English', 'Use'],
+            rows: [
+              ['tu devrais', 'you should', 'advice'],
+              ['pourriez-vous', 'could you', 'a polite request'],
+              ['j’aimerais', 'I would like', 'a wish, politely'],
+              ['ce serait', 'it would be', 'a hypothetical result'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          checks: [
+            {
+              prompt: '___ -vous m’aider avec ces cartons ?',
+              en: 'Could you help me with these boxes?',
+              answer: 'Pourriez',
+              options: ['Pourriez', 'Pourrez', 'Pouviez'],
+              why: 'A polite request uses the conditionnel: pourriez-vous.',
+            },
+            {
+              prompt: 'J’___ réserver une table pour ce soir.',
+              en: 'I would like to book a table for tonight.',
+              answer: 'aimerais',
+              options: ['aimerais', 'aimerai', 'aime'],
+              why: 'j’aimerais softens the wish.',
+            },
+            {
+              prompt: 'Je te ___ de lire ce livre.',
+              en: 'I advise you to read this book.',
+              answer: 'conseille',
+              options: ['conseille', 'conseillé', 'conseiller'],
+              why: 'conseiller gives a conseil: je te conseille.',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Advise politely',
+          body: 'An opinion, a suggestion, an offer: everything in the lesson.',
+          checks: [
+            {
+              prompt: 'Tu ___ te reposer un peu.',
+              en: 'You should rest a little.',
+              answer: 'devrais',
+              options: ['devrais', 'dois', 'devras'],
+              why: 'Advice takes the conditionnel: tu devrais.',
+            },
+            {
+              prompt: 'Je ___ volontiers avec vous.',
+              en: 'I would gladly come with you.',
+              answer: 'viendrais',
+              options: ['viendrais', 'viendrai', 'venais'],
+              why: 'venir uses the future stem viendr- and the conditionnel.',
+            },
+            {
+              prompt: 'Il vaudrait mieux ___ ton téléphone.',
+              en: 'It would be better to turn off your phone.',
+              answer: 'éteindre',
+              options: ['éteindre', 'éteins', 'éteint'],
+              why: 'After il vaudrait mieux, the verb stays in the infinitive.',
+            },
+            {
+              prompt: 'Volontiers, je ___ avec plaisir.',
+              en: 'Gladly, I would be happy to come.',
+              answer: 'viendrai',
+              options: ['viendrai', 'viendrais'],
+              why: 'The polite answer volontiers comes with a plain future: je viendrai.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'future stem + -ais, -ais, -ait, -ions, -iez, -aient.',
+        'tu devrais, vous devriez: advice.',
+        'à ta place…, ce serait…, il vaudrait mieux…',
+        'Pourriez-vous m’aider ? is a soft request.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'tu devrais', en: 'you should (tu)', icon: '👉' },
       { fr: 'vous devriez', en: 'you should (vous)' },
@@ -153,6 +519,131 @@ export const LESSONS_B1: Lesson[] = [
     grammarExplanation: 'Si (if) follows two patterns. For a real or possible situation, use si + present, then present or futur: si tu viens, on ira (if you come, we will go). For an imagined or unlikely situation, use si + imparfait, then conditionnel présent: si j’avais le temps, je voyagerais (if I had the time, I would travel). Never put the futur or conditionnel directly after si.',
     grammarExamples: ['Si tu as faim, mange quelque chose. — If you are hungry, eat something.', 'Si on part maintenant, on arrivera à l’heure. — If we leave now, we will arrive on time.', 'Si j’étais riche, j’achèterais une maison. — If I were rich, I would buy a house.', 'Si j’avais plus de temps, j’apprendrais le piano. — If I had more time, I would learn the piano.'],
     grammarPoints: ['si-clauses'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'A real condition',
+          body: 'Si + présent describes a condition that can really happen; the result is in the present or in the futur. S’il replaces si il. Without the condition, sinon introduces what happens instead.',
+          examples: [
+            { fr: 'Si tu viens, nous irons au cinéma.', en: 'If you come, we will go to the cinema.' },
+            { fr: 'Si tu arrêtais de fumer, tu te sentirais mieux.', en: 'If you stopped smoking, you would feel better.' },
+            { fr: 'Dépêche-toi, sinon tu vas rater le bus.', en: 'Hurry up, otherwise you will miss the bus.' },
+          ],
+          table: {
+            head: ['Condition', 'English', 'Result'],
+            rows: [
+              ['si + présent', 'if it is true', 'présent / futur: si tu viens, nous irons'],
+              ['si + imparfait', 'if it were true', 'conditionnel: si j’avais le temps, je voyagerais'],
+              ['au cas où', 'in case', 'conditionnel: au cas où il pleuvrait'],
+              ['sinon', 'otherwise', 'the opposite case: sinon tu vas rater le bus'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          watch: 'Never put the futur or the conditionnel right after si: si tu viendras is wrong.',
+          checks: [
+            {
+              prompt: '___ tu viens, nous irons au cinéma.',
+              en: 'If you come, we will go to the cinema.',
+              answer: 'Si',
+              options: ['Si', 'Même si', 'Sinon'],
+              why: 'si opens a plain condition.',
+            },
+            {
+              prompt: 'Dépêche-toi, ___, tu vas rater le bus.',
+              en: 'Hurry up, otherwise you will miss the bus.',
+              answer: 'sinon',
+              options: ['sinon', 's’il', 'au cas où'],
+              why: 'sinon states what happens if the condition fails.',
+            },
+            {
+              prompt: 'Si tu pars maintenant, tu ___ avant la nuit.',
+              en: 'If you leave now, you will arrive before nightfall.',
+              answer: 'arriveras',
+              options: ['arriveras', 'arriverais', 'arrives'],
+              why: 'si + présent → futur in the result.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'An imaginary condition',
+          body: 'Si + imparfait describes something unlikely or untrue; the result takes the conditionnel: si j’avais le temps, je voyagerais. Même si states that the result holds anyway. Au cas où follows its own pattern and is built with the conditionnel.',
+          examples: [
+            { fr: 'Si j’étais riche, j’achèterais une maison au bord de la mer.', en: 'If I were rich, I would buy a house by the sea.' },
+            { fr: 'Même s’il pleut, je sortirai.', en: 'Even if it rains, I will go out.' },
+            { fr: 'Prends un parapluie au cas où il pleuvrait.', en: 'Take an umbrella in case it rains.' },
+          ],
+          table: {
+            head: ['Expression', 'English', 'Followed by'],
+            rows: [
+              ['si', 'if', 'présent or imparfait'],
+              ['même si', 'even if', 'présent: même s’il pleut'],
+              ['au cas où', 'in case', 'conditionnel: au cas où il pleuvrait'],
+              ['sinon', 'otherwise', 'a main clause'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          checks: [
+            {
+              prompt: 'Si j’avais le temps, je ___ plus.',
+              en: 'If I had time, I would travel more.',
+              answer: 'voyagerais',
+              options: ['voyagerais', 'voyagerai'],
+              why: 'si + imparfait calls for the conditionnel in the result.',
+            },
+            {
+              prompt: 'Prends un parapluie au cas où il ___.',
+              en: 'Take an umbrella in case it rains.',
+              answer: 'pleuvrait',
+              options: ['pleuvrait', 'pleuvra', 'pleut'],
+              why: 'au cas où takes the conditionnel.',
+            },
+            {
+              prompt: 'Même s’il ___, je sortirai.',
+              en: 'Even if it rains, I will go out.',
+              answer: 'pleut',
+              options: ['pleut', 'pleuvrait'],
+              why: 'même si keeps the indicative (présent).',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Conditions',
+          body: 'A possible condition and an imaginary one, with the words of the lesson.',
+          checks: [
+            {
+              prompt: 'Si tu arrêtais le sucre, tu ___ mieux.',
+              en: 'If you cut out sugar, you would sleep better.',
+              answer: 'dormirais',
+              options: ['dormirais', 'dormiras'],
+              why: 'si + imparfait → conditionnel: tu dormirais.',
+            },
+            {
+              prompt: 'Si j’___ près de la mer, je nagerais chaque matin.',
+              en: 'If I lived near the sea, I would swim every morning.',
+              answer: 'habitais',
+              options: ['habitais', 'habiterais', 'habite'],
+              why: 'The imparfait is the one tense si accepts here.',
+            },
+            {
+              prompt: 'Il faut se ___ si on veut prendre le train.',
+              en: 'We must hurry if we want to catch the train.',
+              answer: 'dépêcher',
+              options: ['dépêcher', 'dépêche', 'dépêché'],
+              why: 'se dépêcher after il faut: the infinitive.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'si + présent → présent or futur.',
+        'si + imparfait → conditionnel.',
+        'Never the futur right after si.',
+        'au cas où, même si and sinon are different patterns.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'si', en: 'if', icon: '❓', note: 'si + il → s’il.' },
       { fr: 'même si', en: 'even if' },
@@ -199,6 +690,132 @@ export const LESSONS_B1: Lesson[] = [
     grammarExplanation: 'Relative pronouns join two clauses. Qui is the subject of the second clause (le livre qui est là — the book that is there). Que is the object (le livre que je lis — the book I am reading). Où refers to a place or a time (la ville où je vis — the city where I live). Dont replaces de + noun (le livre dont j’ai besoin — the book I need).',
     grammarExamples: ['C’est l’ami qui m’a aidé. — He’s the friend who helped me.', 'Le film que nous avons vu était super. — The film that we saw was great.', 'Le restaurant où nous mangeons est près de la gare. — The restaurant where we eat is near the station.', 'La personne dont je parle habite à Paris. — The person I’m talking about lives in Paris.'],
     grammarPoints: ['relative-pronouns'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'Qui and que',
+          body: 'A relative pronoun joins a clause to the noun it describes. Qui is the subject of that clause; que is its direct object. que becomes qu’ before a vowel: ce que + il → ce qu’il.',
+          examples: [
+            { fr: 'C’est le livre qui est sur la table.', en: 'It’s the book that is on the table.' },
+            { fr: 'Le film que nous avons vu était super.', en: 'The film we saw was great.' },
+            { fr: 'C’est un endroit que j’adore.', en: 'It’s a place I love.' },
+          ],
+          table: {
+            head: ['Pronoun', 'English', 'Role'],
+            rows: [
+              ['qui', 'who / which', 'subject: le livre qui est là'],
+              ['que', 'that / which', 'direct object: le livre que je lis'],
+              ['dont', 'whose / of which', 'de + noun: le livre dont j’ai besoin'],
+              ['où', 'where / when', 'place or time: le quartier où j’habite'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          watch: 'After qui comes a verb; after que comes a subject: le livre qui est là, le livre que je lis.',
+          checks: [
+            {
+              prompt: 'Le film ___ nous avons vu était super.',
+              en: 'The film we saw was great.',
+              answer: 'que',
+              options: ['que', 'dont', 'où'],
+              why: 'nous avons vu needs its object: que.',
+            },
+            {
+              prompt: 'La femme ___ parle est ma voisine.',
+              en: 'The woman who is speaking is my neighbour.',
+              answer: 'qui',
+              options: ['qui', 'que', 'dont'],
+              why: 'The woman is the subject of parle: qui.',
+            },
+            {
+              prompt: 'C’est un ami ___ je suis très fier.',
+              en: 'He is a friend I am very proud of.',
+              answer: 'dont',
+              options: ['dont', 'que', 'où'],
+              why: 'être fier de becomes dont.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'Où and dont',
+          body: 'Où replaces a place or a moment in time: le quartier où j’habite, le jour où nous nous sommes rencontrés. Dont replaces de + noun and pairs with avoir besoin de, parler de and se souvenir de: c’est le roman dont je t’ai parlé.',
+          examples: [
+            { fr: 'C’est le quartier où j’habite.', en: 'It’s the neighbourhood where I live.' },
+            { fr: 'C’est l’ordinateur dont j’ai besoin.', en: 'It’s the computer I need.' },
+            { fr: 'Le roman dont tu parles est célèbre.', en: 'The novel you are talking about is famous.' },
+          ],
+          table: {
+            head: ['Verb', 'English', 'Relative'],
+            rows: [
+              ['habiter à / dans', 'to live in', 'le quartier où j’habite'],
+              ['le jour où', 'the day when', 'le jour où nous sommes rencontrés'],
+              ['avoir besoin de', 'to need', 'l’ordinateur dont j’ai besoin'],
+              ['parler de', 'to talk about', 'le roman dont tu parles'],
+              ['se souvenir de', 'to remember', 'le jour dont je me souviens'],
+            ],
+            tones: ['masc', 'masc'],
+          },
+          checks: [
+            {
+              prompt: 'C’est le quartier ___ j’habite.',
+              en: 'It’s the neighbourhood where I live.',
+              answer: 'où',
+              options: ['où', 'dont', 'qui'],
+              why: 'A place takes où.',
+            },
+            {
+              prompt: 'J’ai un voisin ___ le chien aboie tout le temps.',
+              en: 'I have a neighbour whose dog barks all the time.',
+              answer: 'dont',
+              options: ['dont', 'que', 'qui'],
+              why: 'The dog of the neighbour: de + noun gives dont.',
+            },
+            {
+              prompt: 'Les livres ___ sont sur l’étagère sont à moi.',
+              en: 'The books on the shelf are mine.',
+              answer: 'qui',
+              options: ['qui', 'que', 'dont'],
+              why: 'The books are the subject of sont: qui.',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Join the sentences',
+          body: 'Subject, object, place or de + noun: pick the link that fits.',
+          checks: [
+            {
+              prompt: 'L’entreprise ___ je travaille est à Lyon.',
+              en: 'The company I work for is in Lyon.',
+              answer: 'où',
+              options: ['où', 'dont', 'qui'],
+              why: 'travailler dans une entreprise: the place takes où.',
+            },
+            {
+              prompt: 'Voici l’ordinateur ___ j’ai réparé.',
+              en: 'Here is the computer I repaired.',
+              answer: 'que',
+              options: ['que', 'qui', 'dont'],
+              why: 'The computer is the object of réparer: que.',
+            },
+            {
+              prompt: 'Le jour ___ nous nous sommes rencontrés, il neigeait.',
+              en: 'The day we met, it was snowing.',
+              answer: 'où',
+              options: ['où', 'que', 'dont'],
+              why: 'A moment in time is a place for où.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'qui = subject, que = object.',
+        'où = place or time.',
+        'dont = de + noun: dont j’ai besoin, dont je parle.',
+        'que becomes qu’ before a vowel.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'qui', en: 'who / which', note: 'Subject.' },
       { fr: 'que', en: 'that / which', note: 'Object; que → qu’ before a vowel.' },
@@ -244,6 +861,121 @@ export const LESSONS_B1: Lesson[] = [
     grammarExplanation: 'Y and en replace nouns so you don’t repeat them. Y replaces a place introduced by à, dans or chez (je vais à Paris → j’y vais — I go there), or a thing introduced by à (je pense à mon examen → j’y pense — I think about it). En replaces a noun introduced by de, or a quantity (j’ai trois frères → j’en ai trois — I have three of them). Both normally go before the conjugated verb.',
     grammarExamples: ['J’y vais demain. — I’m going there tomorrow.', 'J’y pense souvent. — I think about it often.', 'J’en ai trois. — I have three of them.', 'Il en veut deux. — He wants two of them.', 'J’en parle aussi. — I talk about it too.'],
     grammarPoints: ['pronouns-y-en'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'Y: there',
+          body: 'Y replaces a place introduced by à, dans or chez, and also the thing that verbs such as penser à introduce: je vais à Paris → j’y vais; je pense à mon examen → j’y pense. It sits right before the verb, which is convenient for the fixed expression j’y vais.',
+          examples: [
+            { fr: 'Tu vas à Paris ? Oui, j’y vais demain.', en: 'Are you going to Paris? Yes, I’m going there tomorrow.' },
+            { fr: 'Le musée ? Nous y sommes allés hier.', en: 'The museum? We went there yesterday.' },
+            { fr: 'Nous y retournerons l’été prochain.', en: 'We will go back there next summer.' },
+          ],
+          table: {
+            head: ['Full sentence', 'English', 'With y'],
+            rows: [
+              ['je vais à Paris', 'I am going to Paris', 'j’y vais'],
+              ['je pense à mon examen', 'I am thinking about my exam', 'j’y pense'],
+              ['nous allons au musée', 'we are going to the museum', 'nous y allons'],
+            ],
+          },
+          checks: [
+            {
+              prompt: 'Tu vas à Paris ? Oui, j’___ vais demain.',
+              en: 'Are you going to Paris? Yes, I’m going there tomorrow.',
+              answer: 'y',
+              options: ['y', 'en', 'lui'],
+              why: 'A place introduced by à takes y.',
+            },
+            {
+              prompt: 'Je pense à mon examen. J’___ pense tout le temps.',
+              en: 'I’m thinking about my exam. I think about it all the time.',
+              answer: 'y',
+              options: ['y', 'en', 'les'],
+              why: 'penser à + a thing takes y.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'En: of it, some',
+          body: 'En replaces de + noun and any quantity: je parle de ce livre → j’en parle; j’ai trois bouteilles → j’en ai trois. The fixed expression il y en a even combines both pronouns, so it reads “there are some”.',
+          examples: [
+            { fr: 'Tu as des frères ? Oui, j’en ai deux.', en: 'Do you have brothers? Yes, I have two.' },
+            { fr: 'Il y en a beaucoup dans le frigo.', en: 'There are a lot of them in the fridge.' },
+            { fr: 'Les enfants ? Je m’en occupe.', en: 'The children? I’ll take care of them.' },
+          ],
+          table: {
+            head: ['Full sentence', 'English', 'With en'],
+            rows: [
+              ['j’ai trois frères', 'I have three brothers', 'j’en ai trois'],
+              ['je parle de ce livre', 'I am talking about this book', 'j’en parle'],
+              ['je m’occupe des enfants', 'I take care of the children', 'je m’en occupe'],
+              ['il y a du pain', 'there is some bread', 'il y en a'],
+            ],
+          },
+          watch: 'A quantity such as beaucoup, assez or quelques goes after the verb: il y en a beaucoup, j’en ai assez.',
+          checks: [
+            {
+              prompt: 'Du pain ? J’___ veux un peu, merci.',
+              en: 'Some bread? I’d like a little, thank you.',
+              answer: 'en',
+              options: ['en', 'y', 'le'],
+              why: 'A quantity of something takes en.',
+            },
+            {
+              prompt: 'Tu as acheté des pommes ? Oui, j’___ ai acheté six.',
+              en: 'Did you buy apples? Yes, I bought six of them.',
+              answer: 'en',
+              options: ['en', 'y', 'les'],
+              why: 'The number six replaces des pommes: en.',
+            },
+            {
+              prompt: 'Il y ___ a encore dans le placard.',
+              en: 'There are still some in the cupboard.',
+              answer: 'en',
+              options: ['en', 'y'],
+              why: 'The fixed expression is il y en a.',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Avoid the repetition',
+          body: 'A place, a quantity or a thing from de: choose the pronoun that replaces it.',
+          checks: [
+            {
+              prompt: 'Le musée ? Nous ___ sommes allés hier.',
+              en: 'The museum? We went there yesterday.',
+              answer: 'y',
+              options: ['y', 'en', 'le'],
+              why: 'Going to a place takes y.',
+            },
+            {
+              prompt: 'Nous ___ parlons tous les jours.',
+              en: 'We talk about it every day.',
+              answer: 'en',
+              options: ['en', 'y', 'le'],
+              why: 'parler de → en.',
+            },
+            {
+              prompt: 'Les clés ? Je m’___ occupe ce soir.',
+              en: 'The keys? I will deal with them tonight.',
+              answer: 'en',
+              options: ['en', 'y'],
+              why: 's’occuper de → en.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'y = a place or à + a thing.',
+        'en = de + a noun, or a quantity.',
+        'il y en a: there are some.',
+        'Both pronouns go right before the verb.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'j’y vais', en: 'I’m going there', icon: '🚶' },
       { fr: 'j’en ai', en: 'I have some', icon: '👜' },
@@ -292,6 +1024,132 @@ export const LESSONS_B1: Lesson[] = [
     grammarExplanation: 'To talk about time, use depuis + present for something that started in the past and is still going on: je travaille ici depuis trois ans (I have been working here for three years). Use il y a + past for ‘ago’: j’ai commencé il y a deux ans (I started two years ago). Use pendant for a finished period: j’ai travaillé à Londres pendant six mois (I worked in London for six months).',
     grammarExamples: ['J’habite ici depuis 2020. — I have lived here since 2020.', 'Il y a une heure, il pleuvait. — An hour ago, it was raining.', 'Elle a étudié pendant trois ans. — She studied for three years.', 'Je travaille ici depuis lundi. — I have been working here since Monday.'],
     grammarPoints: ['time-expressions-depuis-il-y-a'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'Depuis, pendant, il y a',
+          body: 'Depuis + a present tense covers what started before and is still true: je travaille ici depuis trois ans. Pendant measures a finished stretch of time: j’ai travaillé à Londres pendant six mois. Il y a + a duration places the moment in the past: j’ai commencé il y a deux ans.',
+          examples: [
+            { fr: 'Je travaille dans cette entreprise depuis trois ans.', en: 'I have been working at this company for three years.' },
+            { fr: 'J’ai travaillé à Londres pendant six mois.', en: 'I worked in London for six months.' },
+            { fr: 'Elle a été embauchée il y a trois mois.', en: 'She was hired three months ago.' },
+          ],
+          table: {
+            head: ['Time word', 'English', 'Structure'],
+            rows: [
+              ['depuis', 'for / since', 'depuis + présent: je travaille depuis trois ans'],
+              ['pendant', 'for / during', 'pendant + passé: j’ai travaillé pendant six mois'],
+              ['il y a', 'ago', 'il y a + duration: il y a deux ans'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          watch: 'English says “for three years” with a present perfect; French keeps the present after depuis.',
+          checks: [
+            {
+              prompt: 'Je travaille dans cette entreprise ___ trois ans.',
+              en: 'I have been working at this company for three years.',
+              answer: 'depuis',
+              options: ['depuis', 'pendant', 'il y a'],
+              why: 'The situation is still true: depuis + présent.',
+            },
+            {
+              prompt: 'J’ai commencé ___ deux ans.',
+              en: 'I started two years ago.',
+              answer: 'il y a',
+              options: ['il y a', 'depuis', 'pendant'],
+              why: 'A point in the past is il y a.',
+            },
+            {
+              prompt: 'J’ai travaillé à Londres ___ six mois.',
+              en: 'I worked in London for six months.',
+              answer: 'pendant',
+              options: ['pendant', 'depuis', 'il y a'],
+              why: 'The six months are over: pendant.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'The interview',
+          body: 'Un entretien is the interview itself and un poste the job you postuler for; une compétence is a skill and l’expérience what you bring to it. L’entreprise hires, le salaire pays, and someone motivé is the candidate an interviewer wants.',
+          examples: [
+            { fr: 'Je voudrais postuler pour ce poste.', en: 'I would like to apply for this position.' },
+            { fr: 'Quel est le salaire pour ce poste ?', en: 'What is the salary for this job?' },
+            { fr: 'Ils vont embaucher deux personnes.', en: 'They are going to hire two people.' },
+          ],
+          table: {
+            head: ['French', 'English', 'Sentence'],
+            rows: [
+              ['un entretien', 'interview', 'l’entretien dure environ trente minutes'],
+              ['un poste', 'job / position', 'je voudrais postuler pour ce poste'],
+              ['une compétence', 'skill', 'quelles sont vos compétences ?'],
+              ['l’expérience', 'experience', 'j’ai cinq ans d’expérience'],
+              ['le salaire', 'salary', 'quel est le salaire ?'],
+              ['motivé', 'motivated', 'je suis très motivé par ce projet'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          checks: [
+            {
+              prompt: 'Je voudrais ___ pour ce poste.',
+              en: 'I would like to apply for this position.',
+              answer: 'postuler',
+              options: ['postuler', 'postule', 'embaucher'],
+              why: 'After je voudrais comes the infinitive: postuler.',
+            },
+            {
+              prompt: 'Ils vont ___ deux personnes.',
+              en: 'They are going to hire two people.',
+              answer: 'embaucher',
+              options: ['embaucher', 'embauché', 'embauchent'],
+              why: 'The infinitive follows aller: vont embaucher.',
+            },
+            {
+              prompt: 'Je suis très ___ par ce projet.',
+              en: 'I am very motivated by this project.',
+              answer: 'motivée',
+              options: ['motivée', 'motiver', 'motivation'],
+              why: 'motivé agrees with the speaker: motivée.',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Your experience',
+          body: 'A duration, a date, a skill and a motivation.',
+          checks: [
+            {
+              prompt: 'J’ai cinq ans d’___ dans ce domaine.',
+              en: 'I have five years of experience in this field.',
+              answer: 'expérience',
+              options: ['expérience', 'entretien', 'salaire'],
+              why: 'd’expérience describes how long you have worked.',
+            },
+            {
+              prompt: 'Je parle ___ anglais et espagnol.',
+              en: 'I speak English and Spanish fluently.',
+              answer: 'couramment',
+              options: ['couramment', 'lentement', 'mal'],
+              why: 'Speaking a language well is parler couramment.',
+            },
+            {
+              prompt: 'Ce poste correspond à mes ___.',
+              en: 'This position matches my skills.',
+              answer: 'compétences',
+              options: ['compétences', 'entretiens', 'salaires'],
+              why: 'correspondre à ses compétences.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'depuis + présent: it started then and still goes on.',
+        'pendant + passé: a finished duration.',
+        'il y a deux ans = two years ago.',
+        'postuler, embaucher, motivé, le salaire.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'un entretien', en: 'interview', icon: '🤝' },
       { fr: 'un poste', en: 'job / position', icon: '💼' },
@@ -338,6 +1196,121 @@ export const LESSONS_B1: Lesson[] = [
     grammarExplanation: 'Faire + infinitive means to have something done by someone else: je fais réparer la machine (I am having the machine repaired). Negatives can be used in these combinations: ne… plus means no longer, ne… jamais means never, and ne… rien means nothing. In the passé composé, the negative goes around the auxiliary: je n’ai jamais vu ça (I have never seen that).',
     grammarExamples: ['Je fais nettoyer la voiture. — I am having the car cleaned.', 'Il ne fume plus. — He no longer smokes.', 'Elle ne mange jamais de viande. — She never eats meat.', 'Je ne vois rien. — I can’t see anything.'],
     grammarPoints: ['faire-infinitive-negatives'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'Faire + infinitive',
+          body: 'Faire followed by an infinitive means that somebody else does the job: je fais réparer la machine, je vais faire réparer ma voiture. Réparer alone means you do it yourself, so the plumber répare the fuite.',
+          examples: [
+            { fr: 'Je vais faire réparer ma voiture.', en: 'I’m going to have my car repaired.' },
+            { fr: 'Le propriétaire va faire réparer la douche.', en: 'The landlord is going to have the shower repaired.' },
+            { fr: 'J’ai fait réparer le chauffage lundi.', en: 'I had the heating repaired on Monday.' },
+          ],
+          table: {
+            head: ['Expression', 'English', 'Who works?'],
+            rows: [
+              ['je répare la fuite', 'I repair the leak', 'me'],
+              ['je fais réparer la fuite', 'I am having the leak repaired', 'somebody else'],
+              ['il faut appeler un plombier', 'we need to call a plumber', 'the plumber'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          checks: [
+            {
+              prompt: 'Je vais ___ réparer ma voiture.',
+              en: 'I’m going to have my car repaired.',
+              answer: 'faire',
+              options: ['faire', 'fais', 'réparer'],
+              why: 'The structure is faire + infinitive: faire réparer.',
+            },
+            {
+              prompt: 'Le propriétaire va faire ___ la douche.',
+              en: 'The landlord is going to have the shower repaired.',
+              answer: 'réparer',
+              options: ['réparer', 'réparé', 'répare'],
+              why: 'After faire comes the infinitive: réparer.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'Ne… plus, ne… jamais, ne… rien',
+          body: 'These three negatives replace pas rather than adding to it. Ne… plus says that something no longer happens, ne… jamais that it never does, and ne… rien that there is nothing. Before a verb they become n’.',
+          examples: [
+            { fr: 'Le chauffage ne marche plus.', en: 'The heating doesn’t work any more.' },
+            { fr: 'Le propriétaire n’a jamais répondu.', en: 'The landlord never answered.' },
+            { fr: 'Il n’y a rien dans le frigo.', en: 'There is nothing in the fridge.' },
+          ],
+          table: {
+            head: ['Negative', 'English', 'Example'],
+            rows: [
+              ['ne… plus', 'no longer', 'le chauffage ne marche plus'],
+              ['ne… jamais', 'never', 'le propriétaire n’a jamais répondu'],
+              ['ne… rien', 'nothing', 'il n’y a rien dans le frigo'],
+            ],
+            tones: ['fem', 'plur'],
+          },
+          checks: [
+            {
+              prompt: 'Le chauffage ne marche ___.',
+              en: 'The heating doesn’t work any more.',
+              answer: 'plus',
+              options: ['plus', 'jamais', 'rien'],
+              why: 'No situation lasts any more: ne… plus.',
+            },
+            {
+              prompt: 'Elle n’a ___ dit au propriétaire.',
+              en: 'She did not say anything to the landlord.',
+              answer: 'rien',
+              options: ['rien', 'jamais', 'plus'],
+              why: 'Nothing was said: ne… rien.',
+            },
+            {
+              prompt: 'Le propriétaire n’a ___ répondu.',
+              en: 'The landlord never answered.',
+              answer: 'jamais',
+              options: ['jamais', 'plus', 'rien'],
+              why: 'Never: ne… jamais.',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Call the plumber',
+          body: 'The problem, the repair and the person in charge.',
+          checks: [
+            {
+              prompt: 'La machine à laver est en ___.',
+              en: 'The washing machine is broken.',
+              answer: 'panne',
+              options: ['panne', 'fuite', 'loyer'],
+              why: 'en panne = out of order.',
+            },
+            {
+              prompt: 'Le ___ arrive dans une heure.',
+              en: 'The plumber arrives in an hour.',
+              answer: 'plombier',
+              options: ['plombier', 'propriétaire', 'loyer'],
+              why: 'un plombier fixes the leaks.',
+            },
+            {
+              prompt: 'Le propriétaire doit payer le ___.',
+              en: 'The owner must pay the rent.',
+              answer: 'loyer',
+              options: ['loyer', 'chauffage', 'plombier'],
+              why: 'le loyer = the rent.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'faire + infinitive means somebody else does it.',
+        'ne… plus, ne… jamais, ne… rien replace pas.',
+        'en panne, une fuite, un plombier.',
+        'je fais réparer = I have it repaired, not I repair.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'une fuite', en: 'leak', icon: '💧' },
       { fr: 'en panne', en: 'broken down / out of order', icon: '🚫' },
@@ -383,6 +1356,130 @@ export const LESSONS_B1: Lesson[] = [
     grammarExplanation: 'The subjunctive is used after expressions of opinion, emotion, necessity and doubt, when there is a different subject after que: il faut que tu viennes (you have to come), j’ai peur que tu sois malade (I’m afraid you are ill). Learn the common forms: que je sois, que tu viennes, que nous fassions. After je crois que, use the indicative, because you are stating a belief.',
     grammarExamples: ['Il faut que tu parles au chef. — You have to speak to the boss.', 'Je suis content que tu sois là. — I’m happy that you are here.', 'Je ne pense pas qu’il vienne. — I don’t think he is coming.', 'Je crois qu’il vient demain. — I think he is coming tomorrow.'],
     grammarPoints: ['subjunctive-introduction'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'Je crois que: a statement',
+          body: 'Je crois que and je pense que state a belief, so they take the indicative: je crois que c’est vrai. The same goes for selon moi, which only announces an opinion before a plain claim.',
+          examples: [
+            { fr: 'Je crois que tu as raison.', en: 'I think you are right.' },
+            { fr: 'Selon moi, cette idée est excellente.', en: 'In my opinion, this idea is excellent.' },
+            { fr: 'Je crois que c’est vrai.', en: 'I believe it’s true.' },
+          ],
+          table: {
+            head: ['Opinion', 'English', 'Mood'],
+            rows: [
+              ['je crois que', 'I believe that', 'indicative: je crois que c’est vrai'],
+              ['selon moi', 'in my view', 'indicative: selon moi, c’est pratique'],
+              ['je crois que tu as raison', 'I think you are right', 'indicative: tu as'],
+            ],
+            tones: ['masc', 'masc'],
+          },
+          checks: [
+            {
+              prompt: 'Je crois que c’___ vrai.',
+              en: 'I believe it’s true.',
+              answer: 'est',
+              options: ['est', 'soit', 'sera'],
+              why: 'je crois que states a belief: indicative.',
+            },
+            {
+              prompt: 'Selon moi, cette idée est ___.',
+              en: 'In my opinion, this idea is excellent.',
+              answer: 'excellente',
+              options: ['excellente', 'excellentes', 'excellence'],
+              why: 'The adjective agrees with idée: excellente.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'Doubt and necessity: the subjunctive',
+          body: 'Je ne pense pas que, il faut que, je suis content que and j’ai peur que express doubt, necessity or emotion about another subject, so the verb after them goes into the subjunctive: que je sois, que tu viennes, que nous fassions. Je crois que keeps the indicative.',
+          examples: [
+            { fr: 'Je ne pense pas que ce soit une bonne idée.', en: 'I don’t think it’s a good idea.' },
+            { fr: 'Il faut que tu viennes avec nous.', en: 'You must come with us.' },
+            { fr: 'Je suis content que vous soyez là.', en: 'I’m glad you are here.' },
+          ],
+          table: {
+            head: ['Trigger', 'English', 'Subjunctive'],
+            rows: [
+              ['il faut que', 'it is necessary that', 'que tu viennes'],
+              ['je ne pense pas que', 'I don’t think that', 'que ce soit'],
+              ['je suis content que', 'I’m glad that', 'que vous soyez'],
+              ['j’ai peur que', 'I’m afraid that', 'qu’il soit en retard'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          watch: 'The subjunctive appears here because the subject after que is a different one: il faut que TU viennes.',
+          checks: [
+            {
+              prompt: 'Il faut que tu ___ avec nous.',
+              en: 'You must come with us.',
+              answer: 'viennes',
+              options: ['viennes', 'viens', 'viendras'],
+              why: 'il faut que + subjunctive: que tu viennes.',
+            },
+            {
+              prompt: 'Je ne pense pas que ce ___ une bonne idée.',
+              en: 'I don’t think it’s a good idea.',
+              answer: 'soit',
+              options: ['soit', 'est', 'était'],
+              why: 'Doubt takes the subjunctive: que ce soit.',
+            },
+            {
+              prompt: 'Il faut que nous ___ attention.',
+              en: 'We must be careful.',
+              answer: 'fassions',
+              options: ['fassions', 'faisons', 'ferons'],
+              why: 'faire in the subjunctive, nous: que nous fassions.',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Argue a point',
+          body: 'Take a side, weigh two sides, and finish on a mood.',
+          checks: [
+            {
+              prompt: 'J’ai peur qu’il ___ en retard.',
+              en: 'I’m afraid he will be late.',
+              answer: 'soit',
+              options: ['soit', 'est', 'sera'],
+              why: 'j’ai peur que + subjunctive.',
+            },
+            {
+              prompt: 'Nous sommes ___ cette réforme.',
+              en: 'We are in favour of this reform.',
+              answer: 'pour',
+              options: ['pour', 'contre', 'sans'],
+              why: 'être pour = to be in favour.',
+            },
+            {
+              prompt: 'D’un côté c’est cher, d’un autre ___ c’est pratique.',
+              en: 'On the one hand it’s expensive, on the other hand it’s practical.',
+              answer: 'côté',
+              options: ['côté', 'argument', 'selon'],
+              why: 'The pair is d’un côté / d’un autre côté.',
+            },
+            {
+              prompt: 'Je ne crois pas qu’il ___ ce soir.',
+              en: 'I do not think he is coming tonight.',
+              answer: 'vienne',
+              options: ['vienne', 'vient', 'viendra'],
+              why: 'je ne crois pas que + subjunctive.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'je crois que and je pense que + indicative.',
+        'je ne pense pas que, il faut que, j’ai peur que + subjunctive.',
+        'que je sois, que tu viennes, que nous fassions.',
+        'être pour / être contre.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'je crois que', en: 'I believe that', icon: '💭' },
       { fr: 'je ne pense pas que', en: 'I don’t think that', note: '+ subjunctive.' },
@@ -429,6 +1526,115 @@ export const LESSONS_B1: Lesson[] = [
     grammarExplanation: 'In reported speech, the tenses move back after a past verb such as il a dit. A futur often becomes the conditionnel: « Je viendrai » → il a dit qu’il viendrait (he said he would come). A présent often becomes the imparfait: « Je suis libre » → elle a dit qu’elle était libre (she said she was free). Yes/no questions use si, and ‘what’ uses ce que.',
     grammarExamples: ['Il a dit qu’il viendrait. — He said he would come.', 'Elle a dit qu’elle était fatiguée. — She said she was tired.', 'Je lui ai demandé si elle avait faim. — I asked her if she was hungry.', 'Il m’a demandé ce que je voulais. — He asked me what I wanted.'],
     grammarPoints: ['reported-speech'],
+    teaching: {
+      sections: [
+        {
+          label: 'Règle 1',
+          title: 'One step back in time',
+          body: 'After a past reporting verb such as il a dit, the tense moves back: the présent becomes the imparfait, and the futur becomes the conditionnel. Il a dit : « Je viendrai » becomes il a dit qu’il viendrait.',
+          examples: [
+            { fr: 'Il a dit qu’il viendrait demain.', en: 'He said he would come tomorrow.' },
+            { fr: 'Elle a répondu qu’elle ne savait pas.', en: 'She answered that she didn’t know.' },
+            { fr: 'Ils ont dit qu’ils étaient fatigués.', en: 'They said they were tired.' },
+          ],
+          table: {
+            head: ['Direct speech', 'English', 'Reported'],
+            rows: [
+              ['« Je suis libre »', 'I am free', 'elle a dit qu’elle était libre'],
+              ['« Je viendrai »', 'I will come', 'il a dit qu’il viendrait'],
+              ['« Nous partons »', 'we are leaving', 'elle a annoncé qu’elle partait'],
+            ],
+          },
+          checks: [
+            {
+              prompt: 'Il a répondu qu’elle ne ___ pas.',
+              en: 'He answered that she didn’t know.',
+              answer: 'savait',
+              options: ['savait', 'sait', 'saura'],
+              why: 'Present after a past verb: the imparfait.',
+            },
+            {
+              prompt: 'Il a dit qu’il ___ demain.',
+              en: 'He said he would come tomorrow.',
+              answer: 'viendrait',
+              options: ['viendrait', 'viendra', 'vient'],
+              why: 'The future becomes the conditionnel.',
+            },
+          ],
+        },
+        {
+          label: 'Règle 2',
+          title: 'Questions and what',
+          body: 'A yes/no question is reported with demander si, and “what” as the object becomes ce que. Promettre que and expliquer keep the same shift as dire: she promised she would be careful, il nous a promis qu’il ferait attention.',
+          examples: [
+            { fr: 'Elle m’a demandé si j’étais libre.', en: 'She asked me if I was free.' },
+            { fr: 'Il m’a expliqué ce qu’il voulait.', en: 'He explained to me what he wanted.' },
+            { fr: 'Il nous a promis qu’il ferait attention.', en: 'He promised us he would be careful.' },
+          ],
+          table: {
+            head: ['Verb', 'English', 'Reported clause'],
+            rows: [
+              ['demander si', 'to ask whether', 'elle m’a demandé si j’étais libre'],
+              ['dire que', 'to say that', 'il a dit qu’il viendrait'],
+              ['répondre que', 'to answer that', 'elle a répondu qu’elle ne savait pas'],
+              ['expliquer ce que', 'to explain what', 'il m’a expliqué ce qu’il voulait'],
+            ],
+            tones: ['masc', 'fem'],
+          },
+          watch: 'After a past reporting verb, the reported clause keeps the shift: demain becomes the next day in English, the conditionnel in French.',
+          checks: [
+            {
+              prompt: 'Elle m’a demandé ___ j’étais libre.',
+              en: 'She asked me if I was free.',
+              answer: 'si',
+              options: ['si', 'que', 'ce que'],
+              why: 'A yes/no question takes si.',
+            },
+            {
+              prompt: 'Il m’a expliqué ___ il voulait.',
+              en: 'He explained to me what he wanted.',
+              answer: 'ce qu’',
+              options: ['ce qu’', 'si'],
+              why: '“what” as the object is ce que, here ce qu’ before a vowel.',
+            },
+          ],
+        },
+        {
+          label: 'À toi',
+          title: 'Report the news',
+          body: 'A journalist, a government and a strike: say who said what.',
+          checks: [
+            {
+              prompt: 'Le journaliste a ___ qu’il y aura une grève.',
+              en: 'The journalist announced there will be a strike.',
+              answer: 'annoncé',
+              options: ['annoncé', 'annonce', 'annoncer'],
+              why: 'The passé composé with avoir: a annoncé.',
+            },
+            {
+              prompt: 'Le gouvernement a ___ de baisser les impôts.',
+              en: 'The government promised to cut taxes.',
+              answer: 'promis',
+              options: ['promis', 'promet', 'promettre'],
+              why: 'promettre has the past participle promis.',
+            },
+            {
+              prompt: '___ le gouvernement, la situation va s’améliorer.',
+              en: 'According to the government, the situation is going to improve.',
+              answer: 'Selon',
+              options: ['Selon', 'Avec'],
+              why: 'selon = according to.',
+            },
+          ],
+        },
+      ],
+      remember: [
+        'present → imparfait after a past verb.',
+        'futur → conditionnel.',
+        'demander si…, expliquer ce que…',
+        'dire que, répondre que, annoncer que, promettre que.',
+      ],
+    } satisfies LessonTeaching,
     words: [
       { fr: 'dire que', en: 'to say that', icon: '🗣️' },
       { fr: 'demander si', en: 'to ask whether', icon: '❓' },

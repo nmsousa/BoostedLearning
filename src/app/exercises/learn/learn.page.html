@@ -1,25 +1,24 @@
 <ion-header [translucent]="true" [attr.data-arcade]="arcade.variant()">
-  <!-- The progress bar replaces the old chapter tabs: it shows where the
-       reader is in the lesson and follows them back when they go back. -->
+  <!-- No progress bar: the chapter tabs ARE the lesson's map. They show where
+       the reader is and open any rule, the word list or the recap in one tap,
+       and a counter could not do both without lying on some pages. -->
   <app-session-header [showProgress]="false" (closed)="close()">
-    @if (!isLoading) {
-      <div class="learn-head">
-        <app-game-progress
-          [total]="pages.length"
-          [filled]="progressFilled"
-          [results]="progressResults"
-          [full]="phase === 'done'"
-          [label]="'mode.progress' | translate"></app-game-progress>
-        @if (phase === 'learning' && chapters.length > 1) {
-          <button type="button"
-            class="learn-outline-btn" [class.is-open]="outlineOpen"
-            [attr.aria-expanded]="outlineOpen"
-            [attr.aria-label]="'learn.outline' | translate"
-            (click)="toggleOutline()">
-            <ion-icon name="list-outline" aria-hidden="true"></ion-icon>
+    @if (!isLoading && phase === 'learning' && tabs.length > 1) {
+      <nav class="learn-rail" #rail [attr.aria-label]="'learn.contentsTitle' | translate">
+        @for (tab of tabs; track tab.key) {
+          <button type="button" class="learn-tab"
+            [class.is-active]="tab.active" [class.is-done]="tab.done"
+            [attr.aria-current]="tab.active ? 'page' : null"
+            [attr.aria-label]="tab.label + (tab.done ? ' · ' + ('learn.tabDone' | translate) : '')"
+            (click)="openSection(tab.index)">
+            <ion-icon [name]="chapterIcon(tab.kind)" aria-hidden="true"></ion-icon>
+            <span>{{ tab.label }}</span>
+            @if (tab.done) {
+              <ion-icon name="checkmark" aria-hidden="true"></ion-icon>
+            }
           </button>
         }
-      </div>
+      </nav>
     }
   </app-session-header>
 </ion-header>
@@ -27,36 +26,6 @@
 <ion-content [fullscreen]="true" class="learn-content" [attr.data-arcade]="arcade.variant()">
   @if (isLoading) {
     <div class="mode-loading"><ion-spinner name="crescent"></ion-spinner></div>
-  }
-
-  <!-- The lesson outline: a sheet opened from the header, never a page of its
-       own, so the lesson starts on rule 1 and keeps one continuous flow. -->
-  @if (outlineOpen && phase === 'learning') {
-    <div class="outline-backdrop" (click)="closeOutline()"></div>
-    <section class="outline-panel"
-      role="dialog" aria-modal="true" [attr.aria-label]="'learn.contentsTitle' | translate">
-      <header class="outline-head">
-        <span class="outline-kicker">{{ 'learn.contentsTitle' | translate }}</span>
-        <button type="button" class="outline-close" (click)="closeOutline()"
-          [attr.aria-label]="'common.close' | translate">
-          <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
-        </button>
-      </header>
-      <h2 class="outline-title">{{ levelTitle || lesson?.title }}</h2>
-      <ol class="outline-list">
-        @for (row of contents; track row.index) {
-          <li>
-            <button type="button" class="outline-row" [class.is-current]="row.active" (click)="openSection(row.index)">
-              <span class="outline-num">{{ row.label }}</span>
-              <span class="outline-row-title">{{ row.title }}</span>
-              @if (row.active) {
-                <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
-              }
-            </button>
-          </li>
-        }
-      </ol>
-    </section>
   }
 
   <!-- The lesson, read page by page -->
@@ -110,7 +79,11 @@
             <table class="rule-table">
               <thead>
                 <tr>
-                  <th scope="col" class="is-label">{{ view.head[0] }}</th>
+                  <!-- The label column is dropped when every row repeats the
+                       same label ("un / une"): it only widened the table. -->
+                  @if (view.showLabels) {
+                    <th scope="col" class="is-label">{{ view.head[0] }}</th>
+                  }
                   @for (head of view.head.slice(1); track $index; let c = $index) {
                     <th scope="col" [class]="'tone-' + (view.tones[c] || 'none')">{{ head }}</th>
                   }
@@ -119,7 +92,9 @@
               <tbody>
                 @for (row of view.rows; track $index) {
                   <tr>
-                    <th scope="row" class="is-label">{{ row.label }}</th>
+                    @if (view.showLabels) {
+                      <th scope="row" class="is-label">{{ row.label }}</th>
+                    }
                     @for (cell of row.cells; track $index; let c = $index) {
                       <td [class]="'tone-' + (view.tones[c] || 'none')">{{ cell }}</td>
                     }
@@ -151,6 +126,9 @@
           @if (section; as owner) {
             <p class="check-ref">{{ label(owner.label) }} · {{ owner.title }}</p>
           }
+          @if (reviewIntro; as intro) {
+            <p class="check-note">{{ intro }}</p>
+          }
           <p class="check-prompt">{{ q.prompt }}</p>
           @if (q.en) {
             <p class="check-en">{{ q.en }}</p>
@@ -180,6 +158,10 @@
                 }
               </div>
             </div>
+            <button type="button" class="check-next" (click)="next()" [disabled]="transitioning">
+              {{ (isLast ? 'mode.done' : 'common.next') | translate }}
+              <ion-icon slot="end" [name]="isLast ? 'checkmark' : 'arrow-forward'" aria-hidden="true"></ion-icon>
+            </button>
           }
         </section>
       }
@@ -209,7 +191,7 @@
                   }
                 </div>
                 @if (c.gender) {
-                  <app-gender-badge [gender]="c.gender"></app-gender-badge>
+                  <app-gender-badge [gender]="c.gender" [fr]="c.fr"></app-gender-badge>
                 }
                 <button type="button" class="word-audio audio-wave-btn app-audio-btn"
                   [class.playing]="isPlaying(c) && playing()"
@@ -234,7 +216,7 @@
             <ul class="remember">
               @for (line of lines; track $index) {
                 <li>
-                  <ion-icon name="bookmark-outline" aria-hidden="true"></ion-icon>
+                  <ion-icon name="pin" aria-hidden="true"></ion-icon>
                   <span>{{ line }}</span>
                 </li>
               }
@@ -277,15 +259,11 @@
       </div>
     </div>
   }
-  <!-- Keeps the last line clear of the pinned footer (same as the level page). -->
-  @if (!isLoading) {
-    <div class="learn-footer-spacer" aria-hidden="true"></div>
-  }
 </ion-content>
 
 <!-- Pinned footer (same strip and inner column as the level page): Previous on
-     the left, Next on the right. The header keeps the progress bar and the
-     outline shortcut, and the Android back gesture also works. -->
+     the left, Next on the right. The header keeps the chapter tabs, and the
+     Android back gesture also works. -->
 @if (!isLoading && phase === 'learning') {
   <ion-footer class="learn-footer">
     <div class="learn-footer-inner learn-nav">

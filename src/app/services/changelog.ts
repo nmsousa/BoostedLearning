@@ -27,6 +27,18 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.13.0',
+    date: '2026-12-11T21:55:00Z',
+    notes: [
+      'Learn mode has a new header: tap a numbered tab to jump to any rule, then the word list and the recap. Previous and Next sit in the footer, and the left and right arrow keys work too.',
+      'Sections are marked with icons instead of “Rule 1”, “Your turn” and “Word list” labels. The recap uses the pin icon.',
+      'Lesson 1 lets you hear un and une on their own before un livre or une maison, then des on its own before des livres.',
+      'Every lesson now explains its rules: A2, B1 and B2 lessons that only had a word list have a full read, and the A1 lessons were completed.',
+      'Word lists match what the lesson actually teaches, and the A1 order was tidied so each lesson only uses words you have already met.',
+      'The gender badge no longer claims an article next to a word shown without one.',
+    ],
+  },
+  {
     version: '1.12.0',
     date: '2026-12-11T02:31:40Z',
     notes: [

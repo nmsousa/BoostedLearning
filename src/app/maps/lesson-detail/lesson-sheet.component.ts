@@ -58,7 +58,7 @@ export interface SheetWord {
                 </div>
                 <span class="ls-badges">
                   @if (w.gender) {
-                    <app-gender-badge [gender]="w.gender"></app-gender-badge>
+                    <app-gender-badge [gender]="w.gender" [fr]="w.fr"></app-gender-badge>
                   }
                   @if (w.register) {
                     <app-register-badge [register]="w.register"></app-register-badge>
