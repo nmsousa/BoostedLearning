@@ -145,6 +145,7 @@ describe('LearnPage', () => {
     it('marks the tab holding the current page, checks included', () => {
       vi.useFakeTimers();
       twoRules();
+      component.results = [true];   // the rule's check is answered, so tabs open
       expect(component.tabs.map(tab => tab.active)).toEqual([true, false, false, false]);
       visit(1);   // the first rule's quick check
       expect(component.tabs.map(tab => tab.active)).toEqual([true, false, false, false]);
@@ -156,6 +157,7 @@ describe('LearnPage', () => {
     it('marks a chapter done only once all of its pages have been seen', () => {
       vi.useFakeTimers();
       twoRules();
+      component.results = [true];
       visit(3);
       // The word list is read; nothing else is.
       expect(component.tabs.map(tab => tab.done)).toEqual([false, false, true, false]);
@@ -264,16 +266,38 @@ describe('LearnPage', () => {
     });
 
     it('does not jump past an unanswered quick check from a tab', () => {
-      // A tab is a jump, not a licence: the Next guard stays the rule for
-      // turning pages, and the strip only opens chapters the reader may read.
+      // A tab is a jump, not a licence: jumping to the recap must not finish a
+      // lesson whose quick checks are still blank, so the strip stops on the
+      // first unanswered check instead.
+      vi.useFakeTimers();
       component.pages = [
-        { kind: 'check', check: { prompt: '___', answer: 'a', options: ['a'] }, section: { label: 'Règle 1', title: 't', body: 'b' } },
+        { kind: 'lesson', section: { label: 'Règle 1', title: 'One', body: 'b' } },
+        { kind: 'check', check: { prompt: '___', answer: 'a', options: ['a', 'b'] }, section: { label: 'Règle 1', title: 'One', body: 'b' } },
         { kind: 'words' },
+        { kind: 'remember' },
       ];
+      component.index = 0;
       component.results = [null];
-      component.openSection(1);
+      component.openSection(3);          // tap the recap tab
       vi.advanceTimersByTime(200);
-      expect(component.index).toBe(1);
+      expect(component.index).toBe(1);   // lands on the check, not on the recap
+      vi.useRealTimers();
+    });
+
+    it('opens any chapter once the quick checks are answered', () => {
+      vi.useFakeTimers();
+      component.pages = [
+        { kind: 'lesson', section: { label: 'Règle 1', title: 'One', body: 'b' } },
+        { kind: 'check', check: { prompt: '___', answer: 'a', options: ['a', 'b'] }, section: { label: 'Règle 1', title: 'One', body: 'b' } },
+        { kind: 'words' },
+        { kind: 'remember' },
+      ];
+      component.index = 0;
+      component.results = [true];
+      component.openSection(3);
+      vi.advanceTimersByTime(200);
+      expect(component.index).toBe(3);
+      vi.useRealTimers();
     });
   });
 });

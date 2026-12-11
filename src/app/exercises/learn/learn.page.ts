@@ -312,7 +312,7 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   private chapterLabel(tab: TeachingTab): string {
     if (tab.kind === 'words') return this.t('learn.wordsLabel');
     if (tab.kind === 'remember') return this.t('learn.recapLabel');
-    if (tab.kind === 'review') return this.t('learn.practiceLabel');
+    if (tab.kind === 'review') return this.t('learn.reviewLabel');
     // Rules are numbered in the strip: their titles are too long for a pill.
     const rule = /^R[èe]gle\s*(\d+)$/i.exec(tab.label.trim());
     return rule ? this.t('learn.ruleTab', { n: Number(rule[1]) }) : tab.label;
@@ -330,9 +330,25 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
     return owner.body;
   }
 
-  /** Jump to a chapter from its tab in the header. */
+  /** The page of the first quick check still waiting for an answer, or null
+   *  when every check is done. No tab may open a chapter past it. */
+  private get firstUnansweredCheck(): number | null {
+    let checkIndex = 0;
+    for (let page = 0; page < this.pages.length; page++) {
+      if (this.pages[page].kind !== 'check') continue;
+      if ((this.results[checkIndex] ?? null) === null) return page;
+      checkIndex++;
+    }
+    return null;
+  }
+
+  /** Jump to a chapter from its tab in the header. A tab opens a chapter, it
+   *  does not skip the work: a quick check still waiting sends the reader to
+   *  that check, so jumping to the recap cannot finish the lesson. */
   openSection(target: number): void {
     if (this.transitioning || target < 0 || target >= this.pages.length) return;
+    const blocked = this.firstUnansweredCheck;
+    if (blocked !== null && target > blocked) target = blocked;
     if (target === this.index) return;
     this.animateTo(target);
   }

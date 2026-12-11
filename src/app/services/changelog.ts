@@ -27,6 +27,14 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.13.1',
+    date: '2026-12-11T22:35:00Z',
+    notes: [
+      'Learn mode: tapping a chapter tab no longer skips a quick check you have not answered. The tab takes you to that check, so the recap cannot finish the lesson early.',
+      'Learn mode: the review chapter is called “Review” in the tab strip, the same name as on its page.',
+    ],
+  },
+  {
     version: '1.13.0',
     date: '2026-12-11T21:55:00Z',
     notes: [
