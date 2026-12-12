@@ -38,6 +38,24 @@ describe('LearnPage', () => {
     expect(component).toBeTruthy();
   });
 
+  it('lists every word the lesson teaches, even one the deck left out', () => {
+    // Regression: the level deck keeps one card per English gloss, so "un" and
+    // "une" collapsed and the word list showed 14 of lesson 1's 15 words.
+    component.lesson = {
+      words: [
+        { fr: 'un', en: 'a / an (masculine)' },
+        { fr: 'une', en: 'a / an (feminine)', icon: '🏠' },
+      ],
+    } as unknown as typeof component.lesson;
+    type Build = (deckId: string, cards: unknown[]) => { fr: string; en: string; icon?: string }[];
+    const build = (component as unknown as { buildCards: Build }).buildCards.bind(component);
+
+    const cards = build('lesson-fr', []);
+    expect(cards.map(c => c.fr)).toEqual(['un', 'une']);
+    expect(cards.map(c => c.en)).toEqual(['a / an (masculine)', 'a / an (feminine)']);
+    expect(cards[1].icon).toBe('🏠');
+  });
+
   it('does not ask "are you sure?" when the reader only turned pages', () => {
     // Reading is not progress: the rules and the checks you have not answered
     // yet all leave the session worth nothing to confirm.
@@ -53,6 +71,19 @@ describe('LearnPage', () => {
     state().phase = 'learning';
     state().answers = [null, 1];
     expect(state().hasProgress).toBe(true);
+  });
+
+  it('never says the gender twice on a word row', () => {
+    // "un livre — a book — Masculine noun." beside a "Masculine · un" badge
+    // repeated the same fact; a note that adds information stays.
+    type Card = Parameters<LearnPage['playCard']>[0];
+    const noun = { fr: 'un livre', en: 'a book', gender: 'm', note: 'Masculine noun.', audioUrl: null } as Card;
+    const adjective = { fr: 'prêt', en: 'ready', gender: 'm', note: 'Feminine: prête.', audioUrl: null } as Card;
+    const bare = { fr: 'des', en: 'some', note: 'Plural, whatever the gender.', audioUrl: null } as Card;
+
+    expect(component.noteOf(noun)).toBeNull();
+    expect(component.noteOf(adjective)).toBe('Feminine: prête.');
+    expect(component.noteOf(bare)).toBe('Plural, whatever the gender.');
   });
 
   it('animates only the row whose audio button was tapped', async () => {
@@ -149,6 +180,10 @@ describe('LearnPage', () => {
       expect(component.tabs.map(tab => tab.active)).toEqual([true, false, false, false]);
       visit(1);   // the first rule's quick check belongs to Exercises
       expect(component.tabs.map(tab => tab.active)).toEqual([false, true, false, false]);
+      // Regression: rule 2 left every tab unselected. Reading the rules is
+      // still the start, so Start holds until a check or a closing page.
+      visit(2);
+      expect(component.tabs.map(tab => tab.active)).toEqual([true, false, false, false]);
       visit(4);
       expect(component.tabs.map(tab => tab.active)).toEqual([false, false, false, true]);
       vi.useRealTimers();
@@ -164,6 +199,15 @@ describe('LearnPage', () => {
       visit(1, 2, 4);
       expect(component.tabs.map(tab => tab.done)).toEqual([false, true, true, true]);
       vi.useRealTimers();
+    });
+
+    it('locks a tab whose page sits behind an unanswered check', () => {
+      // Regression: tapping Word list jumped to the first unanswered check, so
+      // the button looked dead. The tab now shows as locked instead.
+      twoRules();
+      expect(component.tabs.map(tab => tab.locked)).toEqual([false, false, true, true]);
+      component.results = [true];
+      expect(component.tabs.map(tab => tab.locked)).toEqual([false, false, false, false]);
     });
 
     it('gives every tab its own icon', () => {

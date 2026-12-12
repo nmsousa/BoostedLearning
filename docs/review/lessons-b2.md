@@ -1,6 +1,6 @@
 # Explore+ lessons — review copy
 
-Source revision `85b2d062` · 62 lessons · 882 words · 1498 sentences.
+Source revision `a886dbfa` · 62 lessons · 873 words · 1474 sentences.
 
 Every `sN` below means sentence N of **that** lesson.
 

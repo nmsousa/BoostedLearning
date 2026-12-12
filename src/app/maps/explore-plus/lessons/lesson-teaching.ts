@@ -49,14 +49,36 @@ export function teachingPages(lesson: Lesson): TeachingPage[] {
 /**
  * A rule's prose as separate lines, one idea per line. The authored body is a
  * paragraph; a learner on a phone reads it as a wall of text when it covers
- * several expressions. Splitting on sentence ends keeps every idea visible
- * without rewriting the lesson data.
+ * several expressions. Splitting on sentence ends, on an authored newline and
+ * on a semicolon keeps every idea visible without rewriting the lesson data:
+ * a ";" between two ideas reads like code, so it always starts a new line.
  */
 export function ruleLines(body: string): string[] {
   return body
-    .split(/(?<=[.!?])\s+(?=[A-ZÀ-ÖØ-Þ«“])/u)
+    .split(/\n+|\s*;\s*|(?<=[.!?])\s+(?=[A-ZÀ-ÖØ-Þ«“])/u)
     .map(line => line.trim())
     .filter(Boolean);
+}
+
+/** A piece of a rule line: the authored `**word**` markers make it bold. */
+export interface RuleSpan {
+  readonly text: string;
+  readonly strong: boolean;
+}
+
+/**
+ * One rule line split into plain and bold pieces. The words marked `**…**` in
+ * the body are the ones the reader should notice in that sentence ("**Tu**
+ * goes to one person you know well"), so a rule can point at its key word
+ * without a second sentence explaining it.
+ */
+export function ruleSpans(line: string): RuleSpan[] {
+  return line
+    .split(/(\*\*[^*]+\*\*)/)
+    .filter(part => part !== '')
+    .map(part => (part.startsWith('**') && part.endsWith('**'))
+      ? { text: part.slice(2, -2), strong: true }
+      : { text: part, strong: false });
 }
 
 /**
@@ -207,13 +229,47 @@ export interface TeachingTableView {
    *  only, which is all the reader needs. */
   readonly showLabels: boolean;
 }
+/** A column headed "English" in any authored spelling: its content is the
+ *  meaning of the French beside it, which every cell already gives on a tap. */
+const ENGLISH_HEAD = /^(english|anglais|inglés|inglês)$/i;
+
+/** A table whose rows are a person and that person's verb form. */
+const PERSON_HEAD = /^(person|subject|pronoun)$/i;
+
+/**
+ * "je" + "je vais manger" → "vais manger": the pronoun is printed once. A
+ * joined label ("il / elle") also lends its first pronoun, since the form has
+ * to choose one: "il va manger" → "va manger".
+ */
+function withoutLabel(label: string, cell: string): string {
+  const whole = label.trim();
+  const parts = [whole, whole.split('/')[0].trim()].filter(Boolean);
+  for (const prefix of [whole, ...parts].filter(p => p)) {
+    if (cell.startsWith(`${prefix} `)) return cell.slice(prefix.length + 1);
+  }
+  return cell;
+}
+
 export function tableView(table: TeachingTable): TeachingTableView {
-  const labels = table.rows.map(row => (row[0] ?? '').trim());
+  // The English column is dropped: it repeated what the dotted words say on a
+  // tap ("suis" → am) and widened every table. The first column is kept as the
+  // English side of a table that is keyed by it ("Answer | French").
+  const english = table.head.findIndex((head, i) => i > 0 && ENGLISH_HEAD.test(head.trim()));
+  const head = english > 0 ? table.head.filter((_, i) => i !== english) : table.head;
+  const raw = english > 0 ? table.rows.map(row => row.filter((_, i) => i !== english)) : table.rows;
+  const tones = (table.tones ?? []).filter((_, i) => english < 0 || i !== english - 1);
+  const labels = raw.map(row => (row[0] ?? '').trim());
   const distinct = new Set(labels.map(label => label.toLocaleLowerCase('fr')));
+  // A conjugation table repeats the pronoun in each form ("je" + "je vais"):
+  // print the pronoun once, as the row label.
+  const onePerson = PERSON_HEAD.test((head[0] ?? '').trim());
   return {
-    head: table.head,
-    rows: table.rows.map(row => ({ label: row[0] ?? '', cells: row.slice(1) })),
-    tones: table.tones ?? [],
+    head,
+    rows: raw.map(row => ({
+      label: row[0] ?? '',
+      cells: row.slice(1).map(cell => (onePerson ? withoutLabel(row[0] ?? '', cell) : cell)),
+    })),
+    tones,
     note: table.note,
     showLabels: labels.some(Boolean) && distinct.size > 1,
   };

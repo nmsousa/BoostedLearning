@@ -23,16 +23,16 @@ export const LESSONS_A2: Lesson[] = [
           title: 'Aller: to go',
           body: 'Aller is irregular, so learn its forms as they are. Je vais and tu vas are the ones you use every day.',
           table: {
-            head: ['Pronoun', 'English', 'Aller'],
+            head: ['Pronoun', 'Aller'],
             rows: [
-              ['je', 'I go', 'je vais'],
-              ['tu', 'you go', 'tu vas'],
-              ['il / elle', 'he goes', 'il va'],
-              ['nous', 'we go', 'nous allons'],
-              ['vous', 'you go', 'vous allez'],
-              ['ils / elles', 'they go', 'ils vont'],
+              ['je', 'vais'],
+              ['tu', 'vas'],
+              ['il / elle', 'va'],
+              ['nous', 'allons'],
+              ['vous', 'allez'],
+              ['ils / elles', 'vont'],
             ],
-            tones: ['masc', 'masc'],
+            tones: ['masc'],
           },
           checks: [
             {
@@ -124,15 +124,15 @@ export const LESSONS_A2: Lesson[] = [
           title: 'Tickets and taking',
           body: 'Prendre means to take, and it is the verb for any transport. Learn its forms now: je prends, tu prends, il prend, nous prenons, vous prenez.',
           table: {
-            head: ['Pronoun', 'English', 'Prendre'],
+            head: ['Pronoun', 'Prendre'],
             rows: [
-              ['je', 'I take', 'je prends'],
-              ['tu', 'you take', 'tu prends'],
-              ['il', 'he takes', 'il prend'],
-              ['nous', 'we take', 'nous prenons'],
-              ['vous', 'you take', 'vous prenez'],
+              ['je', 'prends'],
+              ['tu', 'prends'],
+              ['il', 'prend'],
+              ['nous', 'prenons'],
+              ['vous', 'prenez'],
             ],
-            tones: ['masc', 'masc'],
+            tones: ['masc'],
           },
           checks: [
             {
@@ -483,16 +483,16 @@ export const LESSONS_A2: Lesson[] = [
           title: 'The auxiliary',
           body: 'Avoir changes with the person, but the auxiliary is always ai, as, a, avons, avez or ont, never être.',
           table: {
-            head: ['Pronoun', 'English', 'Avoir'],
+            head: ['Pronoun', 'Avoir'],
             rows: [
-              ['je', 'I', 'j’ai'],
-              ['tu', 'you', 'tu as'],
-              ['il / elle', 'he / she', 'il a'],
-              ['nous', 'we', 'nous avons'],
-              ['vous', 'you', 'vous avez'],
-              ['ils / elles', 'they', 'ils ont'],
+              ['je', 'j’ai'],
+              ['tu', 'as'],
+              ['il / elle', 'a'],
+              ['nous', 'avons'],
+              ['vous', 'avez'],
+              ['ils / elles', 'ont'],
             ],
-            tones: ['masc', 'masc'],
+            tones: ['masc'],
           },
           checks: [
             {

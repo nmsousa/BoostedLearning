@@ -702,14 +702,14 @@ export const LESSONS_B1: Lesson[] = [
             { fr: 'C’est un endroit que j’adore.', en: 'It’s a place I love.' },
           ],
           table: {
-            head: ['Pronoun', 'English', 'Role'],
+            head: ['Pronoun', 'Role'],
             rows: [
-              ['qui', 'who / which', 'subject: le livre qui est là'],
-              ['que', 'that / which', 'direct object: le livre que je lis'],
-              ['dont', 'whose / of which', 'de + noun: le livre dont j’ai besoin'],
-              ['où', 'where / when', 'place or time: le quartier où j’habite'],
+              ['qui', 'subject: le livre qui est là'],
+              ['que', 'direct object: le livre que je lis'],
+              ['dont', 'de + noun: le livre dont j’ai besoin'],
+              ['où', 'place or time: le quartier où j’habite'],
             ],
-            tones: ['masc', 'fem'],
+            tones: ['masc'],
           },
           watch: 'After qui comes a verb; after que comes a subject: le livre qui est là, le livre que je lis.',
           checks: [

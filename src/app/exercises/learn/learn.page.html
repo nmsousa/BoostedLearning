@@ -6,9 +6,14 @@
     @if (!isLoading && phase === 'learning' && tabs.length > 1) {
       <nav class="learn-rail" #rail [attr.aria-label]="'learn.contentsTitle' | translate">
         @for (tab of tabs; track tab.key) {
+          <!-- A page behind an unanswered check is locked, not silently
+               redirected: a tap that opens something else reads as a dead
+               button. -->
           <button type="button" class="learn-tab"
-            [class.is-active]="tab.active" [class.is-done]="tab.done"
+            [class.is-active]="tab.active" [class.is-done]="tab.done" [class.is-locked]="tab.locked"
+            [disabled]="tab.locked"
             [attr.aria-current]="tab.active ? 'page' : null"
+            [attr.aria-disabled]="tab.locked ? 'true' : null"
             [attr.aria-label]="tab.label + (tab.done ? ' · ' + ('learn.tabDone' | translate) : '')"
             (click)="openSection(tab.index)">
             <ion-icon [name]="chapterIcon(tab.kind)" aria-hidden="true"></ion-icon>
@@ -35,14 +40,20 @@
       <!-- A rule -->
       @if (kind === 'lesson' && section; as rule) {
         <section class="book-page rule-page">
+          <!-- The rule's own title sits next to the lesson icon. "RULE 1" only
+               restated the page order, which Previous/Next already give, and it
+               pushed the title down a line on every page. -->
           <header class="rule-head">
             <span class="rule-avatar" aria-hidden="true">{{ lesson?.icon || '📖' }}</span>
-            <span class="rule-label">{{ label(rule.label) }}</span>
+            <h1 class="rule-title">{{ rule.title }}</h1>
           </header>
-          <h1 class="rule-title">{{ rule.title }}</h1>
           <div class="rule-body">
             @for (line of bodyLines(rule.body); track $index) {
-              <span class="rule-line">{{ line }}</span>
+              <span class="rule-line">
+                @for (part of spans(line); track $index) {
+                  <span [class.is-em]="part.strong">{{ part.text }}</span>
+                }
+              </span>
             }
           </div>
           <p class="tap-hint"><ion-icon name="hand-left-outline" aria-hidden="true"></ion-icon><span>{{ 'learn.tapHint' | translate }}</span></p>
@@ -129,12 +140,14 @@
             <span class="rule-label">{{ 'learn.checkTitle' | translate }}</span>
           </header>
           @if (section; as owner) {
-            <p class="check-ref">{{ label(owner.label) }} · {{ owner.title }}</p>
+            <p class="check-ref">{{ owner.title }}</p>
           }
           @if (reviewIntro; as intro) {
             <p class="check-note">{{ intro }}</p>
           }
-          <p class="check-prompt">{{ q.prompt }}</p>
+          <!-- The prompt is French too: a word the lesson has not taught yet
+               ("Il y a", "ici") can be heard and translated here. -->
+          <p class="check-prompt"><app-tap-text [text]="q.prompt" (wordTapped)="tapWord($event)"></app-tap-text></p>
           @if (q.en) {
             <p class="check-en">{{ q.en }}</p>
           }
@@ -163,10 +176,6 @@
                 }
               </div>
             </div>
-            <button type="button" class="check-next" (click)="next()" [disabled]="transitioning">
-              {{ (isLast ? 'mode.done' : 'common.next') | translate }}
-              <ion-icon slot="end" [name]="isLast ? 'checkmark' : 'arrow-forward'" aria-hidden="true"></ion-icon>
-            </button>
           }
         </section>
       }
@@ -184,15 +193,15 @@
           }
           <ul class="word-list">
             @for (c of cards; track c.fr) {
-              <li class="word-row">
+              <li class="word-row" (click)="playCard(c)">
                 @if (anyIcon) {
                   <span class="word-icon" aria-hidden="true">{{ c.icon || '' }}</span>
                 }
                 <div class="word-text">
                   <span class="word-fr">{{ c.fr }}</span>
                   <span class="word-en">{{ c.en }}</span>
-                  @if (c.note) {
-                    <span class="word-note">{{ c.note }}</span>
+                  @if (noteOf(c); as note) {
+                    <span class="word-note">{{ note }}</span>
                   }
                 </div>
                 @if (c.gender) {
@@ -200,7 +209,7 @@
                 }
                 <button type="button" class="word-audio audio-wave-btn app-audio-btn"
                   [class.playing]="isPlaying(c) && playing()"
-                  (click)="playCard(c)" [attr.aria-label]="'mode.playPronunciation' | translate">
+                  (click)="playCard(c); $event.stopPropagation()" [attr.aria-label]="'mode.playPronunciation' | translate">
                   <app-audio-play-icon tone="inherit" [active]="isPlaying(c)" [playToken]="playSeq()"></app-audio-play-icon>
                 </button>
               </li>
@@ -248,7 +257,9 @@
       </div>
       <div class="recap-list">
         @for (c of cards; track c.fr) {
-          <div class="recap-row">
+          <!-- The recap rows play their word, so a tap that used to do
+               nothing now says the word (and the row looks tappable). -->
+          <div class="recap-row" (click)="playCard(c)">
             <!-- Reserve the fixed emoji box for EVERY row only when at least one
                  word in the set has an icon (keeps the text column aligned). If no
                  word has an icon, drop the box entirely so text is left-aligned. -->
@@ -259,6 +270,11 @@
               <span class="recap-fr">{{ c.fr }}</span>
               <span class="recap-en">{{ c.en }}</span>
             </div>
+            <button type="button" class="recap-audio audio-wave-btn app-audio-btn"
+              [class.playing]="isPlaying(c) && playing()"
+              (click)="playCard(c); $event.stopPropagation()" [attr.aria-label]="'mode.playPronunciation' | translate">
+              <app-audio-play-icon tone="inherit" [active]="isPlaying(c)" [playToken]="playSeq()"></app-audio-play-icon>
+            </button>
           </div>
         }
       </div>

@@ -1,6 +1,6 @@
 # Explore+ lessons — review copy
 
-Source revision `85b2d062` · 62 lessons · 882 words · 1498 sentences.
+Source revision `a886dbfa` · 62 lessons · 873 words · 1474 sentences.
 
 Every `sN` below means sentence N of **that** lesson.
 
@@ -15,7 +15,7 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 **Grammar:** aller: je vais, tu vas, il va, nous allons, vous allez, ils vont. à + le = au. en train, en bus, à pied, à vélo.
 
-**Explanation:** The verb aller (to go) is irregular: je vais, tu vas, il/elle va, nous allons, vous allez, ils/elles vont. Use à before a place: à Paris, à la gare. With le, à becomes au (au cinéma); with les it becomes aux (aux toilettes). To say how you travel, use en for transport you sit in (en train, en bus, en voiture) and à for things you ride or walk (à pied, à vélo).
+**Explanation:** The verb aller (to go) is irregular: je vais, tu vas, il va, nous allons, vous allez, ils vont. Use à before a place: à Paris, à la gare. With le, à becomes au (au cinéma); with les it becomes aux. To say how you travel, use en for transport you sit in (en train, en bus, en voiture) and à for things you ride or walk (à pied, à vélo).
 
 **Examples:** Je vais à la gare. — I’m going to the station. · Tu vas au cinéma ? — Are you going to the cinema? · Nous allons en train. — We are going by train. · Il va au travail à vélo. — He goes to work by bike. · Vous allez où ? — Where are you going?
 
@@ -62,7 +62,7 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 **Grammar:** Near future: aller + infinitive (je vais manger). Invite: tu veux… ? Answer: avec plaisir / désolé, je ne peux pas.
 
-**Explanation:** To talk about the near future, use the present of aller followed by an infinitive: je vais manger (I am going to eat). The negative goes around aller: je ne vais pas venir (I am not going to come). To invite someone, say tu veux… ? (do you want to…?). Accept with avec plaisir (with pleasure) and decline politely with désolé, je ne peux pas (sorry, I can’t).
+**Explanation:** To talk about the near future, use the present of aller followed by an infinitive: je vais manger (I am going to eat). In a negative sentence, ne… pas goes around aller: je ne vais pas venir (I am not going to come). To invite someone, say tu veux… ? (do you want to…?). Accept with avec plaisir (with pleasure) and decline politely with désolé, je ne peux pas (sorry, I can’t).
 
 **Examples:** Tu veux manger avec nous ? — Do you want to eat with us? · Je vais regarder un film ce soir. — I’m going to watch a film tonight. · Avec plaisir ! — With pleasure! · Désolé, je ne peux pas venir. — Sorry, I can’t come.
 
@@ -109,9 +109,9 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 **Grammar:** Passé composé with avoir: subject + avoir in the present + past participle (j’ai mangé, tu as vu, il a fait). In a negative sentence, ne…pas surrounds the auxiliary: je n’ai pas mangé. With pas encore, the meaning is “not yet”.
 
-**Explanation:** The passé composé describes a completed action in the past. Form it with avoir in the present plus the past participle: j’ai mangé (I ate / I have eaten), tu as vu (you saw), il a fait (he did). Regular -er verbs form the participle by changing -er to -é (parler → parlé). In the negative, ne…pas goes around the auxiliary, not the participle: je n’ai pas mangé (I didn’t eat). Pas encore means not yet.
+**Explanation:** The passé composé describes a completed action in the past: j’ai mangé (I ate) is avoir in the present plus a past participle. Regular -er verbs form the participle by changing -er to -é (parler → parlé); faire, prendre, voir and acheter keep the ones you learn in this lesson. In the negative, ne…pas goes around the auxiliary, not the participle: je n’ai pas mangé. Pas encore means not yet.
 
-**Examples:** J’ai mangé une pizza. — I ate a pizza. · Tu as vu le film ? — Did you see the film? · Il a fait du sport. — He did some sport. · Nous n’avons pas encore joué. — We haven’t played yet.
+**Examples:** Hier, j’ai mangé au restaurant. — Yesterday I ate at the restaurant. · Tu as vu le film ? — Did you see the film? · Il a fait une promenade. — He went for a walk. · Je n’ai pas encore regardé le film. — I haven’t watched the film yet.
 
 | French | English | Note |
 |---|---|---|
@@ -158,7 +158,7 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 **Explanation:** A small group of verbs of movement and change, such as aller, partir, arriver and rester, use être instead of avoir in the passé composé: je suis allé (I went), elle est partie (she left). The past participle agrees with the subject, like an adjective: use je suis allé for a masculine speaker and je suis allée for a feminine speaker. Add -s for plural and -es for feminine plural. Learn these verbs as a group.
 
-**Examples:** Je suis allé au musée. — I went to the museum. · Elle est partie à huit heures. — She left at eight o’clock. · Nous sommes arrivés en retard. — We arrived late. · Ils sont restés à l’hôtel. — They stayed at the hotel. · Elles sont allées en ville. — They went into town.
+**Examples:** Je suis allé à Paris en train. — I went to Paris by train. · Elle est partie samedi dernier. — She left last Saturday. · Nous sommes arrivés à l’aéroport à midi. — We arrived at the airport at noon. · Ils sont partis en vacances. — They went on holiday.
 
 | French | English | Note |
 |---|---|---|
@@ -261,7 +261,7 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 | le dos | back |  |
 | la gorge | throat |  |
 | les dents | teeth |  |
-| j’ai mal à | it hurts / I have a pain in |  |
+| j’ai mal à | I have a pain in |  |
 | la fièvre | fever |  |
 | le médecin | doctor |  |
 | la pharmacie | pharmacy / chemist’s |  |
@@ -492,7 +492,7 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 | French | English | Note |
 |---|---|---|
 | aider | to help |  |
-| pouvez-vous | can you (formal) |  |
+| pouvez-vous | can you |  |
 | perdre | to lose | j’ai perdu = I lost. |
 | trouver | to find |  |
 | les clés | keys |  |

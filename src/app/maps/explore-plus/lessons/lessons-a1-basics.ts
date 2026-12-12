@@ -32,12 +32,10 @@ export const LESSONS_A1_BASICS: Lesson[] = [
         {
           label: 'Règle 1',
           title: 'Every noun has a gender',
-          body: 'In French a noun is either masculine or feminine. The little word in front of it shows which one: un for a masculine noun, une for a feminine noun. Say un and une on their own first: they are the two shapes every “a” can take. There is no neutral form, and the gender of a thing has nothing to do with the object itself: une table, un livre.',
+          body: 'A French noun is either masculine or feminine.\nThe little word in front shows which one: **un** for a masculine noun, **une** for a feminine noun.\nThere is no neutral form, so learn each noun together with its article.',
           examples: [
-            { fr: 'un', en: 'a (masculine)' },
-            { fr: 'une', en: 'a (feminine)' },
-            { fr: 'un livre', en: 'a book' },
-            { fr: 'une maison', en: 'a house' },
+            { fr: 'un', en: 'a, masculine' },
+            { fr: 'une', en: 'a, feminine' },
           ],
           table: {
             head: ['', 'Masculin', 'Féminin'],
@@ -69,12 +67,9 @@ export const LESSONS_A1_BASICS: Lesson[] = [
         {
           label: 'Règle 2',
           title: 'Plural: des',
-          body: 'As soon as there is more than one, un and une both become des. Say it on its own first — des — then hear it at work. The plural article never changes with the gender: des livres, des maisons.',
+          body: 'As soon as there is more than one, **un** and **une** both become **des**.\nThe plural article never changes with the gender: des livres, des maisons.',
           examples: [
-            { fr: 'un livre', en: 'a book' },
-            { fr: 'des livres', en: 'some books' },
-            { fr: 'une maison', en: 'a house' },
-            { fr: 'des maisons', en: 'some houses' },
+            { fr: 'des', en: 'some' },
           ],
           table: {
             head: ['', 'Singulier', 'Pluriel'],
@@ -445,22 +440,24 @@ export const LESSONS_A1_BASICS: Lesson[] = [
         {
           label: 'Règle 1',
           title: 'Who is talking: je, tu, vous',
-          body: 'A French verb almost always comes with a pronoun in front of it, and that pronoun tells you who is doing the action. Tu goes to one person you know well; vous goes to several people, or to someone you are polite to.',
+          body: 'A French verb almost always comes with a pronoun in front of it, and that pronoun tells you who is doing the action.\nWith être (“to be”), the pronoun and the form go together, so learn them as one word: **je suis**, **tu es**, **vous êtes**.',
           examples: [
             { fr: 'Je suis Alex.', en: 'I am Alex.' },
             { fr: 'Tu es Léa ?', en: 'Are you Léa?' },
             { fr: 'Vous êtes madame Dupont ?', en: 'Are you Mrs Dupont?' },
           ],
           table: {
-            head: ['Pronoun', 'English', 'Used for'],
+            head: ['Pronoun', 'Être'],
             rows: [
-              ['je', 'I', 'the speaker'],
-              ['tu', 'you', 'one person you know well'],
-              ['vous', 'you', 'several people, or politeness'],
+              ['je', 'suis'],
+              ['tu', 'es'],
+              ['vous', 'êtes'],
+              ['nous', 'sommes'],
+              ['ils / elles', 'sont'],
             ],
-            tones: ['masc', 'masc'],
+            tones: ['masc'],
           },
-          watch: 'Tu and vous are not two translations of one English “you”: picking the wrong one decides whether you sound friendly or formal.',
+          watch: 'The forms look nothing alike: je suis, tu es, nous sommes, vous êtes. Learn each pronoun with its own form.',
           checks: [
             {
               prompt: '___ suis Léa.',
@@ -480,20 +477,14 @@ export const LESSONS_A1_BASICS: Lesson[] = [
         },
         {
           label: 'Règle 2',
-          title: 'Say who you are: je suis, vous êtes',
-          body: 'To introduce yourself, use être with the pronoun: je suis Alex, vous êtes madame Dupont. These few pairs are the ones an introduction really needs.',
-          table: {
-            head: ['Pronoun', 'English', 'Être'],
-            rows: [
-              ['je', 'I', 'je suis'],
-              ['tu', 'you', 'tu es'],
-              ['vous', 'you', 'vous êtes'],
-              ['nous', 'we', 'nous sommes'],
-              ['ils / elles', 'they', 'ils sont'],
-            ],
-            tones: ['masc', 'masc'],
-          },
-          watch: 'The forms look nothing alike: je suis, tu es, nous sommes, vous êtes. Learn each pronoun with its own form.',
+          title: 'Tu or vous: who you are talking to',
+          body: '**Tu** goes to one person you know well: a friend, a relative, a classmate.\n**Vous** goes to several people at once, or to one person you are polite to.\nThe verb follows the choice: tu es, but vous êtes.',
+          examples: [
+            { fr: 'Tu es prêt ?', en: 'Are you ready?' },
+            { fr: 'Vous êtes prêt ?', en: 'Are you ready?' },
+            { fr: 'Nous sommes amis.', en: 'We are friends.' },
+          ],
+          watch: 'Tu and vous are not two translations of one English “you”: picking the wrong one decides whether you sound friendly or formal.',
           checks: [
             {
               prompt: 'Vous ___ madame Dupont.',
@@ -543,7 +534,7 @@ export const LESSONS_A1_BASICS: Lesson[] = [
       remember: [
         'je suis, tu es, vous êtes, nous sommes, ils sont.',
         'Learn each pronoun together with its form of être.',
-        'Tu = one person you know well; vous = several people, or politeness.',
+        'Tu = one person you know well. Vous = several people, or politeness.',
       ],
     } satisfies LessonTeaching,
     words: words([
@@ -597,18 +588,18 @@ export const LESSONS_A1_BASICS: Lesson[] = [
         {
           label: 'Règle 1',
           title: 'Être: one verb, six forms',
-          body: 'Être means “to be”, and it is the verb almost every introduction needs. Every form is different, so learn it as a table, not one ending at a time. Read each row left to right: the pronoun, who it is, then the form.',
+          body: 'Être means “to be”, and it is the verb almost every introduction needs. Every form is different, so learn it as a table, not one ending at a time. Read each row left to right: the pronoun, then the form.',
           table: {
-            head: ['Pronoun', 'English', 'Être'],
+            head: ['Pronoun', 'Être'],
             rows: [
-              ['je', 'I', 'je suis'],
-              ['tu', 'you', 'tu es'],
-              ['il / elle / on', 'he / she / one', 'il est'],
-              ['nous', 'we', 'nous sommes'],
-              ['vous', 'you', 'vous êtes'],
-              ['ils / elles', 'they', 'ils sont'],
+              ['je', 'suis'],
+              ['tu', 'es'],
+              ['il / elle / on', 'est'],
+              ['nous', 'sommes'],
+              ['vous', 'êtes'],
+              ['ils / elles', 'sont'],
             ],
-            tones: ['masc', 'masc'],
+            tones: ['masc'],
           },
           examples: [
             { fr: 'Je suis prêt.', en: 'I am ready.' },
@@ -670,13 +661,13 @@ export const LESSONS_A1_BASICS: Lesson[] = [
             { fr: 'Vous vous appelez Martin ?', en: 'Your name is Martin?' },
           ],
           table: {
-            head: ['Pronoun', 'English', 'S’appeler'],
+            head: ['Pronoun', 'S’appeler'],
             rows: [
-              ['je', 'my name is', 'je m’appelle'],
-              ['tu', 'your name is', 'tu t’appelles'],
-              ['vous', 'your name is', 'vous vous appelez'],
+              ['je', 'm’appelle'],
+              ['tu', 't’appelles'],
+              ['vous', 'vous appelez'],
             ],
-            tones: ['masc', 'masc'],
+            tones: ['masc'],
           },
           watch: 'The two halves always match: je me, tu te, vous vous. “Je te appelle” is never said.',
           checks: [

@@ -930,11 +930,11 @@ export const LESSONS_B2: Lesson[] = [
             { fr: 'Ce dont j’ai besoin, c’est de repos.', en: 'What I need is rest.' },
           ],
           table: {
-            head: ['Pronoun', 'English', 'Role'],
+            head: ['Pronoun', 'Role'],
             rows: [
-              ['ce qui', 'what', 'subject: ce qui m’intéresse'],
-              ['ce que', 'what', 'object: ce que tu dis'],
-              ['ce dont', 'what… of', 'de + noun: ce dont j’ai besoin'],
+              ['ce qui', 'subject: ce qui m’intéresse'],
+              ['ce que', 'object: ce que tu dis'],
+              ['ce dont', 'de + noun: ce dont j’ai besoin'],
             ],
           },
           checks: [

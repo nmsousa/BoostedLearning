@@ -40,15 +40,16 @@ import { journeyBackUrl } from '../../maps/journey/journey-back';
 import { readLessonRoute } from '../../maps/explore-plus/lesson-route';
 import { lookupCoreWord } from '../../maps/explore-core/explore-curriculum';
 import { lookupLessonWord, lessonAtLevel } from '../../maps/explore-plus/lessons/lessons';
-import type { Lesson, TeachingCheck } from '../../maps/explore-plus/lessons/lesson-types';
+import type { Lesson, LessonWord, TeachingCheck } from '../../maps/explore-plus/lessons/lesson-types';
 import {
-  checkOptions, isCheckCorrect, isPracticeSection, ruleLines, tableView, teachingChapters as chapterList,
+  checkOptions, isCheckCorrect, isPracticeSection, ruleLines, ruleSpans, tableView, teachingChapters as chapterList,
   teachingPages, teachingTabs,
   type TeachingChapter, type TeachingPage, type TeachingTab, type TeachingTabKey, type TeachingTableView,
 } from '../../maps/explore-plus/lessons/lesson-teaching';
 import { hasOpenOverlay, hasShortcutModifier, isEnabledControl, isPageVisible, isTypingTarget } from '../../shared/keyboard';
 import { registerOf } from '../../shared/register';
 import { stripGlossNotes } from '../../shared/gloss-text';
+import { englishWithArticle } from '../../shared/articles';
 import { optionLabel } from '../../shared/option-case';
 
 interface LearnCard {
@@ -245,7 +246,48 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
     this.visited = new Set([this.index]);
     this.answers = this.checks.map(() => null);
     this.results = this.checks.map(() => null);
-    this.cards = levelCards
+    this.cards = this.buildCards(deckId, levelCards);
+    this.wordByFr.clear();
+    for (const card of this.cards) this.wordByFr.set(this.normFr(card.fr), card);
+
+    if (this.cards.length === 0 && this.pages.every(p => p.kind === 'words')) {
+      // Nothing to teach (e.g. a placeholder level) — pass through immediately.
+      await this.complete();
+      return;
+    }
+    this.isLoading = false;
+    this.cdr.detectChanges();
+    // Auto-play the FIRST word's audio (normal speed) when the lesson opens on words.
+    if (this.page.kind === 'words') setTimeout(() => this.playWord(true), 180);
+  }
+
+  /**
+   * The reader's word list. An authored lesson lists its OWN words, in the
+   * order it teaches them, so every one of them shows: the level deck keeps one
+   * card per English prompt, and two words that share a gloss ("un" / "une",
+   * "ce qui" / "ce que") left one of them out of the deck entirely. A word with
+   * no deck card still shows, and its speaker falls back to the device voice.
+   */
+  private buildCards(deckId: string, levelCards: VocabularyCard[]): LearnCard[] {
+    const byText = new Map(levelCards.filter(c => !!c.text).map(c => [this.normFr(c.text), c]));
+    const authored = this.lesson?.words ?? [];
+    if (authored.length) {
+      return authored.map(word => {
+        const card = byText.get(this.normFr(word.fr));
+        const meta = card ? lookupLessonWord(card.text, card.translations[0]) ?? word : word;
+        return {
+          fr: word.fr,
+          en: this.glossFor(word, card),
+          gender: card?.gender
+            ?? (word.gender === 'masculine' ? 'm' : word.gender === 'feminine' ? 'f' : undefined),
+          register: card?.register ?? registerOf(word.en) ?? undefined,
+          audioUrl: card?.audioUrl ?? null,
+          note: meta.note,
+          icon: word.icon ?? meta.icon,
+        };
+      });
+    }
+    return levelCards
       .filter(c => c.text && c.text !== '—')
       .map(c => {
         const meta = this.vocabulary.isLessonDeckId(deckId)
@@ -264,18 +306,19 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
           icon: meta?.icon,
         };
       });
-    this.wordByFr.clear();
-    for (const card of this.cards) this.wordByFr.set(this.normFr(card.fr), card);
+  }
 
-    if (this.cards.length === 0 && this.pages.every(p => p.kind === 'words')) {
-      // Nothing to teach (e.g. a placeholder level) — pass through immediately.
-      await this.complete();
-      return;
+  /** A word's English line: the deck's wording when there is a card, else the
+   *  lesson's own gloss, with the article a noun takes in English. */
+  private glossFor(word: LessonWord, card?: VocabularyCard): string {
+    // A bare article is not a noun, and the bracket IS its meaning here: the
+    // deck shortens "a / an (masculine)" and "a / an (feminine)" to "a", which
+    // tells the two apart not at all.
+    if (/^(?:un|une|des|du|de la|de l['’])$/i.test(word.fr.trim())) {
+      return word.en.trim();
     }
-    this.isLoading = false;
-    this.cdr.detectChanges();
-    // Auto-play the FIRST word's audio (normal speed) when the lesson opens on words.
-    if (this.page.kind === 'words') setTimeout(() => this.playWord(true), 180);
+    if (card) return stripGlossNotes(this.vocabulary.bestTranslation(card));
+    return englishWithArticle(word.fr, stripGlossNotes(word.en));
   }
 
   private toCheck(check: TeachingCheck): LearnCheck {
@@ -321,11 +364,16 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
    * now has only the pages that need a shortcut of their own. The rules
    * themselves are walked with Previous/Next, one after the other.
    */
-  get tabs(): (TeachingTab & { active: boolean; label: string })[] {
+  get tabs(): (TeachingTab & { active: boolean; label: string; locked: boolean })[] {
+    const blocked = this.firstUnansweredCheck;
     return teachingTabs(this.pages, this.visited).map(tab => ({
       ...tab,
       label: this.tabLabel(tab.kind),
       active: this.tabCovers(tab.kind, this.index),
+      // A tab cannot open a page past the first unanswered check. Sending the
+      // tap to that check instead looked like a dead button, so the tab is
+      // shown as locked and openSection keeps the same guard.
+      locked: blocked !== null && tab.index > blocked,
     }));
   }
 
@@ -336,8 +384,10 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
     if (key === 'exercises') return kind === 'check';
     if (key === 'words') return kind === 'words';
     if (key === 'remember') return kind === 'remember';
-    // Start is active only on the very first page of the lesson.
-    return page === 0 || (kind === 'lesson' && this.pages.findIndex(p => p.kind === 'lesson') === page);
+    // Start holds every rule page: reading the rules IS the start of the
+    // lesson, and highlighting only the first rule left the strip with no tab
+    // at all on rule 2. A check, the word list or the recap takes over from it.
+    return kind === 'lesson';
   }
 
   /** The icon of a tab: home for the beginning, a game pad for the exercises,
@@ -356,23 +406,6 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
     if (key === 'exercises') return this.t('learn.reviewLabel');
     return this.t('learn.startLabel');
   }
-
-  /**
-   * The heading of a rule in the reader's own language. The authored label
-   * ("Règle 1", "À toi") is kept in the lesson data as a stable identifier —
-   * the studio and the audit compare it — and translated here, because a
-   * beginner reading their first A1 lesson should not have to work out what
-   * "Règle" means before they can follow the lesson.
-   */
-  label(value: string): string {
-    const rule = /^R[èe]gle\s*(\d+)$/i.exec(value.trim());
-    if (rule) return this.t('learn.ruleLabel', { n: Number(rule[1]) });
-    if (value.trim() === 'À toi') return this.reviewLabel;
-    return value;
-  }
-
-  /** A chapter's tab heading is covered by tabLabel above. */
-  get reviewLabel(): string { return this.t('learn.reviewLabel'); }
 
   /** The line shown on the first check of the closing review, so the reader
    *  knows these checks mix every rule instead of arriving from nowhere. */
@@ -421,7 +454,23 @@ export class LearnPage extends ExerciseSessionBase implements OnInit, OnDestroy,
   /** A rule body split into one line per idea (see ruleLines). */
   readonly bodyLines = ruleLines;
 
+  /** One rule line split into plain and bold pieces (see ruleSpans). */
+  readonly spans = ruleSpans;
+
   get isLast(): boolean { return this.index >= this.pages.length - 1; }
+
+  /**
+   * The card's note, unless a gender badge already says the same thing. A row
+   * that reads "un livre — a book — Masculine noun." next to a "Masculine · un"
+   * badge states the gender twice; the badge wins, and notes that carry extra
+   * information ("Feminine form; the final e is not pronounced") stay.
+   */
+  noteOf(card: LearnCard): string | null {
+    const note = card.note?.trim();
+    if (!note) return null;
+    if (card.gender && /^(?:masculine|feminine)\b[^:;]*\.?$/i.test(note)) return null;
+    return note;
+  }
 
   /** True when at least one card in the set has an emoji — drives whether the
    *  recap reserves a fixed emoji column (aligned) or omits it (left-aligned). */

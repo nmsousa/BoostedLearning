@@ -27,6 +27,18 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.13.3',
+    date: '2026-12-12T02:30:00Z',
+    notes: [
+      'Learn mode: the words a rule asks you to notice now use the theme colour instead of bold, so the sentence keeps an even rhythm.',
+      'Learn mode: a quick check has one Next button, in the footer, instead of two.',
+      'Learn mode: the words of a question are dotted and tappable, so “Il y a” and “ici” can be heard and translated.',
+      'Word list: “une” is back. Un, une and des all appear in lesson 1.',
+      'Word list: a row no longer says “Masculine noun.” under a Masculine badge. The gender is written once.',
+      'Learn mode: the tab strip keeps one tab selected, and the tick on the selected tab is easy to read.',
+    ],
+  },
+  {
     version: '1.13.2',
     date: '2026-12-11T22:56:00Z',
     notes: [

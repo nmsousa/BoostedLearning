@@ -1,6 +1,6 @@
 # Explore+ lessons — review copy
 
-Source revision `85b2d062` · 62 lessons · 882 words · 1498 sentences.
+Source revision `a886dbfa` · 62 lessons · 873 words · 1474 sentences.
 
 ---
 
@@ -143,15 +143,63 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 | `a1-02/s28` | __, Alex ! | Good evening, Alex! | Bonsoir | Bonjour, Salut, Oui |  |
 | `a1-02/s29` | Au __, monsieur ! | Goodbye, sir! | revoir | merci, salut, bonjour |  |
 | `a1-02/s30` | À __, madame. | See you soon, madam. | bientôt | revoir, merci, non |  |
-### A1 · Lesson 3 — My name is…
+### A1 · Lesson 3 — I am, you are: je, tu, vous
 
-**Goal:** Introduce yourself, ask someone’s name and ask for help.
+**Goal:** Meet the subject pronouns and use être to say who you are.
 
-**Grammar:** Use je / tu / vous with être; learn s’appeler as a useful reflexive verb.
+**Grammar:** je, tu, vous, nous, ils, elles; the forms of être you need to introduce yourself.
 
-**Explanation:** Je means I. Tu is informal singular “you”; vous is polite singular or plural “you”. Être means “to be”: je suis, tu es, vous êtes. S’appeler means “to be called”: je m’appelle, tu t’appelles, vous vous appelez. In everyday spoken French, Comment tu t’appelles ? is natural; Comment vous vous appelez ? is polite.
+**Explanation:** Every French verb comes with a small pronoun in front of it. Je means I, tu means “you” to one person you know well, and vous means “you” politely or to several people at once. Être, “to be”, is the verb every beginner needs first: je suis, tu es, vous êtes, nous sommes, ils sont. A pronoun and its form of être always go together, so learn them as one word; the whole table of être follows in the next lesson.
 
-**Examples:** Je m’appelle Léa. · Comment tu t’appelles ? · Comment vous vous appelez ? · Je suis Alex. · Vous êtes madame Dupont ?
+**Examples:** Je suis Alex. · Tu es Léa ? · Vous êtes madame Dupont ? · Nous sommes amis. · Ils sont ici.
+
+**Objectives:** Know what je, tu and vous mean · Answer with the right form of être · Introduce yourself with je suis
+
+| French | English | Note |
+|---|---|---|
+| je suis | I am | Present tense of être. |
+| tu es | you’re | Informal: one person you know well. |
+| vous êtes | you are | Polite, or several people. |
+| nous sommes | we are | The pronoun nous also means “we” in speech. |
+| ils sont | they are | Masculine or mixed group. |
+| elles sont | they are (feminine) | A group of women only. |
+| gentil | kind | Feminine: gentille. |
+| prêt | ready | Feminine: prête. |
+| content | happy | Feminine: contente; plural: contents. |
+| une adresse | address | English says “an address”, French une adresse. |
+
+| ID | French | English | Answer | Options | Accepts |
+|---|---|---|---|---|---|
+| `a1-03/s1` | Je __ à Paris. | I am in Paris. | suis | es, êtes, sommes |  |
+| `a1-03/s2` | Tu __ ici. | You are here. | es | suis, êtes, est |  |
+| `a1-03/s3` | Vous __ ici. | You are here. | êtes | suis, es, sommes |  |
+| `a1-03/s4` | Nous __ ici. | We are here. | sommes | êtes, sont, suis |  |
+| `a1-03/s5` | Ils __ ici, à Paris. | They are here, in Paris. | sont | sommes, êtes, es |  |
+| `a1-03/s6` | Elles __ à Paris. | They are in Paris. | sont | suis, es, est |  |
+| `a1-03/s7` | Je __ ici, avec Alex. | I am here, with Alex. | suis | es, êtes, sommes |  |
+| `a1-03/s8` | Tu __ gentil ? | Are you kind? | es | suis, êtes, est |  |
+| `a1-03/s9` | Vous __ prêt ? | Are you ready? | êtes | suis, es, sommes |  |
+| `a1-03/s10` | Nous __ prêts ? | Are we ready? | sommes | êtes, sont, suis |  |
+| `a1-03/s11` | Ils __ prêts. | They are ready. | sont | est, es, suis |  |
+| `a1-03/s12` | Elles __ gentilles, merci. | They are kind, thank you. | sont | êtes, sommes, suis |  |
+| `a1-03/s13` | Je suis __, merci. | I am kind, thank you. | gentil | gentille, gentils, gentilles |  |
+| `a1-03/s14` | Tu es __ ? | Are you ready? | prête | prêt, prêts, prêtes |  |
+| `a1-03/s15` | Vous __ Alex ? | Are you Alex? | êtes | suis, es, sommes |  |
+| `a1-03/s16` | Je suis __. | I am Léa. | Léa | Alex, Marc, Martin |  |
+| `a1-03/s17` | Elles __ à Paris, avec Alex. | They are in Paris, with Alex. | sont | sommes, êtes, est |  |
+| `a1-03/s18` | Je __ en retard. | I am late. | suis | es, êtes, sommes |  |
+| `a1-03/s19` | Vous __ gentils. | You are kind. | êtes | suis, es, sommes |  |
+| `a1-03/s20` | Il est __ avec moi. | He is kind to me. | gentil | gentille, gentils, gentilles |  |
+| `a1-03/s21` | Elles __ contentes. | They are happy. | sont | sommes, êtes, est |  |
+### A1 · Lesson 4 — My name is…
+
+**Goal:** Say who you are with être, point at people with c’est, and give your name.
+
+**Grammar:** Every form of être; c’est and ce sont; say s’appeler with je, tu and vous.
+
+**Explanation:** Être means “to be”: je suis, tu es, il / elle / on est, nous sommes, vous êtes, ils / elles sont. To point at one person or thing, say c’est; for several, ce sont. S’appeler means “to be called”: je m’appelle, tu t’appelles, vous vous appelez. The little word me, te or se changes with the person and comes before the verb, so the two halves always match. To ask a name, put comment in front: Comment tu t’appelles ? is the everyday question, and Comment vous vous appelez ? the polite one.
+
+**Examples:** Je suis Léa. · C’est une amie. · Je m’appelle Léa. · Comment vous vous appelez ?
 
 **Objectives:** Say your first and family name · Ask someone’s name politely or informally · Say that you do not understand
 
@@ -160,14 +208,14 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 | je m’appelle | my name is | Literally “I call myself”. |
 | tu t’appelles | your name is | Informal form. Use tu with friends and people you know. |
 | vous vous appelez | you are called | Polite form of ‘your name is’. Use vous to be polite or when addressing several people. |
+| c’est | it is / this is | Points to one person or thing. |
+| ce sont | these are / those are | Points to several people or things. |
+| voici | here is / here are | Used to present someone or something. |
 | comment | how / what | Used in questions. |
-| le prénom | first name |  |
-| le nom | surname |  |
-| le nom de famille | family name |  |
+| prénom | first name | The word for the label “first name”; no article yet. |
+| nom | surname | The word for the label “surname”; no article yet. |
+| nom de famille | family name | Another way to say nom. |
 | enchanté | nice to meet you | Feminine form: enchantée; the final e is not pronounced. |
-| je suis | I am | Present tense of être. |
-| tu es | you’re | Present tense of être. |
-| vous êtes | you are | Present tense of être. |
 | je ne comprends pas | I don’t understand | A useful complete expression. |
 | pardon | sorry / pardon? |  |
 | répétez | please repeat | Polite command. Often used with s’il vous plaît. |
@@ -176,112 +224,36 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
-| `a1-03/s1` | Je __ Léa. | My name is Léa. | m’appelle | t’appelles, appelez, suis |  |
-| `a1-03/s2` | Comment tu __ ? | What is your name? | t’appelles | m’appelle, appelez, sommes |  |
-| `a1-03/s3` | Comment vous vous __ ? | What is your name? | appelez | appelle, appelles, appelons |  |
-| `a1-03/s4` | Je __ Alex. | I am Alex. | suis | es, êtes, est |  |
-| `a1-03/s5` | Vous __ madame Dupont ? | Are you Mrs Dupont? | êtes | suis, es, sommes |  |
-| `a1-03/s6` | Je ne __ pas. | I don’t understand. | comprends | comprend, comprenez, comprenons |  |
-| `a1-03/s7` | __, s’il vous plaît. | Please repeat. | Répétez | Merci, Bonjour, Salut |  |
-| `a1-03/s8` | Comment ça __ ? | How do you spell it? | s’écrit | parle, appelle, habite |  |
-| `a1-03/s9` | __, monsieur. | Nice to meet you, sir. | _(model)_ | — |  |
-| `a1-03/s10` | __, madame. | Excuse me, madam. | Excusez-moi | Merci, Salut, Enchanté |  |
-| `a1-03/s11` | Je __ Marc. | I am Marc. | suis | es, êtes, est |  |
-| `a1-03/s12` | Tu __ Léa ? | Are you Léa? | es | suis, est, êtes |  |
-| `a1-03/s13` | Vous __ monsieur Martin ? | Are you Mr Martin? | êtes | suis, es, sommes |  |
-| `a1-03/s14` | Je __ Marc. | My name is Marc. | m’appelle | t’appelles, appelez, s’appelle |  |
-| `a1-03/s15` | Je __ Sophie Martin. | My name is Sophie Martin. | m’appelle | t’appelles, appelons, s’appelle |  |
-| `a1-03/s16` | Le __, s’il vous plaît ? | The first name, please? | prénom | nom, famille, Pardon |  |
-| `a1-03/s17` | __, madame ? | Sorry, madam? | Pardon | Merci, Excusez, Enchanté |  |
-| `a1-03/s18` | Pardon, je ne __ pas. | Sorry, I don’t understand. | comprends | comprend, comprenez, comprenons |  |
-| `a1-03/s19` | Je ne comprends __, monsieur. | I don’t understand, sir. | pas | non, oui, rien |  |
-| `a1-03/s20` | __, monsieur, s’il vous plaît. | Please repeat, sir. | Répétez | Merci, Pardon, Enchanté |  |
-| `a1-03/s21` | __, monsieur. | Excuse me, sir. | _(model)_ | — |  |
-| `a1-03/s22` | Comment ça __, monsieur ? | How is it spelt, sir? | s’écrit | parle, appelle, habite |  |
-| `a1-03/s23` | __, Marc. | Nice to meet you, Marc. | Enchanté | Pardon, Merci, Bonsoir |  |
-| `a1-03/s24` | Tu __ Alex ? | Your name is Alex? | t’appelles | m’appelle, appelez, suis |  |
-| `a1-03/s25` | Vous vous __ Marie ? | Your name is Marie? | appelez | appelle, appelles, appelons |  |
-| `a1-03/s26` | Je __ madame Dupont. | I am Mrs Dupont. | suis | es, êtes, est |  |
-| `a1-03/s27` | Tu __ madame Dupont ? | Are you Mrs Dupont? | es | suis, êtes, est |  |
-| `a1-03/s28` | Oui, je __, merci. | Yes, I understand, thank you. | comprends | comprend, comprenez, comprenons |  |
-| `a1-03/s29` | Comment ça __, Léa ? | How do you spell it, Léa? | s’écrit | parle, appelle, habite |  |
-| `a1-03/s30` | __, Léa. | Excuse me, Léa. | _(model)_ | — |  |
-### A1 · Lesson 4 — Pronouns, être and c’est
-
-**Goal:** Use every subject pronoun with être, and introduce people and things with c’est.
-
-**Grammar:** Subject pronouns je, tu, il, elle, on, nous, vous, ils, elles; all forms of être; c’est / ce sont / voici.
-
-**Explanation:** French verbs change with the subject. The subject pronouns are je (I), tu (informal you), il (he / it), elle (she / it), on (one / we in speech), nous (we), vous (polite or plural you), ils (they, masculine or mixed) and elles (they, feminine). Être means “to be”: je suis, tu es, il / elle / on est, nous sommes, vous êtes, ils / elles sont. Use est for one person or thing and sont for several. To point at one person or thing, say c’est; for several, say ce sont. Voici means “here is / here are”.
-
-**Examples:** Je suis prêt. · Nous sommes amis. · On est ici. · Ils sont à Paris. · C’est un livre. · Ce sont des amis.
-
-**Objectives:** Use every subject pronoun with être · Introduce one person or thing with c’est · Introduce several with ce sont and voici
-
-| French | English | Note |
-|---|---|---|
-| nous sommes | we are | Use nous for “we”. |
-| ils sont | they are | Masculine or mixed plural: men, or men and women. |
-| elles sont | they are (feminine) | Use elles for a group of women. |
-| il est | he is | Also used for “it”. |
-| elle est | she is | Also used for “it”. |
-| gentil | kind | Feminine: gentille. |
-| fatigué | tired | Feminine: fatiguée. |
-| en retard | late | Literally “in delay”. |
-| médecin | doctor |  |
-| prof | teacher (informal) | Short for professeur. |
-| contents | happy (plural) | Singular: content. |
-| c’est | it is / this is | Points to one person or thing. |
-| ce sont | these are / those are | Points to several people or things. |
-| voici | here is / here are | Used to present someone or something. |
-
-| ID | French | English | Answer | Options | Accepts |
-|---|---|---|---|---|---|
-| `a1-04/s1` | Nous __ contents. | We are happy. | sommes | sont, suis, êtes |  |
-| `a1-04/s2` | Nous __ fatigués. | We are tired. | sommes | êtes, es, est |  |
-| `a1-04/s3` | Ils __ en retard. | They are late. | sont | sommes, suis, êtes |  |
-| `a1-04/s4` | Elles __ en retard. | They are late. | sont | est, es, suis |  |
-| `a1-04/s5` | Elles __ gentilles. | They are kind. | sont | êtes, sommes, suis |  |
-| `a1-04/s6` | Il __ gentil. | He is kind. | est | es, sommes, êtes |  |
-| `a1-04/s7` | Il __ en retard. | He is late. | est | sont, suis, êtes |  |
-| `a1-04/s8` | Il __ fatigué. | He is tired. | est | sont, suis, êtes |  |
-| `a1-04/s9` | Il __ là. | He is here. | est | es, sommes, suis |  |
-| `a1-04/s10` | Elle __ fatiguée. | She is tired. | est | êtes, sont, suis |  |
-| `a1-04/s11` | Elle __ médecin. | She is a doctor. | est | suis, sommes, sont |  |
-| `a1-04/s12` | Le prof __ fatigué. | The teacher is tired. | est | es, sont, êtes |  |
-| `a1-04/s13` | Tu __ prof ? | Are you a teacher? | es | suis, est, sont |  |
-| `a1-04/s14` | Ils __ profs. | They are teachers. | sont | êtes, es, est |  |
-| `a1-04/s15` | Vous __ contents ? | Are you happy? | êtes | sont, sommes, suis |  |
-| `a1-04/s16` | Les élèves __ contents. | The students are happy. | sont | êtes, sommes, suis |  |
-| `a1-04/s17` | Nous __ amis. | We are friends. | sommes | sont, suis, êtes |  |
-| `a1-04/s18` | Vous __ français, madame ? | Are you French, madam? | êtes | sommes, sont, es |  |
-| `a1-04/s19` | Ils __ à Paris. | They are in Paris. | sont | sommes, êtes, est |  |
-| `a1-04/s20` | Elles __ suisses. | They are Swiss. | sont | suis, es, est |  |
-| `a1-04/s21` | Il __ médecin. | He is a doctor. | est | es, suis, sont |  |
-| `a1-04/s22` | Elle __ prof. | She is a teacher. | est | êtes, sommes, sont |  |
-| `a1-04/s23` | Je __ fatigué. | I am tired. | suis | es, est, sommes |  |
-| `a1-04/s24` | Tu __ gentil. | You are kind. | es | suis, êtes, est |  |
-| `a1-04/s25` | Nous __ en retard. | We are late. | sommes | êtes, sont, suis |  |
-| `a1-04/s26` | Ils __ contents. | They are happy. | sont | est, êtes, suis |  |
-| `a1-04/s27` | Elle __ gentille. | She is kind. | est | suis, sommes, êtes |  |
-| `a1-04/s28` | Le médecin __ ici. | The doctor is here. | est | es, sont, suis |  |
-| `a1-04/s29` | Tu __ médecin ? | Are you a doctor? | es | suis, est, sommes |  |
-| `a1-04/s30` | Elles __ fatiguées. | They are tired. | sont | êtes, es, suis |  |
-| `a1-04/s31` | Je __ prêt. | I am ready. | suis | es, est, sommes |  |
-| `a1-04/s32` | Tu __ prêt ? | Are you ready? | es | suis, est, êtes |  |
-| `a1-04/s33` | __ est ici. | We are here. | On | Nous, Vous, Ils |  |
-| `a1-04/s34` | Nous __ prêts. | We are ready. | sommes | êtes, sont, suis |  |
-| `a1-04/s35` | Vous __ prêts ? | Are you ready? | êtes | sommes, sont, es |  |
-| `a1-04/s36` | Ils __ ici. | They are here. | sont | sommes, êtes, est |  |
-| `a1-04/s37` | Elles __ ici. | They are here. | sont | sommes, êtes, est |  |
-| `a1-04/s38` | C’est __ livre. | It is a book. | un | une, des |  |
-| `a1-04/s39` | C’est __ maison. | It is a house. | une | un, des |  |
-| `a1-04/s40` | C’est une __. | It is a chair. | chaise | table, maison, femme |  |
-| `a1-04/s41` | C’est __ table. | It is a table. | une | un, des |  |
-| `a1-04/s42` | C’est un __. | It is a phone. | téléphone | livre, sac, maison |  |
-| `a1-04/s43` | Ce sont des __. | They are friends. | amis | homme, femme, livre |  |
-| `a1-04/s44` | Voici un __. | Here is a male friend. | ami | homme, garçon, livre |  |
-| `a1-04/s45` | Voici une __. | Here is a female friend. | amie | fille, femme, maison |  |
+| `a1-04/s1` | Je __ Léa. | My name is Léa. | m’appelle | t’appelles, appelez, suis |  |
+| `a1-04/s2` | Comment tu __ ? | What is your name? | t’appelles | m’appelle, appelez, sommes |  |
+| `a1-04/s3` | Comment vous vous __ ? | What is your name? | appelez | appelle, appelles, appelons |  |
+| `a1-04/s4` | Je __ Alex. | I am Alex. | suis | es, êtes, est |  |
+| `a1-04/s5` | Vous __ madame Dupont ? | Are you Mrs Dupont? | êtes | suis, es, sommes |  |
+| `a1-04/s6` | Je ne __ pas. | I don’t understand. | comprends | comprend, comprenez, comprenons |  |
+| `a1-04/s7` | __, s’il vous plaît. | Please repeat. | Répétez | Merci, Bonjour, Salut |  |
+| `a1-04/s8` | Comment ça __ ? | How do you spell it? | s’écrit | parle, appelle, habite |  |
+| `a1-04/s9` | __, monsieur. | Nice to meet you, sir. | _(model)_ | — |  |
+| `a1-04/s10` | __, madame. | Excuse me, madam. | Excusez-moi | Merci, Salut, Enchanté |  |
+| `a1-04/s11` | Je __ Marc. | I am Marc. | suis | es, êtes, est |  |
+| `a1-04/s12` | Tu __ Léa ? | Are you Léa? | es | suis, est, êtes |  |
+| `a1-04/s13` | Vous __ monsieur Martin ? | Are you Mr Martin? | êtes | suis, es, sommes |  |
+| `a1-04/s14` | Je __ Marc. | My name is Marc. | m’appelle | t’appelles, appelez, s’appelle |  |
+| `a1-04/s15` | Je __ Sophie Martin. | My name is Sophie Martin. | m’appelle | t’appelles, appelons, s’appelle |  |
+| `a1-04/s16` | Prénom, s’il vous plaît ? | First name, please? | prénom | nom, famille, Pardon |  |
+| `a1-04/s17` | __, madame ? | Sorry, madam? | Pardon | Merci, Excusez, Enchanté |  |
+| `a1-04/s18` | Pardon, je ne __ pas. | Sorry, I don’t understand. | comprends | comprend, comprenez, comprenons |  |
+| `a1-04/s19` | Je ne comprends __, monsieur. | I don’t understand, sir. | pas | non, oui, rien |  |
+| `a1-04/s20` | __, monsieur, s’il vous plaît. | Please repeat, sir. | Répétez | Merci, Pardon, Enchanté |  |
+| `a1-04/s21` | __, monsieur. | Excuse me, sir. | _(model)_ | — |  |
+| `a1-04/s22` | Comment ça __, monsieur ? | How is it spelt, sir? | s’écrit | parle, appelle, habite |  |
+| `a1-04/s23` | __, Marc. | Nice to meet you, Marc. | Enchanté | Pardon, Merci, Bonsoir |  |
+| `a1-04/s24` | Tu __ Alex ? | Your name is Alex? | t’appelles | m’appelle, appelez, suis |  |
+| `a1-04/s25` | Vous vous __ Marie ? | Your name is Marie? | appelez | appelle, appelles, appelons |  |
+| `a1-04/s26` | Je __ madame Dupont. | I am Mrs Dupont. | suis | es, êtes, est |  |
+| `a1-04/s27` | Tu __ madame Dupont ? | Are you Mrs Dupont? | es | suis, êtes, est |  |
+| `a1-04/s28` | Oui, je __, merci. | Yes, I understand, thank you. | comprends | comprend, comprenez, comprenons |  |
+| `a1-04/s29` | Comment ça __, Léa ? | How do you spell it, Léa? | s’écrit | parle, appelle, habite |  |
+| `a1-04/s30` | __, Léa. | Excuse me, Léa. | _(model)_ | — |  |
 ### A1 · Lesson 5 — The: le, la, les
 
 **Goal:** Choose le, la, les or l’ before a noun, and use the definite article in sentences.
@@ -492,15 +464,18 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 | belge | Belgian | Same spelling for masculine and feminine. |
 | américain | American | Feminine: américaine. |
 | américaine | American |  |
-| il vient d’Espagne | he comes from Spain | Before a vowel, de becomes d’. |
-| nous venons de | we come from | Use the country’s preposition after venir. |
+| français | French | Feminine: française. |
+| française | French | The feminine of français. |
+| espagnol | Spanish | Feminine: espagnole. |
 | l’Espagne | Spain | Feminine country: en Espagne. |
+| la France | France | Feminine country: en France. |
 | les États-Unis | the United States | Plural country: aux États-Unis. |
 | le Portugal | Portugal | Masculine country: au Portugal. |
 | la Belgique | Belgium | Feminine country: en Belgique. |
+| le Canada | Canada | Masculine country: au Canada. |
 | Bruxelles | Brussels | City name; use à. |
 | Lyon | Lyon | City name; use à. |
-| habiter | to live | Regular -er verb. |
+| venir de | to come from | je viens, tu viens, il vient, nous venons, vous venez, ils viennent. |
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
@@ -552,10 +527,9 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 | espagnole | Spanish |  |
 | américain | American | Feminine: américaine. |
 | américaine | American |  |
-| je viens de | I come from | The preposition changes with the country. |
-| elle vient de | she comes from | Third-person singular form of venir. |
-| j’habite à | I live in | Use à before a city name. |
-| je parle | I speak | Language names are not capitalised in French. |
+| venir de | to come from | je viens, tu viens, il vient, nous venons, vous venez, ils viennent. |
+| habiter à | to live in | Use à before a city name: j’habite à Bruxelles. |
+| parler | to speak | Language names are not capitalised in French: je parle français. |
 | le Portugal | Portugal | Masculine country: au Portugal, du Portugal. |
 | la Belgique | Belgium | Feminine country: en Belgique, de Belgique. |
 | la France | France | Feminine country: en France, de France. |
@@ -609,12 +583,14 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | French | English | Note |
 |---|---|---|
-| nous avons | we have |  |
-| vous avez | you have | Polite or plural form. |
-| ils ont | they have | Masculine or mixed plural: men, or men and women. |
-| elles ont | they have | Feminine plural: a group of women. |
-| il a | he has |  |
-| elle a | she has |  |
+| avoir | to have | Irregular verb: j’ai, tu as, il a, nous avons, vous avez, ils ont. |
+| j’ai | I have | First person of avoir. |
+| tu as | you have | Second person of avoir. |
+| il a | he has | Third person of avoir. |
+| nous avons | we have | First person plural of avoir. |
+| vous avez | you have | Polite or plural form of avoir. |
+| ils ont | they have | Masculine or mixed plural of avoir. |
+| il y a | there is / there are | The everyday way to say that something exists. |
 | faim | hunger | Used in avoir faim: to be hungry. |
 | soif | thirst | Used in avoir soif: to be thirsty. |
 | froid | cold | Used in avoir froid: to be cold. |
@@ -669,8 +645,8 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 | mes | my | Plural noun. |
 | un frère | brother |  |
 | une sœur | sister |  |
-| mon père | my father |  |
-| ma mère | my mother |  |
+| un père | father | The possessive in front: mon père. |
+| une mère | mother | The possessive in front: ma mère. |
 | les parents | parents | Plural noun. |
 | un fils | son |  |
 | une fille | daughter |  |
@@ -919,14 +895,11 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | French | English | Note |
 |---|---|---|
-| grand | tall / big | Feminine: grande. |
-| grande | tall | Feminine form of grand. |
-| petit | little / small | Feminine: petite. |
-| petite | small, short | Feminine form of petit. |
-| beau | handsome, beautiful | Feminine: belle. Before a vowel: bel. |
-| belle | beautiful | Feminine form of beau. |
-| vieux | old | Feminine: vieille. Before a vowel: vieil. |
-| jeune | young | Same for masculine and feminine. |
+| grand | tall / big | grand (masculine), grande (feminine), grands (plural). |
+| petit | little / small | petit (masculine), petite (feminine). |
+| beau | handsome, beautiful | beau, belle (feminine), bel (before a vowel sound). |
+| vieux | old | vieux, vieille (feminine), vieil (before a vowel sound). |
+| jeune | young | Same form for masculine and feminine. |
 | sympathique | nice, friendly | Add -s for plural. |
 | timide | shy | Same for masculine and feminine. |
 | drôle | funny | Feminine: drôle, plural: drôles. |
@@ -971,22 +944,16 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 | French | English | Note |
 |---|---|---|
-| grand | tall / big | Feminine: grande. |
-| grande | tall / big |  |
-| petit | small / short | Feminine: petite. |
-| petite | small / short |  |
+| grand | tall / big | grand (masculine), grande (feminine). |
+| petit | small / short | petit (masculine), petite (feminine). |
 | jeune | young | Same form for masculine and feminine. |
-| vieux | old | Before a masculine vowel sound: vieil. |
-| vieil | old | Used before a masculine singular noun beginning with a vowel sound. |
-| vieille | old |  |
-| beau | handsome / beautiful | Before a masculine vowel sound: bel. |
-| belle | beautiful |  |
+| vieux | old | vieux, vieille (feminine), vieil before a vowel sound. |
+| beau | handsome / beautiful | beau, belle (feminine), bel before a vowel sound. |
 | sympa | nice / friendly | Informal short form of sympathique. |
-| gentil | kind | Feminine: gentille. |
-| gentille | kind |  |
+| gentil | kind | gentil (masculine), gentille (feminine). |
 | très | very | An adverb; it does not change for gender or number. |
-| il est | he is |  |
-| elle est | she is |  |
+| un homme | a man | Masculine noun. |
+| une femme | a woman | Feminine noun. |
 
 | ID | French | English | Answer | Options | Accepts |
 |---|---|---|---|---|---|
@@ -1841,7 +1808,7 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 **Grammar:** aller: je vais, tu vas, il va, nous allons, vous allez, ils vont. à + le = au. en train, en bus, à pied, à vélo.
 
-**Explanation:** The verb aller (to go) is irregular: je vais, tu vas, il/elle va, nous allons, vous allez, ils/elles vont. Use à before a place: à Paris, à la gare. With le, à becomes au (au cinéma); with les it becomes aux (aux toilettes). To say how you travel, use en for transport you sit in (en train, en bus, en voiture) and à for things you ride or walk (à pied, à vélo).
+**Explanation:** The verb aller (to go) is irregular: je vais, tu vas, il va, nous allons, vous allez, ils vont. Use à before a place: à Paris, à la gare. With le, à becomes au (au cinéma); with les it becomes aux. To say how you travel, use en for transport you sit in (en train, en bus, en voiture) and à for things you ride or walk (à pied, à vélo).
 
 **Examples:** Je vais à la gare. — I’m going to the station. · Tu vas au cinéma ? — Are you going to the cinema? · Nous allons en train. — We are going by train. · Il va au travail à vélo. — He goes to work by bike. · Vous allez où ? — Where are you going?
 
@@ -1888,7 +1855,7 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 **Grammar:** Near future: aller + infinitive (je vais manger). Invite: tu veux… ? Answer: avec plaisir / désolé, je ne peux pas.
 
-**Explanation:** To talk about the near future, use the present of aller followed by an infinitive: je vais manger (I am going to eat). The negative goes around aller: je ne vais pas venir (I am not going to come). To invite someone, say tu veux… ? (do you want to…?). Accept with avec plaisir (with pleasure) and decline politely with désolé, je ne peux pas (sorry, I can’t).
+**Explanation:** To talk about the near future, use the present of aller followed by an infinitive: je vais manger (I am going to eat). In a negative sentence, ne… pas goes around aller: je ne vais pas venir (I am not going to come). To invite someone, say tu veux… ? (do you want to…?). Accept with avec plaisir (with pleasure) and decline politely with désolé, je ne peux pas (sorry, I can’t).
 
 **Examples:** Tu veux manger avec nous ? — Do you want to eat with us? · Je vais regarder un film ce soir. — I’m going to watch a film tonight. · Avec plaisir ! — With pleasure! · Désolé, je ne peux pas venir. — Sorry, I can’t come.
 
@@ -1935,9 +1902,9 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 **Grammar:** Passé composé with avoir: subject + avoir in the present + past participle (j’ai mangé, tu as vu, il a fait). In a negative sentence, ne…pas surrounds the auxiliary: je n’ai pas mangé. With pas encore, the meaning is “not yet”.
 
-**Explanation:** The passé composé describes a completed action in the past. Form it with avoir in the present plus the past participle: j’ai mangé (I ate / I have eaten), tu as vu (you saw), il a fait (he did). Regular -er verbs form the participle by changing -er to -é (parler → parlé). In the negative, ne…pas goes around the auxiliary, not the participle: je n’ai pas mangé (I didn’t eat). Pas encore means not yet.
+**Explanation:** The passé composé describes a completed action in the past: j’ai mangé (I ate) is avoir in the present plus a past participle. Regular -er verbs form the participle by changing -er to -é (parler → parlé); faire, prendre, voir and acheter keep the ones you learn in this lesson. In the negative, ne…pas goes around the auxiliary, not the participle: je n’ai pas mangé. Pas encore means not yet.
 
-**Examples:** J’ai mangé une pizza. — I ate a pizza. · Tu as vu le film ? — Did you see the film? · Il a fait du sport. — He did some sport. · Nous n’avons pas encore joué. — We haven’t played yet.
+**Examples:** Hier, j’ai mangé au restaurant. — Yesterday I ate at the restaurant. · Tu as vu le film ? — Did you see the film? · Il a fait une promenade. — He went for a walk. · Je n’ai pas encore regardé le film. — I haven’t watched the film yet.
 
 | French | English | Note |
 |---|---|---|
@@ -1984,7 +1951,7 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 
 **Explanation:** A small group of verbs of movement and change, such as aller, partir, arriver and rester, use être instead of avoir in the passé composé: je suis allé (I went), elle est partie (she left). The past participle agrees with the subject, like an adjective: use je suis allé for a masculine speaker and je suis allée for a feminine speaker. Add -s for plural and -es for feminine plural. Learn these verbs as a group.
 
-**Examples:** Je suis allé au musée. — I went to the museum. · Elle est partie à huit heures. — She left at eight o’clock. · Nous sommes arrivés en retard. — We arrived late. · Ils sont restés à l’hôtel. — They stayed at the hotel. · Elles sont allées en ville. — They went into town.
+**Examples:** Je suis allé à Paris en train. — I went to Paris by train. · Elle est partie samedi dernier. — She left last Saturday. · Nous sommes arrivés à l’aéroport à midi. — We arrived at the airport at noon. · Ils sont partis en vacances. — They went on holiday.
 
 | French | English | Note |
 |---|---|---|
@@ -2087,7 +2054,7 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 | le dos | back |  |
 | la gorge | throat |  |
 | les dents | teeth |  |
-| j’ai mal à | it hurts / I have a pain in |  |
+| j’ai mal à | I have a pain in |  |
 | la fièvre | fever |  |
 | le médecin | doctor |  |
 | la pharmacie | pharmacy / chemist’s |  |
@@ -2318,7 +2285,7 @@ Read `README.md` first: it explains what counts as a defect and the reply format
 | French | English | Note |
 |---|---|---|
 | aider | to help |  |
-| pouvez-vous | can you (formal) |  |
+| pouvez-vous | can you |  |
 | perdre | to lose | j’ai perdu = I lost. |
 | trouver | to find |  |
 | les clés | keys |  |

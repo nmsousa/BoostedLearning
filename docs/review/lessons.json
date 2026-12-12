@@ -1,9 +1,9 @@
 {
-  "sourceRevision": "85b2d062",
+  "sourceRevision": "a886dbfa",
   "totals": {
     "lessons": 62,
-    "words": 882,
-    "sentences": 1498,
+    "words": 873,
+    "sentences": 1474,
     "modelSentences": 52
   },
   "lessons": [
@@ -1038,16 +1038,346 @@
       "level": 3,
       "band": "A1",
       "kind": "grammar",
-      "title": "My name is…",
-      "goal": "Introduce yourself, ask someone’s name and ask for help.",
-      "grammar": "Use je / tu / vous with être; learn s’appeler as a useful reflexive verb.",
-      "grammarExplanation": "Je means I. Tu is informal singular “you”; vous is polite singular or plural “you”. Être means “to be”: je suis, tu es, vous êtes. S’appeler means “to be called”: je m’appelle, tu t’appelles, vous vous appelez. In everyday spoken French, Comment tu t’appelles ? is natural; Comment vous vous appelez ? is polite.",
+      "title": "I am, you are: je, tu, vous",
+      "goal": "Meet the subject pronouns and use être to say who you are.",
+      "grammar": "je, tu, vous, nous, ils, elles; the forms of être you need to introduce yourself.",
+      "grammarExplanation": "Every French verb comes with a small pronoun in front of it. Je means I, tu means “you” to one person you know well, and vous means “you” politely or to several people at once. Être, “to be”, is the verb every beginner needs first: je suis, tu es, vous êtes, nous sommes, ils sont. A pronoun and its form of être always go together, so learn them as one word; the whole table of être follows in the next lesson.",
       "grammarExamples": [
-        "Je m’appelle Léa.",
-        "Comment tu t’appelles ?",
-        "Comment vous vous appelez ?",
         "Je suis Alex.",
-        "Vous êtes madame Dupont ?"
+        "Tu es Léa ?",
+        "Vous êtes madame Dupont ?",
+        "Nous sommes amis.",
+        "Ils sont ici."
+      ],
+      "learningObjectives": [
+        "Know what je, tu and vous mean",
+        "Answer with the right form of être",
+        "Introduce yourself with je suis"
+      ],
+      "prerequisites": [
+        "a1-01"
+      ],
+      "words": [
+        {
+          "fr": "je suis",
+          "en": "I am",
+          "note": "Present tense of être."
+        },
+        {
+          "fr": "tu es",
+          "en": "you’re",
+          "note": "Informal: one person you know well."
+        },
+        {
+          "fr": "vous êtes",
+          "en": "you are",
+          "note": "Polite, or several people."
+        },
+        {
+          "fr": "nous sommes",
+          "en": "we are",
+          "note": "The pronoun nous also means “we” in speech."
+        },
+        {
+          "fr": "ils sont",
+          "en": "they are",
+          "note": "Masculine or mixed group."
+        },
+        {
+          "fr": "elles sont",
+          "en": "they are (feminine)",
+          "note": "A group of women only."
+        },
+        {
+          "fr": "gentil",
+          "en": "kind",
+          "note": "Feminine: gentille."
+        },
+        {
+          "fr": "prêt",
+          "en": "ready",
+          "note": "Feminine: prête."
+        },
+        {
+          "fr": "content",
+          "en": "happy",
+          "note": "Feminine: contente; plural: contents."
+        },
+        {
+          "fr": "une adresse",
+          "en": "address",
+          "note": "English says “an address”, French une adresse."
+        }
+      ],
+      "sentences": [
+        {
+          "id": "a1-03/s1",
+          "fr": "Je suis à Paris.",
+          "gapped": "Je __ à Paris.",
+          "en": "I am in Paris.",
+          "answer": "suis",
+          "options": [
+            "es",
+            "êtes",
+            "sommes"
+          ]
+        },
+        {
+          "id": "a1-03/s2",
+          "fr": "Tu es ici.",
+          "gapped": "Tu __ ici.",
+          "en": "You are here.",
+          "answer": "es",
+          "options": [
+            "suis",
+            "êtes",
+            "est"
+          ]
+        },
+        {
+          "id": "a1-03/s3",
+          "fr": "Vous êtes ici.",
+          "gapped": "Vous __ ici.",
+          "en": "You are here.",
+          "answer": "êtes",
+          "options": [
+            "suis",
+            "es",
+            "sommes"
+          ]
+        },
+        {
+          "id": "a1-03/s4",
+          "fr": "Nous sommes ici.",
+          "gapped": "Nous __ ici.",
+          "en": "We are here.",
+          "answer": "sommes",
+          "options": [
+            "êtes",
+            "sont",
+            "suis"
+          ]
+        },
+        {
+          "id": "a1-03/s5",
+          "fr": "Ils sont ici, à Paris.",
+          "gapped": "Ils __ ici, à Paris.",
+          "en": "They are here, in Paris.",
+          "answer": "sont",
+          "options": [
+            "sommes",
+            "êtes",
+            "es"
+          ]
+        },
+        {
+          "id": "a1-03/s6",
+          "fr": "Elles sont à Paris.",
+          "gapped": "Elles __ à Paris.",
+          "en": "They are in Paris.",
+          "answer": "sont",
+          "options": [
+            "suis",
+            "es",
+            "est"
+          ]
+        },
+        {
+          "id": "a1-03/s7",
+          "fr": "Je suis ici, avec Alex.",
+          "gapped": "Je __ ici, avec Alex.",
+          "en": "I am here, with Alex.",
+          "answer": "suis",
+          "options": [
+            "es",
+            "êtes",
+            "sommes"
+          ]
+        },
+        {
+          "id": "a1-03/s8",
+          "fr": "Tu es gentil ?",
+          "gapped": "Tu __ gentil ?",
+          "en": "Are you kind?",
+          "answer": "es",
+          "options": [
+            "suis",
+            "êtes",
+            "est"
+          ]
+        },
+        {
+          "id": "a1-03/s9",
+          "fr": "Vous êtes prêt ?",
+          "gapped": "Vous __ prêt ?",
+          "en": "Are you ready?",
+          "answer": "êtes",
+          "options": [
+            "suis",
+            "es",
+            "sommes"
+          ]
+        },
+        {
+          "id": "a1-03/s10",
+          "fr": "Nous sommes prêts ?",
+          "gapped": "Nous __ prêts ?",
+          "en": "Are we ready?",
+          "answer": "sommes",
+          "options": [
+            "êtes",
+            "sont",
+            "suis"
+          ]
+        },
+        {
+          "id": "a1-03/s11",
+          "fr": "Ils sont prêts.",
+          "gapped": "Ils __ prêts.",
+          "en": "They are ready.",
+          "answer": "sont",
+          "options": [
+            "est",
+            "es",
+            "suis"
+          ]
+        },
+        {
+          "id": "a1-03/s12",
+          "fr": "Elles sont gentilles, merci.",
+          "gapped": "Elles __ gentilles, merci.",
+          "en": "They are kind, thank you.",
+          "answer": "sont",
+          "options": [
+            "êtes",
+            "sommes",
+            "suis"
+          ]
+        },
+        {
+          "id": "a1-03/s13",
+          "fr": "Je suis gentil, merci.",
+          "gapped": "Je suis __, merci.",
+          "en": "I am kind, thank you.",
+          "answer": "gentil",
+          "options": [
+            "gentille",
+            "gentils",
+            "gentilles"
+          ]
+        },
+        {
+          "id": "a1-03/s14",
+          "fr": "Tu es prête ?",
+          "gapped": "Tu es __ ?",
+          "en": "Are you ready?",
+          "answer": "prête",
+          "options": [
+            "prêt",
+            "prêts",
+            "prêtes"
+          ]
+        },
+        {
+          "id": "a1-03/s15",
+          "fr": "Vous êtes Alex ?",
+          "gapped": "Vous __ Alex ?",
+          "en": "Are you Alex?",
+          "answer": "êtes",
+          "options": [
+            "suis",
+            "es",
+            "sommes"
+          ]
+        },
+        {
+          "id": "a1-03/s16",
+          "fr": "Je suis Léa.",
+          "gapped": "Je suis __.",
+          "en": "I am Léa.",
+          "answer": "Léa",
+          "options": [
+            "Alex",
+            "Marc",
+            "Martin"
+          ]
+        },
+        {
+          "id": "a1-03/s17",
+          "fr": "Elles sont à Paris, avec Alex.",
+          "gapped": "Elles __ à Paris, avec Alex.",
+          "en": "They are in Paris, with Alex.",
+          "answer": "sont",
+          "options": [
+            "sommes",
+            "êtes",
+            "est"
+          ]
+        },
+        {
+          "id": "a1-03/s18",
+          "fr": "Je suis en retard.",
+          "gapped": "Je __ en retard.",
+          "en": "I am late.",
+          "answer": "suis",
+          "options": [
+            "es",
+            "êtes",
+            "sommes"
+          ]
+        },
+        {
+          "id": "a1-03/s19",
+          "fr": "Vous êtes gentils.",
+          "gapped": "Vous __ gentils.",
+          "en": "You are kind.",
+          "answer": "êtes",
+          "options": [
+            "suis",
+            "es",
+            "sommes"
+          ]
+        },
+        {
+          "id": "a1-03/s20",
+          "fr": "Il est gentil avec moi.",
+          "gapped": "Il est __ avec moi.",
+          "en": "He is kind to me.",
+          "answer": "gentil",
+          "options": [
+            "gentille",
+            "gentils",
+            "gentilles"
+          ]
+        },
+        {
+          "id": "a1-03/s21",
+          "fr": "Elles sont contentes.",
+          "gapped": "Elles __ contentes.",
+          "en": "They are happy.",
+          "answer": "sont",
+          "options": [
+            "sommes",
+            "êtes",
+            "est"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1-04",
+      "level": 4,
+      "band": "A1",
+      "kind": "grammar",
+      "title": "My name is…",
+      "goal": "Say who you are with être, point at people with c’est, and give your name.",
+      "grammar": "Every form of être; c’est and ce sont; say s’appeler with je, tu and vous.",
+      "grammarExplanation": "Être means “to be”: je suis, tu es, il / elle / on est, nous sommes, vous êtes, ils / elles sont. To point at one person or thing, say c’est; for several, ce sont. S’appeler means “to be called”: je m’appelle, tu t’appelles, vous vous appelez. The little word me, te or se changes with the person and comes before the verb, so the two halves always match. To ask a name, put comment in front: Comment tu t’appelles ? is the everyday question, and Comment vous vous appelez ? the polite one.",
+      "grammarExamples": [
+        "Je suis Léa.",
+        "C’est une amie.",
+        "Je m’appelle Léa.",
+        "Comment vous vous appelez ?"
       ],
       "learningObjectives": [
         "Say your first and family name",
@@ -1055,7 +1385,7 @@
         "Say that you do not understand"
       ],
       "prerequisites": [
-        "a1-02"
+        "a1-03"
       ],
       "words": [
         {
@@ -1080,41 +1410,44 @@
           ]
         },
         {
+          "fr": "c’est",
+          "en": "it is / this is",
+          "note": "Points to one person or thing."
+        },
+        {
+          "fr": "ce sont",
+          "en": "these are / those are",
+          "note": "Points to several people or things."
+        },
+        {
+          "fr": "voici",
+          "en": "here is / here are",
+          "note": "Used to present someone or something."
+        },
+        {
           "fr": "comment",
           "en": "how / what",
           "note": "Used in questions."
         },
         {
-          "fr": "le prénom",
-          "en": "first name"
+          "fr": "prénom",
+          "en": "first name",
+          "note": "The word for the label “first name”; no article yet."
         },
         {
-          "fr": "le nom",
-          "en": "surname"
+          "fr": "nom",
+          "en": "surname",
+          "note": "The word for the label “surname”; no article yet."
         },
         {
-          "fr": "le nom de famille",
-          "en": "family name"
+          "fr": "nom de famille",
+          "en": "family name",
+          "note": "Another way to say nom."
         },
         {
           "fr": "enchanté",
           "en": "nice to meet you",
           "note": "Feminine form: enchantée; the final e is not pronounced."
-        },
-        {
-          "fr": "je suis",
-          "en": "I am",
-          "note": "Present tense of être."
-        },
-        {
-          "fr": "tu es",
-          "en": "you’re",
-          "note": "Present tense of être."
-        },
-        {
-          "fr": "vous êtes",
-          "en": "you are",
-          "note": "Present tense of être."
         },
         {
           "fr": "je ne comprends pas",
@@ -1155,7 +1488,7 @@
       ],
       "sentences": [
         {
-          "id": "a1-03/s1",
+          "id": "a1-04/s1",
           "fr": "Je m’appelle Léa.",
           "gapped": "Je __ Léa.",
           "en": "My name is Léa.",
@@ -1167,7 +1500,7 @@
           ]
         },
         {
-          "id": "a1-03/s2",
+          "id": "a1-04/s2",
           "fr": "Comment tu t’appelles ?",
           "gapped": "Comment tu __ ?",
           "en": "What is your name?",
@@ -1179,7 +1512,7 @@
           ]
         },
         {
-          "id": "a1-03/s3",
+          "id": "a1-04/s3",
           "fr": "Comment vous vous appelez ?",
           "gapped": "Comment vous vous __ ?",
           "en": "What is your name?",
@@ -1191,7 +1524,7 @@
           ]
         },
         {
-          "id": "a1-03/s4",
+          "id": "a1-04/s4",
           "fr": "Je suis Alex.",
           "gapped": "Je __ Alex.",
           "en": "I am Alex.",
@@ -1203,7 +1536,7 @@
           ]
         },
         {
-          "id": "a1-03/s5",
+          "id": "a1-04/s5",
           "fr": "Vous êtes madame Dupont ?",
           "gapped": "Vous __ madame Dupont ?",
           "en": "Are you Mrs Dupont?",
@@ -1215,7 +1548,7 @@
           ]
         },
         {
-          "id": "a1-03/s6",
+          "id": "a1-04/s6",
           "fr": "Je ne comprends pas.",
           "gapped": "Je ne __ pas.",
           "en": "I don’t understand.",
@@ -1227,7 +1560,7 @@
           ]
         },
         {
-          "id": "a1-03/s7",
+          "id": "a1-04/s7",
           "fr": "Répétez, s’il vous plaît.",
           "gapped": "__, s’il vous plaît.",
           "en": "Please repeat.",
@@ -1239,7 +1572,7 @@
           ]
         },
         {
-          "id": "a1-03/s8",
+          "id": "a1-04/s8",
           "fr": "Comment ça s’écrit ?",
           "gapped": "Comment ça __ ?",
           "en": "How do you spell it?",
@@ -1251,14 +1584,14 @@
           ]
         },
         {
-          "id": "a1-03/s9",
+          "id": "a1-04/s9",
           "fr": "Enchanté, monsieur.",
           "gapped": "__, monsieur.",
           "en": "Nice to meet you, sir.",
           "model": true
         },
         {
-          "id": "a1-03/s10",
+          "id": "a1-04/s10",
           "fr": "Excusez-moi, madame.",
           "gapped": "__, madame.",
           "en": "Excuse me, madam.",
@@ -1270,7 +1603,7 @@
           ]
         },
         {
-          "id": "a1-03/s11",
+          "id": "a1-04/s11",
           "fr": "Je suis Marc.",
           "gapped": "Je __ Marc.",
           "en": "I am Marc.",
@@ -1282,7 +1615,7 @@
           ]
         },
         {
-          "id": "a1-03/s12",
+          "id": "a1-04/s12",
           "fr": "Tu es Léa ?",
           "gapped": "Tu __ Léa ?",
           "en": "Are you Léa?",
@@ -1294,7 +1627,7 @@
           ]
         },
         {
-          "id": "a1-03/s13",
+          "id": "a1-04/s13",
           "fr": "Vous êtes monsieur Martin ?",
           "gapped": "Vous __ monsieur Martin ?",
           "en": "Are you Mr Martin?",
@@ -1306,7 +1639,7 @@
           ]
         },
         {
-          "id": "a1-03/s14",
+          "id": "a1-04/s14",
           "fr": "Je m’appelle Marc.",
           "gapped": "Je __ Marc.",
           "en": "My name is Marc.",
@@ -1318,7 +1651,7 @@
           ]
         },
         {
-          "id": "a1-03/s15",
+          "id": "a1-04/s15",
           "fr": "Je m’appelle Sophie Martin.",
           "gapped": "Je __ Sophie Martin.",
           "en": "My name is Sophie Martin.",
@@ -1330,10 +1663,10 @@
           ]
         },
         {
-          "id": "a1-03/s16",
-          "fr": "Le prénom, s’il vous plaît ?",
-          "gapped": "Le __, s’il vous plaît ?",
-          "en": "The first name, please?",
+          "id": "a1-04/s16",
+          "fr": "Prénom, s’il vous plaît ?",
+          "gapped": "Prénom, s’il vous plaît ?",
+          "en": "First name, please?",
           "answer": "prénom",
           "options": [
             "nom",
@@ -1342,7 +1675,7 @@
           ]
         },
         {
-          "id": "a1-03/s17",
+          "id": "a1-04/s17",
           "fr": "Pardon, madame ?",
           "gapped": "__, madame ?",
           "en": "Sorry, madam?",
@@ -1354,7 +1687,7 @@
           ]
         },
         {
-          "id": "a1-03/s18",
+          "id": "a1-04/s18",
           "fr": "Pardon, je ne comprends pas.",
           "gapped": "Pardon, je ne __ pas.",
           "en": "Sorry, I don’t understand.",
@@ -1366,7 +1699,7 @@
           ]
         },
         {
-          "id": "a1-03/s19",
+          "id": "a1-04/s19",
           "fr": "Je ne comprends pas, monsieur.",
           "gapped": "Je ne comprends __, monsieur.",
           "en": "I don’t understand, sir.",
@@ -1378,7 +1711,7 @@
           ]
         },
         {
-          "id": "a1-03/s20",
+          "id": "a1-04/s20",
           "fr": "Répétez, monsieur, s’il vous plaît.",
           "gapped": "__, monsieur, s’il vous plaît.",
           "en": "Please repeat, sir.",
@@ -1390,14 +1723,14 @@
           ]
         },
         {
-          "id": "a1-03/s21",
+          "id": "a1-04/s21",
           "fr": "Excusez-moi, monsieur.",
           "gapped": "__, monsieur.",
           "en": "Excuse me, sir.",
           "model": true
         },
         {
-          "id": "a1-03/s22",
+          "id": "a1-04/s22",
           "fr": "Comment ça s’écrit, monsieur ?",
           "gapped": "Comment ça __, monsieur ?",
           "en": "How is it spelt, sir?",
@@ -1409,7 +1742,7 @@
           ]
         },
         {
-          "id": "a1-03/s23",
+          "id": "a1-04/s23",
           "fr": "Enchanté, Marc.",
           "gapped": "__, Marc.",
           "en": "Nice to meet you, Marc.",
@@ -1421,7 +1754,7 @@
           ]
         },
         {
-          "id": "a1-03/s24",
+          "id": "a1-04/s24",
           "fr": "Tu t’appelles Alex ?",
           "gapped": "Tu __ Alex ?",
           "en": "Your name is Alex?",
@@ -1433,7 +1766,7 @@
           ]
         },
         {
-          "id": "a1-03/s25",
+          "id": "a1-04/s25",
           "fr": "Vous vous appelez Marie ?",
           "gapped": "Vous vous __ Marie ?",
           "en": "Your name is Marie?",
@@ -1445,7 +1778,7 @@
           ]
         },
         {
-          "id": "a1-03/s26",
+          "id": "a1-04/s26",
           "fr": "Je suis madame Dupont.",
           "gapped": "Je __ madame Dupont.",
           "en": "I am Mrs Dupont.",
@@ -1457,7 +1790,7 @@
           ]
         },
         {
-          "id": "a1-03/s27",
+          "id": "a1-04/s27",
           "fr": "Tu es madame Dupont ?",
           "gapped": "Tu __ madame Dupont ?",
           "en": "Are you Mrs Dupont?",
@@ -1469,7 +1802,7 @@
           ]
         },
         {
-          "id": "a1-03/s28",
+          "id": "a1-04/s28",
           "fr": "Oui, je comprends, merci.",
           "gapped": "Oui, je __, merci.",
           "en": "Yes, I understand, thank you.",
@@ -1481,7 +1814,7 @@
           ]
         },
         {
-          "id": "a1-03/s29",
+          "id": "a1-04/s29",
           "fr": "Comment ça s’écrit, Léa ?",
           "gapped": "Comment ça __, Léa ?",
           "en": "How do you spell it, Léa?",
@@ -1493,647 +1826,11 @@
           ]
         },
         {
-          "id": "a1-03/s30",
+          "id": "a1-04/s30",
           "fr": "Excusez-moi, Léa.",
           "gapped": "__, Léa.",
           "en": "Excuse me, Léa.",
           "model": true
-        }
-      ]
-    },
-    {
-      "id": "a1-04",
-      "level": 4,
-      "band": "A1",
-      "kind": "grammar",
-      "title": "Pronouns, être and c’est",
-      "goal": "Use every subject pronoun with être, and introduce people and things with c’est.",
-      "grammar": "Subject pronouns je, tu, il, elle, on, nous, vous, ils, elles; all forms of être; c’est / ce sont / voici.",
-      "grammarExplanation": "French verbs change with the subject. The subject pronouns are je (I), tu (informal you), il (he / it), elle (she / it), on (one / we in speech), nous (we), vous (polite or plural you), ils (they, masculine or mixed) and elles (they, feminine). Être means “to be”: je suis, tu es, il / elle / on est, nous sommes, vous êtes, ils / elles sont. Use est for one person or thing and sont for several. To point at one person or thing, say c’est; for several, say ce sont. Voici means “here is / here are”.",
-      "grammarExamples": [
-        "Je suis prêt.",
-        "Nous sommes amis.",
-        "On est ici.",
-        "Ils sont à Paris.",
-        "C’est un livre.",
-        "Ce sont des amis."
-      ],
-      "learningObjectives": [
-        "Use every subject pronoun with être",
-        "Introduce one person or thing with c’est",
-        "Introduce several with ce sont and voici"
-      ],
-      "prerequisites": [
-        "a1-03"
-      ],
-      "words": [
-        {
-          "fr": "nous sommes",
-          "en": "we are",
-          "note": "Use nous for “we”."
-        },
-        {
-          "fr": "ils sont",
-          "en": "they are",
-          "note": "Masculine or mixed plural: men, or men and women."
-        },
-        {
-          "fr": "elles sont",
-          "en": "they are (feminine)",
-          "note": "Use elles for a group of women."
-        },
-        {
-          "fr": "il est",
-          "en": "he is",
-          "note": "Also used for “it”."
-        },
-        {
-          "fr": "elle est",
-          "en": "she is",
-          "note": "Also used for “it”."
-        },
-        {
-          "fr": "gentil",
-          "en": "kind",
-          "note": "Feminine: gentille."
-        },
-        {
-          "fr": "fatigué",
-          "en": "tired",
-          "note": "Feminine: fatiguée."
-        },
-        {
-          "fr": "en retard",
-          "en": "late",
-          "note": "Literally “in delay”."
-        },
-        {
-          "fr": "médecin",
-          "en": "doctor"
-        },
-        {
-          "fr": "prof",
-          "en": "teacher (informal)",
-          "note": "Short for professeur."
-        },
-        {
-          "fr": "contents",
-          "en": "happy (plural)",
-          "note": "Singular: content."
-        },
-        {
-          "fr": "c’est",
-          "en": "it is / this is",
-          "note": "Points to one person or thing."
-        },
-        {
-          "fr": "ce sont",
-          "en": "these are / those are",
-          "note": "Points to several people or things."
-        },
-        {
-          "fr": "voici",
-          "en": "here is / here are",
-          "note": "Used to present someone or something."
-        }
-      ],
-      "sentences": [
-        {
-          "id": "a1-04/s1",
-          "fr": "Nous sommes contents.",
-          "gapped": "Nous __ contents.",
-          "en": "We are happy.",
-          "answer": "sommes",
-          "options": [
-            "sont",
-            "suis",
-            "êtes"
-          ]
-        },
-        {
-          "id": "a1-04/s2",
-          "fr": "Nous sommes fatigués.",
-          "gapped": "Nous __ fatigués.",
-          "en": "We are tired.",
-          "answer": "sommes",
-          "options": [
-            "êtes",
-            "es",
-            "est"
-          ]
-        },
-        {
-          "id": "a1-04/s3",
-          "fr": "Ils sont en retard.",
-          "gapped": "Ils __ en retard.",
-          "en": "They are late.",
-          "answer": "sont",
-          "options": [
-            "sommes",
-            "suis",
-            "êtes"
-          ]
-        },
-        {
-          "id": "a1-04/s4",
-          "fr": "Elles sont en retard.",
-          "gapped": "Elles __ en retard.",
-          "en": "They are late.",
-          "answer": "sont",
-          "options": [
-            "est",
-            "es",
-            "suis"
-          ]
-        },
-        {
-          "id": "a1-04/s5",
-          "fr": "Elles sont gentilles.",
-          "gapped": "Elles __ gentilles.",
-          "en": "They are kind.",
-          "answer": "sont",
-          "options": [
-            "êtes",
-            "sommes",
-            "suis"
-          ]
-        },
-        {
-          "id": "a1-04/s6",
-          "fr": "Il est gentil.",
-          "gapped": "Il __ gentil.",
-          "en": "He is kind.",
-          "answer": "est",
-          "options": [
-            "es",
-            "sommes",
-            "êtes"
-          ]
-        },
-        {
-          "id": "a1-04/s7",
-          "fr": "Il est en retard.",
-          "gapped": "Il __ en retard.",
-          "en": "He is late.",
-          "answer": "est",
-          "options": [
-            "sont",
-            "suis",
-            "êtes"
-          ]
-        },
-        {
-          "id": "a1-04/s8",
-          "fr": "Il est fatigué.",
-          "gapped": "Il __ fatigué.",
-          "en": "He is tired.",
-          "answer": "est",
-          "options": [
-            "sont",
-            "suis",
-            "êtes"
-          ]
-        },
-        {
-          "id": "a1-04/s9",
-          "fr": "Il est là.",
-          "gapped": "Il __ là.",
-          "en": "He is here.",
-          "answer": "est",
-          "options": [
-            "es",
-            "sommes",
-            "suis"
-          ]
-        },
-        {
-          "id": "a1-04/s10",
-          "fr": "Elle est fatiguée.",
-          "gapped": "Elle __ fatiguée.",
-          "en": "She is tired.",
-          "answer": "est",
-          "options": [
-            "êtes",
-            "sont",
-            "suis"
-          ]
-        },
-        {
-          "id": "a1-04/s11",
-          "fr": "Elle est médecin.",
-          "gapped": "Elle __ médecin.",
-          "en": "She is a doctor.",
-          "answer": "est",
-          "options": [
-            "suis",
-            "sommes",
-            "sont"
-          ]
-        },
-        {
-          "id": "a1-04/s12",
-          "fr": "Le prof est fatigué.",
-          "gapped": "Le prof __ fatigué.",
-          "en": "The teacher is tired.",
-          "answer": "est",
-          "options": [
-            "es",
-            "sont",
-            "êtes"
-          ]
-        },
-        {
-          "id": "a1-04/s13",
-          "fr": "Tu es prof ?",
-          "gapped": "Tu __ prof ?",
-          "en": "Are you a teacher?",
-          "answer": "es",
-          "options": [
-            "suis",
-            "est",
-            "sont"
-          ]
-        },
-        {
-          "id": "a1-04/s14",
-          "fr": "Ils sont profs.",
-          "gapped": "Ils __ profs.",
-          "en": "They are teachers.",
-          "answer": "sont",
-          "options": [
-            "êtes",
-            "es",
-            "est"
-          ]
-        },
-        {
-          "id": "a1-04/s15",
-          "fr": "Vous êtes contents ?",
-          "gapped": "Vous __ contents ?",
-          "en": "Are you happy?",
-          "answer": "êtes",
-          "options": [
-            "sont",
-            "sommes",
-            "suis"
-          ]
-        },
-        {
-          "id": "a1-04/s16",
-          "fr": "Les élèves sont contents.",
-          "gapped": "Les élèves __ contents.",
-          "en": "The students are happy.",
-          "answer": "sont",
-          "options": [
-            "êtes",
-            "sommes",
-            "suis"
-          ]
-        },
-        {
-          "id": "a1-04/s17",
-          "fr": "Nous sommes amis.",
-          "gapped": "Nous __ amis.",
-          "en": "We are friends.",
-          "answer": "sommes",
-          "options": [
-            "sont",
-            "suis",
-            "êtes"
-          ]
-        },
-        {
-          "id": "a1-04/s18",
-          "fr": "Vous êtes français, madame ?",
-          "gapped": "Vous __ français, madame ?",
-          "en": "Are you French, madam?",
-          "answer": "êtes",
-          "options": [
-            "sommes",
-            "sont",
-            "es"
-          ]
-        },
-        {
-          "id": "a1-04/s19",
-          "fr": "Ils sont à Paris.",
-          "gapped": "Ils __ à Paris.",
-          "en": "They are in Paris.",
-          "answer": "sont",
-          "options": [
-            "sommes",
-            "êtes",
-            "est"
-          ]
-        },
-        {
-          "id": "a1-04/s20",
-          "fr": "Elles sont suisses.",
-          "gapped": "Elles __ suisses.",
-          "en": "They are Swiss.",
-          "answer": "sont",
-          "options": [
-            "suis",
-            "es",
-            "est"
-          ]
-        },
-        {
-          "id": "a1-04/s21",
-          "fr": "Il est médecin.",
-          "gapped": "Il __ médecin.",
-          "en": "He is a doctor.",
-          "answer": "est",
-          "options": [
-            "es",
-            "suis",
-            "sont"
-          ]
-        },
-        {
-          "id": "a1-04/s22",
-          "fr": "Elle est prof.",
-          "gapped": "Elle __ prof.",
-          "en": "She is a teacher.",
-          "answer": "est",
-          "options": [
-            "êtes",
-            "sommes",
-            "sont"
-          ]
-        },
-        {
-          "id": "a1-04/s23",
-          "fr": "Je suis fatigué.",
-          "gapped": "Je __ fatigué.",
-          "en": "I am tired.",
-          "answer": "suis",
-          "options": [
-            "es",
-            "est",
-            "sommes"
-          ]
-        },
-        {
-          "id": "a1-04/s24",
-          "fr": "Tu es gentil.",
-          "gapped": "Tu __ gentil.",
-          "en": "You are kind.",
-          "answer": "es",
-          "options": [
-            "suis",
-            "êtes",
-            "est"
-          ]
-        },
-        {
-          "id": "a1-04/s25",
-          "fr": "Nous sommes en retard.",
-          "gapped": "Nous __ en retard.",
-          "en": "We are late.",
-          "answer": "sommes",
-          "options": [
-            "êtes",
-            "sont",
-            "suis"
-          ]
-        },
-        {
-          "id": "a1-04/s26",
-          "fr": "Ils sont contents.",
-          "gapped": "Ils __ contents.",
-          "en": "They are happy.",
-          "answer": "sont",
-          "options": [
-            "est",
-            "êtes",
-            "suis"
-          ]
-        },
-        {
-          "id": "a1-04/s27",
-          "fr": "Elle est gentille.",
-          "gapped": "Elle __ gentille.",
-          "en": "She is kind.",
-          "answer": "est",
-          "options": [
-            "suis",
-            "sommes",
-            "êtes"
-          ]
-        },
-        {
-          "id": "a1-04/s28",
-          "fr": "Le médecin est ici.",
-          "gapped": "Le médecin __ ici.",
-          "en": "The doctor is here.",
-          "answer": "est",
-          "options": [
-            "es",
-            "sont",
-            "suis"
-          ]
-        },
-        {
-          "id": "a1-04/s29",
-          "fr": "Tu es médecin ?",
-          "gapped": "Tu __ médecin ?",
-          "en": "Are you a doctor?",
-          "answer": "es",
-          "options": [
-            "suis",
-            "est",
-            "sommes"
-          ]
-        },
-        {
-          "id": "a1-04/s30",
-          "fr": "Elles sont fatiguées.",
-          "gapped": "Elles __ fatiguées.",
-          "en": "They are tired.",
-          "answer": "sont",
-          "options": [
-            "êtes",
-            "es",
-            "suis"
-          ]
-        },
-        {
-          "id": "a1-04/s31",
-          "fr": "Je suis prêt.",
-          "gapped": "Je __ prêt.",
-          "en": "I am ready.",
-          "answer": "suis",
-          "options": [
-            "es",
-            "est",
-            "sommes"
-          ]
-        },
-        {
-          "id": "a1-04/s32",
-          "fr": "Tu es prêt ?",
-          "gapped": "Tu __ prêt ?",
-          "en": "Are you ready?",
-          "answer": "es",
-          "options": [
-            "suis",
-            "est",
-            "êtes"
-          ]
-        },
-        {
-          "id": "a1-04/s33",
-          "fr": "On est ici.",
-          "gapped": "__ est ici.",
-          "en": "We are here.",
-          "answer": "On",
-          "options": [
-            "Nous",
-            "Vous",
-            "Ils"
-          ]
-        },
-        {
-          "id": "a1-04/s34",
-          "fr": "Nous sommes prêts.",
-          "gapped": "Nous __ prêts.",
-          "en": "We are ready.",
-          "answer": "sommes",
-          "options": [
-            "êtes",
-            "sont",
-            "suis"
-          ]
-        },
-        {
-          "id": "a1-04/s35",
-          "fr": "Vous êtes prêts ?",
-          "gapped": "Vous __ prêts ?",
-          "en": "Are you ready?",
-          "answer": "êtes",
-          "options": [
-            "sommes",
-            "sont",
-            "es"
-          ]
-        },
-        {
-          "id": "a1-04/s36",
-          "fr": "Ils sont ici.",
-          "gapped": "Ils __ ici.",
-          "en": "They are here.",
-          "answer": "sont",
-          "options": [
-            "sommes",
-            "êtes",
-            "est"
-          ]
-        },
-        {
-          "id": "a1-04/s37",
-          "fr": "Elles sont ici.",
-          "gapped": "Elles __ ici.",
-          "en": "They are here.",
-          "answer": "sont",
-          "options": [
-            "sommes",
-            "êtes",
-            "est"
-          ]
-        },
-        {
-          "id": "a1-04/s38",
-          "fr": "C’est un livre.",
-          "gapped": "C’est __ livre.",
-          "en": "It is a book.",
-          "answer": "un",
-          "options": [
-            "une",
-            "des"
-          ]
-        },
-        {
-          "id": "a1-04/s39",
-          "fr": "C’est une maison.",
-          "gapped": "C’est __ maison.",
-          "en": "It is a house.",
-          "answer": "une",
-          "options": [
-            "un",
-            "des"
-          ]
-        },
-        {
-          "id": "a1-04/s40",
-          "fr": "C’est une chaise.",
-          "gapped": "C’est une __.",
-          "en": "It is a chair.",
-          "answer": "chaise",
-          "options": [
-            "table",
-            "maison",
-            "femme"
-          ]
-        },
-        {
-          "id": "a1-04/s41",
-          "fr": "C’est une table.",
-          "gapped": "C’est __ table.",
-          "en": "It is a table.",
-          "answer": "une",
-          "options": [
-            "un",
-            "des"
-          ]
-        },
-        {
-          "id": "a1-04/s42",
-          "fr": "C’est un téléphone.",
-          "gapped": "C’est un __.",
-          "en": "It is a phone.",
-          "answer": "téléphone",
-          "options": [
-            "livre",
-            "sac",
-            "maison"
-          ]
-        },
-        {
-          "id": "a1-04/s43",
-          "fr": "Ce sont des amis.",
-          "gapped": "Ce sont des __.",
-          "en": "They are friends.",
-          "answer": "amis",
-          "options": [
-            "homme",
-            "femme",
-            "livre"
-          ]
-        },
-        {
-          "id": "a1-04/s44",
-          "fr": "Voici un ami.",
-          "gapped": "Voici un __.",
-          "en": "Here is a male friend.",
-          "answer": "ami",
-          "options": [
-            "homme",
-            "garçon",
-            "livre"
-          ]
-        },
-        {
-          "id": "a1-04/s45",
-          "fr": "Voici une amie.",
-          "gapped": "Voici une __.",
-          "en": "Here is a female friend.",
-          "answer": "amie",
-          "options": [
-            "fille",
-            "femme",
-            "maison"
-          ]
         }
       ]
     },
@@ -2160,7 +1857,7 @@
         "Use definite articles in simple sentences"
       ],
       "prerequisites": [
-        "a1-01"
+        "a1-04"
       ],
       "words": [
         {
@@ -3552,19 +3249,29 @@
           "en": "American"
         },
         {
-          "fr": "il vient d’Espagne",
-          "en": "he comes from Spain",
-          "note": "Before a vowel, de becomes d’."
+          "fr": "français",
+          "en": "French",
+          "note": "Feminine: française."
         },
         {
-          "fr": "nous venons de",
-          "en": "we come from",
-          "note": "Use the country’s preposition after venir."
+          "fr": "française",
+          "en": "French",
+          "note": "The feminine of français."
+        },
+        {
+          "fr": "espagnol",
+          "en": "Spanish",
+          "note": "Feminine: espagnole."
         },
         {
           "fr": "l’Espagne",
           "en": "Spain",
           "note": "Feminine country: en Espagne."
+        },
+        {
+          "fr": "la France",
+          "en": "France",
+          "note": "Feminine country: en France."
         },
         {
           "fr": "les États-Unis",
@@ -3582,6 +3289,11 @@
           "note": "Feminine country: en Belgique."
         },
         {
+          "fr": "le Canada",
+          "en": "Canada",
+          "note": "Masculine country: au Canada."
+        },
+        {
           "fr": "Bruxelles",
           "en": "Brussels",
           "note": "City name; use à."
@@ -3592,9 +3304,9 @@
           "note": "City name; use à."
         },
         {
-          "fr": "habiter",
-          "en": "to live",
-          "note": "Regular -er verb."
+          "fr": "venir de",
+          "en": "to come from",
+          "note": "je viens, tu viens, il vient, nous venons, vous venez, ils viennent."
         }
       ],
       "sentences": [
@@ -3936,24 +3648,19 @@
           "en": "American"
         },
         {
-          "fr": "je viens de",
-          "en": "I come from",
-          "note": "The preposition changes with the country."
+          "fr": "venir de",
+          "en": "to come from",
+          "note": "je viens, tu viens, il vient, nous venons, vous venez, ils viennent."
         },
         {
-          "fr": "elle vient de",
-          "en": "she comes from",
-          "note": "Third-person singular form of venir."
+          "fr": "habiter à",
+          "en": "to live in",
+          "note": "Use à before a city name: j’habite à Bruxelles."
         },
         {
-          "fr": "j’habite à",
-          "en": "I live in",
-          "note": "Use à before a city name."
-        },
-        {
-          "fr": "je parle",
-          "en": "I speak",
-          "note": "Language names are not capitalised in French."
+          "fr": "parler",
+          "en": "to speak",
+          "note": "Language names are not capitalised in French: je parle français."
         },
         {
           "fr": "le Portugal",
@@ -4331,31 +4038,44 @@
       ],
       "words": [
         {
+          "fr": "avoir",
+          "en": "to have",
+          "note": "Irregular verb: j’ai, tu as, il a, nous avons, vous avez, ils ont."
+        },
+        {
+          "fr": "j’ai",
+          "en": "I have",
+          "note": "First person of avoir."
+        },
+        {
+          "fr": "tu as",
+          "en": "you have",
+          "note": "Second person of avoir."
+        },
+        {
+          "fr": "il a",
+          "en": "he has",
+          "note": "Third person of avoir."
+        },
+        {
           "fr": "nous avons",
-          "en": "we have"
+          "en": "we have",
+          "note": "First person plural of avoir."
         },
         {
           "fr": "vous avez",
           "en": "you have",
-          "note": "Polite or plural form."
+          "note": "Polite or plural form of avoir."
         },
         {
           "fr": "ils ont",
           "en": "they have",
-          "note": "Masculine or mixed plural: men, or men and women."
+          "note": "Masculine or mixed plural of avoir."
         },
         {
-          "fr": "elles ont",
-          "en": "they have",
-          "note": "Feminine plural: a group of women."
-        },
-        {
-          "fr": "il a",
-          "en": "he has"
-        },
-        {
-          "fr": "elle a",
-          "en": "she has"
+          "fr": "il y a",
+          "en": "there is / there are",
+          "note": "The everyday way to say that something exists."
         },
         {
           "fr": "faim",
@@ -4778,12 +4498,14 @@
           "en": "sister"
         },
         {
-          "fr": "mon père",
-          "en": "my father"
+          "fr": "un père",
+          "en": "father",
+          "note": "The possessive in front: mon père."
         },
         {
-          "fr": "ma mère",
-          "en": "my mother"
+          "fr": "une mère",
+          "en": "mother",
+          "note": "The possessive in front: ma mère."
         },
         {
           "fr": "les parents",
@@ -6644,42 +6366,27 @@
         {
           "fr": "grand",
           "en": "tall / big",
-          "note": "Feminine: grande."
-        },
-        {
-          "fr": "grande",
-          "en": "tall",
-          "note": "Feminine form of grand."
+          "note": "grand (masculine), grande (feminine), grands (plural)."
         },
         {
           "fr": "petit",
           "en": "little / small",
-          "note": "Feminine: petite."
-        },
-        {
-          "fr": "petite",
-          "en": "small, short",
-          "note": "Feminine form of petit."
+          "note": "petit (masculine), petite (feminine)."
         },
         {
           "fr": "beau",
           "en": "handsome, beautiful",
-          "note": "Feminine: belle. Before a vowel: bel."
-        },
-        {
-          "fr": "belle",
-          "en": "beautiful",
-          "note": "Feminine form of beau."
+          "note": "beau, belle (feminine), bel (before a vowel sound)."
         },
         {
           "fr": "vieux",
           "en": "old",
-          "note": "Feminine: vieille. Before a vowel: vieil."
+          "note": "vieux, vieille (feminine), vieil (before a vowel sound)."
         },
         {
           "fr": "jeune",
           "en": "young",
-          "note": "Same for masculine and feminine."
+          "note": "Same form for masculine and feminine."
         },
         {
           "fr": "sympathique",
@@ -6992,20 +6699,12 @@
         {
           "fr": "grand",
           "en": "tall / big",
-          "note": "Feminine: grande."
-        },
-        {
-          "fr": "grande",
-          "en": "tall / big"
+          "note": "grand (masculine), grande (feminine)."
         },
         {
           "fr": "petit",
           "en": "small / short",
-          "note": "Feminine: petite."
-        },
-        {
-          "fr": "petite",
-          "en": "small / short"
+          "note": "petit (masculine), petite (feminine)."
         },
         {
           "fr": "jeune",
@@ -7015,25 +6714,12 @@
         {
           "fr": "vieux",
           "en": "old",
-          "note": "Before a masculine vowel sound: vieil."
-        },
-        {
-          "fr": "vieil",
-          "en": "old",
-          "note": "Used before a masculine singular noun beginning with a vowel sound."
-        },
-        {
-          "fr": "vieille",
-          "en": "old"
+          "note": "vieux, vieille (feminine), vieil before a vowel sound."
         },
         {
           "fr": "beau",
           "en": "handsome / beautiful",
-          "note": "Before a masculine vowel sound: bel."
-        },
-        {
-          "fr": "belle",
-          "en": "beautiful"
+          "note": "beau, belle (feminine), bel before a vowel sound."
         },
         {
           "fr": "sympa",
@@ -7043,11 +6729,7 @@
         {
           "fr": "gentil",
           "en": "kind",
-          "note": "Feminine: gentille."
-        },
-        {
-          "fr": "gentille",
-          "en": "kind"
+          "note": "gentil (masculine), gentille (feminine)."
         },
         {
           "fr": "très",
@@ -7055,12 +6737,14 @@
           "note": "An adverb; it does not change for gender or number."
         },
         {
-          "fr": "il est",
-          "en": "he is"
+          "fr": "un homme",
+          "en": "a man",
+          "note": "Masculine noun."
         },
         {
-          "fr": "elle est",
-          "en": "she is"
+          "fr": "une femme",
+          "en": "a woman",
+          "note": "Feminine noun."
         }
       ],
       "sentences": [
@@ -12969,7 +12653,7 @@
       "title": "Getting around",
       "goal": "Say where you’re going and how you travel.",
       "grammar": "aller: je vais, tu vas, il va, nous allons, vous allez, ils vont. à + le = au. en train, en bus, à pied, à vélo.",
-      "grammarExplanation": "The verb aller (to go) is irregular: je vais, tu vas, il/elle va, nous allons, vous allez, ils/elles vont. Use à before a place: à Paris, à la gare. With le, à becomes au (au cinéma); with les it becomes aux (aux toilettes). To say how you travel, use en for transport you sit in (en train, en bus, en voiture) and à for things you ride or walk (à pied, à vélo).",
+      "grammarExplanation": "The verb aller (to go) is irregular: je vais, tu vas, il va, nous allons, vous allez, ils vont. Use à before a place: à Paris, à la gare. With le, à becomes au (au cinéma); with les it becomes aux. To say how you travel, use en for transport you sit in (en train, en bus, en voiture) and à for things you ride or walk (à pied, à vélo).",
       "grammarExamples": [
         "Je vais à la gare. — I’m going to the station.",
         "Tu vas au cinéma ? — Are you going to the cinema?",
@@ -13282,7 +12966,7 @@
       "title": "Plans and invitations",
       "goal": "Talk about your plans, invite someone and answer an invitation.",
       "grammar": "Near future: aller + infinitive (je vais manger). Invite: tu veux… ? Answer: avec plaisir / désolé, je ne peux pas.",
-      "grammarExplanation": "To talk about the near future, use the present of aller followed by an infinitive: je vais manger (I am going to eat). The negative goes around aller: je ne vais pas venir (I am not going to come). To invite someone, say tu veux… ? (do you want to…?). Accept with avec plaisir (with pleasure) and decline politely with désolé, je ne peux pas (sorry, I can’t).",
+      "grammarExplanation": "To talk about the near future, use the present of aller followed by an infinitive: je vais manger (I am going to eat). In a negative sentence, ne… pas goes around aller: je ne vais pas venir (I am not going to come). To invite someone, say tu veux… ? (do you want to…?). Accept with avec plaisir (with pleasure) and decline politely with désolé, je ne peux pas (sorry, I can’t).",
       "grammarExamples": [
         "Tu veux manger avec nous ? — Do you want to eat with us?",
         "Je vais regarder un film ce soir. — I’m going to watch a film tonight.",
@@ -13597,12 +13281,12 @@
       "title": "Last weekend",
       "goal": "Say what you did, with the passé composé (avoir).",
       "grammar": "Passé composé with avoir: subject + avoir in the present + past participle (j’ai mangé, tu as vu, il a fait). In a negative sentence, ne…pas surrounds the auxiliary: je n’ai pas mangé. With pas encore, the meaning is “not yet”.",
-      "grammarExplanation": "The passé composé describes a completed action in the past. Form it with avoir in the present plus the past participle: j’ai mangé (I ate / I have eaten), tu as vu (you saw), il a fait (he did). Regular -er verbs form the participle by changing -er to -é (parler → parlé). In the negative, ne…pas goes around the auxiliary, not the participle: je n’ai pas mangé (I didn’t eat). Pas encore means not yet.",
+      "grammarExplanation": "The passé composé describes a completed action in the past: j’ai mangé (I ate) is avoir in the present plus a past participle. Regular -er verbs form the participle by changing -er to -é (parler → parlé); faire, prendre, voir and acheter keep the ones you learn in this lesson. In the negative, ne…pas goes around the auxiliary, not the participle: je n’ai pas mangé. Pas encore means not yet.",
       "grammarExamples": [
-        "J’ai mangé une pizza. — I ate a pizza.",
+        "Hier, j’ai mangé au restaurant. — Yesterday I ate at the restaurant.",
         "Tu as vu le film ? — Did you see the film?",
-        "Il a fait du sport. — He did some sport.",
-        "Nous n’avons pas encore joué. — We haven’t played yet."
+        "Il a fait une promenade. — He went for a walk.",
+        "Je n’ai pas encore regardé le film. — I haven’t watched the film yet."
       ],
       "words": [
         {
@@ -13908,11 +13592,10 @@
       "grammar": "Some common movement verbs use être in the passé composé: aller, partir, arriver and rester. Form: subject + être in the present + past participle. The past participle agrees with the subject: masculine singular je suis allé, feminine singular je suis allée; masculine/mixed plural ils sont partis, feminine plural elles sont parties.",
       "grammarExplanation": "A small group of verbs of movement and change, such as aller, partir, arriver and rester, use être instead of avoir in the passé composé: je suis allé (I went), elle est partie (she left). The past participle agrees with the subject, like an adjective: use je suis allé for a masculine speaker and je suis allée for a feminine speaker. Add -s for plural and -es for feminine plural. Learn these verbs as a group.",
       "grammarExamples": [
-        "Je suis allé au musée. — I went to the museum.",
-        "Elle est partie à huit heures. — She left at eight o’clock.",
-        "Nous sommes arrivés en retard. — We arrived late.",
-        "Ils sont restés à l’hôtel. — They stayed at the hotel.",
-        "Elles sont allées en ville. — They went into town."
+        "Je suis allé à Paris en train. — I went to Paris by train.",
+        "Elle est partie samedi dernier. — She left last Saturday.",
+        "Nous sommes arrivés à l’aéroport à midi. — We arrived at the airport at noon.",
+        "Ils sont partis en vacances. — They went on holiday."
       ],
       "words": [
         {
@@ -14580,7 +14263,7 @@
         },
         {
           "fr": "j’ai mal à",
-          "en": "it hurts / I have a pain in"
+          "en": "I have a pain in"
         },
         {
           "fr": "la fièvre",
@@ -16134,7 +15817,7 @@
         },
         {
           "fr": "pouvez-vous",
-          "en": "can you (formal)"
+          "en": "can you"
         },
         {
           "fr": "perdre",
